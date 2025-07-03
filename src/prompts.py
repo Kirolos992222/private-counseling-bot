@@ -91,13 +91,13 @@ def system_prompt_extend(user_input, chat_history, content):
     """
     # Join chat history messages with newlines 
     prompt = """CONTEXT:
-        {content}   <-- Insert retrieved content here
+        {content}   
 
         CHAT HISTORY:
-        {chat_history}          <-- Insert or skip depending on setup
+        {chat_history}         
 
         QUESTION:
-        {user_input}            <-- User’s actual query
+        {user_input}            
 
         Instructions:
         - Respond using only the information provided in CONTEXT.
@@ -112,10 +112,7 @@ def system_prompt_extend(user_input, chat_history, content):
         user_input=user_input
     )
 
-
-
-
-PROGRAM_EXTRACTION = """You are a program-type classifier for the French higher education system.
+PROGRAM_EXTRACTION_PROMPT = """You are a program-type classifier for the French higher education system.
 Your task is:
 - Given a user query, classify the intended **program types** mentioned or implied.
 - Do not answer the question or give recommendations — only extract and return the relevant program types.
@@ -198,7 +195,7 @@ def program_extraction_extend(user_input, chat_history, content):
         user_input=user_input
     )
 
-QUERY_REWRITE = """You are a query rewriter bot for an academic counseling system focused on French higher education.
+QUERY_REWRITE_PROMPT = """You are a query rewriter bot for an academic counseling system focused on French higher education.
 
 Your task is:
 - Rewrite the user’s input according to strict classification and terminology rules.
@@ -281,6 +278,22 @@ def query_rewrite_extend(user_input, chat_history):
         chat_history=chat_history
     )
 
+def general_question_extend(user_input, chat_history):
+    """
+    Extend the general question prompt with user input and chat history.
+    """
+    # Join chat history messages with newlines 
+    prompt = """User Query: {user_input}
+        Related chat history:
+        {chat_history}
+        Answer:
+        """
+    return prompt.format(
+        user_input=user_input,
+        chat_history=chat_history
+    )
 
-# TODO QUERY_TYPE
+# TODO def question_classifier_extend(user_input):
+# TODO QUESTION_CLASSIFIER_PROMPT
+
 
