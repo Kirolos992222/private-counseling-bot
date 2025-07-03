@@ -1,0 +1,38 @@
+from agents.agents import (rewrite_query_agent, 
+extract_program_type_agent, 
+general_question_agent,
+sg_bot_agent)
+
+from .models import *
+from graph.graph_builder import StateGraph
+from graph.graph_builder import START, END
+
+class WokFlow:
+    def __init__(self):
+        self.rewrite_query_agent = rewrite_query_agent
+        self.extract_program_type_agent = extract_program_type_agent
+        self.general_question_agent = general_question_agent
+        self.sg_bot_agent = sg_bot_agent
+    
+    def _build_graph(self):
+        graph = StateGraph(State)
+        # Add nodes
+        graph.add_node("rewrite_query", self.rewrite_query_agent)
+        graph.add_node("extract_program_type", self.extract_program_type_agent)
+        graph.add_node("general_question", self.general_question_agent)
+        graph.add_node("sg_bot", self.sg_bot_agent)
+        # Connect nodes
+        graph.add_edge(START, "rewrite_query")
+        graph.add_conditional_edges(
+            "question_type_classifier",
+            lambda state: state.get("query_type"),
+            {
+                "general_question": "general_question",
+                "program_selection": "extract_program_type"
+            }
+        )
+        graph.add_edge("general_question", END)
+        graph.add_edge("sg_bot", END)       
+        
+        return graph.compile()
+    
