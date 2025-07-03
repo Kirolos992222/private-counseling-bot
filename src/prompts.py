@@ -294,6 +294,21 @@ def general_question_extend(user_input, chat_history):
     )
 
 # TODO def question_classifier_extend(user_input):
+def question_classifier_extend(user_input):
+  """
+  classify whether the user query is a general question or a program selection question.
+  """
+  prompt = """
+  User Query: {user_input}
+  classification:
+  """
+  return prompt.format(
+      user_input=user_input
+  )
+  
 # TODO QUESTION_CLASSIFIER_PROMPT
 
+QUESTION_CLASSIFIER_PROMPT = """
+You are a question classifier, your task is to classify the type of the user query whether it is related to the french education system and academic programs or it is a general question that an llm can answe
+"""
 
