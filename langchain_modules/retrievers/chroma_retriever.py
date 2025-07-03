@@ -86,4 +86,4 @@ def create_retriever(
     return retreiver
 
 cleaned_program_types = clean_program_types()
-retriever = create_retriever(EMBEDDINGS_NAME,PERSIST_DIRECTORY,K,apply_filter=True,filter_keyword=clean_program_types)
+retriever = create_retriever(EMBEDDINGS_NAME,PERSIST_DIRECTORY,K,apply_filter=True,filter_keyword=cleaned_program_types)
