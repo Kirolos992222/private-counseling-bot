@@ -1,0 +1,32 @@
+from typing import Literal, Annotated, List
+from pydantic import BaseModel, Field
+from typing_extensions import TypedDict
+from langgraph.graph.message import add_messages
+from langchain_core.documents import Document
+
+class State(TypedDict):
+    query: str
+    messages: Annotated[list, add_messages]
+    query_type: str | None
+    content: List[Document] | None
+    
+
+class QueryClassifier(BaseModel):
+    query_type: Literal["general_question", "program_selection"] = Field(
+        ...,
+        description="Classify if the query is a general question or program selection."
+    )
+
+class ProgramExtractionOutput(BaseModel):
+    """structured output for program type"""
+    programs: List[
+        Literal[
+            "Mastère Spécialisé",
+            "Master",
+            "MSc",
+            "less selective master",
+            "MBA",
+            "MSc level under MBA label",
+            "BTS"
+        ]
+    ]
