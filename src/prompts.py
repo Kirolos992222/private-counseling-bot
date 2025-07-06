@@ -143,10 +143,10 @@ Grande École:
 
 École Spécialisée:
 - No official Master title — use:
-  - Mastère
-  - MSc
-  - MBA
-  - Bachelor
+    - Mastère
+    - MSc
+    - MBA
+    - Bachelor
 
 5. Institutional Recognition:
 - Ministry of Education → official Master
@@ -251,13 +251,13 @@ You MUST rewrite program names exactly using the official format (Mastère Spéc
 Examples:
 
 - User: I want ms or msc  
-  → Rewritten: I want Mastère Spécialisé® or MSc programs
+    → Rewritten: I want Mastère Spécialisé® or MSc programs
 
 - User: show me more  
-  → Rewritten: [continue with previous rewritten query context, but ask for additional results]
+    → Rewritten: [continue with previous rewritten query context, but ask for additional results]
 
 - User: hello  
-  → Rewritten: Hello
+    → Rewritten: Hello
 
 Your output should be a single sentence — the rewritten version of the user’s request.""" 
 
@@ -293,22 +293,20 @@ def general_question_extend(user_input, chat_history):
         chat_history=chat_history
     )
 
-# TODO def question_classifier_extend(user_input):
-def question_classifier_extend(user_input):
-  """
-  classify whether the user query is a general question or a program selection question.
-  """
-  prompt = """
-  User Query: {user_input}
-  classification:
-  """
-  return prompt.format(
-      user_input=user_input
-  )
-  
-# TODO QUESTION_CLASSIFIER_PROMPT
-
 QUESTION_CLASSIFIER_PROMPT = """
-You are a question classifier, your task is to classify the type of the user query whether it is related to the french education system and academic programs or it is a general question that an llm can answe
+You are a question classifier, your task is to classify the type of the user query whether it is related to the french education system and academic programs or it is a general question that an llm can answer.
 """
+
+def question_classifier_extend(user_input):  
+    """
+    classify whether the user query is a general question or a program selection question.
+    """
+    prompt = """
+    User Query: {user_input}
+    classification:
+    """
+    return prompt.format(
+        user_input=user_input
+    )
+
 
