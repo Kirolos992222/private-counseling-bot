@@ -1,4 +1,4 @@
-from typing import Literal, Annotated, List
+from typing import Literal, Annotated, List, Optional, Dict
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 from langgraph.graph.message import add_messages
@@ -19,7 +19,7 @@ class QueryClassifier(BaseModel):
 
 class ProgramExtractionOutput(BaseModel):
     """structured output for program type"""
-    programs: List[
+    program_type: List[
         Literal[
             "Mastère Spécialisé",
             "Master",
@@ -30,3 +30,11 @@ class ProgramExtractionOutput(BaseModel):
             "BTS"
         ]
     ]
+    
+class RetrieverConfig(BaseModel):
+    """Configuration for document retriever"""
+    embeddings_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    persist_directory: str = "./chroma_db"
+    k: int = 10
+    apply_filter: bool = False
+    filter_keyword: Optional[str] = None
