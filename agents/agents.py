@@ -1,7 +1,8 @@
-from src.models import State, QueryClassifier, ProgramExtractionOutput
+from src.models import State, QueryClassifier, ProgramExtractionOutput, RetrieverConfig
 from src.prompts import *
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
+from langchain_modules.retrievers.chroma_retriever import create_retriever
 
 llm = ChatOpenAI(
     model="gpt-4o",
@@ -100,4 +101,19 @@ def question_classifier_agent(state: State) -> QueryClassifier:
         return QueryClassifier(**response.content)
     except Exception as e:
         print(f"Error in question_classifier_agent: {e}")
+        return None
+
+def chroma_retriever_agent(config: RetrieverConfig, state: State) -> list:
+    """
+    Retrieve documents based on the user's query and program type.
+    """
+    from langchain_modules.retrievers.chroma_retriever import retriever
+    user_input = config.get("rewritten_query", "")
+
+    retriever = create_retriever(config, state)
+    try:
+        results = retriever.invoke(user_input)
+        return results
+    except Exception as e:
+        print(f"Error in chroma_retriever_agent: {e}")
         return None
