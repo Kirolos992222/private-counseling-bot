@@ -62,7 +62,7 @@ def general_question_agent(state: State) -> str:
     ]
     try:
         response = llm.invoke(messages)
-        return {"content": response.content.strip()}
+        return {"response": response.content.strip()}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
         return None
