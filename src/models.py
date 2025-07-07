@@ -9,6 +9,7 @@ class State(TypedDict):
     messages: Annotated[list, add_messages]
     query_type: str | None
     content: List[Document] | None
+    response: str | None
     
 
 class QueryClassifier(BaseModel):
