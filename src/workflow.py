@@ -6,7 +6,7 @@ question_classifier_agent,
 chroma_retriever_agent
 )
 from .models import *
-from graph.graph_builder import StateGraph, START, END
+from langgraph.graph import StateGraph, START, END
 
 class WokFlow:
 
