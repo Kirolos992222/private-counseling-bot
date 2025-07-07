@@ -8,7 +8,7 @@ chroma_retriever_agent
 from .models import *
 from langgraph.graph import StateGraph, START, END
 
-class WokFlow:
+class WorkFlow:
 
     def __init__(self):
         self.rewrite_query_agent = rewrite_query_agent
