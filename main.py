@@ -10,6 +10,9 @@ personalized recommendations.
 import sys
 import os
 from typing import Dict, Any
+from dotenv import load_dotenv
+import traceback
+load_dotenv()
 
 # Add the project root to Python path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -45,26 +48,17 @@ class CounsellingBotApp:
             "content": None
         }
     
-    def _extract_response(self, result: Dict[str, Any]) -> str:
-        """Extract the response from workflow result."""
-        try:
-            if result and "messages" in result and result["messages"]:
-                # Get the latest message
-                latest_message = result["messages"][-1]
-                
-                # Handle different message formats
-                if hasattr(latest_message, 'content'):
-                    return latest_message.content
-                elif isinstance(latest_message, dict) and "content" in latest_message:
-                    return latest_message["content"]
-                elif isinstance(latest_message, str):
-                    return latest_message
-                else:
-                    return str(latest_message)
-            else:
-                return "I'm sorry, I couldn't process your request properly."
-        except Exception as e:
-            return f"Error extracting response: {str(e)}"
+    # def _extract_response(self, result: Dict[str, Any]) -> str:
+    #     try:
+    #         if isinstance(result, dict):
+    #             if "output" in result:
+    #                 return result["output"]
+    #             if "response" in result:
+    #                 return result["response"]
+    #         return str(result)
+    #     except Exception as e:
+    #         return f"Error extracting response: {str(e)}"
+
     
     def process_query(self, query: str) -> str:
         """Process a user query through the workflow."""
@@ -72,18 +66,18 @@ class CounsellingBotApp:
             print("⏳ Processing your request...")
             
             # Create initial state
-            initial_state = self._create_initial_state(query)
             
             # Run the workflow
             result = self.workflow.run(query)
             
             # Extract response
-            response = self._extract_response(result)
+            response = result['response']
             return response
             
         except Exception as e:
             error_msg = f"Error processing query: {str(e)}"
             print(f"❌ {error_msg}")
+            traceback.print_exc()
             return "I apologize, but I encountered an error while processing your request. Please try again."
     
     def display_welcome_message(self):

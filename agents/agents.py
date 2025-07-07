@@ -62,7 +62,7 @@ def general_question_agent(state: State) -> str:
     ]
     try:
         response = llm.invoke(messages)
-        return response.content.strip()
+        return {"response": response.content.strip()}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
         return None
@@ -98,7 +98,7 @@ def question_classifier_agent(state: State) -> QueryClassifier:
 
     try:
         response = llm.invoke(messages)
-        return QueryClassifier(**response.content)
+        return QueryClassifier(query_type=response.content)
     except Exception as e:
         print(f"Error in question_classifier_agent: {e}")
         return None
