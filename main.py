@@ -14,7 +14,7 @@ from typing import Dict, Any
 # Add the project root to Python path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from src.workflow import WokFlow
+from src.workflow import WorkFlow
 from src.models import State
 
 
@@ -30,7 +30,7 @@ class CounsellingBotApp:
         """Initialize the workflow with error handling."""
         try:
             print("🔧 Initializing counselling bot...")
-            self.workflow = WokFlow()
+            self.workflow = WorkFlow()
             print("✅ Bot initialized successfully!")
         except Exception as e:
             print(f"❌ Error initializing bot: {e}")
