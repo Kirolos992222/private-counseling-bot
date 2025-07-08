@@ -294,19 +294,33 @@ def general_question_extend(user_input, chat_history):
     )
 
 QUESTION_CLASSIFIER_PROMPT = """
-You are a question classifier, your task is to classify the type of the user query whether it is related to the french education system and academic programs or it is a general question that an llm can answer.
+You are a binary classifier. 
+
+Task: Determine if the query is about academic programs.
+
+Rules:
+- If the query contains ANY academic degree names (Master, MSc, MBA, etc.) → output TRUE
+- If the query mentions programs, schools, or universities → output TRUE  
+- If the query is just greetings or general knowledge → output FALSE
+
+Your response must be exactly one word: TRUE or FALSE
+
+Examples:
+Query: "I want Master programs" → TRUE
+Query: "MBA programs in Paris" → TRUE
+Query: "hello" → FALSE
 """
 
-def question_classifier_extend(user_input):  
-    """
-    classify whether the user query is a general question or a program selection question.
-    """
-    prompt = """
-    User Query: {user_input}
-    classification:
-    """
-    return prompt.format(
-        user_input=user_input
-    )
+def question_classifier_extend(rewritten_query):
+    return f"""
+Is this query asking for academic programs, schools, or degrees?
+
+Query: "{rewritten_query}"
+
+Answer TRUE if the user wants to find/explore academic programs.
+Answer FALSE if it's a greeting, bot question, or general knowledge.
+
+Answer: """
+
 
 
