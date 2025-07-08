@@ -1,3 +1,4 @@
+
 from typing import Literal, Annotated, List, Optional, Dict
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
@@ -10,12 +11,13 @@ class State(TypedDict):
     query_type: str | None
     content: List[Document] | None
     response: str | None
+    rewritten_query: str | None
     
 
 class QueryClassifier(BaseModel):
-    query_type: Literal["general_question", "program_selection"] = Field(
+    is_program_selection: Literal[True, False] = Field(
         ...,
-        description="Classify if the query is a general question or program selection."
+        description="binary classifier for programs"
     )
 
 class ProgramExtractionOutput(BaseModel):
