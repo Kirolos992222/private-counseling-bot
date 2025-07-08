@@ -24,7 +24,6 @@ def rewrite_query_agent(state: State) -> dict:
     try:
         response = llm.invoke(messages)
         rewritten_query = response.content.strip()
-        print(rewritten_query)
         return {'rewritten_query':rewritten_query}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")
@@ -99,13 +98,10 @@ def question_classifier_agent(state: State) -> dict:
 
     try:
         response = llm.invoke(messages)
-        print(f"Raw response: '{response.content}'")
         
         # Parse boolean response
         response_text = response.content.strip().lower()
         is_program_selection = response_text in ["true", "yes", "1"] or "true" in response_text
-        
-        print(f"Is program selection: {is_program_selection}")
         
         return {"is_program_selection": is_program_selection}
         
