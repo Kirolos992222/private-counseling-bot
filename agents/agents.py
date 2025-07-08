@@ -9,7 +9,7 @@ llm = ChatOpenAI(
     temperature=0.0,
 )
 
-def rewrite_query_agent(state: State) -> str:
+def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
     """
@@ -53,7 +53,7 @@ def general_question_agent(state: State) -> str:
     """
     Handle general questions by providing a logical response.
     """
-    user_input = state.get("query", "")
+    user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
     messages = [
@@ -71,7 +71,7 @@ def sg_bot_agent(state: State) -> str:
     """
     Handle SG Bot queries by providing a logical response.
     """
-    user_input = state.get("query", "")
+    user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
     messages = [
@@ -85,24 +85,30 @@ def sg_bot_agent(state: State) -> str:
         print(f"Error in sg_bot_agent: {e}")
         return None
 
-def question_classifier_agent(state: State) -> QueryClassifier:
+def question_classifier_agent(state: State) -> dict:
     """
-    Classify the user's query into general question or program selection.
+    Classify the user's query as program selection (True) or general question (False).
     """
-    user_input = state.get("rewritten_query", "")
-
+    rewritten_query = state.get("rewritten_query", "")
+    
     messages = [
         SystemMessage(content=QUESTION_CLASSIFIER_PROMPT),
-        HumanMessage(content=question_classifier_extend(user_input=user_input))
+        HumanMessage(content=question_classifier_extend(rewritten_query=rewritten_query))
     ]
 
     try:
         response = llm.invoke(messages)
-        return QueryClassifier(query_type=response.content)
+        
+        # Parse boolean response
+        response_text = response.content.strip().lower()
+        is_program_selection = response_text in ["true", "yes", "1"] or "true" in response_text
+        
+        return {"is_program_selection": is_program_selection}
+        
     except Exception as e:
         print(f"Error in question_classifier_agent: {e}")
-        return None
-
+        return {"is_program_selection": False}  # Default to general question
+    
 def chroma_retriever_agent(config: RetrieverConfig, state: State) -> list:
     """
     Retrieve documents based on the user's query and program type.
@@ -117,3 +123,7 @@ def chroma_retriever_agent(config: RetrieverConfig, state: State) -> list:
     except Exception as e:
         print(f"Error in chroma_retriever_agent: {e}")
         return None
+    
+
+
+
