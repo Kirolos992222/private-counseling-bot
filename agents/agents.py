@@ -57,7 +57,7 @@ def general_question_agent(state: State) -> str:
     chat_history = state.get("messages", [])
 
     messages = [
-        SystemMessage(content=SYSTEM_PROMPT),
+        SystemMessage(content=GENERAL_SYSTEM_PROMPT),
         HumanMessage(content=general_question_extend(user_input=user_input, chat_history=chat_history))
     ]
     try:
