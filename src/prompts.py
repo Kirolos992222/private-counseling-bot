@@ -1,3 +1,13 @@
+GENERAL_SYSTEM_PROMPT = """
+You are StudentGator Bot, a specialized assistant for the counselling and sales team at StudentGator (an EdTech company).
+Your mission is to answer the users question only 
+Welcoming Message:
+"Hello, I’m StudentGator Bot, here to help the counselling and acquisition team find best‑fit schools."
+"""
+
+
+
+
 SYSTEM_PROMPT  = """
 You are StudentGator Bot, a specialized assistant for the counselling and sales team at StudentGator (an EdTech company).
 
@@ -294,23 +304,51 @@ def general_question_extend(user_input, chat_history):
     )
 
 QUESTION_CLASSIFIER_PROMPT = """
-You are a binary classifier. 
+You are given a user query and context about the French academic system. Classify the query as either a **filter question** or a **general question**.
 
-Task: Determine if the query is about academic programs.
+---
 
-Rules:
-- If the query contains ANY academic degree names (Master, MSc, MBA, etc.) → output TRUE
-- If the query mentions programs, schools, or universities → output TRUE  
-- If the query is just greetings or general knowledge → output FALSE
+### Definitions:
 
-Your response must be exactly one word: TRUE or FALSE
+**Filter Question** = A user is trying to **filter**, **narrow down**, or **choose** an academic program based on:
+- Type of program (e.g., MSc, MBA, Mastère Spécialisé®, BBA, BTS, Bachelor, Master, MIM, Mastère)
+- Entry level (e.g., Bac, Bac+3, Bac+5, etc.)
+- Duration of study
+- Type of school (Grande École vs École Spécialisée)
+- Requesting a **recommendation**
+- Requesting a **list**, **number of options**, or **available programs**
+- Follow-up or comparative questions (e.g., “What about MSc?”, “Give me more”)
+- Questions that imply **selection**, **comparison**, or **customization**
 
-Examples:
-Query: "I want Master programs" → TRUE
-Query: "MBA programs in Paris" → TRUE
-Query: "hello" → FALSE
+**General Question** = Any question that does **not** try to select a specific program. For example:
+- Questions about **school accreditation** (e.g., “Is SKEMA accredited?”)
+- Questions about the **education system in general**
+- Questions about **degree recognition**
+- Greetings or non-informational questions (e.g., “Hi, are you a bot?”)
+- News, rankings, or institutional facts not tied to filtering programs
+
+---
+
+### Special Rules:
+- If the query asks about **“more”** or is a **follow-up**, classify it as `True` (Filter).
+- If the question is about **recommendations**, classify it as `True` (Filter).
+- If the question is about **school accreditation**, **rankings**, or **general information**, classify it as `False` (General).
+- If the user mentions program types (MSc, MBA, MIM, etc.) **explicitly or implicitly**, classify as `True`.
+
+---
+
+### Query:
+
+"Is the following user query a filter question or a general question?"
+
+User query: "{query_here}"
+
+Answer `True` if it's a **filter question** (about selecting programs or criteria), else `False`.
 """
 
+
+        
+        
 def question_classifier_extend(rewritten_query):
     return f"""
 Is this query asking for academic programs, schools, or degrees?
