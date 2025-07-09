@@ -31,13 +31,12 @@ class WorkFlow:
         graph.add_edge(START, "rewrite_query")
         graph.add_edge("rewrite_query", "question_type_classifier")
         graph.add_conditional_edges(
-            "question_type_classifier",
-            lambda state: state.get("query_type"),
-            {
-                "general_question": "general_question",
-                "program_selection": "extract_program_type"
-            }
-        )
+        "question_type_classifier",
+        lambda state: state.get("is_program_selection", False),
+        {
+            True: "extract_program_type",   # Continue in program selection flow
+            False: "general_question"       # Invoke general LLM
+        })
         graph.add_edge("general_question", END)
         graph.add_edge("extract_program_type", "retriever")
         graph.add_edge("retriever", "sg_bot")
