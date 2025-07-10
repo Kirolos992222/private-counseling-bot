@@ -6,6 +6,8 @@ __pycache__/
 # C extensions
 *.so
 
+mongodb/
+mongodb_data/
 # Distribution / packaging
 .Python
 build/
