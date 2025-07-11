@@ -1,6 +1,9 @@
 from fastapi import FastAPI, HTTPException, Depends, status, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, EmailStr
 from datetime import datetime, timedelta
 from typing import Optional, List
@@ -11,7 +14,6 @@ import secrets
 # Import your database classes (assuming they're in a file called chatbot_db.py)
 from memory.database.manager import DatabaseManager, ChatbotAPI
 
-# FastAPI app initialization
 app = FastAPI(
     title="Chatbot API",
     description="A chatbot API with user authentication and conversation management",
@@ -21,7 +23,12 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:8000", "http://127.0.0.1:8000"],
+    allow_origins=[
+        "http://localhost:3000", 
+        "http://localhost:8000", 
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:8000"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -41,11 +48,11 @@ api = ChatbotAPI(db)
 class UserRegister(BaseModel):
     username: str
     email: EmailStr
-    password_hash: str
+    password: Optional[str] = None
 
 class UserLogin(BaseModel):
     email: EmailStr
-    password: str
+    password: Optional[str] = None
 
 class ConversationCreate(BaseModel):
     title: str = "New Chat"
@@ -155,12 +162,22 @@ def generate_ai_response(user_message: str) -> str:
     ]
     return responses[hash(user_message) % len(responses)]
 
-# Authentication endpoints
 @app.post("/api/register", response_model=StandardResponse)
 async def register(user_data: UserRegister):
     try:
-        user_id = db.create_user(user_data.username, user_data.email, user_data.password)
-        
+        if not user_data.password:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Password is required"
+            )
+
+        # Pass the plain password to DatabaseManager - it will handle hashing
+        user_id = db.create_user(
+            username=user_data.username,
+            email=user_data.email,
+            password=user_data.password  # <- Pass plain password, not hashed
+        )
+
         if user_id:
             return StandardResponse(
                 success=True,
@@ -172,6 +189,13 @@ async def register(user_data: UserRegister):
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="User already exists or error occurred"
             )
+
+    except ValueError as e:
+        # Handle specific database errors (like duplicate email)
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e)
+        )
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -181,6 +205,12 @@ async def register(user_data: UserRegister):
 @app.post("/api/login", response_model=dict)
 async def login(user_data: UserLogin):
     try:
+        if not user_data.password:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Password is required"
+            )
+
         result = api.login_user(user_data.email, user_data.password)
         
         if result['success']:
@@ -365,4 +395,10 @@ async def send_message(
             detail=str(e)
         )
 
-
+@app.get("/api/health")
+async def health_check():
+    return {
+        "status": "healthy", 
+        "timestamp": datetime.now().isoformat(),
+        "version": "1.0.0"
+    }
