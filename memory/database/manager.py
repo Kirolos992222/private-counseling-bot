@@ -56,7 +56,9 @@ class DatabaseManager:
     # User operations
     def create_user(self, username: str, email: str, password: str) -> str:
         """Create a new user and return user_id."""
-        user = User(username=username, email=email, password=self.hash_password(password))
+        # Hash the plain password here
+        hashed_password = self.hash_password(password)
+        user = User(username=username, email=email, password_hash=hashed_password)
 
         try:
             user_dict = user.dict(exclude={'id'})
@@ -66,6 +68,7 @@ class DatabaseManager:
             if "email" in str(e) and "duplicate" in str(e).lower():
                 raise ValueError(f"User with email {email} already exists")
             raise e
+
     def authenticate_user(self, email: str, password: str) -> Optional[dict]:
         """Authenticate user and return user data."""
         try:
@@ -80,7 +83,7 @@ class DatabaseManager:
             logger.error(f"Error authenticating user: {e}")
             return None
 
-    def get_user_by_email(self, email: str) -> Optional[User]:
+    def get_user_by_email(self, email: str) -> Optional[dict]:
         """Get user by email."""
         try:
             user_doc = self.users.find_one({"email": email})
@@ -105,7 +108,7 @@ class DatabaseManager:
         result = self.conversations.insert_one(conv_dict)
         return str(result.inserted_id)
 
-    def get_conversation(self, conversation_id: str, user_id: str) -> Optional[Conversation]:
+    def get_conversation(self, conversation_id: str, user_id: str) -> Optional[dict]:
         """Get conversation by ID."""
         try:
             conv_data = self.conversations.find_one({"_id": ObjectId(conversation_id), "user_id": user_id})
@@ -167,7 +170,7 @@ class DatabaseManager:
 
     # Message operations
     def add_message(
-        self, conversation_id: str, role: str, content: str
+        self, conversation_id: str, role: str, content: str, user_id: str = None
     ) -> str:
         """Add a message to a conversation."""
 
@@ -190,8 +193,10 @@ class DatabaseManager:
                 "$set": {"last_message_timestamp": datetime.now()}
             }
         )
-        if role == "user":
-            self._maybe_update_conversation_title(conversation_id, content)
+        
+        # Only update title for user messages and if user_id is provided
+        if role == "user" and user_id:
+            self._maybe_update_conversation_title(conversation_id, content, user_id)
 
         return str(result.inserted_id)
 
@@ -221,29 +226,22 @@ class DatabaseManager:
                 logger.error(f"Error getting messages: {e}")
                 return []
 
-    # def get_latest_messages(
-    #     self, conversation_id: str, count: int = 10
-    # ) -> List[Message]:
-    #     """Get the latest N messages from a conversation."""
-    #     cursor = (
-    #         self.messages.find({"conversation_id": conversation_id})
-    #         .sort("timestamp", -1)
-    #         .limit(count)
-    #     )
-
-    #     messages = [Message.from_dict(msg_data) for msg_data in cursor]
-
-    #     # Reverse to get chronological order
-    #     return list(reversed(messages))
-
     def _maybe_update_conversation_title(
-        self, conversation_id: str, first_message: str
+        self, conversation_id: str, first_message: str, user_id: str
     ):
         """Update conversation title based on first message if title is default."""
-        conversation = self.get_conversation(conversation_id)
-        if conversation and conversation.title in ["New Conversation", "New Chat"]:
-            new_title = conversation.generate_title_from_message(first_message)
-            self.update_conversation_title(conversation_id, new_title)
+        try:
+            conversation = self.get_conversation(conversation_id, user_id)
+            if conversation and conversation.get('title') in ["New Conversation", "New Chat"]:
+                # Generate a simple title from the first few words of the message
+                words = first_message.split()[:4]  # Take first 4 words
+                new_title = ' '.join(words)
+                if len(new_title) > 50:
+                    new_title = new_title[:47] + "..."
+                
+                self.update_conversation_title(conversation_id, user_id, new_title)
+        except Exception as e:
+            logger.error(f"Error updating conversation title: {e}")
 
     def get_message_count(self, conversation_id: str) -> int:
         """Get total number of messages in a conversation."""
@@ -323,12 +321,14 @@ class ChatbotAPI:
         if not conversation:
             return {"success": False, "message": "Conversation not found or access denied"}
         
-        message_id = self.db.add_message(conversation_id, role, content)
+        # Pass user_id to add_message for title updates
+        message_id = self.db.add_message(conversation_id, role, content, user["id"])
         
         if message_id:
             return {
                 "success": True,
                 "message_id": message_id,
+                "content": content,
                 "message": "Message sent successfully"
             }
         
