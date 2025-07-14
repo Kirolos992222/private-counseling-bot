@@ -41,21 +41,13 @@ class DatabaseManager:
         # Create indexes for better performance
         self._create_indexes()
 
-    def hash_password(self, password: str) -> str:
-        """Hash a password for storing."""
-        salt = bcrypt.gensalt()
-        return bcrypt.hashpw(password.encode('utf-8'), salt).decode('utf-8')
-    
-    def verify_password(self, password: str, hashed: str) -> bool:
-        """Verify a stored password against provided password."""
-        return bcrypt.checkpw(password.encode('utf-8'), hashed.encode('utf-8'))
 
     # User operations
-    def create_user(self, username: str, email: str, password: str) -> str:
+    def create_user(self, username: str, email: str) -> str:
         """Create a new user and return user_id."""
         # Hash the plain password here
-        hashed_password = self.hash_password(password)
-        user = User(username=username, email=email, password_hash=hashed_password)
+        # hashed_password = self.hash_password(password)
+        user = User(username=username, email=email)
 
         try:
             user_dict = user.dict(exclude={'id'})
@@ -66,14 +58,13 @@ class DatabaseManager:
                 raise ValueError(f"User with email {email} already exists")
             raise e
 
-    def authenticate_user(self, email: str, password: str) -> Optional[dict]:
+    def authenticate_user(self, email: str) -> Optional[dict]:
         """Authenticate user and return user data."""
         try:
             user_doc = self.users.find_one({"email": email})
-            if user_doc and self.verify_password(password, user_doc["password_hash"]):
+            if user_doc:
                 user_doc["id"] = str(user_doc["_id"])
                 del user_doc["_id"]
-                del user_doc["password_hash"]  # Don't return password hash
                 return user_doc
             return None
         except Exception as e:
@@ -87,7 +78,6 @@ class DatabaseManager:
             if user_doc:
                 user_doc["id"] = str(user_doc["_id"])
                 del user_doc["_id"]
-                del user_doc["password_hash"]
                 return user_doc
             return None
         except Exception as e:
@@ -244,105 +234,14 @@ class DatabaseManager:
         """Get total number of messages in a conversation."""
         return self.messages.count_documents({"conversation_id": conversation_id})
     
-    # Non-authenticated operations (for no-auth API)
-    def create_conversation_no_auth(self, title: str = None) -> str:
-        """Create a new conversation without user authentication."""
-        if title is None:
-            title = "New Conversation"
-
-        conversation_data = {
-            "title": title,
-            "created_at": datetime.now(),
-            "message_count": 0,
-            "last_message_timestamp": None
-        }
-        result = self.conversations.insert_one(conversation_data)
-        return str(result.inserted_id)
-
-    def get_all_conversations(self) -> List[dict]:
-        """Get all conversations (no user filtering)."""
-        try:
-            conversations = []
-            for conv in self.conversations.find():
-                conv["id"] = str(conv["_id"])
-                del conv["_id"]
-                conversations.append(conv)
-            return conversations
-        except Exception as e:
-            logger.error(f"Error getting conversations: {e}")
-            return []
-
-    def get_conversation_no_auth(self, conversation_id: str) -> Optional[dict]:
-        """Get conversation by ID without user authentication."""
-        try:
-            conv_data = self.conversations.find_one({"_id": ObjectId(conversation_id)})
-            if conv_data:
-                conv_data["id"] = str(conv_data["_id"])
-                del conv_data["_id"]
-                return conv_data
-            return None
-        except Exception as e:
-            logger.error(f"Error getting conversation: {e}")
-            return None
-
-    def delete_conversation_no_auth(self, conversation_id: str) -> bool:
-        """Delete a conversation and all its messages without user authentication."""
-        try:
-            # Delete all messages first
-            self.messages.delete_many({"conversation_id": conversation_id})
-            # Delete the conversation
-            result = self.conversations.delete_one({"_id": ObjectId(conversation_id)})
-            return result.deleted_count > 0
-        except Exception as e:
-            logger.error(f"Error deleting conversation: {e}")
-            return False
-
-    def get_conversation_messages_no_auth(self, conversation_id: str) -> List[dict]:
-        """Get all messages in a conversation without user authentication."""
-        try:
-            messages = []
-            for msg in self.messages.find({"conversation_id": conversation_id}).sort("timestamp", 1):
-                msg["id"] = str(msg["_id"])
-                del msg["_id"]
-                messages.append(msg)
-            return messages
-        except Exception as e:
-            logger.error(f"Error getting messages: {e}")
-            return []
-
-    def save_message_no_auth(self, conversation_id: str, content: str, role: str = "user") -> str:
-        """Save a message without user authentication."""
-        try:
-            message_data = {
-                "conversation_id": conversation_id,
-                "role": role,
-                "content": content,
-                "timestamp": datetime.now(),
-                "message_type": "text"
-            }
-            result = self.messages.insert_one(message_data)
-            
-            # Update conversation metadata
-            self.conversations.update_one(
-                {"_id": ObjectId(conversation_id)},
-                {
-                    "$inc": {"message_count": 1},
-                    "$set": {"last_message_timestamp": datetime.now()}
-                }
-            )
-            
-            return str(result.inserted_id)
-        except Exception as e:
-            logger.error(f"Error saving message: {e}")
-            raise
 
 class ChatbotAPI:
     def __init__(self, db: DatabaseManager):
         self.db = db
     
-    def login_user(self, email: str, password: str) -> dict:
+    def login_user(self, email: str) -> dict:
         """Handle user login."""
-        user = self.db.authenticate_user(email, password)
+        user = self.db.authenticate_user(email)
         if user:
             return {
                 "success": True,
@@ -352,7 +251,7 @@ class ChatbotAPI:
         return {
             "success": False,
             "user": None,
-            "message": "Invalid email or password"
+            "message": "Invalid email "
         }
     
     def get_user_dashboard(self, email: str) -> dict:
