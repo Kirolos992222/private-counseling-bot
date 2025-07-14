@@ -10,7 +10,6 @@ class User(BaseModel):
     id: Optional[str] = None
     username: str = Field(..., min_length=1, max_length=50)
     email: EmailStr
-    password_hash: str = Field(..., description="Hashed password")
     created_at: datetime = Field(default_factory=datetime.now)
     
     class Config:
