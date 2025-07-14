@@ -6,8 +6,6 @@ from bson import ObjectId
 from pymongo.database import Database
 import bcrypt
 from pydantic import BaseModel, Field, EmailStr
-
-
 from memory.schemas.User import User
 from memory.schemas.Conversation import Conversation
 from memory.schemas.Message import Message
@@ -15,7 +13,6 @@ from .connection import get_database
 from utils.logging_info import get_logger
 
 logger = get_logger()
-
 
 class DatabaseManager:
     """Database manager for handling all MongoDB operations."""
@@ -201,30 +198,30 @@ class DatabaseManager:
         return str(result.inserted_id)
 
     def get_conversation_messages(self, conversation_id: str, user_email: str) -> List[dict]:
-            """Get all messages for a conversation if user owns it."""
-            try:
-                # First verify user owns this conversation
-                user = self.get_user_by_email(user_email)
-                if not user:
-                    return []
-                
-                conversation = self.get_conversation(conversation_id, user["id"])
-                if not conversation:
-                    return []
-                
-                # Get messages
-                messages = list(self.messages.find(
-                    {"conversation_id": conversation_id}
-                ).sort("timestamp", 1))
-                
-                for msg in messages:
-                    msg["id"] = str(msg["_id"])
-                    del msg["_id"]
-                
-                return messages
-            except Exception as e:
-                logger.error(f"Error getting messages: {e}")
+        """Get all messages for a conversation if user owns it."""
+        try:
+            # First verify user owns this conversation
+            user = self.get_user_by_email(user_email)
+            if not user:
                 return []
+            
+            conversation = self.get_conversation(conversation_id, user["id"])
+            if not conversation:
+                return []
+            
+            # Get messages
+            messages = list(self.messages.find(
+                {"conversation_id": conversation_id}
+            ).sort("timestamp", 1))
+            
+            for msg in messages:
+                msg["id"] = str(msg["_id"])
+                del msg["_id"]
+            
+            return messages
+        except Exception as e:
+            logger.error(f"Error getting messages: {e}")
+            return []
 
     def _maybe_update_conversation_title(
         self, conversation_id: str, first_message: str, user_id: str
@@ -247,6 +244,98 @@ class DatabaseManager:
         """Get total number of messages in a conversation."""
         return self.messages.count_documents({"conversation_id": conversation_id})
     
+    # Non-authenticated operations (for no-auth API)
+    def create_conversation_no_auth(self, title: str = None) -> str:
+        """Create a new conversation without user authentication."""
+        if title is None:
+            title = "New Conversation"
+
+        conversation_data = {
+            "title": title,
+            "created_at": datetime.now(),
+            "message_count": 0,
+            "last_message_timestamp": None
+        }
+        result = self.conversations.insert_one(conversation_data)
+        return str(result.inserted_id)
+
+    def get_all_conversations(self) -> List[dict]:
+        """Get all conversations (no user filtering)."""
+        try:
+            conversations = []
+            for conv in self.conversations.find():
+                conv["id"] = str(conv["_id"])
+                del conv["_id"]
+                conversations.append(conv)
+            return conversations
+        except Exception as e:
+            logger.error(f"Error getting conversations: {e}")
+            return []
+
+    def get_conversation_no_auth(self, conversation_id: str) -> Optional[dict]:
+        """Get conversation by ID without user authentication."""
+        try:
+            conv_data = self.conversations.find_one({"_id": ObjectId(conversation_id)})
+            if conv_data:
+                conv_data["id"] = str(conv_data["_id"])
+                del conv_data["_id"]
+                return conv_data
+            return None
+        except Exception as e:
+            logger.error(f"Error getting conversation: {e}")
+            return None
+
+    def delete_conversation_no_auth(self, conversation_id: str) -> bool:
+        """Delete a conversation and all its messages without user authentication."""
+        try:
+            # Delete all messages first
+            self.messages.delete_many({"conversation_id": conversation_id})
+            # Delete the conversation
+            result = self.conversations.delete_one({"_id": ObjectId(conversation_id)})
+            return result.deleted_count > 0
+        except Exception as e:
+            logger.error(f"Error deleting conversation: {e}")
+            return False
+
+    def get_conversation_messages_no_auth(self, conversation_id: str) -> List[dict]:
+        """Get all messages in a conversation without user authentication."""
+        try:
+            messages = []
+            for msg in self.messages.find({"conversation_id": conversation_id}).sort("timestamp", 1):
+                msg["id"] = str(msg["_id"])
+                del msg["_id"]
+                messages.append(msg)
+            return messages
+        except Exception as e:
+            logger.error(f"Error getting messages: {e}")
+            return []
+
+    def save_message_no_auth(self, conversation_id: str, content: str, role: str = "user") -> str:
+        """Save a message without user authentication."""
+        try:
+            message_data = {
+                "conversation_id": conversation_id,
+                "role": role,
+                "content": content,
+                "timestamp": datetime.now(),
+                "message_type": "text"
+            }
+            result = self.messages.insert_one(message_data)
+            
+            # Update conversation metadata
+            self.conversations.update_one(
+                {"_id": ObjectId(conversation_id)},
+                {
+                    "$inc": {"message_count": 1},
+                    "$set": {"last_message_timestamp": datetime.now()}
+                }
+            )
+            
+            return str(result.inserted_id)
+        except Exception as e:
+            logger.error(f"Error saving message: {e}")
+            raise
+
 class ChatbotAPI:
     def __init__(self, db: DatabaseManager):
         self.db = db

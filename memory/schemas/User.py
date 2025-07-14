@@ -4,7 +4,6 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, Field, EmailStr
 
-
 class User(BaseModel):
     """User model for storing user information."""
     

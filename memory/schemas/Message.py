@@ -13,7 +13,6 @@ class Message(BaseModel):
     role: Literal["user", "assistant"] = Field(..., description="Role of the message sender")
     content: str = Field(..., min_length=1)
     timestamp: datetime = Field(default_factory=datetime.now)
-    message_type: Optional[Literal["emotional", "logical"]] = Field(default=None, description="Classified message type")
     
     class Config:
         """Pydantic configuration."""
