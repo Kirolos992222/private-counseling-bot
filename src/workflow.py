@@ -8,6 +8,8 @@ chroma_retriever_agent
 from .models import *
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
+from langsmith import traceable
+
 
 from typing import Optional, List, Dict, Any
 
@@ -45,8 +47,7 @@ class WorkFlow:
         graph.add_edge("retriever", "sg_bot")
         graph.add_edge("sg_bot", END)
 
-        memory = MemorySaver()
-        return graph.compile(checkpointer=memory)
+        return graph.compile()
     
     def run(self, query):
         """
@@ -55,7 +56,7 @@ class WorkFlow:
         initial_state = State(query=query) 
         graph = self._build_graph()
         return graph.invoke(initial_state)
-    
+    @traceable
     def process_message_with_graph(
         self,
         user_message: str,
@@ -68,37 +69,21 @@ class WorkFlow:
         """
         conversation_history = conversation_history or []
 
-        # Convert chat history to the format LangGraph expects
-        messages = [
-            {
-                "type": "human" if item["role"] == "user" else "ai",
-                "content": item["content"],
-            }
-            for item in conversation_history
-        ]
-        messages.append({"type": "human", "content": user_message})
+        initial_state = State(
+            query=user_message,
+            messages=conversation_history,
+            conversation_id=conversation_id,
+            user_id=user_id
+        )
 
-        initial_state = {
-            "query": user_message,
-            "messages": messages,
-            "query_type": None,
-            "content": None,
-            "response": None,
-            "conversation_id": conversation_id,
-            "user_id": user_id,
-        }
-
-    #     class State(TypedDict):
-    # query: str
-    # messages: Annotated[list, add_messages]
-    # query_type: str | None
-    # content: List[Document] | None
-    # response: str | None
-    # rewritten_query: str | None
-        
         graph = self._build_graph()
+
+        config = {
+            "configurable": {
+                "thread_id": conversation_id,
+                "user_id": user_id
+            }
+        }
         
-        # Stream the graph execution
-        for chunk in graph.stream(initial_state):
+        for chunk in graph.stream(initial_state, config=config):
             yield chunk
-    
