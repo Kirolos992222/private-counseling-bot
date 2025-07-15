@@ -574,7 +574,7 @@
                 <span class="typing-indicator"></span>
                 <span class="typing-indicator"></span>
                 <span class="typing-indicator"></span>
-                <span style="margin-left: 10px;">Loading your conversations...</span>
+                <span style="margin-left: 10px;">Setting up your new session...</span>
             </div>
         </div>
     </div>
@@ -602,7 +602,7 @@
         <!-- Chat Area -->
         <div class="chat-area">
             <div class="chat-header">
-                <div class="chat-title" id="chatTitle">Select a conversation or start a new chat</div>
+                <div class="chat-title" id="chatTitle">Setting up your session...</div>
             </div>
             
             <div class="messages-container" id="messagesContainer">
@@ -627,7 +627,7 @@
                     <textarea 
                         id="messageInput" 
                         class="message-input" 
-                        placeholder="Start typing to begin a new conversation..."
+                        placeholder="Ask me anything about study abroad programs..."
                         rows="1"
                         onkeydown="handleKeyDown(event)"
                         oninput="autoResize(this)"
@@ -735,7 +735,7 @@
                 if (result.success) {
                     currentUser = result.user;
                     localStorage.setItem('currentUser', JSON.stringify(currentUser));
-                    showAuthSuccess('login', 'Login successful! Loading your conversations...');
+                    showAuthSuccess('login', 'Login successful! Setting up your session...');
                     
                     setTimeout(() => {
                         showChatInterface();
@@ -855,9 +855,66 @@
             return emailRegex.test(email);
         }
 
-        // Chat functionality
-        function initializeApp() {
-            loadConversations();
+        // Chat functionality - Modified to auto-create session on login
+        async function initializeApp() {
+            try {
+                document.getElementById('loadingOverlay').classList.remove('hidden');
+                
+                // Load existing conversations first
+                await loadConversations();
+                
+                // Check if user has any existing conversations
+                if (conversations.length === 0) {
+                    // If no conversations exist, create a new one automatically
+                    console.log('No existing conversations found. Creating new session...');
+                    await createNewConversationOnLogin();
+                } else {
+                    // If conversations exist, select the most recent one or create a new one
+                    // You can choose behavior here:
+                    
+                    // Option 1: Always create a new conversation on login
+                    await createNewConversationOnLogin();
+                    
+                    // Option 2: Select the most recent conversation (uncomment below and comment above)
+                    // const mostRecent = conversations[0]; // Assuming conversations are sorted by date
+                    // selectConversation(mostRecent.id);
+                }
+                
+            } catch (error) {
+                console.error('Failed to initialize app:', error);
+                showError('Failed to initialize the application. Please try refreshing.');
+            } finally {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }
+        }
+
+        // New function to create conversation specifically on login
+        async function createNewConversationOnLogin() {
+            try {
+                const result = await apiCall('/conversations', {
+                    method: 'POST',
+                    body: JSON.stringify({ title: 'New Session' })
+                });
+                
+                if (result.success) {
+                    console.log('New session created successfully');
+                    // Reload conversations to include the new one
+                    await loadConversations();
+                    // Select the newly created conversation
+                    selectConversation(result.data.conversation_id);
+                    // Update the placeholder text to be more engaging
+                    document.getElementById('messageInput').placeholder = 'Ask me anything about study abroad programs...';
+                    // Focus on input for immediate interaction
+                    document.getElementById('messageInput').focus();
+                } else {
+                    throw new Error('Failed to create new session');
+                }
+            } catch (error) {
+                console.error('Failed to create new session on login:', error);
+                // Fallback: just load conversations without creating new one
+                await loadConversations();
+                showError('Welcome! Click "New Chat" to start a conversation.');
+            }
         }
 
         // API helper function with authentication
@@ -912,14 +969,11 @@
         // Load all conversations
         async function loadConversations() {
             try {
-                document.getElementById('loadingOverlay').classList.remove('hidden');
                 const result = await apiCall('/conversations');
                 conversations = result.conversations || [];
                 renderConversations();
             } catch (error) {
                 console.error('Failed to load conversations:', error);
-            } finally {
-                document.getElementById('loadingOverlay').classList.add('hidden');
             }
         }
 
@@ -1014,6 +1068,9 @@
                 // Load messages
                 const messagesResult = await apiCall(`/conversations/${conversationId}/messages`);
                 renderMessages(messagesResult.messages || []);
+                
+                // Focus on input for immediate interaction
+                document.getElementById('messageInput').focus();
                 
             } catch (error) {
                 console.error('Failed to load conversation:', error);
