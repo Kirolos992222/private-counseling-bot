@@ -8,4 +8,23 @@
 </picture>
 
 <h1 align="left">Student Gator counselling bot 🤖</h1>
+---
+
+## Setup
+
+- You need to run docker file `docker-compose`
+- Run Fastapi server:
+```bash
+uvicorn integration.fastapi_server:app --reload --host 0.0.0.0 --port 8000
+# Make sure port number a same with frontend
+```
+If you need open GUI 
+- open another terminal and run this commend
+```bash
+python -m http.server 3000
+```
+
+**Make sure a database is connected it's very important.**
+
+
 

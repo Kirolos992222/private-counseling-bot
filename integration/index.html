@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .new-chat-btn {
+            background: linear-gradient(135deg, #8b5fbf 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .conversations {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .conversation-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateX(4px);
+        }
+
+        .conversation-item.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .conversation-title {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .conversation-preview {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* Main Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 16px 20px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6366f1 100%);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.9);
+            color: #374151;
+            margin-right: auto;
+        }
+
+        .input-area {
+            padding: 24px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .message-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: #374151;
+            resize: none;
+            outline: none;
+            min-height: 50px;
+            max-height: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.3);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #8b5fbf 0%, #6366f1 100%);
+            border: none;
+            border-radius: 16px;
+            padding: 16px 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Login Form Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .login-form {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: #374151;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8b5fbf 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* User info in sidebar */
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .user-details span {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .welcome-message {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Error message styles */
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fecaca;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #bbf7d0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+                height: 100vh;
+            }
+            
+            .sidebar {
+                width: 250px;
+            }
+            
+            .messages {
+                padding: 20px;
+            }
+            
+            .input-area {
+                padding: 16px 20px;
+            }
+
+            .login-form {
+                margin: 20px;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <h2 class="login-title">Welcome to AI Chat</h2>
+            <div class="form-tabs">
+                <button class="tab-btn active" onclick="showLogin()">Login</button>
+                <button class="tab-btn" onclick="showRegister()">Register</button>
+            </div>
+            
+            <!-- Error/Success messages -->
+            <div id="authMessage" style="display: none;"></div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" style="display: block;">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn" id="loginBtn">Login</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <input type="text" id="registerUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn" id="registerBtn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div class="container" id="chatContainer" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <h2 class="sidebar-title">Conversations</h2>
+                    <div class="user-details">
+                        <span id="userName">User</span>
+                        <button class="logout-btn" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+                <button class="new-chat-btn" onclick="newChat()">+ New Chat</button>
+            </div>
+            <div class="conversations" id="conversations">
+                <!-- Conversations will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h1 class="chat-title">AI Assistant</h1>
+            </div>
+            
+            <div class="messages" id="messages">
+                <div class="welcome-message">
+                    <div class="message bot">
+                        Hello! I'm your AI assistant. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea 
+                        class="message-input" 
+                        id="messageInput" 
+                        placeholder="Type your message..."
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="adjustTextareaHeight()"
+                    
+                    ></textarea>
+                    <button class="send-btn" id="sendButton" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let currentConversationId = null;
+        let conversations = [];
+        let authToken = null;
+
+        // API Configuration
+        const API_BASE = 'http://localhost:8001/api';
+
+        // Token management
+        function setAuthToken(token) {
+            authToken = token;
+            localStorage.setItem('authToken', token);
+        }
+
+        function getAuthToken() {
+            if (!authToken) {
+                authToken = localStorage.getItem('authToken');
+            }
+            return authToken;
+        }
+
+        function clearAuthToken() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+        }
+
+        // Utility functions
+        async function apiCall(endpoint, options = {}) {
+            const config = {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+
+            // Add auth token if available
+            const token = getAuthToken();
+            if (token) {
+                config.headers['Authorization'] = `Bearer ${token}`;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, config);
+                
+                if (response.status === 401) {
+                    // Token expired or invalid
+                    clearAuthToken();
+                    showLogin();
+                    throw new Error('Authentication required. Please login again.');
+                }
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    // Log detailed error information
+                    console.error('API Error Details:', {
+                        status: response.status,
+                        statusText: response.statusText,
+                        endpoint: endpoint,
+                        data: data
+                    });
+                    
+                    throw new Error(data.detail || data.message || `HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                return data;
+            } catch (error) {
+                console.error('API Error:', error);
+                
+                // Don't show error twice if it's already been shown
+                if (!error.message.includes('Authentication required')) {
+                    showError(error.message);
+                }
+                
+                throw error;
+            }
+        }
+
+        function showError(message) {
+            showAuthMessage(message, 'error');
+        }
+
+        function showSuccess(message) {
+            showAuthMessage(message, 'success');
+        }
+
+        function showAuthMessage(message, type) {
+            const messageEl = document.getElementById('authMessage');
+            messageEl.className = type === 'error' ? 'error-message' : 'success-message';
+            messageEl.textContent = message;
+            messageEl.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 5000);
+        }
+
+        function hideAuthMessage() {
+            document.getElementById('authMessage').style.display = 'none';
+        }
+
+        // Authentication functions
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            hideAuthMessage();
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            hideAuthMessage();
+        }
+
+        async function login(email, password) {
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+
+            try {
+                const result = await apiCall('/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (result.success) {
+                    // Store the token
+                    setAuthToken(result.access_token);
+                    
+                    currentUser = result.user;
+                    document.getElementById('userName').textContent = currentUser.username;
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('chatContainer').style.display = 'flex';
+                    await loadDashboard();
+                    showSuccess('Login successful!');
+                }
+            } catch (error) {
+                console.error('Login failed:', error);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Login';
+            }
+        }
+
+        async function register(username, email, password) {
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Registering...';
+
+            try {
+                const result = await apiCall('/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                if (result.success) {
+                    showSuccess('Registration successful! Please login.');
+                    showLogin();
+                    // Clear register form
+                    document.getElementById('registerForm').reset();
+                }
+            } catch (error) {
+                console.error('Registration failed:', error);
+            } finally {
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Register';
+            }
+        }
+
+        async function logout() {
+            try {
+                await apiCall('/logout', { method: 'POST' });
+            } catch (error) {
+                console.error('Logout failed:', error);
+            } finally {
+                // Clear auth state regardless
+                clearAuthToken();
+                currentUser = null;
+                currentConversationId = null;
+                conversations = [];
+                document.getElementById('chatContainer').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'flex';
+                
+                // Reset forms
+                document.getElementById('loginForm').reset();
+                document.getElementById('registerForm').reset();
+                hideAuthMessage();
+            }
+        }
+
+        // Dashboard and conversation functions
+        async function loadDashboard() {
+            try {
+                const result = await apiCall('/user/profile');
+                if (result.success) {
+                    conversations = result.conversations;
+                    renderConversations();
+                    
+                    // Enable input if we have conversations
+                    if (conversations.length > 0) {
+                        selectConversation(conversations[0].id);
+                    } else {
+                        // Create first conversation
+                        await newChat();
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard:', error);
+            }
+        }
+
+        function renderConversations() {
+            const container = document.getElementById('conversations');
+            container.innerHTML = '';
+
+            conversations.forEach(conv => {
+                const convElement = document.createElement('div');
+                convElement.className = 'conversation-item';
+                convElement.setAttribute('data-id', conv.id);
+                convElement.onclick = () => selectConversationById(conv.id);
+                
+                // Get last message preview
+                const preview = conv.message_count > 0 
+                    ? `${conv.message_count} messages` 
+                    : 'No messages yet';
+
+                convElement.innerHTML = `
+                    <div class="conversation-title">${conv.title}</div>
+                    <div class="conversation-preview">${preview}</div>
+                `;
+
+                container.appendChild(convElement);
+            });
+        }
+
+        async function selectConversationById(conversationId) {
+            try {
+                // Update UI
+                document.querySelectorAll('.conversation-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector(`[data-id="${conversationId}"]`).classList.add('active');
+                
+                currentConversationId = conversationId;
+                
+                // Load messages
+                const result = await apiCall(`/conversations/${conversationId}`);
+                if (result.success) {
+                    renderMessages(result.messages);
+                    enableInput();
+                }
+            } catch (error) {
+                console.error('Failed to load conversation:', error);
+            }
+        }
+
+        function renderMessages(messages) {
+            const container = document.getElementById('messages');
+            container.innerHTML = '';
+
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div class="welcome-message">
+                        <div class="message bot">
+                            Hello! I'm your AI assistant. How can I help you today?
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            messages.forEach(msg => {
+                addMessageToUI(msg.content, msg.role, false);
+            });
+        }
+
+        async function newChat() {
+            try {
+                const result = await apiCall('/conversations', {
+                    method: 'POST',
+                    body: JSON.stringify({ title: 'New Chat' })
+                });
+
+                if (result.success) {
+                    // Reload conversations
+                    await loadDashboard();
+                    // Select the new conversation
+                    if (result.data && result.data.conversation_id) {
+                        await selectConversationById(result.data.conversation_id);
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to create new chat:', error);
+            }
+        }
+
+        // Message functions
+        function enableInput() {
+            const input = document.getElementById('messageInput');
+            const button = document.getElementById('sendButton');
+            if (input) input.disabled = false;
+            if (button) button.disabled = false;
+            if (input) input.focus();
+        }
+
+        function disableInput() {
+            const input = document.getElementById('messageInput');
+            const button = document.getElementById('sendButton');
+            if (input) input.disabled = true;
+            if (button) button.disabled = true;
+        }
+
+
+        // Improved error handling for the sendMessage function
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message || !currentConversationId) {
+                console.warn('No message or conversation selected');
+                return;
+            }
+
+            // Disable input while sending
+            disableInput();
+
+            try {
+                // Add user message to UI immediately
+                addMessageToUI(message, 'user', true);
+                
+                // Clear input
+                input.value = '';
+                adjustTextareaHeight();
+                
+                // Send message to API
+                const result = await apiCall(`/conversations/${currentConversationId}/messages`, {
+                    method: 'POST',
+                    body: JSON.stringify({ content: message, role: 'user' })
+                });
+
+                console.log('Send message result:', result); // Debug log
+
+                if (result.success && result.ai_response && result.ai_response.success) {
+                    // Add AI response to UI
+                    const aiContent = result.ai_response.content || 'Sorry, I couldn\'t generate a response.';
+                    addMessageToUI(aiContent, 'assistant', true);
+                } else if (result.success) {
+                    // Handle case where user message was sent but no AI response
+                    console.warn('Message sent but no AI response received');
+                } else {
+                    // Handle API error
+                    throw new Error(result.message || 'Failed to send message');
+                }
+            } catch (error) {
+                console.error('Failed to send message:', error);
+                
+                // Remove the user message that was optimistically added
+                const messages = document.getElementById('messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.classList.contains('user')) {
+                    lastMessage.remove();
+                }
+                
+                // Show specific error message
+                showError(`Failed to send message: ${error.message}`);
+                
+                // Restore the message in the input
+                input.value = message;
+                adjustTextareaHeight();
+            } finally {
+                enableInput();
+            }
+        }
+
+
+        function addMessageToUI(text, role, animate = true) {
+            const messagesContainer = document.getElementById('messages');
+            
+            // Remove welcome message if it exists
+            const welcomeMsg = messagesContainer.querySelector('.welcome-message');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role === 'user' ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            
+            if (animate) {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateY(20px)';
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            if (animate) {
+                // Trigger animation
+                setTimeout(() => {
+                    messageDiv.style.transition = 'all 0.3s ease';
+                    messageDiv.style.opacity = '1';
+                    messageDiv.style.transform = 'translateY(0)';
+                }, 10);
+            }
+        }
+
+        // UI helper functions
+        function adjustTextareaHeight() {
+            const textarea = document.getElementById('messageInput');
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                login(email, password);
+            });
+
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('registerUsername').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                register(username, email, password);
+            });
+
+            // Check if already logged in
+            checkAuthStatus();
+        });
+
+        async function checkAuthStatus() {
+            const token = getAuthToken();
+            if (!token) {
+                document.getElementById('loginContainer').style.display = 'flex';
+                document.getElementById('chatContainer').style.display = 'none';
+                return;
+            }
+
+            try {
+                const result = await apiCall('/user/profile');
+                if (result.success) {
+                    currentUser = result.user;
+                    document.getElementById('userName').textContent = currentUser.username;
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('chatContainer').style.display = 'flex';
+                    await loadDashboard();
+                }
+            } catch (error) {
+                // Token invalid, show login form
+                clearAuthToken();
+                document.getElementById('loginContainer').style.display = 'flex';
+                document.getElementById('chatContainer').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
