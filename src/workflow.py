@@ -9,8 +9,6 @@ from .models import *
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
 from langsmith import traceable
-
-
 from typing import Optional, List, Dict, Any
 
 class WorkFlow:
@@ -55,7 +53,7 @@ class WorkFlow:
         """
         initial_state = State(query=query) 
         graph = self._build_graph()
-        return graph.invoke(initial_state)
+        return graph.invoke(initial_state, config=config)
     @traceable
     def process_message_with_graph(
         self,

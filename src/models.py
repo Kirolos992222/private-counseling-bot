@@ -12,6 +12,7 @@ class State(TypedDict):
     content: List[Document] | None
     response: str | None
     rewritten_query: str | None
+    program_type: List | None
     conversation_id: str 
     user_id: str
 
