@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 
-from .integration.routes import auth, users, conversation, messages, health
+from integration.routes import auth, users, conversation, messages, health
 
 app = FastAPI(
     title="Chatbot API",
