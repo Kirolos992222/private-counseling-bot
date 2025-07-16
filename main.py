@@ -66,10 +66,10 @@ class CounsellingBotApp:
             print("⏳ Processing your request...")
             
             # Create initial state
-            
             # Run the workflow
-            result = self.workflow.run(query)
-            
+            config = {"configurable": {"thread_id": "1"} }
+            result = self.workflow.run(query=query, config=config)
+            print("result completed")
             # Extract response
             response = result['response']
             return response
@@ -120,6 +120,7 @@ class CounsellingBotApp:
         while True:
             try:
                 # Get user input
+                
                 user_input = input("\n👤 You: ").strip()
                 
                 # Handle empty input

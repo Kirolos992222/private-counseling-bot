@@ -12,6 +12,7 @@ class State(TypedDict):
     content: List[Document] | None
     response: str | None
     rewritten_query: str | None
+    program_type: List | None
     
 
 class QueryClassifier(BaseModel):
@@ -24,20 +25,21 @@ class ProgramExtractionOutput(BaseModel):
     """structured output for program type"""
     program_type: List[
         Literal[
-            "Mastère Spécialisé",
+            "Mastère Spécialisé®",
             "Master",
             "MSc",
             "less selective master",
             "MBA",
             "MSc level under MBA label",
-            "BTS"
+            "BTS",
+            "Bachelor"
         ]
     ]
     
 class RetrieverConfig(BaseModel):
     """Configuration for document retriever"""
-    embeddings_name: str = "sentence-transformers/all-MiniLM-L6-v2"
-    persist_directory: str = "./chroma_db"
+    embeddings_name: str = "intfloat/multilingual-e5-large-instruct"
+    persist_directory: str = ""
     k: int = 10
-    apply_filter: bool = False
+    apply_filter: bool = True
     filter_keyword: Optional[str] = None

@@ -26,7 +26,7 @@ def get_vectorstore(persist_directory: str, embedding_function):
         )
     return _VECTORSTORE_CACHE[cache_key]
 
-def create_retriever(config: RetrieverConfig, state: State):
+def create_retriever(state: State):
     """
     Function to create retriever with filter criteria.
     ARGS:
@@ -34,7 +34,9 @@ def create_retriever(config: RetrieverConfig, state: State):
     RETURNS:
         retriever: A retriever instance configured with the specified parameters.
     """
+    config = RetrieverConfig()
     filter_keyword = state.get("program_type")
+    print(filter_keyword)
     k = config.k 
     # Use cached embeddings and vectorstore instead of creating new instances
     embeddings = get_embeddings(config.embeddings_name)
