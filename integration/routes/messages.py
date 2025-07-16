@@ -1,0 +1,91 @@
+from fastapi import APIRouter, HTTPException, status, Depends
+from memory.database.manager import DatabaseManager, ChatbotAPI
+from ..helpers.auth_helpers import get_current_user
+from ..helpers.chat_helpers import get_chat_history, process_message_with_workflow
+from integration.schems.schema import StandardResponse, MessageCreate, MessageResponse
+from typing import List
+
+router = APIRouter()
+
+# Initialize database
+db = DatabaseManager()
+api = ChatbotAPI(db)
+
+@router.post("/conversations/{conversation_id}/messages", response_model=StandardResponse)
+async def send_message(conversation_id: str, message_data: MessageCreate):
+    """Send a message to a conversation"""
+    try:
+        # Get user from email in the request data
+        current_user = await get_current_user(message_data.email)
+
+        if not message_data.content:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Message content required",
+            )
+
+        # Save user message
+        result = api.send_message(
+            conversation_id=conversation_id,
+            user_email=current_user["email"],
+            content=message_data.content,
+            role=message_data.role,
+        )
+
+        # If user message was sent successfully, generate AI response
+        if message_data.role == "user":
+            conversation_hist = get_chat_history(conversation_id, current_user["email"])
+
+            ai_response = process_message_with_workflow(
+                user_message=message_data.content,
+                conversation_id=conversation_id,
+                user_id=current_user["id"],
+                conversation_history=conversation_hist
+            )
+
+            ai_result = api.send_message(
+                conversation_id=conversation_id,
+                user_email=current_user["email"],
+                content=ai_response,
+                role="assistant",
+            )
+
+            return StandardResponse(
+                success=True,
+                message="Messages sent successfully",
+                data={
+                    "user_message": result,
+                    "ai_message": ai_result,
+                    "ai_response": ai_response,
+                },
+            )
+
+        return StandardResponse(
+            success=True,
+            message="Message sent successfully",
+            data={"message_id": result},
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e)
+        )
+
+
+@router.get("/conversations/{conversation_id}/messages", response_model=StandardResponse)
+async def get_messages(
+    conversation_id: str, current_user: dict = Depends(get_current_user)
+):
+    """Get all messages for a conversation"""
+    try:
+        messages = db.get_conversation_messages(conversation_id, current_user["email"])
+        return StandardResponse(
+            success=True,
+            message="Messages retrieved successfully",
+            data={"messages": messages},
+        )
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e)
+        )
