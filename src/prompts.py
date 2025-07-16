@@ -346,10 +346,6 @@ You are given a user query and context about the French academic system. Classif
 ### Query:
 
 "Is the following user query a filter question or a general question?"
-
-User query: "{query_here}"
-
-Answer `True` if it's a **filter question** (about selecting programs or criteria), else `False`.
 """
 
 
