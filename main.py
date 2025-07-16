@@ -66,10 +66,9 @@ class CounsellingBotApp:
             print("⏳ Processing your request...")
             
             # Create initial state
-            
             # Run the workflow
             result = self.workflow.run(query)
-            
+            print("result completed")
             # Extract response
             response = result['response']
             return response

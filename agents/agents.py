@@ -1,12 +1,12 @@
-from src.models import State, QueryClassifier, ProgramExtractionOutput, RetrieverConfig
+from src.models import State, ProgramExtractionOutput, RetrieverConfig
 from src.prompts import *
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langchain_modules.retrievers.chroma_retriever import create_retriever
-
+from langchain_modules.retrievers.ensemble_retriever import create_ensemble_retriever
 llm = ChatOpenAI(
     model="gpt-4o",
-    temperature=0.0,
+    temperature=0.4,
 )
 
 def rewrite_query_agent(state: State) -> dict:
@@ -32,18 +32,18 @@ def rewrite_query_agent(state: State) -> dict:
 def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     """ 
     Extract the program type from the user's query."""
-    llm = llm.with_structured_output(ProgramExtractionOutput)
+    program_extractor_llm = llm.with_structured_output(ProgramExtractionOutput)
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
-
+    content = state.get("content",[])
     messages = [
         SystemMessage(content=PROGRAM_EXTRACTION_PROMPT),
-        HumanMessage(content=program_extraction_extend(user_input=user_input, chat_history=chat_history))
+        HumanMessage(content=program_extraction_extend(user_input=user_input, chat_history=chat_history, content=content))
     ]
 
     try:
-        response = llm.invoke(messages)
-        program_type = response.content.strip()
+        response = program_extractor_llm.invoke(messages)
+        program_type = response.program_type
         return {'program_type': program_type}
     except Exception as e:
         print(f"Error in extract_program_type: {e}")
@@ -73,14 +73,15 @@ def sg_bot_agent(state: State) -> str:
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
+    content = state.get("content", [])
 
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
-        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=chat_history))
+        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=chat_history, content=content))
     ]
     try:
         response = llm.invoke(messages)
-        return response.content.strip()
+        return {"response":response.content.strip()}
     except Exception as e:
         print(f"Error in sg_bot_agent: {e}")
         return None
@@ -109,21 +110,30 @@ def question_classifier_agent(state: State) -> dict:
         print(f"Error in question_classifier_agent: {e}")
         return {"is_program_selection": False}  # Default to general question
     
-def chroma_retriever_agent(config: RetrieverConfig, state: State) -> list:
+def chroma_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type.
     """
-    from langchain_modules.retrievers.chroma_retriever import retriever
-    user_input = config.get("rewritten_query", "")
-
-    retriever = create_retriever(config, state)
+    rewritten_query = state.get("rewritten_query", "")
+    retriever = create_retriever(state)
     try:
-        results = retriever.invoke(user_input)
-        return results
+        results = retriever.invoke(rewritten_query)
+        return {"content": results}
     except Exception as e:
         print(f"Error in chroma_retriever_agent: {e}")
         return None
     
-
+def ensemble_retriever_agent(state: State) -> list:
+    """
+    Retrieve documents based on the user's query and program type.
+    """
+    rewritten_query = state.get("rewritten_query", "")
+    retriever = create_ensemble_retriever(state)
+    try:
+        results = retriever.invoke(rewritten_query)
+        return {"content": results}
+    except Exception as e:
+        print(f"Error in chroma_retriever_agent: {e}")
+        return None
 
 
