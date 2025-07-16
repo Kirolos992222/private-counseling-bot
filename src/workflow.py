@@ -7,6 +7,7 @@ chroma_retriever_agent
 )
 from .models import *
 from langgraph.graph import StateGraph, START, END
+from langsmith import traceable
 
 class WorkFlow:
 
@@ -51,3 +52,35 @@ class WorkFlow:
         initial_state = State(query=query) 
         graph = self._build_graph()
         return graph.invoke(initial_state, config=config)
+    
+    @traceable
+    def process_message_with_graph(
+        self,
+        user_message: str,
+        conversation_history: Optional[List[Dict[str, Any]]] = None,
+        conversation_id: Optional[str] = None,
+        user_id: Optional[str] = None,
+    ):
+        """
+        Stream user message processing through the compiled graph.
+        """
+        conversation_history = conversation_history or []
+
+        initial_state = State(
+            query=user_message,
+            messages=conversation_history,
+            conversation_id=conversation_id,
+            user_id=user_id
+        )
+
+        graph = self._build_graph()
+
+        config = {
+            "configurable": {
+                "thread_id": conversation_id,
+                "user_id": user_id
+            }
+        }
+        
+        for chunk in graph.stream(initial_state, config=config):
+            yield chunk
