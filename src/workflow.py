@@ -8,6 +8,7 @@ chroma_retriever_agent
 from .models import *
 from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
+from typing import List, Dict, Any, Optional
 
 class WorkFlow:
 
