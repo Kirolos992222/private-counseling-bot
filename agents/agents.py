@@ -75,6 +75,8 @@ def sg_bot_agent(state: State) -> str:
     chat_history = state.get("messages", [])
     content = state.get("content", [])
 
+    content = state.get("content", [])
+
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
         HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=chat_history, content=content))
