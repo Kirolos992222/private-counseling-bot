@@ -9,16 +9,29 @@ llm = ChatOpenAI(
     temperature=0.4,
 )
 
+def formated_history(history):
+    """
+    Format the conversation history for the prompt.
+    """
+    history_text = "\n".join(
+    f"User: {msg.content}"
+    for msg in history
+    if isinstance(msg, HumanMessage)
+    )
+    return history_text
+
 def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
     """
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
+    formated_hist = formated_history(chat_history)
+
 
     messages = [
         SystemMessage(content=QUERY_REWRITE_PROMPT),
-        HumanMessage(content=query_rewrite_extend(user_input=user_input, chat_history=chat_history))
+        HumanMessage(content=query_rewrite_extend(user_input=user_input, chat_history=formated_hist))
     ]
 
     try:
@@ -34,11 +47,10 @@ def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     Extract the program type from the user's query."""
     program_extractor_llm = llm.with_structured_output(ProgramExtractionOutput)
     user_input = state.get("rewritten_query", "")
-    chat_history = state.get("messages", [])
     content = state.get("content",[])
     messages = [
         SystemMessage(content=PROGRAM_EXTRACTION_PROMPT),
-        HumanMessage(content=program_extraction_extend(user_input=user_input, chat_history=chat_history, content=content))
+        HumanMessage(content=program_extraction_extend(user_input=user_input, content=content))
     ]
 
     try:
@@ -55,10 +67,11 @@ def general_question_agent(state: State) -> str:
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
+    formated_hist = formated_history(chat_history)
 
     messages = [
         SystemMessage(content=GENERAL_SYSTEM_PROMPT),
-        HumanMessage(content=general_question_extend(user_input=user_input, chat_history=chat_history))
+        HumanMessage(content=general_question_extend(user_input=user_input, chat_history=formated_hist))
     ]
     try:
         response = llm.invoke(messages)
@@ -75,11 +88,10 @@ def sg_bot_agent(state: State) -> str:
     chat_history = state.get("messages", [])
     content = state.get("content", [])
 
-    content = state.get("content", [])
-
+    formated_hist = formated_history(chat_history)
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
-        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=chat_history, content=content))
+        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=content))
     ]
     try:
         response = llm.invoke(messages)
