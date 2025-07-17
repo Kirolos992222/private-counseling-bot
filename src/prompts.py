@@ -502,7 +502,7 @@ program_type: Mastère Spécialisé®, Master, less selective master, Mastère, 
 """
 
 
-def program_extraction_extend(user_input, chat_history, content):
+def program_extraction_extend(user_input, content):
     """
     Extend the program extraction prompt with user input and chat history.
     """
@@ -512,7 +512,6 @@ def program_extraction_extend(user_input, chat_history, content):
         """
     return prompt.format(
         content=content,
-        chat_history=chat_history,
         user_input=user_input
     )
 
@@ -652,19 +651,21 @@ Otherwise, for any new question that is not clearly a continuation, do NOT inclu
 the rewritten query(with the chat history context):
 """
 def query_rewrite_extend(user_input, chat_history):
-    history_text = "\n".join(
-    f"User: {msg.content}"
-    for msg in chat_history
-    if isinstance(msg, HumanMessage)
+    """
+    Extend the query rewrite prompt with user input and chat history.
+    """
+    # Join chat history messages with newlines 
+    prompt = """
+            User Query: 
+            {user_input}
+            chat history:
+            {chat_history}
+            the rewritten query (with the chat history context):
+            """
+    return prompt.format(
+        user_input=user_input,
+        chat_history=chat_history
     )
-
-    return f"""
-        User input: {user_input}
-        Chat history:
-        {history_text}
-
-        Rewrite the user input only, as per the behavior rules. Your response must be ONLY the rewritten version of the user query, no more, no less.
-        """
 
 
 def general_question_extend(user_input, chat_history):
@@ -673,7 +674,7 @@ def general_question_extend(user_input, chat_history):
     """
     # Join chat history messages with newlines 
     prompt = """User Query: {user_input}
-        Related chat history:
+        chat history:
         {chat_history}
         Answer:
         """
