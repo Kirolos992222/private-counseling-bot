@@ -1,17 +1,13 @@
 from fastapi import APIRouter, HTTPException, status
-from memory.database.manager import DatabaseManager, ChatbotAPI
+from memory.database.manager import db, api
 from integration.schems.schema import (
     UserRegister,
     UserLogin,
     StandardResponse,
-    UserResponse,
 )
 
 router = APIRouter()
 
-# Initialize database
-db = DatabaseManager()
-api = ChatbotAPI(db)
 
 @router.post("/register", response_model=StandardResponse)
 async def register(user_data: UserRegister):

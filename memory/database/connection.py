@@ -12,7 +12,7 @@ from utils.logging_info import get_logger
 logger = get_logger()
 
 
-class DatabaseManager:
+class DatabaseConnectionManager:
     """Database connection manager."""
     
     def __init__(self):
@@ -67,7 +67,7 @@ class DatabaseManager:
 
 
 # Global database manager
-db_manager = DatabaseManager()
+db_manager = DatabaseConnectionManager()
 
 
 def get_database() -> Database:
@@ -91,14 +91,4 @@ def get_database_context() -> Generator[Database, None, None]:
         raise
 
 
-if __name__ == "__main__":
-    # Test the connection
-    try:
-        db = get_database()
-        print("✅ Database connection test successful!")
-        print(f"Database name: {db.name}")
-        print(f"Collections: {db.list_collection_names()}")
-    except Exception as e:
-        print(f"❌ Database connection test failed: {e}")
-    finally:
-        close_database_connection()
+

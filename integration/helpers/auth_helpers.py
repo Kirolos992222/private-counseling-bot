@@ -1,9 +1,8 @@
-from fastapi import HTTPException, Request, status, Query
+from fastapi import HTTPException, status, Query
 from pydantic import EmailStr
 from typing import Optional
-from memory.database.manager import DatabaseManager
+from memory.database.manager import db
 
-db = DatabaseManager()
 
 async def get_current_user(email: Optional[EmailStr] = Query(None)):
     """Get current user from email parameter"""

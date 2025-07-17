@@ -7,7 +7,6 @@ chroma_retriever_agent
 )
 from .models import *
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import MemorySaver
 from langsmith import traceable
 from typing import Optional, List, Dict, Any
 
@@ -18,6 +17,7 @@ class WorkFlow:
         self.extract_program_type_agent = extract_program_type_agent
         self.general_question_agent = general_question_agent
         self.sg_bot_agent = sg_bot_agent
+        self.graph = self._build_graph()
     
     def _build_graph(self):
         graph = StateGraph(State)
@@ -52,8 +52,7 @@ class WorkFlow:
         Run the workflow with the given state.
         """
         initial_state = State(query=query) 
-        graph = self._build_graph()
-        return graph.invoke(initial_state, config=config)
+        return self.graph.invoke(initial_state, config=config)
     @traceable
     def process_message_with_graph(
         self,
@@ -74,14 +73,7 @@ class WorkFlow:
             user_id=user_id
         )
 
-        graph = self._build_graph()
-
-        config = {
-            "configurable": {
-                "thread_id": conversation_id,
-                "user_id": user_id
-            }
-        }
-        
-        for chunk in graph.stream(initial_state, config=config):
+        for chunk in self.graph.stream(initial_state):
             yield chunk
+
+bot = WorkFlow()

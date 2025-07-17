@@ -1,11 +1,8 @@
 from typing import Optional, List, Dict, Any
 from pydantic import EmailStr
-from memory.database.manager import DatabaseManager
-from src.workflow import WorkFlow
+from memory.database.manager import db
+from src.workflow import bot
 
-# Initialize dependencies
-db = DatabaseManager()
-bot = WorkFlow()
 
 def get_chat_history(conversation_id: str, user_email: EmailStr):
     """Get chat history for a user"""
