@@ -1,14 +1,10 @@
 from fastapi import APIRouter, HTTPException, status, Depends
-from memory.database.manager import DatabaseManager, ChatbotAPI
+from memory.database.manager import api, db
 from integration.schems.schema import StandardResponse, ConversationCreate, ConversationResponse
 from ..helpers.auth_helpers import get_current_user
-from typing import List
 
 router = APIRouter()
 
-# Initialize database
-db = DatabaseManager()
-api = ChatbotAPI(db)
 
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(conversation_data: ConversationCreate):

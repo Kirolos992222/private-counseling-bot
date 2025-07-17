@@ -1,13 +1,10 @@
 from fastapi import APIRouter, HTTPException, status, Depends
-from memory.database.manager import DatabaseManager, ChatbotAPI
+from memory.database.manager import api
 from ..helpers.auth_helpers import get_current_user
 from integration.schems.schema import StandardResponse
 
 router = APIRouter()
 
-# Initialize database
-db = DatabaseManager()
-api = ChatbotAPI(db)
 
 @router.get("/user/profile", response_model=StandardResponse)
 async def get_profile(current_user: dict = Depends(get_current_user)):
