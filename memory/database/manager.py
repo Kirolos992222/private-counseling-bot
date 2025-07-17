@@ -4,8 +4,6 @@ from datetime import datetime
 from typing import List, Optional
 from bson import ObjectId
 from pymongo.database import Database
-import bcrypt
-from pydantic import BaseModel, Field, EmailStr
 from memory.schemas.User import User
 from memory.schemas.Conversation import Conversation
 from memory.schemas.Message import Message
@@ -321,3 +319,6 @@ class ChatbotAPI:
             }
         
         return {"success": False, "message": "Failed to send message"}
+    
+db = DatabaseManager()
+api = ChatbotAPI(db)
