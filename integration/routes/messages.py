@@ -24,15 +24,7 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
                 detail="Message content required",
             )
 
-        # Save user message
-        result = api.send_message(
-            conversation_id=conversation_id,
-            user_email=current_user["email"],
-            content=message_data.content,
-            role=message_data.role,
-        )
-
-        # If user message was sent successfully, generate AI response
+        # If user message, get chat history BEFORE saving the current message
         if message_data.role == "user":
             conversation_hist = get_chat_history(conversation_id, current_user["email"])
 
@@ -42,6 +34,17 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
                 user_id=current_user["id"],
                 conversation_history=conversation_hist
             )
+
+        # Save user message AFTER getting the chat history
+        result = api.send_message(
+            conversation_id=conversation_id,
+            user_email=current_user["email"],
+            content=message_data.content,
+            role=message_data.role,
+        )
+
+        # If user message was sent successfully, save AI response
+        if message_data.role == "user":
 
             ai_result = api.send_message(
                 conversation_id=conversation_id,
