@@ -1017,6 +1017,57 @@
             return emailRegex.test(email);
         }
 
+        // FIXED: API helper function with proper authentication
+        async function apiCall(endpoint, options = {}) {
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+
+            // Add user email for authentication
+            if (currentUser && currentUser.email) {
+                // Always add email as query parameter (needed for all endpoints using Depends(get_current_user))
+                const separator = endpoint.includes('?') ? '&' : '?';
+                endpoint += `${separator}email=${encodeURIComponent(currentUser.email)}`;
+                
+                // Also add email to body for POST requests (needed for create/send endpoints)
+                if (config.method === 'POST') {
+                    if (config.body) {
+                        const bodyData = JSON.parse(config.body);
+                        bodyData.email = currentUser.email;
+                        config.body = JSON.stringify(bodyData);
+                    } else {
+                        config.body = JSON.stringify({ email: currentUser.email });
+                    }
+                }
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, config);
+                
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        logout();
+                        throw new Error('Session expired. Please login again.');
+                    }
+                    
+                    const errorData = await response.json().catch(() => ({ detail: 'Unknown error' }));
+                    throw new Error(errorData.detail || errorData.message || `HTTP ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                if (error.message !== 'Session expired. Please login again.') {
+                    showError(`Error: ${error.message}`);
+                }
+                throw error;
+            }
+        }
+
         // Chat functionality - Modified to auto-create session on login
         async function initializeApp() {
             try {
@@ -1069,55 +1120,6 @@
                 // Fallback: just load conversations without creating new one
                 await loadConversations();
                 showError('Welcome! Click "New Chat" to start a conversation.');
-            }
-        }
-
-        // API helper function with authentication
-        async function apiCall(endpoint, options = {}) {
-            const config = {
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...options.headers
-                },
-                ...options
-            };
-
-            // Add user email for authentication
-            if (currentUser && currentUser.email) {
-                if (config.method === 'GET' || !config.method) {
-                    const separator = endpoint.includes('?') ? '&' : '?';
-                    endpoint += `${separator}email=${encodeURIComponent(currentUser.email)}`;
-                } else {
-                    if (config.body) {
-                        const bodyData = JSON.parse(config.body);
-                        bodyData.email = currentUser.email;
-                        config.body = JSON.stringify(bodyData);
-                    } else {
-                        config.body = JSON.stringify({ email: currentUser.email });
-                    }
-                }
-            }
-
-            try {
-                const response = await fetch(`${API_BASE}${endpoint}`, config);
-                
-                if (!response.ok) {
-                    if (response.status === 401) {
-                        logout();
-                        throw new Error('Session expired. Please login again.');
-                    }
-                    
-                    const errorData = await response.json().catch(() => ({ detail: 'Unknown error' }));
-                    throw new Error(errorData.detail || errorData.message || `HTTP ${response.status}`);
-                }
-                
-                return await response.json();
-            } catch (error) {
-                console.error('API Error:', error);
-                if (error.message !== 'Session expired. Please login again.') {
-                    showError(`Error: ${error.message}`);
-                }
-                throw error;
             }
         }
 
