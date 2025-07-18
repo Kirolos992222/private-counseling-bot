@@ -39,6 +39,13 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
             role=message_data.role,
         )
 
+        if message_data.role == "user":
+            db._maybe_update_conversation_title(
+                conversation_id=conversation_id,
+                first_message=message_data.content,
+                user_id=current_user["id"]
+            )
+
         # If user message was sent successfully, save AI response
         if message_data.role == "user":
 

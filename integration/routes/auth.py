@@ -44,7 +44,7 @@ async def login(user_data: UserLogin):
             )
         else:
             raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials"
+                status_code=status.HTTP_401_UNAUTHORIZED, detail="Please create an account to access this content"
             )
     except HTTPException:
         raise
