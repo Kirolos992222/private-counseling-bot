@@ -251,11 +251,51 @@
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
-            transition: background 0.2s;
+            transition: all 0.2s;
+            position: relative;
         }
 
-        .new-chat-btn:hover {
+        .new-chat-btn:hover:not(:disabled) {
             background: #0056b3;
+        }
+
+        .new-chat-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .new-chat-btn-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #343a40;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+            margin-bottom: 5px;
+            z-index: 1000;
+        }
+
+        .new-chat-btn-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #343a40;
+        }
+
+        .new-chat-btn:disabled:hover .new-chat-btn-tooltip {
+            opacity: 1;
+            visibility: visible;
         }
 
         .conversation-list {
@@ -697,8 +737,11 @@
                 <div class="user-info" id="userInfo"></div>
             </div>
             
-            <button class="new-chat-btn" onclick="createNewConversation()">
+            <button class="new-chat-btn" id="newChatBtn" onclick="createNewConversation()">
                 + New Chat
+                <div class="new-chat-btn-tooltip" id="newChatTooltip">
+                    Send a message in current chat first
+                </div>
             </button>
             
             <div class="conversation-list" id="conversationList">
@@ -760,6 +803,7 @@
         let isLoading = false;
         let currentUser = null;
         let currentPage = 'login'; // 'login', 'register', 'chat'
+        let currentConversationHasMessages = false; // Track if current conversation has messages
 
         // Initialize the app
         document.addEventListener('DOMContentLoaded', function() {
@@ -946,6 +990,7 @@
             currentUser = null;
             conversations = [];
             currentConversationId = null;
+            currentConversationHasMessages = false;
             isLoading = false;
             
             // Clear message container
@@ -982,6 +1027,13 @@
             if (sendBtn) {
                 sendBtn.disabled = false;
                 sendBtn.textContent = 'Send';
+            }
+            
+            // Reset new chat button
+            const newChatBtn = document.getElementById('newChatBtn');
+            if (newChatBtn) {
+                newChatBtn.disabled = false;
+                newChatBtn.style.background = '';
             }
             
             // Hide loading overlay
@@ -1068,6 +1120,64 @@
             }
         }
 
+        // Update new chat button state based on current conversation
+        function updateNewChatButtonState() {
+            const newChatBtn = document.getElementById('newChatBtn');
+            const tooltip = document.getElementById('newChatTooltip');
+            
+            if (!currentConversationId || currentConversationHasMessages) {
+                // Enable button if no conversation selected or current conversation has messages
+                newChatBtn.disabled = false;
+                tooltip.style.display = 'none';
+            } else {
+                // Disable button if current conversation exists but has no messages
+                newChatBtn.disabled = true;
+                tooltip.style.display = 'block';
+            }
+        }
+
+        // Check if current conversation has messages
+        function checkConversationHasMessages(messages) {
+            // Filter out system/welcome messages and only count user/assistant messages
+            const realMessages = messages.filter(msg => 
+                msg.role === 'user' || msg.role === 'assistant'
+            );
+            currentConversationHasMessages = realMessages.length > 0;
+            updateNewChatButtonState();
+        }
+
+        // Find an empty conversation (one without messages)
+        async function findEmptyConversation() {
+            try {
+                for (const conversation of conversations) {
+                    // First check if conversation has message_count property
+                    if (conversation.message_count !== undefined && conversation.message_count > 0) {
+                        // Skip this conversation as it definitely has messages
+                        continue;
+                    }
+                    
+                    // If message_count is 0 or undefined, check the actual messages
+                    const messagesResult = await apiCall(`/conversations/${conversation.id}/messages`);
+                    const messages = messagesResult.data.messages || [];
+                    
+                    // Check if this conversation has any real messages
+                    const realMessages = messages.filter(msg => 
+                        msg.role === 'user' || msg.role === 'assistant'
+                    );
+                    
+                    if (realMessages.length === 0) {
+                        // Found an empty conversation
+                        console.log(`Found empty conversation: ${conversation.id}`);
+                        return conversation.id;
+                    }
+                }
+                return null; // No empty conversation found
+            } catch (error) {
+                console.error('Error checking for empty conversations:', error);
+                return null;
+            }
+        }
+
         // Chat functionality - Modified to auto-create session on login
         async function initializeApp() {
             try {
@@ -1082,12 +1192,37 @@
                     console.log('No existing conversations found. Creating new session...');
                     await createNewConversationOnLogin();
                 } else {
-                    // If conversations exist, create a new one on login
-                    await createNewConversationOnLogin();
+                    // Update loading text to show we're checking for empty conversations
+                    const loadingText = document.querySelector('#loadingOverlay span:last-child');
+                    if (loadingText) {
+                        loadingText.textContent = 'Checking for existing conversations...';
+                    }
+                    
+                    // Check if there's already an empty conversation
+                    console.log('Checking for existing empty conversations...');
+                    const emptyConversationId = await findEmptyConversation();
+                    
+                    if (emptyConversationId) {
+                        // Found an empty conversation, use it instead of creating new one
+                        console.log('Found existing empty conversation, selecting it...');
+                        selectConversation(emptyConversationId);
+                        // Focus on input for immediate interaction
+                        document.getElementById('messageInput').focus();
+                        document.getElementById('messageInput').placeholder = 'Ask me anything about study abroad programs...';
+                    } else {
+                        // All conversations have messages, create a new one
+                        console.log('All conversations have messages. Creating new session...');
+                        if (loadingText) {
+                            loadingText.textContent = 'Creating new session...';
+                        }
+                        await createNewConversationOnLogin();
+                    }
                 }
                 
             } catch (error) {
                 console.error('Failed to initialize app:', error);
+                currentConversationHasMessages = false;
+                updateNewChatButtonState();
                 showError('Failed to initialize the application. Please try refreshing.');
             } finally {
                 document.getElementById('loadingOverlay').classList.add('hidden');
@@ -1112,6 +1247,10 @@
                     document.getElementById('messageInput').placeholder = 'Ask me anything about study abroad programs...';
                     // Focus on input for immediate interaction
                     document.getElementById('messageInput').focus();
+                    
+                    // Set initial state - new conversation has no messages
+                    currentConversationHasMessages = false;
+                    updateNewChatButtonState();
                 } else {
                     throw new Error('Failed to create new session');
                 }
@@ -1119,6 +1258,8 @@
                 console.error('Failed to create new session on login:', error);
                 // Fallback: just load conversations without creating new one
                 await loadConversations();
+                currentConversationHasMessages = false;
+                updateNewChatButtonState();
                 showError('Welcome! Click "New Chat" to start a conversation.');
             }
         }
@@ -1155,6 +1296,22 @@
 
         // Create new conversation
         async function createNewConversation() {
+            // Check if current conversation exists and has no messages
+            if (currentConversationId && !currentConversationHasMessages) {
+                // Show a brief visual feedback
+                const newChatBtn = document.getElementById('newChatBtn');
+                const originalText = newChatBtn.innerHTML;
+                newChatBtn.innerHTML = '⚠️ Send a message first';
+                newChatBtn.style.background = '#dc3545';
+                
+                setTimeout(() => {
+                    newChatBtn.innerHTML = originalText;
+                    newChatBtn.style.background = '';
+                }, 2000);
+                
+                return;
+            }
+
             try {
                 const result = await apiCall('/conversations', {
                     method: 'POST',
@@ -1212,12 +1369,17 @@
 
         // Clear current conversation UI
         function clearCurrentConversation() {
+            currentConversationId = null;
+            currentConversationHasMessages = false;
+            updateNewChatButtonState();
             document.getElementById('chatTitle').textContent = 'Select a conversation or start a new chat';
             showWelcomeMessage();
         }
 
         // Show welcome message
         function showWelcomeMessage() {
+            currentConversationHasMessages = false;
+            updateNewChatButtonState();
             document.getElementById('messagesContainer').innerHTML = `
                 <div class="welcome-message">
                     👋 Welcome to your Study Abroad Assistant!<br>
@@ -1251,7 +1413,12 @@
                 
                 // Load messages
                 const messagesResult = await apiCall(`/conversations/${conversationId}/messages`);
-                renderMessages(messagesResult.data.messages || []);
+                const messages = messagesResult.data.messages || [];
+                
+                // Check if conversation has messages and update button state
+                checkConversationHasMessages(messages);
+                
+                renderMessages(messages);
                 
                 // Focus on input for immediate interaction
                 document.getElementById('messageInput').focus();
@@ -1259,6 +1426,8 @@
             } catch (error) {
                 console.error('Failed to load conversation:', error);
                 document.getElementById('chatTitle').textContent = 'Error loading conversation';
+                currentConversationHasMessages = false;
+                updateNewChatButtonState();
             }
         }
 
@@ -1353,6 +1522,18 @@
                 }
             }
             
+            // Check if this is the first user message by checking current title
+            const currentTitle = document.getElementById('chatTitle').textContent;
+            const isFirstMessage = !currentConversationHasMessages && 
+                                 (currentTitle === 'New Chat' || currentTitle === 'New Session' || currentTitle === 'New Conversation');
+            
+            console.log('Sending message:', {
+                content: content.substring(0, 50) + '...',
+                isFirstMessage,
+                currentTitle,
+                hasMessages: currentConversationHasMessages
+            });
+            
             // Show loading state
             isLoading = true;
             sendBtn.disabled = true;
@@ -1391,10 +1572,77 @@
                         timestamp: new Date().toISOString()
                     };
                     addMessageToUI(aiMessage);
+                    
+                    // Update conversation state - now it has messages
+                    currentConversationHasMessages = true;
+                    updateNewChatButtonState();
+                    
+                    // If this was the first message, aggressively refresh to get the updated title
+                    if (isFirstMessage) {
+                        console.log('🔄 First message detected! Attempting to refresh title...');
+                        
+                        // Multiple attempts to get the updated title
+                        let attempts = 0;
+                        const maxAttempts = 5;
+                        
+                        const checkTitleUpdate = async () => {
+                            attempts++;
+                            console.log(`📝 Title refresh attempt ${attempts}/${maxAttempts}`);
+                            
+                            try {
+                                // Get the latest conversation data
+                                const convResult = await apiCall(`/conversations/${currentConversationId}`);
+                                
+                                if (convResult.success && convResult.data.conversation) {
+                                    const newTitle = convResult.data.conversation.title;
+                                    console.log('📋 Current title from backend:', newTitle);
+                                    
+                                    // Check if title has actually changed from default
+                                    if (newTitle !== 'New Chat' && 
+                                        newTitle !== 'New Session' && 
+                                        newTitle !== 'New Conversation' && 
+                                        newTitle !== currentTitle) {
+                                        
+                                        console.log('✅ Title updated successfully!', {
+                                            from: currentTitle,
+                                            to: newTitle
+                                        });
+                                        
+                                        // Update the header
+                                        document.getElementById('chatTitle').textContent = newTitle;
+                                        
+                                        // Refresh conversation list
+                                        await loadConversations();
+                                        
+                                        return; // Success, stop trying
+                                    }
+                                }
+                                
+                                // If we haven't succeeded and haven't reached max attempts, try again
+                                if (attempts < maxAttempts) {
+                                    console.log(`⏱️ Title not updated yet, retrying in ${attempts * 500}ms...`);
+                                    setTimeout(checkTitleUpdate, attempts * 500); // Increasing delay
+                                } else {
+                                    console.log('⚠️ Max title refresh attempts reached. Backend function may not have updated the title.');
+                                    // Still refresh conversation list in case of any other changes
+                                    await loadConversations();
+                                }
+                                
+                            } catch (error) {
+                                console.error('❌ Error checking title update:', error);
+                                if (attempts < maxAttempts) {
+                                    setTimeout(checkTitleUpdate, attempts * 500);
+                                }
+                            }
+                        };
+                        
+                        // Start the title checking process
+                        setTimeout(checkTitleUpdate, 200); // Initial delay
+                    } else {
+                        // Not first message, just do regular refresh
+                        await loadConversations();
+                    }
                 }
-                
-                // Update conversation list
-                await loadConversations();
                 
             } catch (error) {
                 hideTypingIndicator();
