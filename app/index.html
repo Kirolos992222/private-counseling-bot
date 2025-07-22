@@ -1389,8 +1389,8 @@
                     }
                 }
                 
-                // Load feedback stats
-                await loadFeedbackStats();
+                // Load feedback stats - DISABLED to avoid 404 errors
+                // await loadFeedbackStats();
                 
             } catch (error) {
                 console.error('Failed to initialize app:', error);
@@ -1626,7 +1626,7 @@
                 
                 // Add feedback UI for assistant messages
                 const feedbackHtml = msg.role === 'assistant' ? `
-                    <div class="feedback-container" data-message-id="${msg.id || 'temp'}">
+                    <div class="feedback-container" data-message-id="${msg.id || 'temp'}" data-run-id="${msg.run_id || msg.langsmith_run_id || ''}">
                         <div class="feedback-toggle" onclick="toggleFeedbackForm(this)">
                             📝 Rate this response
                         </div>
@@ -1767,11 +1767,12 @@
                 hideTypingIndicator();
                 
                 if (result.success && result.data.ai_response) {
-                    // Add AI response to UI
+                    // Add AI response to UI with run_id for feedback
                     const aiMessage = {
                         role: 'assistant',
                         content: result.data.ai_response,
-                        timestamp: new Date().toISOString()
+                        timestamp: new Date().toISOString(),
+                        run_id: result.data.workflow_metadata?.run_id || result.data.workflow_metadata?.langsmith_run_id
                     };
                     addMessageToUI(aiMessage);
                     
@@ -1876,7 +1877,7 @@
             
             // Add feedback UI for assistant messages
             const feedbackHtml = message.role === 'assistant' ? `
-                <div class="feedback-container" data-message-id="${message.id || 'temp'}">
+                <div class="feedback-container" data-message-id="${message.id || 'temp'}" data-run-id="${message.run_id || ''}">
                     <div class="feedback-toggle" onclick="toggleFeedbackForm(this)">
                         📝 Rate this response
                     </div>
@@ -1985,6 +1986,8 @@
         }
 
         // Feedback System Functions
+        // DISABLED: loadFeedbackStats function to avoid 404 errors
+        /*
         async function loadFeedbackStats() {
             try {
                 const response = await apiCall('/feedback/stats');
@@ -2007,6 +2010,7 @@
                 document.getElementById('feedbackStats').style.display = 'none';
             }
         }
+        */
 
         function toggleFeedbackForm(toggleEl) {
             const feedbackContainer = toggleEl.closest('.feedback-container');
@@ -2043,12 +2047,18 @@
             const starRating = feedbackContainer.querySelector('.star-rating');
             const textarea = feedbackContainer.querySelector('.feedback-textarea');
             const messageId = feedbackContainer.dataset.messageId;
+            const runId = feedbackContainer.dataset.runId;
             
             const rating = parseInt(starRating.dataset.rating);
             const comment = textarea.value.trim();
             
             if (!rating) {
                 showFeedbackStatus(feedbackContainer, 'Please select a rating first', 'error');
+                return;
+            }
+
+            if (!runId) {
+                showFeedbackStatus(feedbackContainer, 'Cannot submit feedback - missing run ID', 'error');
                 return;
             }
 
@@ -2063,11 +2073,9 @@
                 const response = await apiCall('/feedback', {
                     method: 'POST',
                     body: JSON.stringify({
-                        rating: rating,
-                        comment: comment || null,
-                        user_name: currentUser.username || currentUser.email || 'Anonymous',
-                        conversation_id: currentConversationId,
-                        message_id: messageId !== 'temp' ? messageId : null
+                        run_id: runId,
+                        score: rating,
+                        comment: comment || null
                     })
                 });
 
@@ -2084,8 +2092,8 @@
                         star.onclick = null; // Disable further clicking
                     });
                     
-                    // Refresh feedback stats
-                    await loadFeedbackStats();
+                    // Refresh feedback stats - DISABLED to avoid 404 errors
+                    // await loadFeedbackStats();
                     
                     // Hide form after successful submission and remove from sidebar
                     setTimeout(() => {
