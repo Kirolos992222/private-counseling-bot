@@ -8,6 +8,7 @@ chroma_retriever_agent
 from .models import *
 from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
+from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List, Dict, Any
 
 class WorkFlow:
@@ -18,6 +19,7 @@ class WorkFlow:
         self.general_question_agent = general_question_agent
         self.sg_bot_agent = sg_bot_agent
         self.graph = self._build_graph()
+        self.current_run_id = None 
     
     def _build_graph(self):
         graph = StateGraph(State)
@@ -53,6 +55,8 @@ class WorkFlow:
         """
         initial_state = State(query=query) 
         return self.graph.invoke(initial_state, config=config)
+    
+
     @traceable
     def process_message_with_graph(
         self,
@@ -66,6 +70,9 @@ class WorkFlow:
         """
         conversation_history = conversation_history or []
 
+        current_run = get_current_run_tree()
+        self.current_run_id = str(current_run.id) if current_run else None
+
         initial_state = State(
             query=user_message,
             messages=conversation_history,
@@ -73,23 +80,13 @@ class WorkFlow:
             user_id=user_id
         )
 
-        # Try to capture the current LangSmith run ID
-        langsmith_run_id = None
-        try:
-            from langsmith import get_current_run_tree
-            run_tree = get_current_run_tree()
-            if run_tree and run_tree.id:
-                langsmith_run_id = str(run_tree.id)
-                print(f"📊 Workflow captured LangSmith run ID: {langsmith_run_id}")
-        except Exception as e:
-            print(f"⚠️ Could not capture LangSmith run ID in workflow: {e}")
-
         for chunk in self.graph.stream(initial_state):
-            # Add the langsmith_run_id to each chunk if available
-            if isinstance(chunk, dict) and langsmith_run_id:
-                for key in chunk:
-                    if isinstance(chunk[key], dict):
-                        chunk[key]["langsmith_run_id"] = langsmith_run_id
             yield chunk
+
+    def get_last_run_id(self):
+        """
+        Get the last run ID from the current run.
+        """
+        return self.current_run_id if self.current_run_id else None
 
 bot = WorkFlow()
