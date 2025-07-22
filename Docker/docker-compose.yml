@@ -1,0 +1,36 @@
+services:
+  mongodb:
+    image: mongo:7-jammy
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongodb:/data/db
+    networks:
+      - backend
+    restart: always
+    command: ["mongod", "--quiet"]
+      
+
+  app:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    container_name: counselling-bot
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    env_file:
+      - ../.env
+    volumes:
+      - hf-models:/app/models
+    networks:
+      - backend
+    restart: always
+
+networks:
+  backend:
+
+volumes:
+  hf-models:
