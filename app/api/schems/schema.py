@@ -54,20 +54,31 @@ class StandardResponse(BaseModel):
     data: Optional[dict] = None
 
 
-class FeedbackCreate(BaseModel):
-    rating: int = Field(..., ge=1, le=5, description="Rating from 1 (Very Poor) to 5 (Excellent)")
-    comment: Optional[str] = Field(None, description="Optional feedback comment")
-    user_name: str = Field(..., description="Name of the user providing feedback")
-    conversation_id: str = Field(..., description="ID of the conversation being rated")
-    message_id: Optional[str] = Field(None, description="ID of the specific message being rated")
+# class FeedbackCreate(BaseModel):
+#     rating: int = Field(..., ge=1, le=5, description="Rating from 1 (Very Poor) to 5 (Excellent)")
+#     comment: Optional[str] = Field(None, description="Optional feedback comment")
+#     user_name: str = Field(..., description="Name of the user providing feedback")
+#     conversation_id: str = Field(..., description="ID of the conversation being rated")
+#     message_id: Optional[str] = Field(None, description="ID of the specific message being rated")
 
+
+class FeedbackRequest(BaseModel):
+    """Feedback request for a chat message."""
+    run_id: str
+    score: int  # 1-5 star rating
+    comment: Optional[str] = None
+    
+    class Config:
+        json_schema_extra = {
+            "example": {
+                "run_id": "abc123-def456-ghi789",
+                "score": 4,
+                "comment": "Very helpful response!"
+            }
+        }
 
 class FeedbackResponse(BaseModel):
-    id: str
-    conversation_id: str
-    message_id: Optional[str]
-    rating: int
-    comment: Optional[str]
-    user_name: str
-    created_at: datetime
-    langsmith_feedback_id: Optional[str] = None
+    """Feedback submission response."""
+    success: bool
+    message: str
+    run_id: str

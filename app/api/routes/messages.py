@@ -32,7 +32,7 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
             )
             
             ai_response = workflow_result["response"]
-            workflow_metadata = workflow_result["metadata"]
+            workflow_run_id = workflow_result.get("run_id")
 
         # Save user message AFTER getting the chat history
         result = api.send_message(
@@ -57,8 +57,8 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
                 user_email=current_user["email"],
                 content=ai_response,
                 role="assistant",
-                langsmith_run_id=workflow_metadata.get("langsmith_run_id") or workflow_metadata.get("run_id"),
-                workflow_metadata=workflow_metadata
+                langsmith_run_id=workflow_run_id,
+                workflow_metadata={"run_id": workflow_run_id}
             )
 
             return StandardResponse(
@@ -68,7 +68,7 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
                     "user_message": result,
                     "ai_message": ai_result,
                     "ai_response": ai_response,
-                    "workflow_metadata": workflow_metadata,
+                    "workflow_metadata": {"run_id": workflow_run_id},
                 },
             )
 
