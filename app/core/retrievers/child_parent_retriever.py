@@ -1,7 +1,6 @@
-from child_parent_splitter import ChildParentSplitter
+from .child_parent_splitter import ChildParentSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from functools import lru_cache
-from langchain_chroma import Chroma 
 from app.core.src.models import RetrieverConfig, State
 
 # Caches for embeddings models and vectorstores
@@ -31,7 +30,7 @@ def get_vectorstore(persist_directory: str, embedding_function):
     return _VECTORSTORE_CACHE[cache_key]
 
 
-def create_retriever(state: State):
+def create_child_retriever(state: State):
     """
     Create a retriever that splits documents into parent and child documents based on a specified heading.
     """
