@@ -3,7 +3,8 @@ extract_program_type_agent,
 general_question_agent,
 sg_bot_agent,
 question_classifier_agent,
-chroma_retriever_agent
+chroma_retriever_agent,
+child_parent_retriever_agent
 )
 from .models import *
 from langgraph.graph import StateGraph, START, END
@@ -29,7 +30,7 @@ class WorkFlow:
         graph.add_node("extract_program_type", self.extract_program_type_agent)
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("question_type_classifier", question_classifier_agent)
-        graph.add_node("retriever", chroma_retriever_agent)
+        graph.add_node("retriever", child_parent_retriever_agent) 
         graph.add_node("sg_bot", self.sg_bot_agent)
         
         # Connect nodes
