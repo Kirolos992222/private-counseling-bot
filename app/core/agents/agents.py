@@ -166,8 +166,12 @@ def child_parent_retriever_agent(state: State) -> list:
         children = retriever.invoke(rewritten_query)
         with open("data/parent_documents.json", "r") as f:
             parent_docs = json.load(f)
-        ids = [doc['id'] for doc in children]
-        results = [doc for doc in parent_docs if doc["id"] in ids]
+        ids = [doc.id for doc in children]
+        print(ids)
+        results = []
+        for id, document in parent_docs.items():
+            if id in ids:
+                results.append(document)
         return {"content": results}
     except Exception as e:
         print(f"Error in child_parent_retriever_agent: {e}")
