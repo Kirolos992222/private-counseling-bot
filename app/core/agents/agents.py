@@ -4,7 +4,9 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from app.core.retrievers.chroma_retriever import create_retriever
 from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
+from app.core.retrievers.child_parent_retriever import create_child_retriever
 from dotenv import load_dotenv
+import json 
 
 load_dotenv()
 
@@ -154,4 +156,20 @@ def ensemble_retriever_agent(state: State) -> list:
         print(f"Error in chroma_retriever_agent: {e}")
         return None
 
+def child_parent_retriever_agent(state: State) -> list:
+    """
+    Retrieve documents based on the user's query and program type using child-parent splitting.
+    """
+    rewritten_query = state.get("rewritten_query", "")
+    retriever = create_child_retriever(state)
+    try:
+        children = retriever.invoke(rewritten_query)
+        with open("data/parent_documents.json", "r") as f:
+            parent_docs = json.load(f)
+        ids = [doc['id'] for doc in children]
+        results = [doc for doc in parent_docs if doc["id"] in ids]
+        return {"content": results}
+    except Exception as e:
+        print(f"Error in child_parent_retriever_agent: {e}")
+        return None
 
