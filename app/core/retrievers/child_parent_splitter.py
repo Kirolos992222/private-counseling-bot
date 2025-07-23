@@ -4,7 +4,7 @@ from langchain_core.documents import Document
 from app.core.src.models import RetrieverConfig
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
-
+import os
 class ChildParentSplitter:
     """
     A class to split markdown content into parent and child documents based on headings.
@@ -50,7 +50,6 @@ class ChildParentSplitter:
             split_index = markdown_content.find(self.heading)
             full_content[doc_id] = markdown_content
             children_content[doc_id] = markdown_content[:split_index].strip()
-        print(f'children sample\n{children_content['program_0001']} documents.')
         return full_content, children_content
 
     def create_child_vectorstore(self):
@@ -60,7 +59,6 @@ class ChildParentSplitter:
             id = original_document.get("id", "")
             document["page_content"] = self.children_content.get(id, "")
             self.children_documents.append(Document(**document))
-        print(f'sample children documents: {self.children_documents[:2]}')
 
     def save_parent_documents(self, output_path: str):
         """
@@ -84,15 +82,24 @@ class ChildParentSplitter:
         print(f'embeddings loaded: {embeddings}')
         
         persist_directory = configs.persist_directory
-        print(f'creating vector store at {persist_directory}')
-        vector_store = Chroma(
-            embedding_function=embeddings,
-            persist_directory=persist_directory,
-        )
-        print(f'vector store created: {vector_store}')
-        print(f'adding {len(self.children_documents)} child documents to vector store')
-        vector_store.add_documents(documents=self.children_documents, ids=[doc.id for doc in self.children_documents])
-        print(f'child documents added to vector store')
+        if os.path.exists(persist_directory) and os.path.isdir(persist_directory) and len(os.listdir(persist_directory)) > 0:
+            print(f'loading existing vector store from {persist_directory}')
+            vector_store = Chroma(
+                embedding_function=embeddings,
+                persist_directory=persist_directory,
+            )
+            print(f'vector store loaded: {vector_store}')
+        else:
+            print(f'creating new vector store at {persist_directory}')
+            vector_store = Chroma(
+                embedding_function=embeddings,
+                persist_directory=persist_directory,
+            )
+            print(f'vector store created: {vector_store}')
+            print(f'adding {len(self.children_documents)} child documents to vector store')
+            vector_store.add_documents(documents=self.children_documents, ids=[doc.id for doc in self.children_documents])
+            print(f'child documents added to vector store')
+    
         return vector_store
 
 if __name__ == "__main__":
