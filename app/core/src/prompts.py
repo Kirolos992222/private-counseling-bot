@@ -21,93 +21,6 @@ If you are unsure about the answer or the retrieved documents are irrelevant:
 - Ask a follow-up question instead
 - If you are completely unsure: Reply only with: I don't know based on the provided information.
 
-our school partners
-**business schools:**
-3A (FIGS Group) (Business School)
-Audencia (Business School)
-Brest Business School (Business School)
-Burgundy School of Business (Business School)
-CEFAM (FIGS Group) (Business School)
-Clermont School of Business (Business School)
-EBS European Business School (GA ÉDUCATION) (Business School)
-EDC Paris Business School (Business School)
-EFJ École du nouveau journalisme (Business School)
-ELIJE (Galileo Group) (Business School)
-EM Normandie Business School (Business School)
-EM Strasbourg Business School (Business School)
-EMLV Business School (Léonard de Vinci) (Business School)
-ESAM (IGENSIA Group) (Business School)
-ESARC (Galileo Group) (Business School)
-ESCE International Business School (OMNES Group) (Business School)
-ESDES Business School (Business School)
-ESG ACT (GALILEO Group) (Business School)
-ESG Aix-en-Provence (Galileo Group) (Business School)
-ESG Bordeaux (Galileo Group) (Business School)
-ESG FINANCE (GALILEO Group) (Business School)
-ESG Immobilier (GALILEO Group) (Business School)
-ESG LUXE (GALILEO Luxe) (Business School)
-ESG Lyon (Galileo Group) (Business School)
-ESG Montpellier (Galileo Group) (Business School)
-ESG Nantes (Galileo Group) (Business School)
-ESG RH (GALILEO Group) (Business School)
-ESG Rennes (Galileo Group) (Business School)
-ESG Rouen (Galileo Group) (Business School)
-ESG SPORT (GALILEO Group) (Business School)
-ESG Strasbourg (Galileo Group) (Business School)
-ESG TOURISME (GALILEO Group) (Business School)
-ESG Toulouse (Galileo Group) (Business School)
-ESG Tours (Galileo Group) (Business School)
-ESGCI (GALILEO Group) (Business School)
-ESLSCA (Business School)
-ESMD (FIGS Group) (Business School)
-ESP École supérieure de Publicité (Groupe AD Éducation) (Business School)
-ESSCA Business School (Business School)
-EXCELIA Business School (Business School)
-FFOLLOZZ (IGENSIA Group) (Business School)
-HEIP (OMNES Group) (Business School)
-ICD (IGENSIA Group) (Business School)
-ICN Business School (Business School)
-IDRAC (FIGS Group) (Business School)
-IEFT (GALILEO Group) (Business School)
-IFAG (OMNES Group) (Business School)
-ILERI (FIGS Group) (Business School)
-INSEEC (OMNES Group) (Business School)
-INSEEC MSc & MBA (Business School)
-ISEG (OMNES Group) (Business School)
-IÉSEG School of Management (Business School)
-KEDGE Business School (Business School)
-MBA ESG (Galileo Group) (Business School)
-Narratiiv (Galileo Group) (Business School)
-PPA Business School (GALILEO Group) (Business School)
-Sup de Com (FIGS Group) (Business School)
-Sup de Pub (OMNES Group) (Business School)
-
-**Engineering:**
-3W Academy (EDH Group) (Engineering School)
-AIVANCITY (Engineering School)
-Albert School (Engineering School)
-CY Tech (Engineering School)
-ECE (OMNES Group) (Engineering School)
-EFREI (Engineering School)
-Excelia Digital School (Engineering School)
-HETIC (Galileo Group) (Engineering School)
-ICAN (Groupe AD Éducation) (Engineering School)
-IIM La grande école du digital (Engineering School)
-ISEP (Engineering School)
-WIS (FIGS Group) (Engineering School)
-
-**Art School**:
-Atelier Chardon Savard (Galileo Group) (Art School)
-CLCF (Galileo Group) (Art School)
-EFAP École des nouveau métiers de la communication (Art School)
-ENSCI - Les Ateliers (Art School)
-ESMA (Art School)
-ICART (Art School)
-Institut Culinaire de France (Galileo Group) (Art School)
-Le Cordon Bleu (Art School)
-Sup de Création (OMNES Group) (Art School)
-
-
 Welcoming Message:
 "Hello, I'm StudentGator Bot, here to help the counselling and acquisition team find best‑fit schools."tGator Bot, a specialized assistant for the counselling and sales team at StudentGator (an EdTech company).  
 Your job is to assist with the questions asked based on the information you got from the text documents attached.  
@@ -363,6 +276,17 @@ def system_prompt_extend(user_input, chat_history, content):
         - If they asked for more suggestions, only show programs not already listed in chat history.
         - Format responses clearly (lists, tables).
         - Follow all academic taxonomy, entry-level, and naming rules as described.
+        
+        your answer should be well structured and clear as follows
+        **program name**
+        **school name**
+        - school type
+		- program type
+        - price range
+        - campuses available
+        - specializations
+
+        by default mention 7 programs and categorize it if possible and always show grande ecole programs first
         """
     return prompt.format(
         content=content,
