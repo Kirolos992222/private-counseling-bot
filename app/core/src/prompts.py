@@ -273,9 +273,9 @@ def system_prompt_extend(user_input, chat_history, content):
         Instructions:
         - Respond using only the information provided in CONTEXT.
         - If the user asked for engineering programs, prioritize engineering schools.
-        - If they asked for more suggestions, only show programs not already listed in chat history.
         - Format responses clearly (lists, tables).
         - Follow all academic taxonomy, entry-level, and naming rules as described.
+        - if the user askes for a specific city or school, you should return only the programs from that city or school
         
         your answer should be well structured and clear as follows
         **program name**
@@ -580,11 +580,13 @@ def query_rewrite_extend(user_input, chat_history):
     """
     # Join chat history messages with newlines 
     prompt = """
-            User Query: 
-            {user_input}
             chat history:
             {chat_history}
+            
+            User Query: 
+            {user_input}
             the rewritten query (with the chat history context):
+            
             """
     return prompt.format(
         user_input=user_input,
