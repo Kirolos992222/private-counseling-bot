@@ -15,30 +15,29 @@ llm = ChatOpenAI(
     temperature=0.4,
 )
 
-def formated_history(history):
-    """
-    Format the conversation history for the prompt.
-    """
-    history_text = "\n".join(
-    f"User: {msg.content}"
-    for msg in history
-    if isinstance(msg, HumanMessage)
-    )
-    return history_text
-
-def summarize_history(history):
+def summarize_message(message):
     """
     Summarize the conversation history for the prompt.
     """
     messages = [
         SystemMessage(content=HISTORY_SUMMARIZE_PROMPT),
-        HumanMessage(content=history_summarize_extend(history))
+        HumanMessage(content=history_summarize_extend(message))
     ]
-    for message in history:
-        if isinstance(message,AIMessage):
-            summary = llm.invoke(messages)
-            return summary.content.strip()
-    
+    summary = llm.invoke(messages)
+    return summary.content.strip()
+
+def format_and_summarize_history(history):
+    """
+    Format the conversation history for the prompt.
+    """
+    history_list = []
+    for msg in history:
+        if isinstance(msg, HumanMessage):
+            history_list.append(f"User: {msg.content}")
+        elif isinstance(msg, AIMessage):
+            history_list.append(f"AI_summary: {summarize_message(msg.content)}")
+    history_text = "\n".join(history_list)
+    return history_text
 
 def rewrite_query_agent(state: State) -> dict:
     """
