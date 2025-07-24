@@ -26,14 +26,15 @@ class ProgramExtractionOutput(BaseModel):
     """structured output for program type"""
     program_type: List[
         Literal[
-            "Mastère Spécialisé®",
-            "Master",
-            "MSc",
-            "less selective master",
-            "MBA",
-            "MSc level under MBA label",
-            "BTS",
-            "Bachelor"
+                "less selective master",
+                "Mastère Spécialisé®",
+                "MSc",
+                "BBA",
+                "Other",
+                "Bachelor",
+                "MBA",
+                "Cycle Préparatoire",
+                "BTS",
         ]
     ]
     
