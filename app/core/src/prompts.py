@@ -441,7 +441,6 @@ def program_extraction_extend(user_input, content):
 
 QUERY_REWRITE_PROMPT = """ Your task is to rewrite the user query without answering it according to the following rules:
 
-If user say welcome message like Hi or welcome or Hello Return Hi or Hello 
 * * *
     The following rules outlines a detailed classification system for academic programs in the French education system, focusing on four key aspects:
 * * *
@@ -527,52 +526,17 @@ Split between:
 ### **#Way of Writing (Labeling Degrees)**
 
 Various spellings and stylizations are used:
-note: pay attention to the **axone**
 note: good school means grande école
-note: **if the query matches two cases at the same time, you can return both**
-note: **if school type is not mentioned assume it's a Grande École and École Spécialisée**
-the following mapping goes into the two ways:
 
-	•	MS programs (in Grande École) recognized by ministry of education only : Mastère Spécialisé®
-	•	Master programs (in Grande École) recognized by ministry of education only: Master
-    •	Master programs (in École Spécialisée) : less selective master
-    •   Master programs (in engineering) : Mastère / MSc / master
-	•	MSc in Grande École : MSc
-	•	MSc or just normal master (if the program in École Spécialisée) : MSc
-	•	Master in Management (MIM) or Master Grande École (in Grande École) only : Master
-	•	Master in Business Administration (in Grande École) only : MBA
-    •   bts : BTS
 
-If user ask about Masters mention all of type of masters (Mastère, MSC, Master, Mastère Spécialisé®, MBA).
-When users ask about engineering specializations (like data science, computer science, etc.) or academic guidance without specifying field type, always default to engineering school.
-
-when rewriting program names pay attention to the following example 
-eg.
-ms  --> Mastère Spécialisé®
-msc  --> MSc
-bts --> BTS
-bachelor  --> Bachelor
-bba --> BBA
-etc...
-
-When a user asks about finance-related topics, programs rewrite their query to include both "finance and Audit". Always combine finance with audit in the rewritten query.
-
-provide only the rewritten query without any additional text or answering according to the rules above and the chat history
 
 preserve prices and school name in the rewritten query if mentioned
 
 if more is asked preserve the context in the rewriteen query well
 
 
-the rewritten query must represent the context well from the chat history and user query 
-
 If the user says "more," they are requesting additional options or information based on the chat history
-If the user asks for "more", "additional options", or explicitly refers to the previous result, then keep the chat history.
 
-Otherwise, for any new question that is not clearly a continuation, do NOT include prior chat history in the rewritten query.
-
-
-the rewritten query(with the chat history context):
 """
 def query_rewrite_extend(user_input, chat_history):
     """
@@ -582,12 +546,9 @@ def query_rewrite_extend(user_input, chat_history):
     prompt = """
             chat history:
             {chat_history}
-            
-            User Query: 
-            {user_input}
-            the rewritten query:
-            
-            """
+            user query: {user_input}
+            provide only the rewritten query without any additional text or answering according to the rules above and the chat history
+			"""
     return prompt.format(
         user_input=user_input,
         chat_history=chat_history
