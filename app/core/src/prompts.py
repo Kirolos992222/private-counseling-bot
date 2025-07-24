@@ -585,7 +585,7 @@ def query_rewrite_extend(user_input, chat_history):
             
             User Query: 
             {user_input}
-            the rewritten query (with the chat history context):
+            the rewritten query:
             
             """
     return prompt.format(
