@@ -1,6 +1,6 @@
 from app.core.src.models import State, ProgramExtractionOutput, RetrieverConfig
 from app.core.src.prompts import *
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
 from app.core.retrievers.chroma_retriever import create_retriever
 from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
@@ -26,6 +26,20 @@ def formated_history(history):
     )
     return history_text
 
+def summarize_history(history):
+    """
+    Summarize the conversation history for the prompt.
+    """
+    messages = [
+        SystemMessage(content=HISTORY_SUMMARIZE_PROMPT),
+        HumanMessage(content=history_summarize_extend(history))
+    ]
+    for message in history:
+        if isinstance(message,AIMessage):
+            summary = llm.invoke(messages)
+            return summary.content.strip()
+    
+
 def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
@@ -33,7 +47,6 @@ def rewrite_query_agent(state: State) -> dict:
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
     formated_hist = formated_history(chat_history)
-
 
     messages = [
         SystemMessage(content=QUERY_REWRITE_PROMPT),

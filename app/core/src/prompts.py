@@ -715,4 +715,27 @@ Answer FALSE if it's a greeting, bot question, or general knowledge.
 Answer: """
 
 
+HISTORY_SUMMARIZE_PROMPT = """
 
+You are history summarizer for the responses during a session with a user.
+Focus on:
+- Don't summarize the Human Messages 
+- The AI Messages only
+- Important details or guidance provided
+- Avoid repeating each message — provide a concise overview 
+
+"""
+
+def history_summarize_extend(chat_history):
+	"""
+	Extend the history summarization prompt with chat history.
+	"""
+	prompt = """Chat History:
+		{chat_history}
+		Summarize the AI responses in a concise manner, focusing on key details and guidance provided.
+        The summarization: 
+        
+		"""
+	return prompt.format(
+		chat_history=chat_history
+	)
