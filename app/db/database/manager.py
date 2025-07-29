@@ -1,7 +1,7 @@
 """Database manager for CRUD operations."""
 
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from bson import ObjectId
 from pymongo.database import Database
 from app.db.schemas.User import User
@@ -30,6 +30,7 @@ class DatabaseManager:
         self.messages.create_index("conversation_id")
         self.feedback.create_index("conversation_id")
         self.feedback.create_index("user_id")
+
 
     def initialize(self):
         """Initialize database connection and collections."""
@@ -199,7 +200,8 @@ class DatabaseManager:
         content: str, 
         user_id: str = None,
         langsmith_run_id: str = None,
-        workflow_metadata: dict = None
+        workflow_metadata: dict = None,
+        summary: str = None
     ) -> str:
         """Add a message to a conversation."""
 
@@ -211,7 +213,8 @@ class DatabaseManager:
             role=role,
             content=content,
             langsmith_run_id=langsmith_run_id,
-            workflow_metadata=workflow_metadata
+            workflow_metadata=workflow_metadata,
+            summary=summary
         )
 
         msg_dict = message.dict(exclude={'id'})
@@ -277,6 +280,18 @@ class DatabaseManager:
     def get_message_count(self, conversation_id: str) -> int:
         """Get total number of messages in a conversation."""
         return self.messages.count_documents({"conversation_id": conversation_id})
+
+    def update_message_summary(self, message_id: str, summary: str) -> bool:
+        """Update a message with its summary."""
+        try:
+            result = self.messages.update_one(
+                {"_id": ObjectId(message_id)},
+                {"$set": {"summary": summary, "updated_at": datetime.utcnow()}}
+            )
+            return result.modified_count > 0
+        except Exception as e:
+            logger.error(f"Error updating message summary: {e}")
+            return False
     
     # Feedback operations
     def create_feedback(
@@ -460,7 +475,8 @@ class ChatbotAPI:
         content: str, 
         role: str = "user",
         langsmith_run_id: str = None,
-        workflow_metadata: dict = None
+        workflow_metadata: dict = None,
+        summary: str = None
     ) -> dict:
         """Send a message in a conversation."""
         # Verify user owns the conversation
@@ -479,7 +495,8 @@ class ChatbotAPI:
             content=content,
             user_id=user["id"],
             langsmith_run_id=langsmith_run_id,
-            workflow_metadata=workflow_metadata
+            workflow_metadata=workflow_metadata,
+            summary=summary
         )
         
         if message_id:
@@ -491,6 +508,11 @@ class ChatbotAPI:
             }
         
         return {"success": False, "message": "Failed to send message"}
-    
+
+    def update_message_summary(self, message_id: str, summary: str) -> bool:
+        """Update a message with its summary."""
+        return self.db.update_message_summary(message_id, summary)
+
+
 db = DatabaseManager()
 api = ChatbotAPI(db)
