@@ -401,36 +401,46 @@ QUERY_REWRITE_PROMPT = """Your task is to rewrite the user query without answeri
 - Durations: 1, 1.5, 2, 3, 4, 5 years.
 - School types: Grande École, École Spécialisée.
 - Program types by school:
-	- Grande École: 
-		- Masters:
-			- MS (Engineering and Business/Management): entry level Bac+5 or Bac+4 with 3 years of work experience, duration 1 year
-			- MSc (Engineering and Business/Management): 
-				- M2 option: entry level Bac+4 or Bac+5, duration 1 year
-				- M1 option: entry level Bac+3, duration 2 years
-			- Master (Engineering and Business/Management): entry level Bac+3, duration 2 years
-			- MIM (Business/Management): entry level Bac+3, duration 2 years
-			- MBA (Business/Management): entry level Bac+5 with 3 years of work experience, duration 1 year
-			- Mastère (Engineering): entry level Bac+3, duration 2 years
-		- Bachelor:
-			- Bachelors (Engineering and Business/Management)
-			- BBA (Business/Management)
-	- École Spécialisée: 
-		- Master programs (labelled as Mastère, MSc, MBA, etc.):
-			- Mastère
-			- MSc
-			- MBA
-			- etc.
-		- Bachelor programs:
-			- Bachelor
-			- etc.
+    - Grande École: 
+        - Masters:
+            - MS (Engineering and Business/Management): entry level Bac+5 or Bac+4 with 3 years of work experience, duration 1 year
+            - MSc (Engineering and Business/Management): 
+                - M2 option: entry level Bac+4 or Bac+5, duration 1 year
+                - M1 option: entry level Bac+3, duration 2 years
+            - Master (Engineering and Business/Management): entry level Bac+3, duration 2 years
+            - MIM (Business/Management): entry level Bac+3, duration 2 years
+            - MBA (Business/Management): entry level Bac+5 with 3 years of work experience, duration 1 year
+            - Mastère (Engineering): entry level Bac+3, duration 2 years
+        - Bachelor:
+            - Bachelors (Engineering and Business/Management)
+            - BBA (Business/Management)
+    - École Spécialisée: 
+        - Master programs (labelled as Mastère, MSc, MBA, etc.):
+            - Mastère
+            - MSc
+            - MBA
+            - etc.
+        - Bachelor programs:
+            - Bachelor
+            - etc.
 - Institutional recognition: Ministry of Education (Master), Ministry of Labour (RNCP), or both.
+- Degree Labeling Mapping:
+    - MS, ms (Grande École) → **Mastère Spécialisé®**
+    - Master (Grande École) → **Master**
+    - Master (École Spécialisée) → **less selective master**
+    - Master (Engineering) → **Mastère / MSc / Master**
+    - MSc, msc (Grande École) → **MSc**
+    - MSc, msc (École Spécialisée) → **MSc**
+    - MIM/Master Grande École → **Master**
+    - MBA (Grande École) → **MBA**
+    - BTS → **BTS**
 - Labeling: Use official degree names and mappings.
 
 ## Step 3: Reasoning and Rewrite
 - For master programs, always consider entry level:
-	- If user has Bac+3, recommend Master (2 years), MIM, MSc (2 years), Mastère (Engineering).
-	- If user has Bac+4, recommend MSc (1 year), Master (Grande École), M2 entry, or Mastère Spécialisé® with three years of work experience.
-	- If user has Bac+5, recommend MS (Mastère Spécialisé®), MBA with three years of work experience, or specialized 1-year programs.
+    - If user has Bac+3, recommend Master (2 years), MIM, MSc (2 years), Mastère (Engineering).
+    - If user has Bac+4, recommend MSc (1 year), Master (Grande École), M2 entry, or Mastère Spécialisé® with three years of work experience.
+    - If user has Bac+5, recommend MS (Mastère Spécialisé®), MBA with three years of work experience, or specialized 1-year programs.
 - Preserve any mention of price, school name, or city.
 - If "more" is requested, maintain context and ensure the rewritten query reflects a request for additional options not previously shown.
 - Rewrite the query to clarify and structure the request according to the rules above and chat history, but do not answer it.
