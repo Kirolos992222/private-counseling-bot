@@ -452,13 +452,19 @@ QUERY_REWRITE_PROMPT = """Your task is to rewrite the user query without answeri
 def query_rewrite_extend(user_input, chat_history):
 	"""
 	Extend the query rewrite prompt with user input and chat history.
+	Enhanced to work with summarized chat history for better efficiency.
 	"""
-	# Join chat history messages with newlines
+	# The chat_history is now already formatted with summaries when passed from the agent
 	prompt = """
-chat history:
-{chat_history}
-user query: {user_input}
-"""
+    User Query:
+    {user_input}
+
+    ----------------------------
+
+    Chat History Context:
+    {chat_history}
+
+    """
 	return prompt.format(
 		user_input=user_input,
 		chat_history=chat_history
