@@ -1,14 +1,29 @@
-from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi import APIRouter, HTTPException, status, Depends, BackgroundTasks
 from app.db.database.manager import api, db
 from ..helpers.auth_helpers import get_current_user
-from ..helpers.chat_helpers import get_chat_history, process_message_with_workflow
+from ..helpers.chat_helpers import get_chat_history, process_message_with_workflow, get_summarized_chat_history, summarize_response
 from app.api.schems.schema import StandardResponse, MessageCreate
+from utils.logging_info import get_logger
+from langsmith import tracing_context
+
+logger = get_logger()
 
 router = APIRouter()
 
+with tracing_context(enabled=False):
+    def update_message_summary_background(message_id: str, content: str):
+        """Background task to generate and update message summary"""
+        try:
+            summary = summarize_response(content)
+            # Update the message with the generated summary
+            api.update_message_summary(message_id, summary)
+        except Exception as e:
+            logger.error(f"Error updating message summary: {e}")
+
+
 
 @router.post("/conversations/{conversation_id}/messages", response_model=StandardResponse)
-async def send_message(conversation_id: str, message_data: MessageCreate):
+async def send_message(conversation_id: str, message_data: MessageCreate, background_tasks: BackgroundTasks):
     """Send a message to a conversation"""
     try:
         # Get user from email in the request data
@@ -22,8 +37,10 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
 
         # If user message, get chat history BEFORE saving the current message
         if message_data.role == "user":
-            conversation_hist = get_chat_history(conversation_id, current_user["email"])
-
+            conversation_hist = get_summarized_chat_history(conversation_id, current_user["email"])
+            formatted_hist = "\n".join(
+                [f"{msg['role']}: {msg['content']}" for msg in conversation_hist]
+            )
             workflow_result = process_message_with_workflow(
                 user_message=message_data.content,
                 conversation_id=conversation_id,
@@ -40,6 +57,7 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
             user_email=current_user["email"],
             content=message_data.content,
             role=message_data.role,
+            summary=formatted_hist
         )
 
         if message_data.role == "user":
@@ -58,7 +76,13 @@ async def send_message(conversation_id: str, message_data: MessageCreate):
                 content=ai_response,
                 role="assistant",
                 langsmith_run_id=workflow_run_id,
-                workflow_metadata={"run_id": workflow_run_id}
+                workflow_metadata={"run_id": workflow_run_id},
+            )
+
+            background_tasks.add_task(
+                update_message_summary_background,
+                ai_result["message_id"],  
+                ai_response 
             )
 
             return StandardResponse(
