@@ -15,6 +15,7 @@ class Message(BaseModel):
     timestamp: datetime = Field(default_factory=datetime.now)
     langsmith_run_id: Optional[str] = Field(None, description="LangSmith run ID for tracing")
     workflow_metadata: Optional[dict] = Field(None, description="Workflow execution metadata")
+    summary: Optional[str] = Field(None, description="Cached summary of the message content")
     
     class Config:
         """Pydantic configuration."""
