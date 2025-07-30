@@ -41,7 +41,9 @@ class ProgramExtractionOutput(BaseModel):
 class RetrieverConfig(BaseModel):
     """Configuration for document retriever"""
     embeddings_name: str = "intfloat/multilingual-e5-large-instruct"
-    persist_directory: str = "data/chroma_langchain_db"
+    persist_directory: str = "data/databases/specialized_schools_db"
     k: int = 10
     apply_filter: bool = True
     filter_keyword: Optional[str] = None
+    grande_ecole_persist_directory: str = "data/databases/grande_ecole_db"
+    specialized_schools_persist_directory: str = "data/databases/specialized_schools_db"
