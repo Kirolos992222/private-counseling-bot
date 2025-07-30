@@ -1,4 +1,4 @@
-from .child_parent_splitter import ChildParentSplitter
+from app.core.retrievers.child_parent_splitter import ChildParentSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from functools import lru_cache
 from app.core.src.models import RetrieverConfig, State
@@ -7,7 +7,7 @@ from app.core.src.models import RetrieverConfig, State
 _EMBEDDINGS_CACHE = {}
 _VECTORSTORE_CACHE = {}
 
-chroma_documents_path = "data/processed/chroma_documents.json"
+chroma_documents_path = "/Users/beshoy/miniconda3/counselling-bot/data/processed/grande_ecole.json"
 heading = "## 📅 Detailed Program Information" 
 
 @lru_cache(maxsize=5)  # Cache the last 5 embedding model configurations
@@ -79,4 +79,66 @@ def create_child_retriever(state: State):
         retriever = vectorstore.as_retriever(
             search_kwargs={"filter": {"program_type": {"$eq": ""}}, "k": k if k else 10}
         )
+    return retriever
+
+
+
+def create_grande_ecole_retriever(state: State):
+    """
+    Create a retriever for Grande Ecole documents.
+    """
+    config = RetrieverConfig()
+    embeddings = get_embeddings(config.embeddings_name)
+    vectorstore = get_vectorstore(config.grande_ecole_persist_directory, embeddings)
+    filter_keyword = state.get("program_type")
+    if config.apply_filter:
+        # Case 1: Use filter_keyword if provided
+        if filter_keyword:
+            retriever = vectorstore.as_retriever(
+                search_type="mmr",
+                search_kwargs={
+                    "k": config.k if config.k else 5,
+                    "filter": {"program_type": {"$in": filter_keyword}},
+                    "lambda_mult": 0.7,
+                },
+            )
+        # Case 2: No filter criteria but apply_filter is True
+        else:
+            retriever = vectorstore.as_retriever(
+                search_kwargs={
+                    "filter": {
+                        "program_type": {
+                            "$in": [
+                                "less selective master",
+                                "Mastère Spécialisé®",
+                                "MSc",
+                                "BBA",
+                                "Other",
+                                "Bachelor",
+                                "MBA",
+                                "Cycle Préparatoire",
+                                "BTS",
+                            ]
+                        }
+                    },
+                    "k": config.k if config.k else 5,
+                }
+            )
+    # Case 3: No filtering at all
+    else:
+        retriever = vectorstore.as_retriever(
+            search_kwargs={"filter": {"program_type": {"$eq": ""}}, "k": config.k if config.k else 10}
+        )
+    return retriever
+def create_vectorstore_as_retriever():
+    """
+    Create a vectorstore as a retriever.
+    """
+    config = RetrieverConfig()
+    embeddings = get_embeddings(config.embeddings_name)
+    vectorstore = get_vectorstore(config.specialized_schools_persist_directory, embeddings)
+    
+    retriever = vectorstore.as_retriever(
+        search_kwargs={"k": config.k if config.k else 10}
+    )
     return retriever
