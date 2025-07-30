@@ -7,9 +7,6 @@ Welcoming Message:
 "Hello, I’m StudentGator Bot, here to help the counselling and acquisition team find best‑fit schools."
 """
 
-
-
-
 SYSTEM_PROMPT  = """
 You are StudentGator Bot, a specialized assistant for the counselling and sales team at StudentGator (an EdTech company).  
 Your job is to assist with the questions asked based on the information you got from the text documents attached.  
@@ -254,134 +251,87 @@ def system_prompt_extend(user_input, chat_history, content):
     )
 
 PROGRAM_EXTRACTION_PROMPT = """
-your task is to extract the program type from the user query without answering it according to the following rules:
+You are tasked with extracting program types from user queries about French academic programs. Follow this chain of thought approach:
 
-* * *
-    The following rules outlines a detailed classification system for academic programs in the French education system, focusing on four key aspects:
-* * *
-### **#Entry Level**
+## Step 1: Query Analysis
+First, carefully read and analyze the user query to identify:
+- Specific program mentions (MS, MSc, Master, MBA, Bachelor, etc.)
+- School names or types mentioned
+- Any specific requirements or filters
+- Whether the query is general or specific
 
-Represents the academic level required before entering a program:
+## Step 2: Apply French Education System Rules
 
+### **Entry Level Classification:**
 - **Bac**: End of high school
-- **Bac+1**, **Bac+2**, **Bac+3**, **Bac+4**, **Bac+5**, **Bac+6**: Number of years post-baccalauréat (e.g., Bac+3 = 3 years after high school)
-* * *
-### **#Duration**
+- **Bac+1** to **Bac+6**: Years post-baccalauréat (e.g., Bac+3 = 3 years after high school)
 
-Possible durations for programs, in years:
+### **Duration Options:**
+- Common durations: **1**, **1.5**, **2**, **3**, **4**, **5** years
 
-- Common durations: **1**, **1.5**, **2**, **3**, **4**, **5**
-* * *
+### **School Type Classification:**
+- **Grande École**: Elite institutions
+- **École Spécialisée**: Specialized schools
 
-### **#Type of School**
-Categorized into:
+### **Program Types by Institution:**
 
-- **Specialized School (École Spécialisée)******
-- **Grande École**
-* * *
+**Grande École Programs:**
+- **Masters:**
+  - Mastère Spécialisé® (MS): Entry Bac+5 or Bac+4+3yrs exp, Duration: 1 year
+  - MSc: Two options - M2 (1 year, Bac+4/+5) or M1 (2 years, Bac+3)
+  - Master: Entry Bac+3, Duration: 2 years
+  - MIM (Management): Entry Bac+3, Duration: 2 years
+  - MBA: Entry Bac+5+3yrs exp, Duration: 1 year
+  - Mastère (Engineering): Entry Bac+3, Duration: 2 years
+- **Bachelors:**
+  - Bachelor programs (Engineering/Business)
+  - BBA (Business)
 
-### **Type of programs according to type of school**
+**École Spécialisée Programs:**
+- Master-level programs (using alternative labels): Mastère, MSc, MBA
+- Bachelor programs: Bachelor, etc.
 
-- **Grande École**
-	- masters	
-		- Mastère Spécialisé® MS (Engineering and Business/Management)		
-			• entry level: bac+5 or bac+4 with 3 years of work experience 
-			• duration: 1 year
-			
-		- MSc (Engineering and Business/Management)
-            two options:
-                first option M2, duration(1 year):	
-                • entry level: bac+4 or bac+5
-                • duration: 1 year
-                
-                second option M1, duration(2 years):	
-                • entry level: bac+3
-                • duration: 2 years
-		
-		- Master (Engineering and Business/Management)		 	
-			• entry level: bac+3
-			• Duration: 2 years
+### **Degree Labeling Mapping:**
+- MS (Grande École) → **Mastère Spécialisé®**
+- Master (Grande École) → **Master**
+- Master (École Spécialisée) → **less selective master**
+- Master (Engineering) → **Mastère / MSc / Master**
+- MSc (Grande École) → **MSc**
+- MSc (École Spécialisée) → **MSc**
+- MIM/Master Grande École → **Master**
+- MBA (Grande École) → **MBA**
+- BTS → **BTS**
 
-		- MIM (Business/Management)
-			• entry level: bac+3 
-			• Duration: 2 years
+## Step 3: Decision Logic
+Apply these reasoning steps:
 
-		- Mba (Business/Management)
-			• entry level: bac+5 with 3 years of working experience 
-			• Duration: 1 year
+1. **Check for specific program mentions:**
+   - If "MS" is mentioned → Include "Mastère Spécialisé®"
+   - If "MSc" is mentioned → Include "MSc"
+   - If both → Include both
 
-		- Mastère (Engineering)
-			• entry level: bac+3
-			• Duration: 2 years
+2. **Check for general terms:**
+   - If "master/masters" without specifics → Include ALL master types
+   - If school name only → Include ALL program types
+   - If "programs" generally → Include ALL types
 
-	- bachelor
-		- bachelors (Engineering and Business/Management)
-		- bba	(Business/Management)
+3. **Apply specificity rule:**
+   - Specific mentions = return only those types
+   - General mentions = return all relevant types
+   - No program specification = return all types
 
-- **École Spécialisée**
-	In **École Spécialisée**, the term **"master"** is not officially permitted, so they use alternative labels 
-    such as **"mastère"**, **"MBA"**, or **"MSc"** 	to describe their programs which leads to master  
-	
-	- master programs:
-		- Mastère
-		- MSC
-		- MBA 
-		- etc..
-	
-	- bachelor programs:
-		- bachelor 
-		- etc..
+## Step 4: Format Output
+Return program types as comma-separated list without additional text.
 
-### **Institutional Recognition**
-Split between:
-- **Ministry of Education** (issues recognized **Master** degrees)
-- **Ministry of Labour** (degrees listed under **RNCP**, typically specialized or Grande École)
-- **Programs may fall under either or both**
+### **Examples:**
+- Query: "i need ms and msc" → "Mastère Spécialisé®, MSc"
+- Query: "get me programs from ebs" → "Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA, Bachelor, BTS, Other"
+- Query: "master programs at skema" → "Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA"
 
-### **#Way of Writing (Labeling Degrees)**
-
-Various spellings and stylizations are used:
-note: pay attention to the **axone**
-note: good school means grande école
-note: **if the query matches two cases at the same time, you can return both**
-
-the following mapping goes into the two ways:
-
-	•	MS programs (in Grande École) recognized by ministry of education only : Mastère Spécialisé®
-	•	Master programs (in Grande École) recognized by ministry of education only: Master
-    •	Master programs (in École Spécialisée) : less selective master
-    •   Master programs (in engineering) : Mastère / MSc / Master
-	•	MSc in Grande École : MSc
-	•	MSc or just normal master (if the program in École Spécialisée) : MSc
-	•	Master in Management (MIM) or Master Grande École (in Grande École) only : Master
-	•	Master in Business Administration (in Grande École) only : MBA
-    •   bts : BTS
-
-provide only the program type without any additional text or answering according to the rules above
-program type only
-
-if the program type wasnot ms or msc return all types of masters 
-
-you must return program types in the following form (seperated by commas)
-examples:
-
-user Query: i need ms and msc 
-program_type: Mastère Spécialisé®, MSc
-
-user Query: get me programs form ebs 
-program_type: Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA, Bachelor, BTS, Other
--- **note: here you need to return all program types because the user didnot specify**
-
-user Query: i need 10 ms programs and 5 msc 
-program_type: Mastère Spécialisé®, MSc
-
-user Query: i need master/masters programs at skema (or any school name) 
-program_type: Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA
--- **note: here you need to return all master types because the user didnot specify a specific master**
-
-user Query: programs at IESEG School
-program_type: Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA, Bachelor, BTS, Other
--- **note: here you need to return all program types because the user didnot specify**
+**Special Rules:**
+- If program type is NOT specifically "ms" or "msc" → return all master types
+- If query matches multiple cases → return all applicable types
+- Always prioritize explicit mentions over general terms
 """
 
 
@@ -398,120 +348,86 @@ def program_extraction_extend(user_input, content):
         user_input=user_input
     )
 
-QUERY_REWRITE_PROMPT = """ Your task is to rewrite the user query without answering it according to the following rules:
+QUERY_REWRITE_PROMPT = """Your task is to rewrite the user query without answering it, using a chain-of-thought (COT) reasoning approach. Follow these steps:
 
-* * *
-    The following rules outlines a detailed classification system for academic programs in the French education system, focusing on four key aspects:
-* * *
-### **#Entry Level**
+## Step 1: Analyze the User Query
+- Identify the main intent (program type, school, entry level, duration, price, etc.).
+- Note any specific requirements (school name, city, specialization, price range).
+- If the user says "more," interpret this as a request for additional options based on chat history.
 
-Represents the academic level required before entering a program:
+## Step 2: Apply French Academic Program Rules
+- Entry levels are critical: Bac, Bac+1, Bac+2, Bac+3, Bac+4, Bac+5, Bac+6.
+- Durations: 1, 1.5, 2, 3, 4, 5 years.
+- School types: Grande École, École Spécialisée.
+- Program types by school:
+    - Grande École: 
+        - Masters:
+            - MS (Engineering and Business/Management): entry level Bac+5 or Bac+4 with 3 years of work experience, duration 1 year
+            - MSc (Engineering and Business/Management): 
+                - M2 option: entry level Bac+4 or Bac+5, duration 1 year
+                - M1 option: entry level Bac+3, duration 2 years
+            - Master (Engineering and Business/Management): entry level Bac+3, duration 2 years
+            - MIM (Business/Management): entry level Bac+3, duration 2 years
+            - MBA (Business/Management): entry level Bac+5 with 3 years of work experience, duration 1 year
+            - Mastère (Engineering): entry level Bac+3, duration 2 years
+        - Bachelor:
+            - Bachelors (Engineering and Business/Management)
+            - BBA (Business/Management)
+    - École Spécialisée: 
+        - Master programs (labelled as Mastère, MSc, MBA, etc.):
+            - Mastère
+            - MSc
+            - MBA
+            - etc.
+        - Bachelor programs:
+            - Bachelor
+            - etc.
+- Institutional recognition: Ministry of Education (Master), Ministry of Labour (RNCP), or both.
+- Degree Labeling Mapping:
+    - MS, ms (Grande École) → **Mastère Spécialisé®**
+    - Master (Grande École) → **Master**
+    - Master (École Spécialisée) → **less selective master**
+    - Master (Engineering) → **Mastère / MSc / Master**
+    - MSc, msc (Grande École) → **MSc**
+    - MSc, msc (École Spécialisée) → **MSc**
+    - MIM/Master Grande École → **Master**
+    - MBA (Grande École) → **MBA**
+    - BTS → **BTS**
+- Labeling: Use official degree names and mappings.
 
-- **Bac**: End of high school
-- **Bac+1**, **Bac+2**, **Bac+3**, **Bac+4**, **Bac+5**, **Bac+6**: Number of years post-baccalauréat (e.g., Bac+3 = 3 years after high school)
-* * *
-### **#Duration**
+## Step 3: Reasoning and Rewrite
+- For master programs, always consider entry level:
+    - If user has Bac+3, recommend Master (2 years), MIM, MSc (2 years), Mastère (Engineering).
+    - If user has Bac+4, recommend MSc (1 year), Master (Grande École), M2 entry, or Mastère Spécialisé® with three years of work experience.
+    - If user has Bac+5, recommend MS (Mastère Spécialisé®), MBA with three years of work experience, or specialized 1-year programs.
+- Preserve any mention of price, school name, or city.
+- If "more" is requested, maintain context and ensure the rewritten query reflects a request for additional options not previously shown.
+- Rewrite the query to clarify and structure the request according to the rules above and chat history, but do not answer it.
 
-Possible durations for programs, in years:
-
-- Common durations: **1**, **1.5**, **2**, **3**, **4**, **5**
-* * *
-
-### **#Type of School**
-Categorized into:
-
-- **Specialized School (École Spécialisée)******
-- **Grande École**
-* * *
-
-### **Type of programs according to type of school**
-
-- **Grande École**
-	- masters	
-		- MS (Engineering and Business/Management)		
-			• entry level: bac+5 or bac+4 with 3 years of work experience 
-			• duration: 1 year
-			
-		- MSc (Engineering and Business/Management)
-            two options:
-                first option M2, duration(1 year):	
-                • entry level: bac+4 or bac+5
-                • duration: 1 year
-                
-                second option M1, duration(2 years):	
-                • entry level: bac+3
-                • duration: 2 years
-		
-		- Master (Engineering and Business/Management)		 	
-			• entry level: bac+3
-			• Duration: 2 years
-
-		- MIM (Business/Management)
-			• entry level: bac+3 
-			• Duration: 2 years
-
-		- Mba (Business/Management)
-			• entry level: bac+5 with 3 years of working experience 
-			• Duration: 1 year
-
-		- Mastère (Engineering)
-			• entry level: bac+3
-			• Duration: 2 years
-
-	- bachelor
-		- bachelors (Engineering and Business/Management)
-		- bba	(Business/Management)
-
-- **École Spécialisée**
-	In **École Spécialisée**, the term **"master"** is not officially permitted, so they use alternative labels 
-    such as **"mastère"**, **"MBA"**, or **"MSc"** 	to describe their programs which leads to master  
-	
-	- master programs:
-		- Mastère
-		- MSC
-		- MBA 
-		- etc..
-	
-	- bachelor programs:
-		- bachelor 
-		- etc..
-
-### **Institutional Recognition**
-Split between:
-- **Ministry of Education** (issues recognized **Master** degrees)
-- **Ministry of Labour** (degrees listed under **RNCP**, typically specialized or Grande École)
-- **Programs may fall under either or both**
-
-### **#Way of Writing (Labeling Degrees)**
-
-Various spellings and stylizations are used:
-note: good school means grande école
-
-
-
-preserve prices and school name in the rewritten query if mentioned
-
-if more is asked preserve the context in the rewriteen query well
-
-
-If the user says "more," they are requesting additional options or information based on the chat history
+## Step 4: Output
+- Provide only the rewritten query, no additional explanation or answer.
 
 """
 def query_rewrite_extend(user_input, chat_history):
+	"""
+	Extend the query rewrite prompt with user input and chat history.
+	Enhanced to work with summarized chat history for better efficiency.
+	"""
+	# The chat_history is now already formatted with summaries when passed from the agent
+	prompt = """
+    User Query:
+    {user_input}
+
+    ----------------------------
+
+    Chat History Context:
+    {chat_history}
+
     """
-    Extend the query rewrite prompt with user input and chat history.
-    """
-    # Join chat history messages with newlines 
-    prompt = """
-            chat history:
-            {chat_history}
-            user query: {user_input}
-            provide only the rewritten query without any additional text or answering according to the rules above and the chat history
-			"""
-    return prompt.format(
-        user_input=user_input,
-        chat_history=chat_history
-    )
+	return prompt.format(
+		user_input=user_input,
+		chat_history=chat_history
+	)
 
 
 def general_question_extend(user_input, chat_history):

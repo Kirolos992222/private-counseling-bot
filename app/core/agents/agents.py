@@ -15,18 +15,13 @@ llm = ChatOpenAI(
     temperature=0.0,
 )
 
-def summarize_message(message):
-    """
-    Summarize the conversation history for the prompt.
-    """
-    messages = [
-        SystemMessage(content=HISTORY_SUMMARIZE_PROMPT),
-        HumanMessage(content=history_summarize_extend(message))
-    ]
-    summary = llm.invoke(messages)
-    return summary.content.strip()
+o1_llm = ChatOpenAI(
+    model="o1-mini",
+    temperature=1.0
+)
 
-def format_and_summarize_history(history):
+def formated_history(history):
+
     """
     Format the conversation history for the prompt.
     """
@@ -47,13 +42,17 @@ def rewrite_query_agent(state: State) -> dict:
     chat_history = state.get("messages", [])
     formated_hist = formated_history(chat_history)
 
-    messages = [
-        SystemMessage(content=QUERY_REWRITE_PROMPT),
-        HumanMessage(content=query_rewrite_extend(user_input=user_input, chat_history=formated_hist))
-    ]
+    # messages = [
+    #     SystemMessage(content=QUERY_REWRITE_PROMPT),
+    #     HumanMessage(content=query_rewrite_extend(user_input=user_input, chat_history=formated_hist))
+    # ]
+    combined_prompt = f"{QUERY_REWRITE_PROMPT}\n\n{query_rewrite_extend(user_input=user_input, chat_history=formated_hist)}"
+    messages_for_o1 = [
+        HumanMessage(content=combined_prompt)
+    ]    
 
     try:
-        response = llm.invoke(messages)
+        response = o1_llm.invoke(messages_for_o1)
         rewritten_query = response.content.strip()
         return {'rewritten_query':rewritten_query}
     except Exception as e:
