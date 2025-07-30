@@ -7,7 +7,7 @@ from app.core.src.models import RetrieverConfig, State
 _EMBEDDINGS_CACHE = {}
 _VECTORSTORE_CACHE = {}
 
-chroma_documents_path = "/Users/beshoy/miniconda3/counselling-bot/data/processed/grande_ecole.json"
+chroma_documents_path = "/data/processed/chroma_documents.json"
 heading = "## 📅 Detailed Program Information" 
 
 @lru_cache(maxsize=5)  # Cache the last 5 embedding model configurations
