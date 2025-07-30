@@ -4,10 +4,11 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
 from app.core.retrievers.chroma_retriever import create_retriever
 from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
-from app.core.retrievers.child_parent_retriever import create_child_retriever
+from app.core.retrievers.child_parent_retriever import create_child_retriever, create_grande_ecole_retriever, create_vectorstore_as_retriever
 from dotenv import load_dotenv
+from langchain.retrievers import MergerRetriever
 import json 
-
+from collections import defaultdict
 load_dotenv()
 
 llm = ChatOpenAI(
@@ -45,7 +46,7 @@ def rewrite_query_agent(state: State) -> dict:
     """
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
-    formated_hist = formated_history(chat_history)
+    formated_hist = format_and_summarize_history(chat_history)
 
     messages = [
         SystemMessage(content=QUERY_REWRITE_PROMPT),
@@ -85,7 +86,7 @@ def general_question_agent(state: State) -> str:
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
-    formated_hist = formated_history(chat_history)
+    formated_hist = format_and_summarize_history(chat_history)
 
     messages = [
         SystemMessage(content=GENERAL_SYSTEM_PROMPT),
@@ -106,7 +107,7 @@ def sg_bot_agent(state: State) -> str:
     chat_history = state.get("messages", [])
     content = state.get("content", [])
 
-    formated_hist = formated_history(chat_history)
+    formated_hist = format_and_summarize_history(chat_history)
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
         HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=content))
@@ -188,4 +189,32 @@ def child_parent_retriever_agent(state: State) -> list:
     except Exception as e:
         print(f"Error in child_parent_retriever_agent: {e}")
         return None
+    
 
+def merger_retriever_agent(state: State) -> list:
+    """
+    create a merger retriever that combines grande ecole and specialized schools.
+    """
+    rewritten_query = state.get("rewritten_query", "")
+    grand_ecole_retriever = create_grande_ecole_retriever(state)
+    specialized_schools_retriever = create_vectorstore_as_retriever()
+    
+    merger_retriever = MergerRetriever(
+        retrievers=[grand_ecole_retriever, specialized_schools_retriever],)
+    docs = defaultdict()
+    try:
+        children = merger_retriever.invoke(rewritten_query)
+        with open("/Users/beshoy/miniconda3/counselling-bot/data/processed/grande_ecole_parent_documents.json", "r") as f:
+                docs.update( json.load(f))
+        with open("/Users/beshoy/miniconda3/counselling-bot/data/processed/specialized_schools_parent_documents.json", "r") as f:
+                docs.update( json.load(f))
+        ids = [doc.id for doc in children]
+        print(ids)
+        results = []
+        for id, document in docs.items():
+            if id in ids:
+                results.append(document)
+        return {"content": results}
+    except Exception as e:
+        print(f"Error in child_parent_retriever_agent: {e}")
+        return None
