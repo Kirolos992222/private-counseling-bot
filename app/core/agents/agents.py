@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
 from app.core.retrievers.chroma_retriever import create_retriever
 from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
-from app.core.retrievers.child_parent_retriever import create_child_retriever, create_grande_ecole_retriever, create_vectorstore_as_retriever
+from app.core.retrievers.child_parent_retriever import *
 from dotenv import load_dotenv
 from langchain.retrievers import MergerRetriever
 import json 
@@ -205,13 +205,11 @@ def merger_retriever_agent(state: State) -> list:
     """
     create a merger retriever that combines grande ecole and specialized schools.
     """
-    config = RetrieverConfig()
+    
     rewritten_query = state.get("rewritten_query", "")
     grand_ecole_retriever = create_grande_ecole_retriever(state)
-    specialized_schools_retriever = create_vectorstore_as_retriever(
-        config.specialized_schools_persist_directory,
-        config.embeddings_name
-    )
+    specialized_schools_retriever = create_unfiltered_retriever()
+
     merger_retriever = MergerRetriever(
         retrievers=[grand_ecole_retriever, specialized_schools_retriever])
     docs = defaultdict()
@@ -231,3 +229,62 @@ def merger_retriever_agent(state: State) -> list:
     except Exception as e:
         print(f"Error in child_parent_retriever_agent: {e}")
         return None
+
+def merger_retriever_id_excluder(state: State):
+    rewritten_query = state.get("rewritten_query", "")
+    grand_ecole_retriever = create_grande_ecole_retriever(state, excluder=True, exclude_ids=state.get("exclude_ids", []))
+    specialized_schools_retriever = create_unfiltered_retriever(excluder=True, exclude_ids=state.get("exclude_ids", [])
+                                                            )
+    merger_retriever = MergerRetriever(
+        retrievers=[grand_ecole_retriever, specialized_schools_retriever])
+    docs = defaultdict()
+    try:
+        print(rewritten_query)
+        children = merger_retriever.invoke(rewritten_query)
+        with open("data/processed/grande_ecole_parent_documents.json", "r") as f:
+                docs.update(json.load(f))
+        with open("data/processed/specialized_schools_parent_documents.json", "r") as f:
+                docs.update(json.load(f))
+        ids = [doc.id for doc in children]
+        print(ids)
+        results = []
+        for id, document in docs.items():
+            if id in ids:
+                results.append(document)
+        
+        # Initialize exclude_ids if it doesn't exist, then extend it
+        if "exclude_ids" not in state:
+            state["exclude_ids"] = []
+        state["exclude_ids"].extend(ids)
+        return {"content": results}
+    except Exception as e:
+        print(f"Error in child_parent_retriever_agent: {e}")
+        return None
+
+
+def retriever_selection_agent(state: State) -> dict:
+    """
+    Classify user intent to determine if they want to revisit previous results or explore new topics.
+    """
+    user_input = state.get("rewritten_query", "")
+    chat_history = state.get("messages", [])
+    formated_hist = formatted_history_with_summary(chat_history)
+    
+    messages = [
+        SystemMessage(content=RETRIEVER_SELECTION),
+        HumanMessage(content=retriever_selection_extend(formated_hist, user_input))
+    ]
+    
+    try:
+        response = llm.invoke(messages)
+        intent = response.content.strip().upper()
+        
+        # Validate response and default to NEW if invalid
+        if intent not in ["REPEAT", "NEW"]:
+            intent = "NEW"
+            
+        return {"retriever_intent": intent}
+        
+    except Exception as e:
+        print(f"Error in retriever_selection_agent: {e}")
+        return {"retriever_intent": "NEW"}  # Default to NEW on error
