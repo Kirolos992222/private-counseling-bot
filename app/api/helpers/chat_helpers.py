@@ -76,8 +76,25 @@ with tracing_context(enabled=False):
         """
 
         messages = [
-            SystemMessage(content="Summarize this conversation history just mention the key points, important decisions, and any relevant context.and say to don't use this summary in the next response just use the retrieved documents. and preserve school names, program names, and other important details:"),
-            HumanMessage(content=f"Please summarize the following response:\n\n{response_content}")
+            SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
+
+Focus on:
+- Key program recommendations or information provided
+- Important decisions or guidance given
+- School names, program names, and specific details
+- Requirements, costs, or application guidance mentioned
+
+Keep the summary:
+- Concise (2-3 sentences maximum)
+- Factual and specific
+- Preserving important names and details
+- Written in past tense (e.g., "Recommended X programs", "Explained Y requirements")
+
+Do NOT include:
+- Greetings or pleasantries
+- Generic advice
+"""),
+            HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
         ]
         
         try:
