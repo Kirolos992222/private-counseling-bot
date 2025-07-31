@@ -1865,6 +1865,17 @@
                     currentConversationHasMessages = true;
                     updateNewChatButtonState();
                     
+                    // Update message count in local conversations array
+                    const conversationIndex = conversations.findIndex(conv => conv._id === currentConversationId);
+                    if (conversationIndex !== -1) {
+                        // Increment by 2: one for user message, one for assistant response
+                        conversations[conversationIndex].message_count = (conversations[conversationIndex].message_count || 0) + 2;
+                        // Update the updated_at timestamp
+                        conversations[conversationIndex].updated_at = new Date().toISOString();
+                        // Re-render conversations to show updated count
+                        renderConversations();
+                    }
+                    
                     // If this was the first message, aggressively refresh to get the updated title
                     if (isFirstMessage) {
                         console.log('🔄 First message detected! Attempting to refresh title...');
