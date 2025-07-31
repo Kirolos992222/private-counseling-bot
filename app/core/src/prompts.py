@@ -588,22 +588,17 @@ RETRIEVER_SELECTION = '''
 You are part of a retrieval-augmented chatbot system.
 Your job is to classify the user's intent based on their new message, the previous results shown, and the chat history.
 
-=== Chat history ===
-1. "The MSc in Finance program includes courses in investment analysis and risk management."
-2. "The application deadline is May 1st."
-3. "Scholarships are available for high-achieving international students."
-
-=== New Query ===
-User: What was the deadline again?
-
-### Instruction:
-Classify the intent as one of the following:
-- REPEAT: The user wants to revisit something previously shown.
-- NEW: The user is switching topics completely.
-
-Answer with a single word.
+## Roles
+- Keep attention to school names mentioned in the conversation
+- Apply the following program type mapping when analyzing queries and chat history:
+    - ms, MS → Mastère Spécialisé®
+    - msc, MSC → MSc
+    - bts → BTS
+    - bachelor → Bachelor
+    - bba → BBA
 '''
-
+# New ---> ids exclude the previous results shown
+# Repeat ---> ids include the previous results shown
 def retriever_selection_extend(chat_history, user_input):
     """
     Extend the retriever selection prompt with chat history and user input.
@@ -616,8 +611,8 @@ def retriever_selection_extend(chat_history, user_input):
             User: {user_input}
 
             Classify the intent as one of the following:
-            - REPEAT: The user wants to revisit something previously shown.
-            - NEW: The user is switching topics completely.
+            - NEW: The user wants to revisit something previously shown.
+            - REPEAT: The user is switching topics completely.
 
             Answer with a single word.
         """
