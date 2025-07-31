@@ -21,6 +21,8 @@ o1_llm = ChatOpenAI(
     temperature=0.5
 )
 
+exclude_ids = []
+
 def formatted_history_with_summary(history):
     """
     Format the conversation history including user inputs and summarized AI responses.
@@ -28,7 +30,6 @@ def formatted_history_with_summary(history):
     formatted_messages = [] 
     
     for msg in history:
-        print(msg)
         if isinstance(msg, HumanMessage):
             formatted_messages.append(f"User: {msg.content}")
         elif hasattr(msg, 'role'):
@@ -190,7 +191,6 @@ def child_parent_retriever_agent(state: State) -> list:
         with open("data/parent_documents.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.id for doc in children]
-        print(ids)
         results = []
         for id, document in parent_docs.items():
             if id in ids:
@@ -220,7 +220,6 @@ def merger_retriever_agent(state: State) -> list:
         with open("data/processed/specialized_schools_parent_documents.json", "r") as f:
                 docs.update(json.load(f))
         ids = [doc.id for doc in children]
-        print(ids)
         results = []
         for id, document in docs.items():
             if id in ids:
@@ -232,30 +231,25 @@ def merger_retriever_agent(state: State) -> list:
 
 def merger_retriever_id_excluder(state: State):
     rewritten_query = state.get("rewritten_query", "")
-    grand_ecole_retriever = create_grande_ecole_retriever(state, excluder=True, exclude_ids=state.get("exclude_ids", []))
-    specialized_schools_retriever = create_unfiltered_retriever(excluder=True, exclude_ids=state.get("exclude_ids", [])
-                                                            )
+    grand_ecole_retriever = create_grande_ecole_retriever(state, excluder=True, exclude_ids=exclude_ids)
+    specialized_schools_retriever = create_unfiltered_retriever(excluder=True, exclude_ids=exclude_ids)
     merger_retriever = MergerRetriever(
         retrievers=[grand_ecole_retriever, specialized_schools_retriever])
     docs = defaultdict()
     try:
-        print(rewritten_query)
         children = merger_retriever.invoke(rewritten_query)
         with open("data/processed/grande_ecole_parent_documents.json", "r") as f:
                 docs.update(json.load(f))
         with open("data/processed/specialized_schools_parent_documents.json", "r") as f:
                 docs.update(json.load(f))
         ids = [doc.id for doc in children]
-        print(ids)
         results = []
         for id, document in docs.items():
             if id in ids:
                 results.append(document)
         
         # Initialize exclude_ids if it doesn't exist, then extend it
-        if "exclude_ids" not in state:
-            state["exclude_ids"] = []
-        state["exclude_ids"].extend(ids)
+        exclude_ids.extend(ids)
         return {"content": results}
     except Exception as e:
         print(f"Error in child_parent_retriever_agent: {e}")
