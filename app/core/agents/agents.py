@@ -17,8 +17,8 @@ llm = ChatOpenAI(
 )
 
 o1_llm = ChatOpenAI(
-    model="o1-mini",
-    temperature=1.0
+    model="gpt-4o",
+    temperature=0.5
 )
 
 def formatted_history_with_summary(history):
@@ -48,42 +48,6 @@ def formatted_history_with_summary(history):
             text_to_use = summary if summary.strip() else content
             formatted_messages.append(f"Assistant: {text_to_use}")
     return "\n".join(formatted_messages)
-
-def summarize_response(response_content: str) -> str:
-    """
-    Summarize a response using the LLM.
-    """
-
-    messages = [
-        SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
-
-Focus on:
-- Key program recommendations or information provided
-- Important decisions or guidance given
-- School names, program names, and specific details
-- Requirements, costs, or application guidance mentioned
-
-Keep the summary:
-- Concise (2-3 sentences maximum)
-- Factual and specific
-- Preserving important names and details
-- Written in past tense (e.g., "Recommended X programs", "Explained Y requirements")
-
-Do NOT include:
-- Greetings or pleasantries
-- Generic advice
-- The phrase "Don't use this summary in the next response"
-"""),
-        HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
-    ]
-
-    try:
-        response = llm.invoke(messages)
-        return response.content
-    except Exception as e:
-        print(f"Error in summarize_response: {e}")
-        return response_content
-    
 def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
