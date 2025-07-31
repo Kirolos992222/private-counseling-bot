@@ -1,6 +1,6 @@
 
 from typing import Literal, Annotated, List, Optional, Dict
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing_extensions import TypedDict
 from langgraph.graph.message import add_messages
 from langchain_core.documents import Document
@@ -37,7 +37,18 @@ class ProgramExtractionOutput(BaseModel):
                 "Cycle Préparatoire",
                 "BTS",
         ]
-    ]
+    ] = Field(default=[
+        "less selective master",
+        "Mastère Spécialisé®", 
+        "MSc",
+        "BBA",
+        "Other",
+        "Bachelor",
+        "Master",
+        "MBA",
+        "Cycle Préparatoire",
+        "BTS"
+    ], description="List of program types")
     
 class RetrieverConfig(BaseModel):
     """Configuration for document retriever"""
