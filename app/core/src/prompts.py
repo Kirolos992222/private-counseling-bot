@@ -406,6 +406,7 @@ QUERY_REWRITE_PROMPT = """Your task is to rewrite the user query without answeri
 
 ## Step 4: Output
 - Provide only the rewritten query, no additional explanation or answer.
+if the user query was a welcoming message like hi, hello, etc.. keep it as it is 
 
 """
 def query_rewrite_extend(user_input, chat_history):
@@ -415,13 +416,18 @@ def query_rewrite_extend(user_input, chat_history):
 	"""
 	# The chat_history is now already formatted with summaries when passed from the agent
 	prompt = """
+    
+    Chat History Context
+
+    '''
+    {chat_history}
+    '''
+    
     User Query:
     {user_input}
 
-    ----------------------------
-
-    Chat History Context:
-    {chat_history}
+    '''
+    rewritten query:
 
     """
 	return prompt.format(
