@@ -76,7 +76,6 @@ def summarize_response(response_content: str) -> str:
     """
 
     messages = [
-
         SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
 
 Focus on:
