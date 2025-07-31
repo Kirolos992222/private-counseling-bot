@@ -8,7 +8,6 @@ from app.api.schems.schema import (
 
 router = APIRouter()
 
-
 @router.post("/register", response_model=StandardResponse)
 async def register(user_data: UserRegister):
     """Register a new user"""
