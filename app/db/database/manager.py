@@ -8,6 +8,7 @@ from app.db.schemas.User import User
 from app.db.schemas.Conversation import Conversation
 from app.db.schemas.Message import Message
 from app.db.schemas.feedback import FeedbackSchema
+from .feedback_manager import FeedbackManager
 from .connection import get_database
 from utils.logging_info import get_logger
 
@@ -16,20 +17,14 @@ logger = get_logger()
 class DatabaseManager:
     """Database manager for handling all MongoDB operations."""
 
-    def __init__(self, database: Database = None):
+    def __init__(self):
         self.db = get_database()
         self.users = self.db.users
         self.conversations = self.db.conversations
         self.messages = self.db.messages
         self.feedback = self.db.feedback
-
-        # Create indexes for better performance
-        self.users.create_index("email", unique=True)
-        self.users.create_index("username", unique=True)
-        self.conversations.create_index("user_id")
-        self.messages.create_index("conversation_id")
-        self.feedback.create_index("conversation_id")
-        self.feedback.create_index("user_id")
+        self.feedback_manager = FeedbackManager(self.feedback, self.get_conversation)
+        self._create_indexes()
 
 
     def initialize(self):
@@ -57,16 +52,15 @@ class DatabaseManager:
         except Exception as e:
             logger.error(f"Error creating indexes: {e}")
 
-
     # User operations
     def create_user(self, username: str, email: str) -> str:
         """Create a new user and return user_id."""
         # Hash the plain password here
         # hashed_password = self.hash_password(password)
         user = User(username=username, email=email)
-
         try:
-            user_dict = user.dict(exclude={'id'})
+            user_dict = dict(user)
+            logger.info(f"Creating user: {user_dict}")
             result = self.users.insert_one(user_dict)
             return str(result.inserted_id)
         except Exception as e:
@@ -79,8 +73,8 @@ class DatabaseManager:
         try:
             user_doc = self.users.find_one({"email": email})
             if user_doc:
-                user_doc["id"] = str(user_doc["_id"])
-                del user_doc["_id"]
+                user_doc["_id"] = str(user_doc["_id"])
+                logger.info(f"User authenticated: {user_doc}")
                 return user_doc
             return None
         except Exception as e:
@@ -92,8 +86,7 @@ class DatabaseManager:
         try:
             user_doc = self.users.find_one({"email": email})
             if user_doc:
-                user_doc["id"] = str(user_doc["_id"])
-                del user_doc["_id"]
+                user_doc["_id"] = str(user_doc["_id"])
                 return user_doc
             return None
         except Exception as e:
@@ -107,7 +100,7 @@ class DatabaseManager:
             title = "New Conversation"
 
         conversation = Conversation(user_id=user_id, title=title)
-        conv_dict = conversation.dict(exclude={'id'})
+        conv_dict = dict(conversation)
         result = self.conversations.insert_one(conv_dict)
         return str(result.inserted_id)
 
@@ -117,8 +110,7 @@ class DatabaseManager:
             conv_data = self.conversations.find_one({"_id": ObjectId(conversation_id), "user_id": user_id})
 
             if conv_data:
-                conv_data["id"] = str(conv_data["_id"])
-                del conv_data["_id"]
+                conv_data["_id"] = str(conv_data["_id"])
                 return conv_data
             return None
         except Exception as e:
@@ -134,10 +126,8 @@ class DatabaseManager:
                 list(self.conversations.find({"user_id": user_id})
                 .sort("created_at", -1))
             )
-
             for conv in conversations:
-                conv["id"] = str(conv["_id"])
-                del conv["_id"]
+                conv["_id"] = str(conv["_id"])
             return conversations
         except Exception as e:
             logger.error(f"Error getting conversation {e}")
@@ -193,7 +183,7 @@ class DatabaseManager:
             return False
 
     # Message operations
-    def add_message(
+    def send_message(
         self, 
         conversation_id: str, 
         role: str, 
@@ -217,22 +207,31 @@ class DatabaseManager:
             summary=summary
         )
 
-        msg_dict = message.dict(exclude={'id'})
-        result = self.messages.insert_one(msg_dict)
+        msg_dict = dict(message)
+        try:    
+            result = self.messages.insert_one(msg_dict)
+            message_id = result.inserted_id
+            self.conversations.update_one(
+                {"_id": ObjectId(conversation_id)},
+                {
+                    "$inc": {"message_count": 1},
+                    "$set": {"last_message_timestamp": datetime.now()}
+                }
+            )
+            
+            # Only update title for user messages and if user_id is provided
+            # if role == "user" and user_id:
+            #     self.update_conversation_title(conversation_id, content, user_id)
 
-        self.conversations.update_one(
-            {"_id": ObjectId(conversation_id)},
-            {
-                "$inc": {"message_count": 1},
-                "$set": {"last_message_timestamp": datetime.now()}
+            return {
+                "success": True,
+                "message_id": message_id,
+                "content": content,
+                "message": "Message sent successfully"
             }
-        )
-        
-        # Only update title for user messages and if user_id is provided
-        if role == "user" and user_id:
-            self._maybe_update_conversation_title(conversation_id, content, user_id)
+        except:
+            return {"success": False, "message": "Failed to send message"}
 
-        return str(result.inserted_id)
 
     def get_conversation_messages(self, conversation_id: str, user_email: str) -> List[dict]:
         """Get all messages for a conversation if user owns it."""
@@ -242,7 +241,7 @@ class DatabaseManager:
             if not user:
                 return []
             
-            conversation = self.get_conversation(conversation_id, user["id"])
+            conversation = self.get_conversation(conversation_id, user["_id"])
             if not conversation:
                 return []
             
@@ -252,8 +251,7 @@ class DatabaseManager:
             ).sort("timestamp", 1))
             
             for msg in messages:
-                msg["id"] = str(msg["_id"])
-                del msg["_id"]
+                msg["_id"] = str(msg["_id"])
             
             return messages
         except Exception as e:
@@ -265,15 +263,23 @@ class DatabaseManager:
     ):
         """Update conversation title based on first message if title is default."""
         try:
+            # Check if the conversation has the default title
             conversation = self.get_conversation(conversation_id, user_id)
-            if conversation and conversation.get('title') in ["New Conversation", "New Chat"]:
+            if not conversation:
+                return
+            
+            default_titles = ['New Chat', 'New Session', 'New Conversation']
+            if conversation.get('title') in default_titles:
                 # Generate a simple title from the first few words of the message
                 words = first_message.split()[:4]  # Take first 4 words
                 new_title = ' '.join(words)
                 if len(new_title) > 50:
                     new_title = new_title[:47] + "..."
                 
-                self.update_conversation_title(conversation_id, user_id, new_title)
+                # Ensure we have a non-empty title
+                if new_title.strip():
+                    self.update_conversation_title(conversation_id, user_id, new_title)
+                    logger.info(f"Updated conversation title to: {new_title}")
         except Exception as e:
             logger.error(f"Error updating conversation title: {e}")
 
@@ -293,116 +299,7 @@ class DatabaseManager:
             logger.error(f"Error updating message summary: {e}")
             return False
     
-    # Feedback operations
-    def create_feedback(
-        self,
-        user_id: str,
-        conversation_id: str,
-        rating: int,
-        user_name: str,
-        comment: Optional[str] = None,
-        message_id: Optional[str] = None,
-        langsmith_feedback_id: Optional[str] = None,
-        langsmith_run_id: Optional[str] = None
-    ) -> str:
-        """Create a new feedback record."""
-        try:
-            # Validate that conversation exists and belongs to user
-            conversation = self.get_conversation(conversation_id, user_id)
-            if not conversation:
-                raise ValueError("Conversation not found or access denied")
-            
-            # Validate rating range
-            if not (1 <= rating <= 5):
-                raise ValueError("Rating must be between 1 and 5")
-            
-            feedback_doc = FeedbackSchema.create_document(
-                user_id=user_id,
-                conversation_id=conversation_id,
-                rating=rating,
-                user_name=user_name,
-                comment=comment,
-                message_id=message_id,
-                langsmith_feedback_id=langsmith_feedback_id,
-                langsmith_run_id=langsmith_run_id
-            )
-            
-            result = self.feedback.insert_one(feedback_doc)
-            return str(result.inserted_id)
-            
-        except Exception as e:
-            logger.error(f"Error creating feedback: {e}")
-            raise e
-    
-    def get_feedback(self, feedback_id: str, user_id: str) -> Optional[dict]:
-        """Get feedback by ID if user owns it."""
-        try:
-            feedback_doc = self.feedback.find_one({
-                "_id": ObjectId(feedback_id),
-                "user_id": user_id
-            })
-            
-            if feedback_doc:
-                return FeedbackSchema.to_response_format(feedback_doc)
-            return None
-            
-        except Exception as e:
-            logger.error(f"Error getting feedback: {e}")
-            return None
-    
-    def get_conversation_feedback(self, conversation_id: str, user_id: str) -> List[dict]:
-        """Get all feedback for a conversation if user owns it."""
-        try:
-            # Verify user owns the conversation
-            conversation = self.get_conversation(conversation_id, user_id)
-            if not conversation:
-                return []
-            
-            feedback_docs = list(self.feedback.find({
-                "conversation_id": conversation_id
-            }).sort("created_at", -1))
-            
-            return [FeedbackSchema.to_response_format(doc) for doc in feedback_docs]
-            
-        except Exception as e:
-            logger.error(f"Error getting conversation feedback: {e}")
-            return []
-    
-    def get_user_feedback(self, user_id: str, limit: int = 50) -> List[dict]:
-        """Get all feedback by a user."""
-        try:
-            feedback_docs = list(self.feedback.find({
-                "user_id": user_id
-            }).sort("created_at", -1).limit(limit))
-            
-            return [FeedbackSchema.to_response_format(doc) for doc in feedback_docs]
-            
-        except Exception as e:
-            logger.error(f"Error getting user feedback: {e}")
-            return []
-    
-    def update_feedback_langsmith_id(
-        self,
-        feedback_id: str,
-        user_id: str,
-        langsmith_feedback_id: str
-    ) -> bool:
-        """Update feedback with LangSmith feedback ID."""
-        try:
-            result = self.feedback.update_one(
-                {"_id": ObjectId(feedback_id), "user_id": user_id},
-                {
-                    "$set": {
-                        "langsmith_feedback_id": langsmith_feedback_id,
-                        "updated_at": datetime.utcnow()
-                    }
-                }
-            )
-            return result.modified_count > 0
-            
-        except Exception as e:
-            logger.error(f"Error updating feedback LangSmith ID: {e}")
-            return False
+    # Feedback operations are now handled by self.feedback_manager
 
 
 class ChatbotAPI:
@@ -430,7 +327,7 @@ class ChatbotAPI:
         if not user:
             return {"success": False, "message": "User not found"}
         
-        conversations = self.db.get_user_conversations(user["id"])
+        conversations = self.db.get_user_conversations(user["_id"])
         
         return {
             "success": True,
@@ -439,17 +336,28 @@ class ChatbotAPI:
         }
     
     def load_conversation(self, conversation_id: str, user_email: str) -> dict:
-        """Load a specific conversation with its messages."""
-        messages = self.db.get_conversation_messages(conversation_id, user_email)
-        
-        if not messages and conversation_id:
-            return {"success": False, "message": "Conversation not found or access denied"}
-        
-        return {
-            "success": True,
-            "conversation_id": conversation_id,
-            "messages": messages
-        }
+        """Load a specific conversation with its metadata."""
+        try:
+            # Get user first
+            user = self.db.get_user_by_email(user_email)
+            if not user:
+                return {"success": False, "message": "User not found"}
+            
+            # Get conversation metadata
+            conversation = self.db.get_conversation(conversation_id, user["_id"])
+            if not conversation:
+                return {"success": False, "message": "Conversation not found or access denied"}
+            
+            # Convert ObjectId to string for JSON serialization
+            conversation["_id"] = str(conversation["_id"])
+            
+            return {
+                "success": True,
+                "conversation": conversation
+            }
+        except Exception as e:
+            logger.error(f"Error loading conversation: {e}")
+            return {"success": False, "message": "Error loading conversation"}
     
     def create_new_chat(self, user_email: str, title: str = "New Chat") -> dict:
         """Create a new conversation for the user."""
@@ -457,7 +365,7 @@ class ChatbotAPI:
         if not user:
             return {"success": False, "message": "User not found"}
         
-        conversation_id = self.db.create_conversation(user["id"], title)
+        conversation_id = self.db.create_conversation(user["_id"], title)
         
         if conversation_id:
             return {
@@ -484,7 +392,7 @@ class ChatbotAPI:
         if not user:
             return {"success": False, "message": "User not found"}
         
-        conversation = self.db.get_conversation(conversation_id, user["id"])
+        conversation = self.db.get_conversation(conversation_id, user["_id"])
         if not conversation:
             return {"success": False, "message": "Conversation not found or access denied"}
         
@@ -493,7 +401,7 @@ class ChatbotAPI:
             conversation_id=conversation_id,
             role=role,
             content=content,
-            user_id=user["id"],
+            user_id=user["_id"],
             langsmith_run_id=langsmith_run_id,
             workflow_metadata=workflow_metadata,
             summary=summary
