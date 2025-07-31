@@ -1320,6 +1320,12 @@
         async function findEmptyConversation() {
             try {
                 for (const conversation of conversations) {
+                    // First validate conversation has a valid _id
+                    if (!conversation._id || conversation._id === 'undefined' || conversation._id === 'null') {
+                        console.warn('Skipping conversation with invalid _id:', conversation);
+                        continue;
+                    }
+                    
                     // First check if conversation has message_count property
                     if (conversation.message_count !== undefined && conversation.message_count > 0) {
                         // Skip this conversation as it definitely has messages
@@ -1327,7 +1333,7 @@
                     }
                     
                     // If message_count is 0 or undefined, check the actual messages
-                    const messagesResult = await apiCall(`/conversations/${conversation.id}/messages`);
+                    const messagesResult = await apiCall(`/conversations/${conversation._id}/messages`);
                     const messages = messagesResult.data.messages || [];
                     
                     // Check if this conversation has any real messages
@@ -1337,8 +1343,8 @@
                     
                     if (realMessages.length === 0) {
                         // Found an empty conversation
-                        console.log(`Found empty conversation: ${conversation.id}`);
-                        return conversation.id;
+                        console.log(`Found empty conversation: ${conversation._id}`);
+                        return conversation._id;
                     }
                 }
                 return null; // No empty conversation found
@@ -1375,10 +1381,25 @@
                     if (emptyConversationId) {
                         // Found an empty conversation, use it instead of creating new one
                         console.log('Found existing empty conversation, selecting it...');
-                        selectConversation(emptyConversationId);
+                        
+                        // Set up the conversation without making additional API calls
+                        currentConversationId = emptyConversationId;
+                        renderConversations();
+                        
+                        // Find the conversation title from our existing data
+                        const conversation = conversations.find(conv => conv._id === emptyConversationId);
+                        document.getElementById('chatTitle').textContent = conversation?.title || 'New Chat';
+                        
+                        // Show welcome message since it's empty
+                        showWelcomeMessage();
+                        
                         // Focus on input for immediate interaction
                         document.getElementById('messageInput').focus();
                         document.getElementById('messageInput').placeholder = 'Ask me anything about study abroad programs...';
+                        
+                        // Set state for empty conversation
+                        currentConversationHasMessages = false;
+                        updateNewChatButtonState();
                     } else {
                         // All conversations have messages, create a new one
                         console.log('All conversations have messages. Creating new session...');
@@ -1412,10 +1433,25 @@
                 
                 if (result.success) {
                     console.log('New session created successfully');
-                    // Reload conversations to include the new one
-                    await loadConversations();
-                    // Select the newly created conversation
-                    selectConversation(result.data.conversation_id);
+                    
+                    // Add the new conversation to our existing conversations array instead of reloading
+                    const newConversation = {
+                        _id: result.data.conversation_id,
+                        title: 'New Session',
+                        message_count: 0,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString()
+                    };
+                    conversations.unshift(newConversation); // Add to beginning of array
+                    
+                    // Update UI without making additional API calls
+                    currentConversationId = result.data.conversation_id;
+                    renderConversations();
+                    document.getElementById('chatTitle').textContent = 'New Session';
+                    
+                    // Show welcome message without loading messages from API
+                    showWelcomeMessage();
+                    
                     // Update the placeholder text to be more engaging
                     document.getElementById('messageInput').placeholder = 'Ask me anything about study abroad programs...';
                     // Focus on input for immediate interaction
@@ -1429,8 +1465,7 @@
                 }
             } catch (error) {
                 console.error('Failed to create new session on login:', error);
-                // Fallback: just load conversations without creating new one
-                await loadConversations();
+                // Fallback: just show error without additional API calls
                 currentConversationHasMessages = false;
                 updateNewChatButtonState();
                 showError('Welcome! Click "New Chat" to start a conversation.');
@@ -1457,14 +1492,22 @@
                 return;
             }
             
-            container.innerHTML = conversations.map(conv => `
-                <div class="conversation-item ${conv.id === currentConversationId ? 'active' : ''}" 
-                     onclick="selectConversation('${conv.id}')">
-                    <button class="delete-btn" onclick="event.stopPropagation(); deleteConversation('${conv.id}')">✕</button>
-                    <div class="conversation-title">${escapeHtml(conv.title)}</div>
-                    <div class="conversation-preview">${conv.message_count || 0} messages</div>
-                </div>
-            `).join('');
+            container.innerHTML = conversations.map(conv => {
+                // Add validation here - use _id instead of id
+                if (!conv._id) {
+                    console.error('Conversation missing _id:', conv);
+                    return ''; // Skip invalid conversations
+                }
+                
+                return `
+                    <div class="conversation-item ${conv._id === currentConversationId ? 'active' : ''}" 
+                         onclick="selectConversation('${conv._id}')">
+                        <button class="delete-btn" onclick="event.stopPropagation(); deleteConversation('${conv._id}')">✕</button>
+                        <div class="conversation-title">${escapeHtml(conv.title)}</div>
+                        <div class="conversation-preview">${conv.message_count || 0} messages</div>
+                    </div>
+                `;
+            }).filter(Boolean).join(''); // Filter out empty strings
         }
 
         // Create new conversation
@@ -1492,8 +1535,30 @@
                 });
                 
                 if (result.success) {
-                    await loadConversations();
-                    selectConversation(result.data.conversation_id);
+                    // Add the new conversation to our existing conversations array instead of reloading
+                    const newConversation = {
+                        _id: result.data.conversation_id,
+                        title: 'New Chat',
+                        message_count: 0,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString()
+                    };
+                    conversations.unshift(newConversation); // Add to beginning of array
+                    
+                    // Update UI without making additional API calls
+                    currentConversationId = result.data.conversation_id;
+                    renderConversations();
+                    document.getElementById('chatTitle').textContent = 'New Chat';
+                    
+                    // Show welcome message without loading messages from API
+                    showWelcomeMessage();
+                    
+                    // Focus on input for immediate interaction
+                    document.getElementById('messageInput').focus();
+                    
+                    // Set initial state - new conversation has no messages
+                    currentConversationHasMessages = false;
+                    updateNewChatButtonState();
                 }
             } catch (error) {
                 console.error('Failed to create conversation:', error);
@@ -1515,19 +1580,22 @@
                     // Check if we're deleting the current conversation
                     const wasCurrentConversation = currentConversationId === conversationId;
                     
+                    // Remove the conversation from our local array instead of reloading
+                    conversations = conversations.filter(conv => conv._id !== conversationId);
+                    
                     // If deleting current conversation, clear it
                     if (wasCurrentConversation) {
                         currentConversationId = null;
                         clearCurrentConversation();
                     }
                     
-                    // Reload conversations
-                    await loadConversations();
+                    // Re-render conversations with updated array
+                    renderConversations();
                     
                     // If we deleted the current conversation and there are other conversations,
                     // select the first one available
                     if (wasCurrentConversation && conversations.length > 0) {
-                        selectConversation(conversations[0].id);
+                        selectConversation(conversations[0]._id);
                     }
                     
                     // If no conversations left, show welcome message
@@ -1573,6 +1641,13 @@
 
         // Select a conversation
         async function selectConversation(conversationId) {
+            // Add validation here before proceeding
+            if (!conversationId || conversationId === 'undefined') {
+                console.error('Invalid conversation ID:', conversationId);
+                showError('Invalid conversation selected');
+                return;
+            }
+            
             currentConversationId = conversationId;
             
             // Update UI
@@ -1707,7 +1782,17 @@
                     
                     if (result.success) {
                         currentConversationId = result.data.conversation_id;
-                        await loadConversations();
+                        
+                        // Add the new conversation to our existing conversations array instead of reloading
+                        const newConversation = {
+                            _id: result.data.conversation_id,
+                            title: 'New Chat',
+                            message_count: 0,
+                            created_at: new Date().toISOString(),
+                            updated_at: new Date().toISOString()
+                        };
+                        conversations.unshift(newConversation); // Add to beginning of array
+                        
                         renderConversations();
                         document.getElementById('chatTitle').textContent = 'New Chat';
                         
@@ -1814,8 +1899,12 @@
                                         // Update the header
                                         document.getElementById('chatTitle').textContent = newTitle;
                                         
-                                        // Refresh conversation list
-                                        await loadConversations();
+                                        // Update the conversation in our local array instead of reloading
+                                        const conversationIndex = conversations.findIndex(conv => conv._id === currentConversationId);
+                                        if (conversationIndex !== -1) {
+                                            conversations[conversationIndex].title = newTitle;
+                                            renderConversations();
+                                        }
                                         
                                         return; // Success, stop trying
                                     }
@@ -1827,8 +1916,7 @@
                                     setTimeout(checkTitleUpdate, attempts * 500); // Increasing delay
                                 } else {
                                     console.log('⚠️ Max title refresh attempts reached. Backend function may not have updated the title.');
-                                    // Still refresh conversation list in case of any other changes
-                                    await loadConversations();
+                                    // No need to refresh conversation list unnecessarily
                                 }
                                 
                             } catch (error) {
@@ -1842,8 +1930,8 @@
                         // Start the title checking process
                         setTimeout(checkTitleUpdate, 200); // Initial delay
                     } else {
-                        // Not first message, just do regular refresh
-                        await loadConversations();
+                        // Not first message, no need to refresh conversations
+                        console.log('✅ Message sent successfully (not first message)');
                     }
                 }
                 

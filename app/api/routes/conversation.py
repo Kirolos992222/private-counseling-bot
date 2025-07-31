@@ -2,7 +2,9 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from app.db.database.manager import api, db
 from app.api.schems.schema import StandardResponse, ConversationCreate, ConversationResponse
 from ..helpers.auth_helpers import get_current_user
+from utils.logging_info import get_logger
 
+logger = get_logger()
 router = APIRouter()
 
 
@@ -32,13 +34,16 @@ async def create_conversation(conversation_data: ConversationCreate):
 async def get_conversations(current_user: dict = Depends(get_current_user)):
     """Get all conversations for the current user"""
     try:
-        conversations = db.get_user_conversations(current_user["id"])
+        logger.info(f"Fetching conversations for user: {current_user['_id']}")
+        conversations = db.get_user_conversations(current_user["_id"])
+        
         return StandardResponse(
             success=True,
             message="Conversations retrieved successfully",
             data={"conversations": conversations},
         )
     except Exception as e:
+        logger.info(f"Fetched conversations for user: {current_user['_id']}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e)
         )
@@ -48,7 +53,7 @@ async def get_conversations(current_user: dict = Depends(get_current_user)):
 async def delete_conversation(conversation_id: str, current_user: dict = Depends(get_current_user)):
     """Delete a conversation"""
     try:
-        success = db.delete_conversation(conversation_id, current_user["id"])
+        success = db.delete_conversation(conversation_id, current_user["_id"])
 
         if success:
             return StandardResponse(success=True, message="Conversation deleted")
@@ -71,15 +76,22 @@ async def get_conversation(
 ):
     """Get a specific conversation"""
     try:
+        # Add validation for undefined/invalid conversation_id
+        if conversation_id == "undefined" or not conversation_id.strip():
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, 
+                detail="Invalid conversation ID"
+            )
+        
         conversation = api.load_conversation(conversation_id, current_user["email"])
-        if not conversation:
+        if not conversation["success"]:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found"
             )
         return StandardResponse(
             success=True,
             message="Conversation retrieved successfully",
-            data={"conversation": conversation},
+            data={"conversation": conversation["conversation"]},
         )
     except HTTPException:
         raise

@@ -32,6 +32,7 @@ class ProgramExtractionOutput(BaseModel):
                 "BBA",
                 "Other",
                 "Bachelor",
+                "Master",
                 "MBA",
                 "Cycle Préparatoire",
                 "BTS",

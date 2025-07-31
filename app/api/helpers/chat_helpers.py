@@ -2,7 +2,14 @@ from typing import Optional, List, Dict, Any
 from pydantic import EmailStr
 from app.db.database.manager import db
 from app.core.src.workflow import bot
+from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_openai import ChatOpenAI
+from langsmith import tracing_context
 
+llm = ChatOpenAI(
+    model="gpt-4o",
+    temperature=0.0,
+)
 
 def get_chat_history(conversation_id: str, user_email: EmailStr):
     """Get chat history for a user"""
@@ -11,6 +18,18 @@ def get_chat_history(conversation_id: str, user_email: EmailStr):
     history = []
     for msg in hist:
         history.append({"role": msg["role"], "content": msg["content"]})
+    return history
+
+def get_summarized_chat_history(conversation_id: str, user_email: EmailStr):
+    """Get chat history with summaries for more efficient context usage"""
+    hist = db.get_conversation_messages(conversation_id, user_email)
+    
+    history = []
+    for msg in hist:
+        history.append(
+            {"role": msg["role"], "content": msg["content"], "summary": msg.get("summary", "")}
+        )
+    
     return history
 
 
@@ -50,4 +69,37 @@ def process_message_with_workflow(
         "response": final_response or "I apologize, but I couldn't generate a response at this time.",
         "run_id": None,
     }
+with tracing_context(enabled=False):
+    def summarize_response(response_content: str) -> str:
+        """
+        Summarize a response using the LLM.
+        """
 
+        messages = [
+            SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
+
+Focus on:
+- Key program recommendations or information provided
+- Important decisions or guidance given
+- School names, program names, and specific details
+- Requirements, costs, or application guidance mentioned
+
+Keep the summary:
+- Concise (2-3 sentences maximum)
+- Factual and specific
+- Preserving important names and details
+- Written in past tense (e.g., "Recommended X programs", "Explained Y requirements")
+
+Do NOT include:
+- Greetings or pleasantries
+- Generic advice
+"""),
+            HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
+        ]
+        
+        try:
+            response = llm.invoke(messages)
+            return response.content
+        except Exception as e:
+            print(f"Error in summarize_response: {e}")
+            return response_content 
