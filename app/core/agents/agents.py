@@ -20,32 +20,77 @@ o1_llm = ChatOpenAI(
     temperature=1.0
 )
 
-def formated_history(history):
-
+def formatted_history_with_summary(history):
     """
-    Format the conversation history for the prompt.
+    Format the conversation history including user inputs and summarized AI responses.
     """
-    history_list = []
+    formatted_messages = [] 
+    
     for msg in history:
+        print(msg)
         if isinstance(msg, HumanMessage):
-            history_list.append(f"User: {msg.content}")
-        elif isinstance(msg, AIMessage):
-            history_list.append(f"AI_summary: {summarize_message(msg.content)}")
-    history_text = "\n".join(history_list)
-    return history_text
+            formatted_messages.append(f"User: {msg.content}")
+        elif hasattr(msg, 'role'):
+            # Handle dictionary format with role key
+            if msg.get('role') == 'user':
+                formatted_messages.append(f"User: {msg.get('content', '')}")
+            elif msg.get('role') == 'assistant':
+                # Use summary if available, otherwise use content
+                summary = msg.get('summary', '')
+                content = msg.get('content', '')
+                text_to_use = summary if summary.strip() else content
+                formatted_messages.append(f"Assistant: {text_to_use}")
+        else:
+            # For AI messages, use summary if available, otherwise use content
+            summary = getattr(msg, 'summary', '') if hasattr(msg, 'summary') else ''
+            content = msg.content if hasattr(msg, 'content') else str(msg)
+            text_to_use = summary if summary.strip() else content
+            formatted_messages.append(f"Assistant: {text_to_use}")
+    return "\n".join(formatted_messages)
 
+def summarize_response(response_content: str) -> str:
+    """
+    Summarize a response using the LLM.
+    """
+
+    messages = [
+        SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
+
+Focus on:
+- Key program recommendations or information provided
+- Important decisions or guidance given
+- School names, program names, and specific details
+- Requirements, costs, or application guidance mentioned
+
+Keep the summary:
+- Concise (2-3 sentences maximum)
+- Factual and specific
+- Preserving important names and details
+- Written in past tense (e.g., "Recommended X programs", "Explained Y requirements")
+
+Do NOT include:
+- Greetings or pleasantries
+- Generic advice
+- The phrase "Don't use this summary in the next response"
+"""),
+        HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
+    ]
+
+    try:
+        response = llm.invoke(messages)
+        return response.content
+    except Exception as e:
+        print(f"Error in summarize_response: {e}")
+        return response_content
+    
 def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
     """
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
-    formated_hist = formated_history(chat_history)
+    formated_hist = formatted_history_with_summary(chat_history)
 
-    # messages = [
-    #     SystemMessage(content=QUERY_REWRITE_PROMPT),
-    #     HumanMessage(content=query_rewrite_extend(user_input=user_input, chat_history=formated_hist))
-    # ]
     combined_prompt = f"{QUERY_REWRITE_PROMPT}\n\n{query_rewrite_extend(user_input=user_input, chat_history=formated_hist)}"
     messages_for_o1 = [
         HumanMessage(content=combined_prompt)
@@ -84,7 +129,7 @@ def general_question_agent(state: State) -> str:
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
-    formated_hist = formated_history(chat_history)
+    formated_hist = formatted_history_with_summary(chat_history)
 
     messages = [
         SystemMessage(content=GENERAL_SYSTEM_PROMPT),
@@ -105,7 +150,7 @@ def sg_bot_agent(state: State) -> str:
     chat_history = state.get("messages", [])
     content = state.get("content", [])
 
-    formated_hist = formated_history(chat_history)
+    formated_hist = formatted_history_with_summary(chat_history)
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
         HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=content))
