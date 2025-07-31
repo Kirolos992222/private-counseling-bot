@@ -195,19 +195,22 @@ def merger_retriever_agent(state: State) -> list:
     """
     create a merger retriever that combines grande ecole and specialized schools.
     """
+    config = RetrieverConfig()
     rewritten_query = state.get("rewritten_query", "")
     grand_ecole_retriever = create_grande_ecole_retriever(state)
-    specialized_schools_retriever = create_vectorstore_as_retriever()
-    
+    specialized_schools_retriever = create_vectorstore_as_retriever(
+        config.specialized_schools_persist_directory,
+        config.embeddings_name
+    )
     merger_retriever = MergerRetriever(
-        retrievers=[grand_ecole_retriever, specialized_schools_retriever],)
+        retrievers=[grand_ecole_retriever, specialized_schools_retriever])
     docs = defaultdict()
     try:
         children = merger_retriever.invoke(rewritten_query)
-        with open("/Users/beshoy/miniconda3/counselling-bot/data/processed/grande_ecole_parent_documents.json", "r") as f:
-                docs.update( json.load(f))
-        with open("/Users/beshoy/miniconda3/counselling-bot/data/processed/specialized_schools_parent_documents.json", "r") as f:
-                docs.update( json.load(f))
+        with open("data/processed/grande_ecole_parent_documents.json", "r") as f:
+                docs.update(json.load(f))
+        with open("data/processed/specialized_schools_parent_documents.json", "r") as f:
+                docs.update(json.load(f))
         ids = [doc.id for doc in children]
         print(ids)
         results = []
