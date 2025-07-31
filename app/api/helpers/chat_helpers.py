@@ -69,14 +69,15 @@ def process_message_with_workflow(
         "response": final_response or "I apologize, but I couldn't generate a response at this time.",
         "run_id": None,
     }
-with tracing_context(enabled=False):
-    def summarize_response(response_content: str) -> str:
-        """
-        Summarize a response using the LLM.
-        """
 
-        messages = [
-            SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
+def summarize_response(response_content: str) -> str:
+    """
+    Summarize a response using the LLM.
+    """
+
+    messages = [
+
+        SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
 
 Focus on:
 - Key program recommendations or information provided
@@ -94,12 +95,12 @@ Do NOT include:
 - Greetings or pleasantries
 - Generic advice
 """),
-            HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
-        ]
-        
-        try:
-            response = llm.invoke(messages)
-            return response.content
-        except Exception as e:
-            print(f"Error in summarize_response: {e}")
-            return response_content 
+        HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
+    ]
+    
+    try:
+        response = llm.invoke(messages)
+        return response.content
+    except Exception as e:
+        print(f"Error in summarize_response: {e}")
+        return response_content
