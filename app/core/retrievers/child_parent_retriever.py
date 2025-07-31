@@ -26,7 +26,7 @@ def get_vectorstore(persist_directory: str, embedding_function):
         splitter.create_child_vectorstore()
         print(f"Loading vectorstore from: {persist_directory}")
         splitter.save_parent_documents("data/parent_documents.json")
-        _VECTORSTORE_CACHE[cache_key] = splitter.create_vectorstore()    
+        _VECTORSTORE_CACHE[cache_key] = splitter.create_vectorstore(persist_directory)    
     return _VECTORSTORE_CACHE[cache_key]
 
 
@@ -130,15 +130,14 @@ def create_grande_ecole_retriever(state: State):
             search_kwargs={"filter": {"program_type": {"$eq": ""}}, "k": config.k if config.k else 10}
         )
     return retriever
-def create_vectorstore_as_retriever():
+def create_vectorstore_as_retriever(persist_directory, embeddings_name):
     """
     Create a vectorstore as a retriever.
     """
-    config = RetrieverConfig()
-    embeddings = get_embeddings(config.embeddings_name)
-    vectorstore = get_vectorstore(config.specialized_schools_persist_directory, embeddings)
-    
+    embeddings = get_embeddings(embeddings_name)
+    vectorstore = get_vectorstore(persist_directory, embeddings)
+
     retriever = vectorstore.as_retriever(
-        search_kwargs={"k": config.k if config.k else 10}
+        search_kwargs={"k": 10}
     )
     return retriever

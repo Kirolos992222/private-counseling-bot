@@ -65,10 +65,10 @@ class ChildParentSplitter:
         Save the parent documents to the specified output path.
         """
         with open(output_path, "w") as f:
-            json.dump(self.full_content, f, indent=4)
+            json.dump(self.full_content, f, indent=4, ensure_ascii=False)
         
         
-    def create_vectorstore(self):
+    def create_vectorstore(self, persist_directory):
         configs = RetrieverConfig()
         model_name = configs.embeddings_name
         model_kwargs = {'device': 'cpu'}
@@ -80,8 +80,8 @@ class ChildParentSplitter:
             encode_kwargs=encode_kwargs
         )
         print(f'embeddings loaded: {embeddings}')
+
         
-        persist_directory = configs.persist_directory
         if os.path.exists(persist_directory) and os.path.isdir(persist_directory) and len(os.listdir(persist_directory)) > 0:
             print(f'loading existing vector store from {persist_directory}')
             vector_store = Chroma(
