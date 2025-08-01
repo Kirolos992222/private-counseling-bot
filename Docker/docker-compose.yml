@@ -18,7 +18,7 @@ services:
       dockerfile: Docker/Dockerfile
     container_name: counselling-bot
     ports:
-      - "8000:8000"
+      - "8100:8100"
     depends_on:
       - mongodb
     env_file:
