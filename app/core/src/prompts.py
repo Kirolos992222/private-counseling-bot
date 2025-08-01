@@ -233,14 +233,14 @@ First, carefully read and analyze the user query to identify:
   - BBA (Business)
 
 **École Spécialisée Programs:**
-- Master-level programs (using alternative labels): Mastère, MSc, MBA
+- Master-level programs (using alternative labels): mastère, MSc, MBA
 - Bachelor programs: Bachelor, etc.
 
 ### **Degree Labeling Mapping:**
 - MS (Grande École) → **Mastère Spécialisé®**
 - Master (Grande École) → **Master**
 - Master (École Spécialisée) → **less selective master**
-- Master (Engineering) → **Mastère / MSc / Master**
+- Master (Engineering) → **mastère / MSc / Master**
 - MSc (Grande École) → **MSc**
 - MSc (École Spécialisée) → **MSc**
 - MIM/Master Grande École → **Master**

@@ -144,6 +144,18 @@ class DatabaseManager:
         except Exception as e:
             logger.error(f"Error updating conversation title: {e}")
             return False
+
+    def update_conversation_exclude_ids(self, conversation_id: str, user_id: str, exclude_ids: List[str]) -> bool:
+        """Update conversation exclude_ids."""
+        try:
+            result = self.conversations.update_one(
+                {"_id": ObjectId(conversation_id), "user_id": user_id},
+                {"$set": {"exclude_ids": exclude_ids}}
+            )
+            return result.modified_count > 0
+        except Exception as e:
+            logger.error(f"Error updating conversation exclude_ids: {e}")
+            return False
         
 
     def delete_conversation(self, conversation_id: str, user_id: str) -> bool:
