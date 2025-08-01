@@ -90,10 +90,6 @@ class ChromaDocumentCreator:
         
         markdown += f"| **Price Range** | {price_range} |\n\n"
         
-        # Add description
-        markdown += "## 📝 Program Description\n\n"
-        markdown += f"{description}\n\n"
-        
         # Add specializations
         markdown += "## 🎯 Specializations\n\n"
         specializations = program.get('specializations', 'no specializations')
@@ -258,9 +254,9 @@ class ChromaDocumentCreator:
         
         # Create document structure as dictionary
         document = {
-            'id': doc_id,
             'page_content': page_content,
             'metadata': {
+                'id': doc_id,
                 'program_type': program_type,
                 'school_type': school_type,
                 'school_name': school
