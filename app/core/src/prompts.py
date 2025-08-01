@@ -281,8 +281,9 @@ Return program types as comma-separated list without additional text.
 
 ### **Examples:**
 - Query: "i need ms and msc" → "Mastère Spécialisé®, MSc"
-- Query: "get me programs from ebs" → "Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA, Bachelor, BTS, Other"
-- Query: "master programs at skema" → "Mastère Spécialisé®, Master, less selective master, Mastère, MSc, MBA"
+- Query: "get me programs from ebs" → "Mastère Spécialisé®, Master, less selective master, MSc, MBA, Bachelor, BTS, Other"
+- Query: "master programs at skema" → "Mastère Spécialisé®, Master, less selective master, MSc, MBA"
+- Query: iam looking for a master in engineering → "Mastère Spécialisé®, Master, less selective master, MSc, Other"
 
 **Special Rules:**
 - If program type is NOT specifically "ms" or "msc" → return all master types
@@ -728,7 +729,7 @@ MSc PROGRAMS
 MS PROGRAMS (Mastère Spécialisé)
 	•	1 year, in French or bilingual (never fully in English)
 	•	Most in alternance
-	•	Only for students with Bac+5
+	•	Only for students with Bac+5 or bac+4 with professional experience
 	•	Accredited only if CGE-labeled
 	•	Mostly available in Management Grandes Écoles
 	•	Online options exist
@@ -807,6 +808,53 @@ Chat History:
 User Question: {user_input}
 
 Please explain this clearly based on the French education system rules:
+"""
+    return prompt.format(
+        user_input=user_input,
+        chat_history=chat_history
+    )
+
+K_VALUE_GENERATION_PROMPT = """
+You are an expert system that determines the optimal number of documents (k) to retrieve for a student counseling query.
+
+Your task is to analyze the user query and determine how many relevant documents should be retrieved to provide a comprehensive answer.
+
+Consider these factors when determining k:
+
+**Query Specificity:**
+- Very specific queries (single school/program): k = 3-5
+- Moderately specific queries (program type, location): k = 8-12  
+- General exploration queries: k = 10-12
+
+**Query Type:**
+- Simple information requests: Lower k (3-8)
+- Comparison questions: Higher k (10-12)
+- Exploration/discovery: Higher k (10)
+
+**Context Considerations:**
+- If user wants comprehensive options: Higher k
+- If user wants focused results: Lower k
+- If query mentions "all", "many", "comprehensive": Higher k
+- If query is very targeted: Lower k
+
+**Examples:**
+- "Tell me about ESSEC Business School" → k = 5
+- "What are the best business schools in France?" → k = 15
+- "Compare MBA programs in Paris" → k = 12
+- "I want to see all master's programs in engineering" → k = 10
+- "What are my options for studying in France?" → k = 12
+
+Provide your reasoning and the optimal k value.
+"""
+
+def k_value_prompt_extend(user_input, chat_history):
+    prompt = """
+Chat History:
+{chat_history}
+
+Current User Query: {user_input}
+
+Based on the query above, determine the optimal number of documents (k) to retrieve.
 """
     return prompt.format(
         user_input=user_input,

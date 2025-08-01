@@ -1,4 +1,4 @@
-from app.core.src.models import State, ProgramExtractionOutput, RetrieverConfig
+from app.core.src.models import State, ProgramExtractionOutput, RetrieverConfig, KValueOutput
 from app.core.src.prompts import *
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
@@ -329,3 +329,29 @@ def rules_agent(state: State) -> str:
     except Exception as e:
         print(f"Error in rules_agent: {e}")
         return None
+
+def k_value_generator_agent(state: State) -> dict:
+    """
+    Generate optimal k value based on user query analysis.
+    """
+    user_input = state.get("rewritten_query", state.get("query", ""))
+    chat_history = state.get("messages", [])
+    formated_hist = formatted_history_with_summary(chat_history)
+
+    messages = [
+        SystemMessage(content=K_VALUE_GENERATION_PROMPT),
+        HumanMessage(content=k_value_prompt_extend(user_input=user_input, chat_history=formated_hist))
+    ]
+    
+    try:
+        # Use structured output to ensure we get valid k value
+        structured_llm = llm.with_structured_output(KValueOutput)
+        response = structured_llm.invoke(messages)
+        
+        print(f"Generated k value: {response.k_value}, Reasoning: {response.reasoning}")
+        return {"dynamic_k": response.k_value}
+        
+    except Exception as e:
+        print(f"Error in k_value_generator_agent: {e}")
+        # Fallback to default k value
+        return {"dynamic_k": 12}

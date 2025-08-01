@@ -16,6 +16,7 @@ class State(TypedDict):
     user_id: str
     exclude_ids: List[str]
     question_category: str | None  # Added for three-way routing
+    dynamic_k: int | None  # Added for dynamic k value generation
 
 class QueryClassifier(BaseModel):
     is_program_selection: Literal[True, False] = Field(
@@ -60,12 +61,25 @@ class ProgramExtractionOutput(BaseModel):
         "Cycle Ingénieur",
 
     ], description="List of program types")
+
+class KValueOutput(BaseModel):
+    """Structured output for dynamic k value generation"""
+    k_value: int = Field(
+        ..., 
+        ge=1, 
+        le=50, 
+        description="Number of documents to retrieve (between 1 and 50)"
+    )
+    reasoning: str = Field(
+        ..., 
+        description="Brief explanation for the chosen k value"
+    )
     
 class RetrieverConfig(BaseModel):
     """Configuration for document retriever"""
     embeddings_name: str = "intfloat/e5-large-v2"
     persist_directory: str = "data/vector_store/secondcup_intfloat_e5_large_json"
-    k: int = 10
+    k: int = 12
     apply_filter: bool = True
     filter_keyword: Optional[str] = None
     grande_ecole_persist_directory: str = "data/databases/grande_ecole_db"

@@ -35,7 +35,13 @@ def create_child_retriever(state: State):
     config = RetrieverConfig()
     filter_keyword = state.get("program_type")
     print(filter_keyword)
-    k = config.k 
+    
+    # Use dynamic k if available, otherwise fall back to config k, then default
+    dynamic_k = state.get("dynamic_k")
+    k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 5)
+    
+    print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
+    
     embeddings = get_embeddings(config.embeddings_name)
     vectorstore = get_vectorstore(config.persist_directory, embeddings)
 
@@ -45,7 +51,7 @@ def create_child_retriever(state: State):
             retriever = vectorstore.as_retriever(
                 search_type="mmr",
                 search_kwargs={
-                    "k": k if k else 5,
+                    "k": k_value,
                     "filter": {"program_type": {"$in": filter_keyword}},
                     "lambda_mult": 0.7,
                 },
@@ -60,11 +66,19 @@ def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids:
     embeddings = get_embeddings(config.embeddings_name)
     vectorstore = get_vectorstore('data/processed/chroma_documents.json', config.persist_directory, embeddings)
     filter_keyword = state.get("program_type")
+    
+    # Use dynamic k if available, otherwise fall back to config k, then default
+    dynamic_k = state.get("dynamic_k")
+    k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 10)
+    
+    print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
+    
+    k_value+=4
     if filter_keyword and not excluder:
         retriever = vectorstore.as_retriever(
             search_type="mmr",
             search_kwargs={
-                "k": config.k if config.k else 10,
+                "k": k_value,
                 "filter": {"program_type": {"$in": filter_keyword}},
                 "lambda_mult": 0.8,
             },
@@ -91,7 +105,7 @@ def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids:
             retriever = vectorstore.as_retriever(
                 search_type="mmr",
                 search_kwargs={
-                    "k": config.k if config.k else 10,
+                    "k": k_value,
                     "filter": filters,
                     "lambda_mult": 0.8,
                 },
@@ -101,7 +115,7 @@ def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids:
             retriever = vectorstore.as_retriever(
                 search_type="mmr",
                 search_kwargs={
-                    "k": config.k if config.k else 10,
+                    "k": k_value,
                     "lambda_mult": 0.8,
                 },
             )

@@ -37,7 +37,13 @@ def create_retriever(state: State):
     config = RetrieverConfig()
     filter_keyword = state.get("program_type")
     print(filter_keyword)
-    k = config.k 
+    
+    # Use dynamic k if available, otherwise fall back to config k, then default
+    dynamic_k = state.get("dynamic_k")
+    k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 5)
+    
+    print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
+    
     # Use cached embeddings and vectorstore instead of creating new instances
     embeddings = get_embeddings(config.embeddings_name)
     vectorstore = get_vectorstore(config.persist_directory, embeddings)
@@ -47,7 +53,7 @@ def create_retriever(state: State):
             retriever = vectorstore.as_retriever(
                 search_type="mmr",
                 search_kwargs={
-                    "k": k if k else 5,
+                    "k": k_value,
                     "filter": {"program_type": {"$in": filter_keyword}},
                     "lambda_mult": 0.7,
                 },
@@ -71,12 +77,12 @@ def create_retriever(state: State):
                             ]
                         }
                     },
-                    "k": k if k else 5,
+                    "k": k_value,
                 }
             )
     # Case 3: No filtering at all
     else:
         retriever = vectorstore.as_retriever(
-            search_kwargs={"filter": {"program_type": {"$eq": ""}}, "k": k if k else 10}
+            search_kwargs={"filter": {"program_type": {"$eq": ""}}, "k": k_value}
         )
     return retriever

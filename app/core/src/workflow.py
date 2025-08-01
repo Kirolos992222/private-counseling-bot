@@ -8,6 +8,7 @@ retriever_selection_agent,
 child_parent_retriever_agent_excludeer,
 three_way_question_classifier_agent,
 rules_agent,
+k_value_generator_agent,
 )
 from .models import *
 from langgraph.graph import StateGraph, START, END
@@ -34,6 +35,7 @@ class WorkFlow:
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("three_way_classifier", three_way_question_classifier_agent)
+        graph.add_node("k_value_generator", k_value_generator_agent)
         graph.add_node("retriever_selection", retriever_selection_agent)
         graph.add_node("child_parent_retriever", child_parent_retriever_agent) 
         graph.add_node("child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer)
@@ -59,7 +61,8 @@ class WorkFlow:
         graph.add_edge("rules", END)
         
         # Continue with program selection flow
-        graph.add_edge("extract_program_type", "retriever_selection")
+        graph.add_edge("extract_program_type", "k_value_generator")
+        graph.add_edge("k_value_generator", "retriever_selection")
         graph.add_conditional_edges(
         "retriever_selection",
         lambda state: state.get("retriever_intent", "NEW"),
