@@ -6,6 +6,8 @@ question_classifier_agent,
 child_parent_retriever_agent,
 retriever_selection_agent,
 child_parent_retriever_agent_excludeer,
+three_way_question_classifier_agent,
+rules_agent,
 )
 from .models import *
 from langgraph.graph import StateGraph, START, END
@@ -19,6 +21,7 @@ class WorkFlow:
         self.extract_program_type_agent = extract_program_type_agent
         self.general_question_agent = general_question_agent
         self.sg_bot_agent = sg_bot_agent
+        self.rules_agent = rules_agent
         self.graph = self._build_graph()
         self.current_run_id = None 
     
@@ -29,7 +32,8 @@ class WorkFlow:
         graph.add_node("rewrite_query", self.rewrite_query_agent)
         graph.add_node("extract_program_type", self.extract_program_type_agent)
         graph.add_node("general_question", self.general_question_agent)
-        graph.add_node("question_type_classifier", question_classifier_agent)
+        graph.add_node("rules", self.rules_agent)
+        graph.add_node("three_way_classifier", three_way_question_classifier_agent)
         graph.add_node("retriever_selection", retriever_selection_agent)
         graph.add_node("child_parent_retriever", child_parent_retriever_agent) 
         graph.add_node("child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer)
@@ -37,15 +41,24 @@ class WorkFlow:
         
         # Connect nodes
         graph.add_edge(START, "rewrite_query")
-        graph.add_edge("rewrite_query", "question_type_classifier")
+        graph.add_edge("rewrite_query", "three_way_classifier")
+        
+        # Three-way conditional routing
         graph.add_conditional_edges(
-        "question_type_classifier",
-        lambda state: state.get("is_program_selection", False),
-        {
-            True: "extract_program_type",   # Continue in program selection flow
-            False: "general_question"       # Invoke general LLM
-        })
+            "three_way_classifier",
+            lambda state: state.get("question_category", "general"),
+            {
+                "program_selection": "extract_program_type",   # Continue in program selection flow
+                "rules": "rules",                             # Route to rules explanation
+                "general": "general_question"                 # Route to general LLM
+            }
+        )
+        
+        # End nodes for rules and general questions
         graph.add_edge("general_question", END)
+        graph.add_edge("rules", END)
+        
+        # Continue with program selection flow
         graph.add_edge("extract_program_type", "retriever_selection")
         graph.add_conditional_edges(
         "retriever_selection",

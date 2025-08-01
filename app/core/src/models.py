@@ -15,11 +15,19 @@ class State(TypedDict):
     conversation_id: str 
     user_id: str
     exclude_ids: List[str]
+    question_category: str | None  # Added for three-way routing
 
 class QueryClassifier(BaseModel):
     is_program_selection: Literal[True, False] = Field(
         ...,
         description="binary classifier for programs"
+    )
+
+class ThreeWayQueryClassifier(BaseModel):
+    """Three-way classifier for routing queries"""
+    question_category: Literal["program_selection", "rules", "general"] = Field(
+        ...,
+        description="Classify query into program selection, rules explanation, or general question"
     )
 
 class ProgramExtractionOutput(BaseModel):
@@ -36,6 +44,7 @@ class ProgramExtractionOutput(BaseModel):
                 "MBA",
                 "Cycle Préparatoire",
                 "BTS",
+                "Cycle Ingénieur",
         ]
     ] = Field(default=[
         "less selective master",
@@ -47,7 +56,9 @@ class ProgramExtractionOutput(BaseModel):
         "Master",
         "MBA",
         "Cycle Préparatoire",
-        "BTS"
+        "BTS",
+        "Cycle Ingénieur",
+
     ], description="List of program types")
     
 class RetrieverConfig(BaseModel):

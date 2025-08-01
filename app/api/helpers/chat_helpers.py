@@ -58,6 +58,8 @@ def process_message_with_workflow(
                 final_response = chunk["general_question"]["response"]
             elif "sg_bot" in chunk:
                 final_response = chunk["sg_bot"]["response"]
+            elif "rules" in chunk:
+                final_response = chunk["rules"]["response"]
     
     run_id = bot.get_last_run_id()
     if run_id:

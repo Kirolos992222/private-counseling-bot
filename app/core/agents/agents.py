@@ -285,3 +285,47 @@ def retriever_selection_agent(state: State) -> dict:
     except Exception as e:
         print(f"Error in retriever_selection_agent: {e}")
         return {"retriever_intent": "NEW"}  # Default to NEW on error
+
+def three_way_question_classifier_agent(state: State) -> dict:
+    """
+    Classify the user's query into three categories: program_selection, rules, or general.
+    """
+    from app.core.src.models import ThreeWayQueryClassifier
+    
+    rewritten_query = state.get("rewritten_query", "")
+    
+    # Use structured output for more reliable classification
+    classifier_llm = llm.with_structured_output(ThreeWayQueryClassifier)
+    
+    messages = [
+        SystemMessage(content=THREE_WAY_CLASSIFIER_PROMPT),
+        HumanMessage(content=three_way_classifier_extend(rewritten_query=rewritten_query))
+    ]
+
+    try:
+        response = classifier_llm.invoke(messages)
+        return {"question_category": response.question_category}
+        
+    except Exception as e:
+        print(f"Error in three_way_question_classifier_agent: {e}")
+        return {"question_category": "general"}  # Default to general
+
+def rules_agent(state: State) -> str:
+    """
+    Handle rules and system explanation questions.
+    """
+    user_input = state.get("rewritten_query", "")
+    chat_history = state.get("messages", [])
+
+    formated_hist = formatted_history_with_summary(chat_history)
+
+    messages = [
+        SystemMessage(content=RULES_SYSTEM_PROMPT),
+        HumanMessage(content=rules_prompt_extend(user_input=user_input, chat_history=formated_hist))
+    ]
+    try:
+        response = llm.invoke(messages)
+        return {"response": response.content.strip()}
+    except Exception as e:
+        print(f"Error in rules_agent: {e}")
+        return None
