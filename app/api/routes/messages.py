@@ -55,14 +55,14 @@ async def send_message(conversation_id: str, message_data: MessageCreate, backgr
                     # Replace content with summary for assistant messages
                     msg_copy['content'] = msg['summary']
                 summarized_conversation_hist.append(msg_copy)
-            
+            logger.info("1")
             workflow_result = process_message_with_workflow(
                 user_message=message_data.content,
                 conversation_id=conversation_id,
-                user_id=current_user["_id"],
+                current_user=current_user,
                 conversation_history=summarized_conversation_hist
             )
-            
+            logger.info("2")
             ai_response = workflow_result["response"]
             workflow_run_id = workflow_result.get("run_id")
         # Save user message AFTER getting the chat history

@@ -1,10 +1,11 @@
 from typing import Optional, List, Dict, Any
 from pydantic import EmailStr
-from app.db.database.manager import db
+from app.db.database.manager import db, api
 from app.core.src.workflow import bot
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_openai import ChatOpenAI
 from langsmith import tracing_context
+
 
 llm = ChatOpenAI(
     model="gpt-4o",
@@ -36,7 +37,7 @@ def get_summarized_chat_history(conversation_id: str, user_email: EmailStr):
 def process_message_with_workflow(
     user_message: str,
     conversation_id: str,
-    user_id: str,
+    current_user,
     conversation_history: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """
@@ -44,22 +45,39 @@ def process_message_with_workflow(
     This collects all chunks and returns the final AI response.
     """
     conversation_history = conversation_history or []
-
-    final_response = ""
-    for chunk in bot.process_message_with_graph(
-        user_message=user_message,
-        conversation_history=conversation_history,
-        conversation_id=conversation_id,
-        user_id=user_id,
-        db_manager=db,
+    print(f"type of current user {type(current_user)}")
+    if isinstance(current_user, dict):
+        user_id = current_user
+        metadata = {"user_id": user_id}
+    else:
+        user_id = current_user['_id']
+        metadata = {
+            "user_id": current_user['_id'],
+            "user_email": current_user['email'],
+            "username": current_user['username'],
+        }    
+    
+    with tracing_context(
+        metadata=metadata,
+        enabled=True
     ):
-        if isinstance(chunk, dict):
-            if "general_question" in chunk:
-                final_response = chunk["general_question"]["response"]
-            elif "sg_bot" in chunk:
-                final_response = chunk["sg_bot"]["response"]
-            elif "rules" in chunk:
-                final_response = chunk["rules"]["response"]
+        print(f"debug user id: {current_user}")
+        print(type(user_id))
+        final_response = ""
+        for chunk in bot.process_message_with_graph(
+            user_message=user_message,
+            conversation_history=conversation_history,
+            conversation_id=conversation_id,
+            current_user=user_id,
+            db_manager=db,
+        ):
+            if isinstance(chunk, dict):
+                if "general_question" in chunk:
+                    final_response = chunk["general_question"]["response"]
+                elif "sg_bot" in chunk:
+                    final_response = chunk["sg_bot"]["response"]
+                elif "rules" in chunk:
+                    final_response = chunk["rules"]["response"]
     
     run_id = bot.get_last_run_id()
     if run_id:

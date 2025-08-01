@@ -10,11 +10,17 @@ three_way_question_classifier_agent,
 rules_agent,
 k_value_generator_agent,
 )
+from app.db.database.manager import db
+
+
 from .models import *
 from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+
+
 class WorkFlow:
 
     def __init__(self):
@@ -83,14 +89,12 @@ class WorkFlow:
         initial_state = State(query=query, exclude_ids=[]) 
         return self.graph.invoke(initial_state, config=config)
     
-
-    @traceable
     def process_message_with_graph(
         self,
         user_message: str,
         conversation_history: Optional[List[Dict[str, Any]]] = None,
         conversation_id: Optional[str] = None,
-        user_id: Optional[str] = None,
+        current_user: Optional[str] = None,
         db_manager = None,
     ):
         """
@@ -103,9 +107,9 @@ class WorkFlow:
 
         # Load existing exclude_ids from conversation if available
         existing_exclude_ids = []
-        if db_manager and conversation_id and user_id:
+        if db_manager and conversation_id and current_user['_id']:
             try:
-                conversation = db_manager.get_conversation(conversation_id, user_id)
+                conversation = db_manager.get_conversation(conversation_id, current_user['_id'])
                 if conversation and "exclude_ids" in conversation:
                     existing_exclude_ids = conversation["exclude_ids"]
                     print(f"Loaded existing exclude_ids: {existing_exclude_ids}")
@@ -116,7 +120,7 @@ class WorkFlow:
             query=user_message,
             messages=conversation_history,
             conversation_id=conversation_id,
-            user_id=user_id,
+            user_id=current_user['_id'],
             exclude_ids=existing_exclude_ids,
         )
 
@@ -132,10 +136,10 @@ class WorkFlow:
             yield chunk
 
         # Save updated exclude_ids back to conversation
-        if db_manager and conversation_id and user_id:
+        if db_manager and conversation_id and current_user['_id']:
             try:
                 if current_exclude_ids != existing_exclude_ids:
-                    db_manager.update_conversation_exclude_ids(conversation_id, user_id, current_exclude_ids)
+                    db_manager.update_conversation_exclude_ids(conversation_id, current_user['_id'], current_exclude_ids)
                     print(f"Saved updated exclude_ids: {current_exclude_ids}")
             except Exception as e:
                 print(f"Error saving exclude_ids: {e}")
