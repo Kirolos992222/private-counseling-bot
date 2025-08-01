@@ -51,6 +51,7 @@ def process_message_with_workflow(
         conversation_history=conversation_history,
         conversation_id=conversation_id,
         user_id=user_id,
+        db_manager=db,
     ):
         if isinstance(chunk, dict):
             if "general_question" in chunk:
