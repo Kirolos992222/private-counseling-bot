@@ -3,18 +3,15 @@ extract_program_type_agent,
 general_question_agent,
 sg_bot_agent,
 question_classifier_agent,
-chroma_retriever_agent,
 child_parent_retriever_agent,
-merger_retriever_agent,
 retriever_selection_agent,
-merger_retriever_id_excluder
+child_parent_retriever_agent_excludeer,
 )
 from .models import *
 from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List, Dict, Any
-from ..agents.agents import exclude_ids
 class WorkFlow:
 
     def __init__(self):
@@ -34,8 +31,8 @@ class WorkFlow:
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("question_type_classifier", question_classifier_agent)
         graph.add_node("retriever_selection", retriever_selection_agent)
-        graph.add_node("merger_retriever", merger_retriever_agent) 
-        graph.add_node("merger_retriever_excluder", merger_retriever_id_excluder)
+        graph.add_node("child_parent_retriever", child_parent_retriever_agent) 
+        graph.add_node("child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer)
         graph.add_node("sg_bot", self.sg_bot_agent)
         
         # Connect nodes
@@ -54,11 +51,11 @@ class WorkFlow:
         "retriever_selection",
         lambda state: state.get("retriever_intent", "NEW"),
         {
-            "REPEAT": "merger_retriever",   # Use merger retriever for repeat queries
-            "NEW": "merger_retriever_excluder"    # Use merger retriever with ID exclusion for new queries
+            "REPEAT": "child_parent_retriever",   # Use child-parent retriever for repeat queries
+            "NEW": "child_parent_retriever_excludeer"    # Use child-parent retriever with ID exclusion for new queries
         })
-        graph.add_edge("merger_retriever", "sg_bot")
-        graph.add_edge("merger_retriever_excluder", "sg_bot")
+        graph.add_edge("child_parent_retriever", "sg_bot")
+        graph.add_edge("child_parent_retriever_excludeer", "sg_bot")
         graph.add_edge("sg_bot", END)
 
         return graph.compile()
@@ -78,6 +75,7 @@ class WorkFlow:
         conversation_history: Optional[List[Dict[str, Any]]] = None,
         conversation_id: Optional[str] = None,
         user_id: Optional[str] = None,
+        db_manager = None,
     ):
         """
         Stream user message processing through the compiled graph.
@@ -87,15 +85,44 @@ class WorkFlow:
         current_run = get_current_run_tree()
         self.current_run_id = str(current_run.id) if current_run else None
 
+        # Load existing exclude_ids from conversation if available
+        existing_exclude_ids = []
+        if db_manager and conversation_id and user_id:
+            try:
+                conversation = db_manager.get_conversation(conversation_id, user_id)
+                if conversation and "exclude_ids" in conversation:
+                    existing_exclude_ids = conversation["exclude_ids"]
+                    print(f"Loaded existing exclude_ids: {existing_exclude_ids}")
+            except Exception as e:
+                print(f"Error loading exclude_ids: {e}")
+
         initial_state = State(
             query=user_message,
             messages=conversation_history,
             conversation_id=conversation_id,
             user_id=user_id,
+            exclude_ids=existing_exclude_ids,
         )
 
+        # Store a reference to track state changes
+        current_exclude_ids = existing_exclude_ids.copy()
+        
         for chunk in self.graph.stream(initial_state):
+            # Check if this chunk contains updated exclude_ids
+            if isinstance(chunk, dict):
+                for node_name, node_data in chunk.items():
+                    if isinstance(node_data, dict) and "exclude_ids" in node_data:
+                        current_exclude_ids = node_data["exclude_ids"]
             yield chunk
+
+        # Save updated exclude_ids back to conversation
+        if db_manager and conversation_id and user_id:
+            try:
+                if current_exclude_ids != existing_exclude_ids:
+                    db_manager.update_conversation_exclude_ids(conversation_id, user_id, current_exclude_ids)
+                    print(f"Saved updated exclude_ids: {current_exclude_ids}")
+            except Exception as e:
+                print(f"Error saving exclude_ids: {e}")
 
     def get_last_run_id(self):
         """

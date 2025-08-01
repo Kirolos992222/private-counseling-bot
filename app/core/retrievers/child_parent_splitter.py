@@ -5,6 +5,7 @@ from app.core.src.models import RetrieverConfig
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import os
+
 class ChildParentSplitter:
     """
     A class to split markdown content into parent and child documents based on headings.
@@ -19,6 +20,7 @@ class ChildParentSplitter:
         self.chroma_documents = self._load_chroma_documents()
         self.full_content, self.children_content = self._split_markdown_at_heading()
         self.children_documents = list()
+        self.config = RetrieverConfig()
 
 
     def _load_chroma_documents(self):
@@ -42,7 +44,7 @@ class ChildParentSplitter:
         children_content = defaultdict()
         for document in self.chroma_documents:
             markdown_content = document.get("page_content", "")
-            doc_id = document.get("id", "")
+            doc_id = document.get("metadata", "")['id']
             if not markdown_content:
                 print(f"error: No page_content found in document {document}")
                 break
@@ -52,13 +54,13 @@ class ChildParentSplitter:
             children_content[doc_id] = markdown_content[:split_index].strip()
         return full_content, children_content
 
-    def create_child_vectorstore(self):
-
+    def create_child_documents(self):
         for original_document in self.chroma_documents:
             document = original_document.copy()
-            id = original_document.get("id", "")
+            id = original_document.get("metadata", "")['id']
             document["page_content"] = self.children_content.get(id, "")
-            self.children_documents.append(Document(**document))
+            self.children_documents.append(Document(page_content=document["page_content"], 
+                                                    metadata=document.get("metadata", {})))
 
     def save_parent_documents(self, output_path: str):
         """
@@ -69,8 +71,7 @@ class ChildParentSplitter:
         
         
     def create_vectorstore(self, persist_directory):
-        configs = RetrieverConfig()
-        model_name = configs.embeddings_name
+        model_name = self.config.embeddings_name
         model_kwargs = {'device': 'cpu'}
         encode_kwargs = {'normalize_embeddings': False}
 
@@ -97,7 +98,7 @@ class ChildParentSplitter:
             )
             print(f'vector store created: {vector_store}')
             print(f'adding {len(self.children_documents)} child documents to vector store')
-            vector_store.add_documents(documents=self.children_documents, ids=[doc.id for doc in self.children_documents])
+            vector_store.add_documents(documents=self.children_documents)
             print(f'child documents added to vector store')
     
         return vector_store
@@ -105,8 +106,8 @@ class ChildParentSplitter:
 if __name__ == "__main__":
     # Example usage
     splitter = ChildParentSplitter("data/processed/chroma_documents.json", "## 📅 Detailed Program Information")
-    splitter.create_child_vectorstore()
-    splitter.save_parent_documents("data/parent_documents.json")
-    vector_store = splitter.create_vectorstore()
+    splitter.create_child_documents()
+    splitter.save_parent_documents("data/processed/chroma_parent_documents.json")
+    vector_store = splitter.create_vectorstore(persist_directory="data/vector_store/secondcup_intfloat_e5_large")
     print("Vector store created with child documents.")
 

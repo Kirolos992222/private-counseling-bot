@@ -1,4 +1,3 @@
-
 from typing import Literal, Annotated, List, Optional, Dict
 from pydantic import BaseModel, Field, field_validator
 from typing_extensions import TypedDict
@@ -9,12 +8,13 @@ class State(TypedDict):
     query: str
     messages: Annotated[list, add_messages]
     query_type: str | None
-    content: List[Document] | None
+    content: List[str] | None
     response: str | None
     rewritten_query: str | None
     program_type: List | None
     conversation_id: str 
     user_id: str
+    exclude_ids: List[str]
 
 class QueryClassifier(BaseModel):
     is_program_selection: Literal[True, False] = Field(
@@ -52,8 +52,8 @@ class ProgramExtractionOutput(BaseModel):
     
 class RetrieverConfig(BaseModel):
     """Configuration for document retriever"""
-    embeddings_name: str = "intfloat/multilingual-e5-large-instruct"
-    persist_directory: str = "data/databases/specialized_schools_db"
+    embeddings_name: str = "intfloat/e5-large-v2"
+    persist_directory: str = "data/vector_store/secondcup_intfloat_e5_large_json"
     k: int = 10
     apply_filter: bool = True
     filter_keyword: Optional[str] = None
