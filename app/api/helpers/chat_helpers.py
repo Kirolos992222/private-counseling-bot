@@ -34,18 +34,18 @@ def get_summarized_chat_history(conversation_id: str, user_email: EmailStr):
     return history
 
 
-def process_message_with_workflow(
+async def stream_message_with_workflow(
     user_message: str,
     conversation_id: str,
     current_user,
     conversation_history: Optional[List[Dict[str, Any]]] = None,
-) -> Dict[str, Any]:
+):
     """
-    Process user message through the workflow and return the final response.
-    This collects all chunks and returns the final AI response.
+    Stream user message processing through the workflow.
+    Yields each token as it's generated from whichever endpoint node executes.
+    Returns the run_id as the final yield.
     """
     conversation_history = conversation_history or []
-    print(f"type of current user {type(current_user)}")
     if isinstance(current_user, dict):
         user_id = current_user
         metadata = {"user_id": user_id}
@@ -57,45 +57,41 @@ def process_message_with_workflow(
             "username": current_user['username'],
         }    
     
+    run_id = None
+    
+    # Enhanced tracing context setup
     with tracing_context(
-        metadata=metadata,
-        enabled=True
+        metadata={
+            **metadata,
+            "conversation_id": conversation_id,
+            "user_message": user_message[:100] + "..." if len(user_message) > 100 else user_message,
+            "streaming": True
+        },
+        enabled=True,
+        tags=["streaming", "workflow"]
     ):
-        print(f"debug user id: {current_user}")
-        print(type(user_id))
-        final_response = ""
-        for chunk in bot.process_message_with_graph(
+        async for chunk in bot.stream_workflow(
             user_message=user_message,
             conversation_history=conversation_history,
             conversation_id=conversation_id,
             current_user=user_id,
             db_manager=db,
         ):
-            if isinstance(chunk, dict):
-                if "general_question" in chunk:
-                    final_response = chunk["general_question"]["response"]
-                elif "sg_bot" in chunk:
-                    final_response = chunk["sg_bot"]["response"]
-                elif "rules" in chunk:
-                    final_response = chunk["rules"]["response"]
-    
-    run_id = bot.get_last_run_id()
-    if run_id:
-        return {
-            "response": final_response or "I apologize, but I couldn't generate a response at this time.",
-            "run_id": run_id,
-        }
-    
-    return {
-        "response": final_response or "I apologize, but I couldn't generate a response at this time.",
-        "run_id": None,
-    }
+            # Check if this is the completion marker with run_id
+            if isinstance(chunk, dict) and chunk.get("__stream_complete__"):
+                run_id = chunk.get("run_id")
+                # Yield the run_id as the final item
+                yield {"__run_id__": run_id}
+            else:
+                # Regular content chunk
+                yield chunk
 
 def summarize_response(response_content: str) -> str:
     """
     Summarize a response using the LLM.
     """
-
+    llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.1)
+    
     messages = [
         SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
 
@@ -122,5 +118,4 @@ Do NOT include:
         response = llm.invoke(messages)
         return response.content
     except Exception as e:
-        print(f"Error in summarize_response: {e}")
-        return response_content
+        return response_content[:200] + "..." if len(response_content) > 200 else response_content

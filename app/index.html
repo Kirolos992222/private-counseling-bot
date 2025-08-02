@@ -415,6 +415,68 @@
             border-bottom-left-radius: 4px;
         }
 
+        .streaming-content {
+            min-height: 20px;
+        }
+
+        .streaming-content.streaming::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-left: 8px;
+            vertical-align: bottom;
+        }
+
+        .streaming-content.streaming::before {
+            content: '• • •';
+            color: #007bff;
+            font-size: 16px;
+            animation: jumpingDots 1.4s infinite;
+            display: inline-block;
+            margin-left: 5px;
+            letter-spacing: 2px;
+        }
+
+        .streaming-content.streaming-complete::before {
+            display: none;
+        }
+
+        .streaming-content.streaming-complete::after {
+            display: none;
+        }
+
+        @keyframes jumpingDots {
+            0% { 
+                content: '• • •';
+                opacity: 0.4;
+            }
+            16.67% { 
+                content: '● • •';
+                opacity: 1;
+            }
+            33.33% { 
+                content: '• ● •';
+                opacity: 1;
+            }
+            50% { 
+                content: '• • ●';
+                opacity: 1;
+            }
+            66.67% { 
+                content: '• ● •';
+                opacity: 1;
+            }
+            83.33% { 
+                content: '● • •';
+                opacity: 1;
+            }
+            100% { 
+                content: '• • •';
+                opacity: 0.4;
+            }
+        }
+
         .message-time {
             font-size: 11px;
             opacity: 0.6;
@@ -470,6 +532,16 @@
         .send-btn:disabled {
             background: #6c757d;
             cursor: not-allowed;
+        }
+
+        .send-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .streaming-content {
+            min-height: 20px;
         }
 
         .welcome-message {
@@ -633,6 +705,17 @@
 
         .feedback-toggle:hover {
             color: #0056b3;
+        }
+
+        .feedback-toggle.disabled {
+            color: #6c757d;
+            cursor: not-allowed;
+            opacity: 0.6;
+            text-decoration: none;
+        }
+
+        .feedback-toggle.disabled:hover {
+            color: #6c757d;
         }
 
         .feedback-form {
@@ -952,7 +1035,7 @@
                         onkeydown="handleKeyDown(event)"
                         oninput="autoResize(this)"
                     ></textarea>
-                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+                    <button class="send-btn" id="sendBtn" onclick="handleSendMessage()">Send</button>
                 </div>
             </div>
         </div>
@@ -1343,7 +1426,6 @@
                     
                     if (realMessages.length === 0) {
                         // Found an empty conversation
-                        console.log(`Found empty conversation: ${conversation._id}`);
                         return conversation._id;
                     }
                 }
@@ -1764,8 +1846,8 @@
             }
         }
 
-        // Send message
-        async function sendMessage() {
+        // Send message with streaming - all responses are now streamed
+        async function streamMessage() {
             const input = document.getElementById('messageInput');
             const sendBtn = document.getElementById('sendBtn');
             const content = input.value.trim();
@@ -1814,7 +1896,7 @@
             const isFirstMessage = !currentConversationHasMessages && 
                                  (currentTitle === 'New Chat' || currentTitle === 'New Session' || currentTitle === 'New Conversation');
             
-            console.log('Sending message:', {
+            console.log('Streaming message:', {
                 content: content.substring(0, 50) + '...',
                 isFirstMessage,
                 currentTitle,
@@ -1836,119 +1918,249 @@
                 };
                 addMessageToUI(tempMessage);
                 
-                // Show typing indicator
+                // Show typing indicator (will be replaced by streaming content)
                 showTypingIndicator();
                 
-                // Send to API
-                const result = await apiCall(`/conversations/${currentConversationId}/messages`, {
+                // Create placeholder for AI response
+                const aiMessageContainer = document.createElement('div');
+                aiMessageContainer.className = 'message assistant';
+                aiMessageContainer.innerHTML = `
+                    <div class="message-content markdown-content">
+                        <div class="streaming-content"></div>
+                        <div class="message-time">${formatTime(new Date().toISOString())}</div>
+                    </div>
+                `;
+                
+                // Hide typing indicator and add streaming container
+                hideTypingIndicator();
+                document.getElementById('messagesContainer').appendChild(aiMessageContainer);
+                
+                // Get the streaming content element
+                const streamingContent = aiMessageContainer.querySelector('.streaming-content');
+                // Add streaming class to show jumping dots
+                streamingContent.classList.add('streaming');
+                let fullResponse = '';
+                let aiMessageId = '';
+                let runId = '';
+                
+                // Start streaming request
+                const response = await fetch(`${API_BASE}/conversations/${currentConversationId}/messages/stream`, {
                     method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
                     body: JSON.stringify({
                         content: content,
-                        role: 'user'
+                        role: 'user',
+                        email: currentUser.email
                     })
                 });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
                 
-                // Remove typing indicator
-                hideTypingIndicator();
-                
-                if (result.success && result.data.ai_response) {
-                    // Add AI response to UI with run_id for feedback
-                    const aiMessage = {
-                        role: 'assistant',
-                        content: result.data.ai_response,
-                        timestamp: new Date().toISOString(),
-                        run_id: result.data.workflow_metadata?.run_id || result.data.workflow_metadata?.langsmith_run_id
-                    };
-                    addMessageToUI(aiMessage);
-                    
-                    // Update conversation state - now it has messages
-                    currentConversationHasMessages = true;
-                    updateNewChatButtonState();
-                    
-                    // Update message count in local conversations array
-                    const conversationIndex = conversations.findIndex(conv => conv._id === currentConversationId);
-                    if (conversationIndex !== -1) {
-                        // Increment by 2: one for user message, one for assistant response
-                        conversations[conversationIndex].message_count = (conversations[conversationIndex].message_count || 0) + 2;
-                        // Update the updated_at timestamp
-                        conversations[conversationIndex].updated_at = new Date().toISOString();
-                        // Re-render conversations to show updated count
-                        renderConversations();
-                    }
-                    
-                    // If this was the first message, aggressively refresh to get the updated title
-                    if (isFirstMessage) {
-                        console.log('🔄 First message detected! Attempting to refresh title...');
-                        
-                        // Multiple attempts to get the updated title
-                        let attempts = 0;
-                        const maxAttempts = 5;
-                        
-                        const checkTitleUpdate = async () => {
-                            attempts++;
-                            console.log(`📝 Title refresh attempt ${attempts}/${maxAttempts}`);
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value);
+                    const lines = chunk.split('\n');
+
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const dataStr = line.slice(6).trim();
+                            if (dataStr === '[DONE]') {
+                                console.log('✅ Streaming complete!');
+                                break;
+                            }
+                            
+                            // Skip empty lines
+                            if (!dataStr) {
+                                continue;
+                            }
                             
                             try {
-                                // Get the latest conversation data
-                                const convResult = await apiCall(`/conversations/${currentConversationId}`);
+                                const data = JSON.parse(dataStr);
                                 
-                                if (convResult.success && convResult.data.conversation) {
-                                    const newTitle = convResult.data.conversation.title;
-                                    console.log('📋 Current title from backend:', newTitle);
-                                    
-                                    // Check if title has actually changed from default
-                                    if (newTitle !== 'New Chat' && 
-                                        newTitle !== 'New Session' && 
-                                        newTitle !== 'New Conversation' && 
-                                        newTitle !== currentTitle) {
-                                        
-                                        console.log('✅ Title updated successfully!', {
-                                            from: currentTitle,
-                                            to: newTitle
-                                        });
-                                        
-                                        // Update the header
-                                        document.getElementById('chatTitle').textContent = newTitle;
-                                        
-                                        // Update the conversation in our local array instead of reloading
-                                        const conversationIndex = conversations.findIndex(conv => conv._id === currentConversationId);
-                                        if (conversationIndex !== -1) {
-                                            conversations[conversationIndex].title = newTitle;
-                                            renderConversations();
-                                        }
-                                        
-                                        return; // Success, stop trying
+                                if (data.type === 'content') {
+                                    // Remove jumping dots on first content chunk
+                                    if (fullResponse === '') {
+                                        streamingContent.classList.remove('streaming');
                                     }
+                                    // Add new chunk to response
+                                    fullResponse += data.chunk;
+                                    // Update UI with rendered markdown
+                                    streamingContent.innerHTML = renderMarkdown(fullResponse);
+                                    // Scroll to bottom
+                                    const container = document.getElementById('messagesContainer');
+                                    container.scrollTop = container.scrollHeight;
+                                } else if (data.type === 'complete') {
+                                    aiMessageId = data.ai_message_id;
+                                    runId = data.run_id;
+                                    // Remove the jumping dots animation
+                                    streamingContent.classList.remove('streaming');
+                                    streamingContent.classList.add('streaming-complete');
+                                } else if (data.type === 'error') {
+                                    throw new Error(data.message);
                                 }
+                            } catch (parseError) {
+                                // Log the problematic data for debugging
+                                console.warn('Failed to parse streaming data:', {
+                                    dataStr: dataStr,
+                                    dataStrLength: dataStr.length,
+                                    firstChar: dataStr.length > 0 ? dataStr.charCodeAt(0) : 'empty',
+                                    error: parseError.message
+                                });
                                 
-                                // If we haven't succeeded and haven't reached max attempts, try again
-                                if (attempts < maxAttempts) {
-                                    console.log(`⏱️ Title not updated yet, retrying in ${attempts * 500}ms...`);
-                                    setTimeout(checkTitleUpdate, attempts * 500); // Increasing delay
-                                } else {
-                                    console.log('⚠️ Max title refresh attempts reached. Backend function may not have updated the title.');
-                                    // No need to refresh conversation list unnecessarily
-                                }
-                                
-                            } catch (error) {
-                                console.error('❌ Error checking title update:', error);
-                                if (attempts < maxAttempts) {
-                                    setTimeout(checkTitleUpdate, attempts * 500);
+                                // If it looks like raw content (not JSON), treat it as content
+                                if (!dataStr.startsWith('{') && !dataStr.startsWith('[') && dataStr.length > 0) {
+                                    fullResponse += dataStr;
+                                    streamingContent.innerHTML = renderMarkdown(fullResponse);
+                                    const container = document.getElementById('messagesContainer');
+                                    container.scrollTop = container.scrollHeight;
                                 }
                             }
-                        };
-                        
-                        // Start the title checking process
-                        setTimeout(checkTitleUpdate, 200); // Initial delay
-                    } else {
-                        // Not first message, no need to refresh conversations
-                        console.log('✅ Message sent successfully (not first message)');
+                        }
                     }
+                }
+                
+                // Add feedback UI after streaming is complete
+                if (runId) {
+                    const feedbackHtml = `
+                        <div class="feedback-container" data-message-id="${aiMessageId}" data-run-id="${runId}">
+                            <div class="feedback-toggle" onclick="toggleFeedbackForm(this)">
+                                📝 Rate this response
+                            </div>
+                            <div class="feedback-form">
+                                <div class="feedback-rating">
+                                    <span class="feedback-label">Rating:</span>
+                                    <div class="star-rating">
+                                        <span class="star" data-rating="1" onclick="setRating(this, 1)">★</span>
+                                        <span class="star" data-rating="2" onclick="setRating(this, 2)">★</span>
+                                        <span class="star" data-rating="3" onclick="setRating(this, 3)">★</span>
+                                        <span class="star" data-rating="4" onclick="setRating(this, 4)">★</span>
+                                        <span class="star" data-rating="5" onclick="setRating(this, 5)">★</span>
+                                    </div>
+                                </div>
+                                <div class="feedback-comment">
+                                    <textarea class="feedback-textarea" placeholder="Optional: Add your feedback comment..." rows="2"></textarea>
+                                </div>
+                                <div class="feedback-actions">
+                                    <button class="feedback-btn submit" onclick="submitFeedback(this)">Submit Feedback</button>
+                                    <button class="feedback-btn cancel" onclick="cancelFeedback(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    // Insert feedback into the message content
+                    const messageContent = aiMessageContainer.querySelector('.message-content');
+                    messageContent.insertAdjacentHTML('beforeend', feedbackHtml);
+                } else {
+                    // Show disabled feedback when no runId is available
+                    const feedbackHtml = `
+                        <div class="feedback-container" data-message-id="${aiMessageId}" data-run-id="">
+                            <div class="feedback-toggle disabled" title="Feedback not available for this message">
+                                📝 Feedback unavailable
+                            </div>
+                        </div>
+                    `;
+                    // Insert feedback into the message content
+                    const messageContent = aiMessageContainer.querySelector('.message-content');
+                    messageContent.insertAdjacentHTML('beforeend', feedbackHtml);
+                }
+                
+                // Update conversation state - now it has messages
+                currentConversationHasMessages = true;
+                updateNewChatButtonState();
+                
+                // Update message count in local conversations array
+                const conversationIndex = conversations.findIndex(conv => conv._id === currentConversationId);
+                if (conversationIndex !== -1) {
+                    // Increment by 2: one for user message, one for assistant response
+                    conversations[conversationIndex].message_count = (conversations[conversationIndex].message_count || 0) + 2;
+                    // Update the updated_at timestamp
+                    conversations[conversationIndex].updated_at = new Date().toISOString();
+                    // Re-render conversations to show updated count
+                    renderConversations();
+                }
+                
+                // If this was the first message, refresh title
+                if (isFirstMessage) {
+                    console.log('🔄 First message detected! Attempting to refresh title...');
+                    
+                    // Multiple attempts to get the updated title
+                    let attempts = 0;
+                    const maxAttempts = 5;
+                    
+                    const checkTitleUpdate = async () => {
+                        attempts++;
+                        console.log(`📝 Title refresh attempt ${attempts}/${maxAttempts}`);
+                        
+                        try {
+                            // Get the latest conversation data
+                            const convResult = await apiCall(`/conversations/${currentConversationId}`);
+                            
+                            if (convResult.success && convResult.data.conversation) {
+                                const newTitle = convResult.data.conversation.title;
+                                console.log('📋 Current title from backend:', newTitle);
+                                
+                                // Check if title has actually changed from default
+                                if (newTitle !== 'New Chat' && 
+                                    newTitle !== 'New Session' && 
+                                    newTitle !== 'New Conversation' && 
+                                    newTitle !== currentTitle) {
+                                    
+                                    console.log('✅ Title updated successfully!', {
+                                        from: currentTitle,
+                                        to: newTitle
+                                    });
+                                    
+                                    // Update the header
+                                    document.getElementById('chatTitle').textContent = newTitle;
+                                    
+                                    // Update the conversation in our local array instead of reloading
+                                    const conversationIndex = conversations.findIndex(conv => conv._id === currentConversationId);
+                                    if (conversationIndex !== -1) {
+                                        conversations[conversationIndex].title = newTitle;
+                                        renderConversations();
+                                    }
+                                    
+                                    return; // Success, stop trying
+                                }
+                            }
+                            
+                            // If we haven't succeeded and haven't reached max attempts, try again
+                            if (attempts < maxAttempts) {
+                                console.log(`⏱️ Title not updated yet, retrying in ${attempts * 500}ms...`);
+                                setTimeout(checkTitleUpdate, attempts * 500); // Increasing delay
+                            } else {
+                                console.log('⚠️ Max title refresh attempts reached. Backend function may not have updated the title.');
+                            }
+                            
+                        } catch (error) {
+                            console.error('❌ Error checking title update:', error);
+                            if (attempts < maxAttempts) {
+                                setTimeout(checkTitleUpdate, attempts * 500);
+                            }
+                        }
+                    };
+                    
+                    // Start the title checking process
+                    setTimeout(checkTitleUpdate, 200); // Initial delay
+                } else {
+                    // Not first message, no need to refresh conversations
+                    console.log('✅ Message streamed successfully (not first message)');
                 }
                 
             } catch (error) {
                 hideTypingIndicator();
-                console.error('Failed to send message:', error);
+                console.error('Failed to stream message:', error);
+                showError(`Error: ${error.message}`);
             } finally {
                 isLoading = false;
                 sendBtn.disabled = false;
@@ -2044,8 +2256,13 @@
         function handleKeyDown(event) {
             if (event.key === 'Enter' && !event.shiftKey) {
                 event.preventDefault();
-                sendMessage();
+                handleSendMessage();
             }
+        }
+
+        // Handle send message - always use streaming
+        function handleSendMessage() {
+            streamMessage();
         }
 
         // Auto-resize textarea

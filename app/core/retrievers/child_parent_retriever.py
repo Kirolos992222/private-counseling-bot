@@ -85,11 +85,9 @@ def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids:
         )
     else:     
         filter_conditions = []
-        print(f'exclude_ids: {exclude_ids}')
         
         if exclude_ids:
             filter_conditions.append({"id": {"$nin": exclude_ids}})
-            print(f"Filter conditions after excluding IDs: {filter_conditions}")
 
         if filter_keyword:
             filter_conditions.append({"program_type": {"$in": filter_keyword}})
