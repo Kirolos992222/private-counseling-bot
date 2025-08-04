@@ -79,7 +79,6 @@ PyPDF2==3.0.1
 PyPika==0.48.9
 pyproject_hooks==1.2.0
 PyQt5==5.15.10
-pysqlite3==0.5.4
 python-dotenv==1.0.1
 RapidFuzz==3.10.0
 ratelimiter==1.2.0.post0
