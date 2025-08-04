@@ -85,7 +85,7 @@ class KValueOutput(BaseModel):
 class RetrieverConfig(BaseModel):
     """Configuration for document retriever"""
     embeddings_name: str = "intfloat/e5-large-v2"
-    persist_directory: str = "data/vector_store/secondcup_intfloat_e5_large"
+    persist_directory: str = "data/vector_store/nd_intfloat_e5_large"
     k: int = 12
     apply_filter: bool = True
     filter_keyword: Optional[str] = None
