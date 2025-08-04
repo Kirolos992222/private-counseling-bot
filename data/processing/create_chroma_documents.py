@@ -314,9 +314,9 @@ class ChromaDocumentCreator:
         
         # Create document structure as dictionary
         document = {
-            'id': doc_id,
             'page_content': page_content,
             'metadata': {
+                'id': doc_id,
                 'program_type': program_type,
                 'school_type': school_type,
                 'school_name': school
@@ -380,7 +380,7 @@ def main():
     print("📋 Each document contains:")
     print("  - id: unique identifier")
     print("  - page_content: markdown description")
-    print("  - metadata: program_type, school_type, school_name")
+    print("  - metadata: id, program_type, school_type, school_name")
 
 
 if __name__ == "__main__":
