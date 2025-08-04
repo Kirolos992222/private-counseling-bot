@@ -73,7 +73,7 @@ def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids:
     
     print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
     
-    k_value+=1
+    k_value+=3
     if filter_keyword and not excluder:
         retriever = vectorstore.as_retriever(
             search_type="mmr",
