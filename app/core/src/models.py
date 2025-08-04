@@ -30,6 +30,13 @@ class ThreeWayQueryClassifier(BaseModel):
         ...,
         description="Classify query into program selection, rules explanation, or general question"
     )
+    
+    class Config:
+        # Enable JSON serialization for LangSmith compatibility
+        arbitrary_types_allowed = True
+        
+    def __str__(self):
+        return f"ThreeWayQueryClassifier(question_category='{self.question_category}')"
 
 class ProgramExtractionOutput(BaseModel):
     """structured output for program type"""

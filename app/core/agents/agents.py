@@ -190,7 +190,6 @@ def child_parent_retriever_agent(state: State) -> list:
         with open("data/parent_json.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
-        print(f'ids are {ids}')
         results = []
         for id, document in parent_docs.items():
             if id in ids:
@@ -206,7 +205,6 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
     """
     rewritten_query = state.get("rewritten_query", "")
     exclude_ids = state.get("exclude_ids", [])
-    print(f"exclude_ids at start: {exclude_ids}")
     
     retriever = create_filtered_retriever(state, excluder=True, exclude_ids=exclude_ids)
     try:
@@ -214,7 +212,6 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
         with open("data/parent_json.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
-        print(f'ids are {ids}')
         results = []
         for id, document in parent_docs.items():
             if id in ids:
@@ -222,7 +219,6 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
         
         # Update exclude_ids with the current ids
         state["exclude_ids"].extend(ids)
-        print(f"exclude_ids after update: {state['exclude_ids']}")
         
         # Immediately save to database if we have the needed info
         conversation_id = state.get("conversation_id")
@@ -231,9 +227,8 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
             try:
                 from app.db.database.manager import db
                 db.update_conversation_exclude_ids(conversation_id, user_id, state["exclude_ids"])
-                print(f"Immediately saved exclude_ids to DB: {state['exclude_ids']}")
             except Exception as e:
-                print(f"Error immediately saving exclude_ids: {e}")
+                pass  # Error saving exclude_ids
         
         return {"content": results, "exclude_ids": state["exclude_ids"]}
     except Exception as e:

@@ -81,15 +81,9 @@ class WorkFlow:
         graph.add_edge("sg_bot", END)
 
         return graph.compile()
-    
-    def run(self, query, config):
-        """
-        Run the workflow with the given state.
-        """
-        initial_state = State(query=query, exclude_ids=[]) 
-        return self.graph.invoke(initial_state, config=config)
-    
-    def process_message_with_graph(
+
+    @traceable
+    async def stream_workflow(
         self,
         user_message: str,
         conversation_history: Optional[List[Dict[str, Any]]] = None,
@@ -99,11 +93,21 @@ class WorkFlow:
     ):
         """
         Stream user message processing through the compiled graph.
+        Streams from whichever endpoint node executes based on routing decision.
+        Returns a generator that yields content chunks and run_id as the final item.
         """
+        # Define nodes that can stream (only one will execute per request)
+        STREAMING_NODES = ["general_question", "rules", "sg_bot"]
+        
         conversation_history = conversation_history or []
 
+        # Try to get current run_id - it should be set by the tracing_context wrapper
         current_run = get_current_run_tree()
         self.current_run_id = str(current_run.id) if current_run else None
+        
+        # If we don't have a run_id, the tracing context isn't set up properly
+        if not self.current_run_id:
+            pass  # Tracing context not properly initialized
 
         # Load existing exclude_ids from conversation if available
         existing_exclude_ids = []
@@ -112,9 +116,8 @@ class WorkFlow:
                 conversation = db_manager.get_conversation(conversation_id, current_user['_id'])
                 if conversation and "exclude_ids" in conversation:
                     existing_exclude_ids = conversation["exclude_ids"]
-                    print(f"Loaded existing exclude_ids: {existing_exclude_ids}")
             except Exception as e:
-                print(f"Error loading exclude_ids: {e}")
+                pass  # Error loading exclude_ids
 
         initial_state = State(
             query=user_message,
@@ -126,28 +129,36 @@ class WorkFlow:
 
         # Store a reference to track state changes
         current_exclude_ids = existing_exclude_ids.copy()
+        content_yielded = False
         
-        for chunk in self.graph.stream(initial_state):
-            # Check if this chunk contains updated exclude_ids
-            if isinstance(chunk, dict):
-                for node_name, node_data in chunk.items():
-                    if isinstance(node_data, dict) and "exclude_ids" in node_data:
-                        current_exclude_ids = node_data["exclude_ids"]
-            yield chunk
+        # Stream events from whichever node executes based on routing
+        async for event in self.graph.astream_events(initial_state, version="v1"):
+            # Capture streaming from whichever endpoint node runs
+            if (event["event"] == "on_chat_model_stream" and 
+                event["metadata"].get("langgraph_node") in STREAMING_NODES):
+                
+                chunk = event["data"]["chunk"]
+                if hasattr(chunk, 'content') and chunk.content:
+                    content_yielded = True
+                    yield chunk.content
+            
+            # Also capture state changes for exclude_ids tracking
+            elif event["event"] == "on_chain_end" and event["metadata"].get("langgraph_node"):
+                node_data = event["data"].get("output", {})
+                if isinstance(node_data, dict) and "exclude_ids" in node_data:
+                    current_exclude_ids = node_data["exclude_ids"]
 
         # Save updated exclude_ids back to conversation
         if db_manager and conversation_id and current_user['_id']:
             try:
                 if current_exclude_ids != existing_exclude_ids:
                     db_manager.update_conversation_exclude_ids(conversation_id, current_user['_id'], current_exclude_ids)
-                    print(f"Saved updated exclude_ids: {current_exclude_ids}")
             except Exception as e:
-                print(f"Error saving exclude_ids: {e}")
-
-    def get_last_run_id(self):
-        """
-        Get the last run ID from the current run.
-        """
-        return self.current_run_id if self.current_run_id else None
+                pass  # Error saving exclude_ids
+        
+        # Yield the run_id as the final item if content was yielded
+        if content_yielded:
+            # Yield a special completion marker with run_id
+            yield {"__stream_complete__": True, "run_id": self.current_run_id}
 
 bot = WorkFlow()
