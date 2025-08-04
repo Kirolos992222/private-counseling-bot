@@ -104,5 +104,5 @@ traceroute==19.2.0
 transformers==4.45.2
 uuid7==0.1.0
 uvicorn==0.32.0
-pydantic[email]==2.4.2
+pydantic[email]==2.9.2
 
