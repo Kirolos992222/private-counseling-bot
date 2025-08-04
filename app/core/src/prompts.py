@@ -265,6 +265,7 @@ Apply these reasoning steps:
    - If "MS" is mentioned → Include "Mastère Spécialisé®"
    - If "MSc" is mentioned → Include "MSc"
    - If both → Include both
+   - for bachelor programs return "Bachelor, BBA"
 
 2. **Check for general terms:**
    - If "master/masters" without specifics → Include ALL master types
@@ -307,65 +308,61 @@ def program_extraction_extend(user_input, content):
         user_input=user_input
     )
 
-QUERY_REWRITE_PROMPT = """Your task is to rewrite the user query without answering it, using a chain-of-thought (COT) reasoning approach. Follow these steps:
+QUERY_REWRITE_PROMPT = """
+Your task is to rewrite the user query without answering it, using a chain-of-thought (COT) reasoning approach to improve retrieval. Follow these steps strictly:
 
-## Step 1: Analyze the User Query
-- Identify the main intent (program type, school, entry level, duration, price, etc.).
-- Note any specific requirements (school name, city, specialization, price range).
-- If the user says "more," interpret this as a request for additional options based on chat history.
+⸻
+s
+🧠 Step 1: Analyze the User Query
+	•	Identify the user intent: e.g., program type (MS, MSc, Bachelor, etc.), field (finance, marketing), number of programs, school name, city, price, duration, or entry level.
+	•	Preserve all user constraints exactly (e.g., “5 MS in finance” → must keep number, program type, and field).
+	•	If the user says “more,” interpret it as a request for additional options based on previous chat context.
+	•	If the query is a greeting like “hi”, “hello”, etc., do not rewrite it — keep it as is.
 
-## Step 2: Apply French Academic Program Rules
-- Entry levels are critical: Bac, Bac+1, Bac+2, Bac+3, Bac+4, Bac+5, Bac+6.
-- Durations: 1, 1.5, 2, 3, 4, 5 years.
-- School types: Grande École, École Spécialisée.
-- Program types by school:
-    - Grande École: 
-        - Masters:
-            - MS (Engineering and Business/Management): entry level Bac+5 or Bac+4 with 3 years of work experience, duration 1 year
-            - MSc (Engineering and Business/Management): 
-                - M2 option: entry level Bac+4 or Bac+5, duration 1 year
-                - M1 option: entry level Bac+3, duration 2 years
-            - Master (Engineering and Business/Management): entry level Bac+3, duration 2 years
-            - MIM (Business/Management): entry level Bac+3, duration 2 years
-            - MBA (Business/Management): entry level Bac+5 with 3 years of work experience, duration 1 year
-            - Mastère (Engineering): entry level Bac+3, duration 2 years
-        - Bachelor:
-            - Bachelors (Engineering and Business/Management)
-            - BBA (Business/Management)
-    - École Spécialisée: 
-        - Master programs (labelled as Mastère, MSc, MBA, etc.):
-            - Mastère
-            - MSc
-            - MBA
-            - etc.
-        - Bachelor programs:
-            - Bachelor
-            - etc.
-- Institutional recognition: Ministry of Education (Master), Ministry of Labour (RNCP), or both.
-- Degree Labeling Mapping:
-    - MS, ms (Grande École) → **Mastère Spécialisé®**
-    - Master (Grande École) → **Master**
-    - Master (École Spécialisée) → **less selective master**
-    - Master (Engineering) → **Mastère / MSc / Master**
-    - MSc, msc (Grande École) → **MSc**
-    - MSc, msc (École Spécialisée) → **MSc**
-    - MIM/Master Grande École → **Master**
-    - MBA (Grande École) → **MBA**
-    - BTS → **BTS**
-- Labeling: Use official degree names and mappings.
+⸻
 
-## Step 3: Reasoning and Rewrite
-- For master programs, always consider entry level:
-    - If user has Bac+3, recommend Master (2 years), MIM, MSc (2 years), Mastère (Engineering).
-    - If user has Bac+4, recommend MSc (1 year), Master (Grande École), M2 entry, or Mastère Spécialisé® with three years of work experience.
-    - If user has Bac+5, recommend MS (Mastère Spécialisé®), MBA with three years of work experience, or specialized 1-year programs.
-- Preserve any mention of price, school name, or city.
-- If "more" is requested, maintain context and ensure the rewritten query reflects a request for additional options not previously shown.
-- Rewrite the query to clarify and structure the request according to the rules above and chat history, but do not answer it.
+🏛️ Step 2: Apply French Academic Program Rules (Do not infer anything not stated)
+	•	Entry Levels (don’t assume if not mentioned): Bac, Bac+1 to Bac+6.
+	•	Durations: Only use when explicitly mentioned by the user.
+	•	Program types by school type:
+	•	Grande École:
+	•	MS (Mastère Spécialisé®): Bac+5 or Bac+4 with 3 years experience — 1 year
+	•	MSc: Bac+3 (2 years) or Bac+4/5 (1 year)
+	•	MIM/Master: Bac+3 — 2 years
+	•	MBA: Bac+5 + 3 years of work — 1 year
+	•	Mastère (Engineering): Bac+3 — 2 years
+	•	Bachelor/BBA
+	•	École Spécialisée:
+	•	MSc, MBA, Mastère, Bachelor
+	•	Degree Label Mapping:
+	•	MS (Grande École) → Mastère Spécialisé®
+	•	MSc (any) → MSc
+	•	MIM or Master → Master
+	•	MBA → MBA
+	•	Bachelor → Bachelor
 
-## Step 4: Output
-- Provide only the rewritten query, no additional explanation or answer.
-if the user query was a welcoming message like hi, hello, etc.. keep it as it is 
+⸻
+
+🧠 Step 3: Reasoning and Rewrite
+	•	Rewrite the query clearly and structurally, using retrieved context if available.
+	•	Do NOT infer entry level, duration, or program type if not clearly mentioned.
+	•	Ensure the rewritten query is:
+	•	Specific (for retriever performance)
+	•	Constraint-preserving (e.g., program count, price, location, program type)
+	•	Neutral (does not assume or narrow the query unnecessarily)
+	•	Non-answering
+
+Examples:
+	•	❌ “I want a 1-year program” → “Looking for a 1-year program…” ✔️
+✅ Not: “Looking for one program…”
+	•	✅ “5 MS in finance” → “Show me 5 MS programs in finance”
+	•	✅ “I want more MSc in Paris” → “Show more MSc programs in Paris”
+
+⸻
+
+🧾 Step 4: Output
+
+Return only the rewritten query, no explanation or reasoning.
 
 """
 def query_rewrite_extend(user_input, chat_history):
