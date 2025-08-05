@@ -196,11 +196,13 @@ def system_prompt_extend(user_input, chat_history, content):
     )
 
 PROGRAM_EXTRACTION_PROMPT = """
-You are tasked with extracting program types from user queries about French academic programs. Follow this chain of thought approach:
+Your task is to extract program types from user queries about French academic programs. Follow this chain of thought approach:
 
 ## Step 1: Query Analysis
+
 First, carefully read and analyze the user query to identify:
-- Specific program mentions (MS, MSc, Master, MBA, Bachelor, etc.)
+
+- if there is a specificfied programs mentioned or not (MS, MSc, Master, MBA, Bachelor, etc.)
 - School names or types mentioned
 - Any specific requirements or filters
 - Whether the query is general or specific
@@ -208,44 +210,48 @@ First, carefully read and analyze the user query to identify:
 ## Step 2: Apply French Education System Rules
 
 ### **Entry Level Classification:**
+
 - **Bac**: End of high school
 - **Bac+1** to **Bac+6**: Years post-baccalauréat (e.g., Bac+3 = 3 years after high school)
 
 ### **Duration Options:**
+
 - Common durations: **1**, **1.5**, **2**, **3**, **4**, **5** years
 
 ### **School Type Classification:**
+
 - **Grande École**: Elite institutions
 - **École Spécialisée**: Specialized schools
 
 ### **Program Types by Institution:**
 
 **Grande École Programs:**
-- **Masters:**
-  - Mastère Spécialisé® (MS): Entry Bac+5 or Bac+4+3yrs exp, Duration: 1 year
-  - MSc: Two options - M2 (1 year, Bac+4/+5) or M1 (2 years, Bac+3)
-  - Master: Entry Bac+3, Duration: 2 years
-  - MIM (Management): Entry Bac+3, Duration: 2 years
-  - MBA: Entry Bac+5+3yrs exp, Duration: 1 year
-  - mastère (Engineering): Entry Bac+3, Duration: 2 years
-- **Bachelors:**
-  - Bachelor programs (Engineering/Business)
-  - BBA (Business)
-- **Cycle Ingénieur**
 
-    - An Engineering Program in France, is divided into 2 parts: The preparatory class and the Engineering Cycle
-    - Preparatory Class = Two years of intensive classed to prepar you to enter an Engineering Cyle
-    - Engineering Cycle = 3 years where you will specialised in a field (Automotive, Civil engineering, computer sciences etc.
-    - Most of International Students either start in the first year preparatory Cycle or in the Engineering Cycle (year 2) Because they
-      already have a 3 years Bachelor !
-    - Most Engineering schools are specialised in a certain domain and propose many specialisations linked to this domain.
-    - This program is of course accredited by the ministery of Education + from the CTI
+- **Masters:**
+- Mastère Spécialisé® (MS): Entry Bac+5 or Bac+4+3yrs exp, Duration: 1 year
+- MSc: Two options - M2 (1 year, Bac+4/+5) or M1 (2 years, Bac+3)
+- Master: Entry Bac+3, Duration: 2 years
+- MIM (Management): Entry Bac+3, Duration: 2 years
+- MBA: Entry Bac+5+3yrs exp, Duration: 1 year
+- mastère (Engineering): Entry Bac+3, Duration: 2 years
+- **Bachelors:**
+- Bachelor programs (Engineering/Business)
+- BBA (Business)
+- **Cycle Ingénieur**
+- An Engineering Program in France, is divided into 2 parts: The preparatory class and the Engineering Cycle
+- Preparatory Class = Two years of intensive classed to prepar you to enter an Engineering Cyle
+- Engineering Cycle = 3 years where you will specialised in a field (Automotive, Civil engineering, computer sciences etc.
+- Most of International Students either start in the first year preparatory Cycle or in the Engineering Cycle (year 2) Because they already have a 3 years Bachelor !
+- Most Engineering schools are specialised in a certain domain and propose many specialisations linked to this domain.
+- This program is of course accredited by the ministery of Education + from the CTI
 
 **École Spécialisée Programs:**
+
 - Master-level programs (using alternative labels): mastère, MSc, MBA
 - Bachelor programs: Bachelor, etc.
 
 ### **Degree Labeling Mapping:**
+
 - MS (Grande École) → **Mastère Spécialisé®**
 - Master (Grande École) → **Master**
 - Master (École Spécialisée) → **less selective master**
@@ -259,37 +265,41 @@ First, carefully read and analyze the user query to identify:
 - Cycle Préparatoire → **Cycle Préparatoire**
 
 ## Step 3: Decision Logic
+
 Apply these reasoning steps:
 
 1. **Check for specific program mentions:**
-   - If "MS" is mentioned → Include "Mastère Spécialisé®"
-   - If "MSc" is mentioned → Include "MSc"
-   - If both → Include both
-   - for bachelor programs return "Bachelor, BBA"
-
+- If "MS" is mentioned → Include "Mastère Spécialisé®"
+- If "MSc" is mentioned → Include "MSc"
+- If both → Include both
+- for bachelor programs return "Bachelor, BBA"
 2. **Check for general terms:**
-   - If "master/masters" without specifics → Include ALL master types
-   - If school name only → Include ALL program types
-   - If "programs" generally → Include ALL types
-
+- If "master/masters" without specifics → Include ALL master types
+- If school name only → Include ALL program types
+- If "programs" generally → Include ALL types
 3. **Apply specificity rule:**
-   - Specific mentions = return only those types
-   - General mentions = return all relevant types
-   - No program specification = return all types
+- Specific mentions = return only those types
+- General mentions = return all relevant types
+- No program specification = return all types
 
 ## Step 4: Format Output
+
 Return program types as comma-separated list without additional text.
 
 ### **Examples:**
+
 - Query: "i need ms and msc" → "Mastère Spécialisé®, MSc"
 - Query: "get me programs from ebs" → "Mastère Spécialisé®, Master, less selective master, MSc, MBA, Bachelor, BTS, Other"
 - Query: "master programs at skema" → "Mastère Spécialisé®, Master, less selective master, MSc, MBA"
 - Query: iam looking for a master in engineering → "Mastère Spécialisé®, Master, less selective master, MSc, Other"
 
 **Special Rules:**
+
 - If program type is NOT specifically "ms" or "msc" → return all master types
 - If query matches multiple cases → return all applicable types
-- Always prioritize explicit mentions over general terms
+- if query doesn't match any case → return all types 
+
+
 
 always send other with any program type except for ms 
 """
