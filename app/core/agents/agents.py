@@ -8,7 +8,9 @@ from app.core.retrievers.child_parent_retriever import *
 from dotenv import load_dotenv
 from langchain.retrievers import MergerRetriever
 import json 
-from collections import defaultdict
+from utils.logging_info import get_logger
+
+logger = get_logger(__name__)
 load_dotenv()
 
 llm = ChatOpenAI(
@@ -76,9 +78,11 @@ def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     program_extractor_llm = llm.with_structured_output(ProgramExtractionOutput)
     user_input = state.get("rewritten_query", "")
     content = state.get("content",[])
+    rules = state.get("system_rules", "")
+
     messages = [
         SystemMessage(content=PROGRAM_EXTRACTION_PROMPT),
-        HumanMessage(content=program_extraction_extend(user_input=user_input, content=content))
+        HumanMessage(content=program_extraction_extend(user_input=user_input, content=content, rule=rules))
     ]
 
     try:
@@ -116,11 +120,12 @@ def sg_bot_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
     content = state.get("content", [])
+    rules = state.get("system_rules", "")
 
     formated_hist = formatted_history_with_summary(chat_history)
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
-        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=content))
+        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=content, rule=rules))
     ]
     try:
         response = llm.invoke(messages)
@@ -322,8 +327,9 @@ def rules_agent(state: State) -> str:
         response = llm.invoke(messages)
         return {"response": response.content.strip()}
     except Exception as e:
-        print(f"Error in rules_agent: {e}")
+        logger.error(f"Error in rules_agent: {e}")
         return None
+    
 
 def k_value_generator_agent(state: State) -> dict:
     """
@@ -343,10 +349,28 @@ def k_value_generator_agent(state: State) -> dict:
         structured_llm = llm.with_structured_output(KValueOutput)
         response = structured_llm.invoke(messages)
         
-        print(f"Generated k value: {response.k_value}, Reasoning: {response.reasoning}")
         return {"dynamic_k": response.k_value}
         
     except Exception as e:
         print(f"Error in k_value_generator_agent: {e}")
         # Fallback to default k value
         return {"dynamic_k": 12}
+
+def rules_prompt_agent(state: State) -> str:
+    """
+    Handle rules and system explanation questions.
+    """
+    user_input = state.get("rewritten_query", "")
+
+
+    messages = [
+        SystemMessage(content=RULES_SYSTEM_PROMPT),
+        HumanMessage(content=system_rules_prompt_extend(user_input=user_input))
+    ]
+    
+    try:
+        response = llm.invoke(messages)
+        return {"system_rules": response.content.strip()}
+    except Exception as e:
+        print(f"Error in rules_prompt_agent: {e}")
+        return None
