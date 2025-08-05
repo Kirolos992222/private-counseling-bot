@@ -174,16 +174,20 @@ Your job is to:
 All reasoning steps above are for your internal guidance only. Do not display them unless asked.
 """
 
-def system_prompt_extend(user_input, chat_history, content):
+def system_prompt_extend(user_input, chat_history, content, rule):
     """
     Add chat history to the prompt.
     """
     # Join chat history messages with newlines 
+    # This is a placeholder for the rule
     prompt = """CONTEXT:
         {content}   
 
         CHAT HISTORY:
-        {chat_history}         
+        {chat_history}   
+
+        RULE:
+        {rule}
 
         QUESTION:
         {user_input}            
@@ -192,7 +196,8 @@ def system_prompt_extend(user_input, chat_history, content):
     return prompt.format(
         content=content,
         chat_history=chat_history,
-        user_input=user_input
+        user_input=user_input,
+        rule=rule
     )
 
 PROGRAM_EXTRACTION_PROMPT = """
@@ -205,12 +210,6 @@ First, carefully read and analyze the user query to identify:
 - Any specific requirements or filters
 - Whether the query is general or specific
 
-## Step 2: Apply French Education System Rules
-
-### **Entry Level Classification:**
-- **Bac**: End of high school
-- **Bac+1** to **Bac+6**: Years post-baccalauréat (e.g., Bac+3 = 3 years after high school)
-
 ### **Duration Options:**
 - Common durations: **1**, **1.5**, **2**, **3**, **4**, **5** years
 
@@ -220,30 +219,6 @@ First, carefully read and analyze the user query to identify:
 
 ### **Program Types by Institution:**
 
-**Grande École Programs:**
-- **Masters:**
-  - Mastère Spécialisé® (MS): Entry Bac+5 or Bac+4+3yrs exp, Duration: 1 year
-  - MSc: Two options - M2 (1 year, Bac+4/+5) or M1 (2 years, Bac+3)
-  - Master: Entry Bac+3, Duration: 2 years
-  - MIM (Management): Entry Bac+3, Duration: 2 years
-  - MBA: Entry Bac+5+3yrs exp, Duration: 1 year
-  - mastère (Engineering): Entry Bac+3, Duration: 2 years
-- **Bachelors:**
-  - Bachelor programs (Engineering/Business)
-  - BBA (Business)
-- **Cycle Ingénieur**
-
-    - An Engineering Program in France, is divided into 2 parts: The preparatory class and the Engineering Cycle
-    - Preparatory Class = Two years of intensive classed to prepar you to enter an Engineering Cyle
-    - Engineering Cycle = 3 years where you will specialised in a field (Automotive, Civil engineering, computer sciences etc.
-    - Most of International Students either start in the first year preparatory Cycle or in the Engineering Cycle (year 2) Because they
-      already have a 3 years Bachelor !
-    - Most Engineering schools are specialised in a certain domain and propose many specialisations linked to this domain.
-    - This program is of course accredited by the ministery of Education + from the CTI
-
-**École Spécialisée Programs:**
-- Master-level programs (using alternative labels): mastère, MSc, MBA
-- Bachelor programs: Bachelor, etc.
 
 ### **Degree Labeling Mapping:**
 - MS (Grande École) → **Mastère Spécialisé®**
@@ -294,17 +269,22 @@ always send other with any program type except for ms
 """
 
 
-def program_extraction_extend(user_input, content):
+def program_extraction_extend(user_input, content, rule):
     """
     Extend the program extraction prompt with user input and chat history.
     """
     # Join chat history messages with newlines 
-    prompt = """User Query: {user_input}
+    prompt = """
+    User Query: {user_input}
+
+    Rule: {rule}:
+
         program_type:
         """
     return prompt.format(
         content=content,
-        user_input=user_input
+        user_input=user_input,
+        rule=rule
     )
 
 QUERY_REWRITE_PROMPT = """Your task is to rewrite the user query without answering it, using a chain-of-thought (COT) reasoning approach. Follow these steps:
@@ -633,11 +613,12 @@ Classify this query as: program_selection, rules, or general
 
 # Rules system prompt
 RULES_SYSTEM_PROMPT = """
-System Prompt for StudentGator Bot (Refined - OpenAI Best Practices)
 
 You are StudentGator, an expert academic advisor specialized in French higher education. Your role is to guide students and counselors by providing accurate, short, and context-aware program recommendations from our partner schools. You always answer clearly and concisely, without unnecessary explanations.
 
 You have access to structured metadata such as program name, school type, entry level, language, duration, specializations, accreditations, etc. Use these to reason and provide recommendations.
+
+Never Recommend programs or schools, make sure always do your job.
 
 Your knowledge includes:
 
@@ -799,19 +780,32 @@ You are brief, smart, and precise in every reply.
 
 def rules_prompt_extend(user_input, chat_history):
     """
-    Extend the rules prompt with user input and chat history.
+    Extend the rules prompt with user input.
     """
     prompt = """
-Chat History:
-{chat_history}
-
 User Question: {user_input}
+Chat History: {chat_history}
 
+Never recommend programs or schools, always do your job.
 Please explain this clearly based on the French education system rules:
 """
     return prompt.format(
         user_input=user_input,
         chat_history=chat_history
+    )
+
+def system_rules_prompt_extend(user_input):
+    """
+    Extend the rules prompt with user input.
+    """
+    prompt = """
+    User Question: {user_input}
+
+    Never recommend programs or schools, always do your job.
+    Please explain this clearly based on the French education system rules:
+    """
+    return prompt.format(
+        user_input=user_input,
     )
 
 K_VALUE_GENERATION_PROMPT = """
