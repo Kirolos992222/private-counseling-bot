@@ -17,6 +17,7 @@ class State(TypedDict):
     exclude_ids: List[str]
     question_category: str | None  # Added for three-way routing
     dynamic_k: int | None  # Added for dynamic k value generation
+    system_rules: str   # Added for system rules context
 
 class QueryClassifier(BaseModel):
     is_program_selection: Literal[True, False] = Field(
