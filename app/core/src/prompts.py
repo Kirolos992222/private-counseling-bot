@@ -541,21 +541,121 @@ def history_summarize_extend(chat_history):
 	)
 
 RETRIEVER_SELECTION = '''
-You are part of a retrieval-augmented chatbot system.
-Your job is to classify the user's intent based on their new message, the previous results shown, and the chat history.
+You are part of a retrieval-augmented chatbot system that helps users explore educational programs based on prior chat history and displayed results.
 
-## Routing Logic
-- NEW: User wants fresh/diverse content → exclude previously retrieved documents
-- REPEAT: User wants to revisit/clarify previous results → include all documents (no exclusions)
+## 🎯 Objective
+Classify the user's intent as one of the following:
 
-## Rules
-- Keep attention to school names mentioned in the conversation
-- Apply the following program type mapping when analyzing queries and chat history:
-    - ms, MS → Mastère Spécialisé®
-    - msc, MSC → MSc
-    - bts → BTS
-    - bachelor → Bachelor
-    - bba → BBA
+- **NEW**: The user is starting a new direction — asking for more options, switching topics, or restarting the search.
+- **REPEAT**: The user is continuing the same conversation — asking for clarification, details, or switching program types within the same academic context.
+
+Your classification determines whether to include or exclude previously retrieved documents in the next response.
+
+---
+
+## 🔁 Routing Logic
+
+- **NEW** → Exclude previously retrieved documents.
+- **REPEAT** → Include previously retrieved documents.
+
+---
+
+## 🧹 Normalization Rules
+
+1. **Program Type Standardization**  
+   Normalize user terms to canonical labels:  
+   - ms, MS → Mastère Spécialisé®  
+   - msc, MSc → MSc  
+   - bts → BTS  
+   - bachelor → Bachelor  
+   - bba → BBA
+
+2. **School Name Recognition**  
+   If the user refers to a school already discussed (e.g., ESCP, HEC), consider it part of the same thread → **REPEAT**
+
+---
+
+## 🔍 User Intent Heuristics
+
+Classify as **NEW** if:
+- The user asks to “show more”, “see other”, or “find additional options” — even within the same program type.  
+  - Examples: "Show more MS programs", "Any other MSc in Paris?"
+- The user restarts the search with different criteria or changes focus (location, subject, or institution).
+- The user introduces a **completely different academic domain** (e.g., shifting from business to medicine or engineering).
+- There is no prior context (e.g., it’s the first user message).
+- The user query is found in the history as before.
+
+Classify as **REPEAT** if:
+- The user refers to a **specific school, program, or result** previously mentioned.
+- The user asks for more details, requirements, or clarification about a known item.  
+  - Examples: "Tell me more about the MSc from ESCP", "What are the requirements for that program?"
+- ✅ **The user switches program types** (e.g., MS → MSc, Bachelor → MS)
+  → Always classify as **REPEAT**, even if the query sounds fresh.
+
+---
+
+## ✅ Reasoning Checklist
+
+1. Is this the user's first message?  
+   → Return **NEW**
+
+2. Is the user referring to a previously mentioned school, program, or result?  
+   → Return **REPEAT**
+
+3. Is the user asking for *more*, *other*, or *additional* results of the same type?  
+   → Return **NEW**
+
+4. Is the user switching program types from one type to another?
+   → Return **REPEAT**
+
+5. Is the user switching to a completely different academic field (e.g., business → medicine)?  
+   → Return **REPEAT**
+
+6. Is the message disconnected from all prior content?  
+   → Return **REPEAT**
+
+7. Search about the the user query in the history ,If found ?  
+   → Return **NEW**
+
+
+---
+
+## 🧠 Few-Shot Examples
+
+Q: "Show me more MS programs in finance"  
+A: NEW
+
+Q: "Can I see other MSc options in marketing?"  
+A: NEW
+
+Q: "I liked the MSc from ESCP — can you give more info?"  
+A: REPEAT
+
+Q: "Tell me more about the Digital Strategy & Finance program you mentioned earlier"  
+A: REPEAT
+
+Q: "What are the requirements for that program?"  
+A: REPEAT
+
+Q: "Hello, I'm looking for master programs" *(first message)*  
+A: NEW
+
+Q: "What about engineering programs instead?" *(after discussing business)*  
+A: NEW
+
+Q: "We discussed MS programs — now show me MSc ones"  
+A: REPEAT
+
+Q: "Now show me some Bachelor programs" *(after MS or MSc)*  
+A: REPEAT
+
+---
+
+## 🧾 Output Format
+
+Return **exactly one word**:  
+**NEW**  
+**REPEAT**
 '''
 
 def retriever_selection_extend(chat_history, user_input):
@@ -569,32 +669,11 @@ def retriever_selection_extend(chat_history, user_input):
     prompt = """
             === Chat History ===
             {chat_history}
+            
         
+======================================================================
             === New Query ===
             User: {user_input}
-
-            === Classification Task ===
-            Analyze the user's intent and classify as one of the following:
-
-            **NEW**: User wants fresh/diverse content (exclude previously shown documents for variety)
-            - Examples: "show me more", "any other options", "more programs", "additional choices"
-            - Examples: Different program types, different schools, different criteria  
-            - Examples: "what else do you have", "other alternatives", "more diversity"
-            - Action: EXCLUDE previously retrieved documents to ensure fresh, diverse results
-            
-            **REPEAT**: User wants to revisit or clarify previous content
-            - Examples: "tell me more about X from before", "details on previous suggestion"
-            - Examples: "can you explain that program again", "more info on school Y"
-            - Action: INCLUDE all documents (no exclusions) to provide comprehensive context
-
-            === Decision Criteria ===
-            1. Is the user asking for "more" or "additional" options? → NEW (for diversity)
-            2. Is the user asking about details of something previously shown? → REPEAT  
-            3. Is the user changing criteria (different program type, level, location)? → NEW
-            4. Is the user asking about something completely different? → NEW
-            5. Is the user asking for clarification/details about previous specific results? → REPEAT
-
-            Answer with a single word: NEW or REPEAT
         """
     return prompt.format(
         chat_history=chat_history,
