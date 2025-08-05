@@ -71,7 +71,6 @@ def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids:
     dynamic_k = state.get("dynamic_k")
     k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 10)
     
-    print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
     
     k_value+=4
     if filter_keyword and not excluder:
