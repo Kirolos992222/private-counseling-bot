@@ -21,6 +21,26 @@ from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 
+def concatenate_strings(outputs: list):
+    """
+    Concatenate streaming outputs into a single string.
+    Handles various output types from streaming generators.
+    """
+    if not outputs:
+        return ""
+    
+    result = []
+    for output in outputs:
+        if isinstance(output, str):
+            result.append(output)
+        elif isinstance(output, dict):
+            # Skip the completion marker
+            if "__stream_complete__" not in output:
+                result.append(str(output))
+        else:
+            result.append(str(output))
+    
+    return "".join(result)
 
 class WorkFlow:
 
@@ -85,7 +105,7 @@ class WorkFlow:
 
         return graph.compile()
 
-    @traceable
+    @traceable(name="Counseling-Bot", reduce_fn=concatenate_strings)
     async def stream_workflow(
         self,
         user_message: str,

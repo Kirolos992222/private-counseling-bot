@@ -46,6 +46,8 @@ class MessageResponse(BaseModel):
     content: str
     timestamp: datetime
     message_type: Optional[str]
+    langsmith_run_id: Optional[str] = None
+    workflow_metadata: Optional[dict] = None
 
 
 class StandardResponse(BaseModel):
@@ -64,9 +66,10 @@ class StandardResponse(BaseModel):
 
 class FeedbackRequest(BaseModel):
     """Feedback request for a chat message."""
-    run_id: str
+    run_id: Optional[str] = None
     score: int  # 1-5 star rating
     comment: Optional[str] = None
+    message_id: Optional[str] = None  # Alternative identifier if run_id not available
     
     class Config:
         json_schema_extra = {

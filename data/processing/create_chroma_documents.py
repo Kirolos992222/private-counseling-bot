@@ -8,6 +8,7 @@ Each program becomes a document with markdown content and structured metadata.
 
 import json
 import os
+import ast
 from typing import Dict, List, Any
 import re
 from langchain_core.documents import Document
@@ -175,6 +176,41 @@ class ChromaDocumentCreator:
         if languages:
             markdown += f"**Language:** {', '.join(sorted(languages))}\n\n"
         
+        # Extract intake information
+        all_intakes = set()
+        for entry in all_year_data:
+            if 'program_intake' in entry:
+                intake_str = entry['program_intake']
+                if intake_str and intake_str != "[]":
+                    try:
+                        # Handle string representation of lists
+                        if isinstance(intake_str, str):
+                            if intake_str.startswith('[') and intake_str.endswith(']'):
+                                # Safely parse list string using ast.literal_eval
+                                intake_list = ast.literal_eval(intake_str)
+                            else:
+                                intake_list = [intake_str]
+                        elif isinstance(intake_str, list):
+                            intake_list = intake_str
+                        else:
+                            intake_list = [str(intake_str)]
+                        
+                        # Filter out empty strings and normalize intake names
+                        intake_list = [intake.strip().title() for intake in intake_list if intake and str(intake).strip()]
+                        all_intakes.update(intake_list)
+                    except:
+                        # If parsing fails, treat as string and clean it up
+                        if intake_str and intake_str != "[]":
+                            cleaned_intake = str(intake_str).strip().title()
+                            if cleaned_intake:
+                                all_intakes.add(cleaned_intake)
+        
+        if all_intakes:
+            # Sort intakes with common order (Fall, Spring, Summer, Winter)
+            intake_order = {'Fall': 1, 'Spring': 2, 'Summer': 3, 'Winter': 4}
+            sorted_intakes = sorted(all_intakes, key=lambda x: intake_order.get(x, 5))
+            markdown += f"**Intake Periods:** {', '.join(sorted_intakes)}\n\n"
+        
         # Extract alternance info
         alternance_options = set()
         for entry in all_year_data:
@@ -231,6 +267,26 @@ class ChromaDocumentCreator:
                                         'Alternance_Only': '⚠️ Alternance Only'
                                     }
                                     value = status_map.get(value, value)
+                                elif key == 'program_intake':
+                                    # Special formatting for intake periods
+                                    if isinstance(value, str) and value.startswith('[') and value.endswith(']'):
+                                        try:
+                                            intake_list = ast.literal_eval(value)
+                                            intake_order = {'Fall': 1, 'Spring': 2, 'Summer': 3, 'Winter': 4}
+                                            sorted_intakes = sorted(intake_list, key=lambda x: intake_order.get(str(x).title(), 5))
+                                            value = ', '.join([str(intake).title() for intake in sorted_intakes])
+                                        except:
+                                            value = str(value).strip('[]').replace("'", "").replace('"', '')
+                                    elif isinstance(value, list):
+                                        intake_order = {'Fall': 1, 'Spring': 2, 'Summer': 3, 'Winter': 4}
+                                        sorted_intakes = sorted(value, key=lambda x: intake_order.get(str(x).title(), 5))
+                                        value = ', '.join([str(intake).title() for intake in sorted_intakes])
+                                    else:
+                                        value = str(value).title()
+                                    display_key = "Intake Periods"
+                                elif key == 'intake_language':
+                                    display_key = "Language"
+                                    value = str(value).title()
                                 
                                 markdown += f"| {display_key} | {value} |\n"
                         
@@ -258,9 +314,9 @@ class ChromaDocumentCreator:
         
         # Create document structure as dictionary
         document = {
-            'id': doc_id,
             'page_content': page_content,
             'metadata': {
+                'id': doc_id,
                 'program_type': program_type,
                 'school_type': school_type,
                 'school_name': school
@@ -324,7 +380,7 @@ def main():
     print("📋 Each document contains:")
     print("  - id: unique identifier")
     print("  - page_content: markdown description")
-    print("  - metadata: program_type, school_type, school_name")
+    print("  - metadata: id, program_type, school_type, school_name")
 
 
 if __name__ == "__main__":

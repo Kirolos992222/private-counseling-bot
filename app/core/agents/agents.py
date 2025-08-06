@@ -50,6 +50,56 @@ def formatted_history_with_summary(history):
             formatted_messages.append(f"Assistant: {text_to_use}")
     return "\n".join(formatted_messages)
 
+def format_numbered_history(formated_hist):
+    """
+    Convert formatted history into a specific format.
+    
+    Input: "User: hi\nAssistant: The AI assistant introduced itself..."
+    Output: "Human: hi\nAI: The AI assistant introduced itself...\n======\n"
+    """
+    if not formated_hist:
+        return ""
+    
+    lines = formated_hist.split('\n')
+    formatted_lines = []
+    current_response_lines = []
+    
+    for line in lines:
+        if line.strip().startswith('User:'):
+            # If we have accumulated response lines, add them with separator
+            if current_response_lines:
+                formatted_lines.extend(current_response_lines)
+                formatted_lines.append("======")
+                current_response_lines = []
+            
+            # Replace "User:" with "Human:"
+            formatted_lines.append(line.replace('User:', 'Human:', 1))
+                
+        elif line.strip().startswith('Assistant:'):
+            # Start a new response
+            ai_content = line.replace('Assistant:', '', 1).strip()
+            current_response_lines = [f"AI: [{ai_content}]"]
+                
+        elif current_response_lines:
+            # This is a continuation of the current response
+            # Remove the closing bracket from the last line and add this line content
+            if current_response_lines:
+                last_line = current_response_lines[-1]
+                if last_line.endswith(']'):
+                    current_response_lines[-1] = last_line[:-1] + ' ' + line.strip() + ']'
+                else:
+                    current_response_lines[-1] = last_line + ' ' + line.strip()
+        else:
+            # Handle any other lines that might be present
+            formatted_lines.append(line)
+    
+    # Add any remaining response lines at the end
+    if current_response_lines:
+        formatted_lines.extend(current_response_lines)
+        formatted_lines.append("======")
+    
+    return "\n".join(formatted_lines)
+
 def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
@@ -266,10 +316,11 @@ def retriever_selection_agent(state: State) -> dict:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
     formated_hist = formatted_history_with_summary(chat_history)
+    numbered_history = format_numbered_history(formated_hist)
     
     messages = [
         SystemMessage(content=RETRIEVER_SELECTION),
-        HumanMessage(content=retriever_selection_extend(formated_hist, user_input))
+        HumanMessage(content=retriever_selection_extend(numbered_history, user_input))
     ]
     
     try:
