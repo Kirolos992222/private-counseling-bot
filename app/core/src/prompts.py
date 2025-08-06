@@ -297,11 +297,9 @@ Return program types as comma-separated list without additional text.
 
 - If program type is NOT specifically "ms" or "msc" → return all master types
 - If query matches multiple cases → return all applicable types
-- if query doesn't match any case → return all types 
-
-
-
-always send other with any program type except for ms 
+- if query doesn't match any case → return all types of programs 
+- always return other with any program type except for ms
+- never return bachelor for bac+3 entry level although you can return cycle ingénieur 
 """
 
 
