@@ -9,6 +9,7 @@ child_parent_retriever_agent_excludeer,
 three_way_question_classifier_agent,
 rules_agent,
 k_value_generator_agent,
+rules_prompt_agent
 )
 from app.db.database.manager import db
 
@@ -49,6 +50,7 @@ class WorkFlow:
         self.general_question_agent = general_question_agent
         self.sg_bot_agent = sg_bot_agent
         self.rules_agent = rules_agent
+        self.rules_prompt_agent = rules_prompt_agent
         self.graph = self._build_graph()
         self.current_run_id = None 
     
@@ -66,6 +68,7 @@ class WorkFlow:
         graph.add_node("child_parent_retriever", child_parent_retriever_agent) 
         graph.add_node("child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer)
         graph.add_node("sg_bot", self.sg_bot_agent)
+        graph.add_node("system_rules", self.rules_prompt_agent)
         
         # Connect nodes
         graph.add_edge(START, "rewrite_query")
@@ -76,7 +79,7 @@ class WorkFlow:
             "three_way_classifier",
             lambda state: state.get("question_category", "general"),
             {
-                "program_selection": "extract_program_type",   # Continue in program selection flow
+                "program_selection": "system_rules",   # Continue in program selection flow
                 "rules": "rules",                             # Route to rules explanation
                 "general": "general_question"                 # Route to general LLM
             }
@@ -85,7 +88,7 @@ class WorkFlow:
         # End nodes for rules and general questions
         graph.add_edge("general_question", END)
         graph.add_edge("rules", END)
-        
+        graph.add_edge("system_rules", "extract_program_type")  # Connect system rules to program extraction
         # Continue with program selection flow
         graph.add_edge("extract_program_type", "k_value_generator")
         graph.add_edge("k_value_generator", "retriever_selection")

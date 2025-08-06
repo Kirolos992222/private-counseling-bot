@@ -29,7 +29,6 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
     try:
         # Get user from email in the request data
         current_user = await get_current_user(message_data.email)
-        logger.info(f"Current user: {current_user}")
         
         if not message_data.content:
             raise HTTPException(
