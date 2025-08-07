@@ -23,6 +23,17 @@ o1_llm = ChatOpenAI(
     temperature=0.5
 )
 
+def formated_content(content):
+    """
+    Format the content for better readability.
+    """
+    if isinstance(content, list):
+        return "\n".join([f"{item}" for item in content])
+    elif isinstance(content, str):
+        return content
+    else:
+        return str(content)
+
 def formatted_history_with_summary(history):
     """
     Format the conversation history including user inputs and summarized AI responses.
@@ -173,9 +184,10 @@ def sg_bot_agent(state: State) -> str:
     rules = state.get("system_rules_context", "")
 
     formated_hist = formatted_history_with_summary(chat_history)
+    formatted_content = formated_content(content)
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
-        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=content, rule=rules))
+        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=formatted_content, rule=rules))
     ]
     try:
         response = llm.invoke(messages)
