@@ -43,7 +43,7 @@ async def stream_message_with_workflow(
     """
     Stream user message processing through the workflow.
     Yields each token as it's generated from whichever endpoint node executes.
-    Returns the run_id as the final yield.
+    Returns the run_id and rewritten_query as the final yield.
     """
     conversation_history = conversation_history or []
     if isinstance(current_user, dict):
@@ -58,6 +58,7 @@ async def stream_message_with_workflow(
         }    
     
     run_id = None
+    rewritten_query = None
     
     # Enhanced tracing context setup
     with tracing_context(
@@ -77,11 +78,12 @@ async def stream_message_with_workflow(
             current_user=user_id,
             db_manager=db,
         ):
-            # Check if this is the completion marker with run_id
+            # Check if this is the completion marker with run_id and rewritten_query
             if isinstance(chunk, dict) and chunk.get("__stream_complete__"):
                 run_id = chunk.get("run_id")
-                # Yield the run_id as the final item
-                yield {"__run_id__": run_id}
+                rewritten_query = chunk.get("rewritten_query")
+                # Yield the run_id and rewritten_query as the final item
+                yield {"__run_id__": run_id, "__rewritten_query__": rewritten_query}
             else:
                 # Regular content chunk
                 yield chunk

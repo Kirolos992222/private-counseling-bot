@@ -152,6 +152,7 @@ class WorkFlow:
 
         # Store a reference to track state changes
         current_exclude_ids = existing_exclude_ids.copy()
+        rewritten_query = None
         content_yielded = False
         
         # Stream events from whichever node executes based on routing
@@ -168,8 +169,11 @@ class WorkFlow:
             # Also capture state changes for exclude_ids tracking
             elif event["event"] == "on_chain_end" and event["metadata"].get("langgraph_node"):
                 node_data = event["data"].get("output", {})
-                if isinstance(node_data, dict) and "exclude_ids" in node_data:
-                    current_exclude_ids = node_data["exclude_ids"]
+                if isinstance(node_data, dict):
+                    if "exclude_ids" in node_data:
+                        current_exclude_ids = node_data["exclude_ids"]
+                    if "rewritten_query" in node_data:
+                        rewritten_query = node_data["rewritten_query"]
 
         # Save updated exclude_ids back to conversation
         if db_manager and conversation_id and current_user['_id']:
@@ -181,7 +185,7 @@ class WorkFlow:
         
         # Yield the run_id as the final item if content was yielded
         if content_yielded:
-            # Yield a special completion marker with run_id
-            yield {"__stream_complete__": True, "run_id": self.current_run_id}
+            # Yield a special completion marker with run_id and rewritten_query
+            yield {"__stream_complete__": True, "run_id": self.current_run_id, "rewritten_query": rewritten_query}
 
 bot = WorkFlow()

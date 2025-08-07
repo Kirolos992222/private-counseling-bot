@@ -310,6 +310,18 @@ class DatabaseManager:
         except Exception as e:
             logger.error(f"Error updating message summary: {e}")
             return False
+
+    def update_message_content(self, message_id: str, content: str) -> bool:
+        """Update a message with new content (e.g., rewritten query)."""
+        try:
+            result = self.messages.update_one(
+                {"_id": ObjectId(message_id)},
+                {"$set": {"content": content, "updated_at": datetime.utcnow()}}
+            )
+            return result.modified_count > 0
+        except Exception as e:
+            logger.error(f"Error updating message content: {e}")
+            return False
     
     # Feedback operations are now handled by self.feedback_manager
 
@@ -432,6 +444,10 @@ class ChatbotAPI:
     def update_message_summary(self, message_id: str, summary: str) -> bool:
         """Update a message with its summary."""
         return self.db.update_message_summary(message_id, summary)
+
+    def update_message_content(self, message_id: str, content: str) -> bool:
+        """Update a message with new content (e.g., rewritten query)."""
+        return self.db.update_message_content(message_id, content)
 
 
 db = DatabaseManager()
