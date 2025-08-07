@@ -242,7 +242,7 @@ def child_parent_retriever_agent(state: State) -> list:
     retriever = create_filtered_retriever(state, excluder=False)
     try:
         children = retriever.invoke(rewritten_query)
-        with open("formatted_programs_with_converted_prices.json", "r") as f:
+        with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
         results = []
@@ -264,7 +264,7 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
     retriever = create_filtered_retriever(state, excluder=True, exclude_ids=exclude_ids)
     try:
         children = retriever.invoke(rewritten_query)
-        with open("data/parent_json.json", "r") as f:
+        with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
         results = []
