@@ -25,11 +25,11 @@ class QueryClassifier(BaseModel):
         description="binary classifier for programs"
     )
 
-class ThreeWayQueryClassifier(BaseModel):
-    """Three-way classifier for routing queries"""
-    question_category: Literal["program_selection", "rules", "general"] = Field(
+class FourWayQueryClassifier(BaseModel):
+    """Four-way classifier for routing queries including follow-up"""
+    question_category: Literal["program_selection", "rules", "follow_up", "general"] = Field(
         ...,
-        description="Classify query into program selection, rules explanation, or general question"
+        description="Classify query into program selection, rules explanation, follow-up for missing info, or general question"
     )
     
     class Config:
@@ -37,7 +37,7 @@ class ThreeWayQueryClassifier(BaseModel):
         arbitrary_types_allowed = True
         
     def __str__(self):
-        return f"ThreeWayQueryClassifier(question_category='{self.question_category}')"
+        return f"FourWayQueryClassifier(question_category='{self.question_category}')"
 
 class ProgramExtractionOutput(BaseModel):
     """structured output for program type"""
