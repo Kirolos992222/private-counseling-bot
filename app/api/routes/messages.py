@@ -87,6 +87,7 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
             """Generate streaming response"""
             full_response = ""
             workflow_run_id = None
+            rewritten_query = None
             
             try:
                 # Yield initial data with user message info
@@ -100,15 +101,20 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
                     current_user=current_user,
                     conversation_history=summarized_conversation_hist
                 ):
-                    # Check if this is the run_id marker
+                    # Check if this is the run_id and rewritten_query marker
                     if isinstance(chunk, dict) and "__run_id__" in chunk:
                         workflow_run_id = chunk["__run_id__"]
+                        rewritten_query = chunk.get("__rewritten_query__")
                     else:
                         # Regular content chunk
                         full_response += chunk
                         # Send each chunk to the client with properly formatted JSON
                         chunk_data = {"type": "content", "chunk": chunk}
                         yield f"data: {json.dumps(chunk_data)}\n\n"
+                
+                # Update user message with rewritten query if available
+                if rewritten_query:
+                    db.update_message_content(str(user_result['message_id']), rewritten_query)
                 
                 # Save the complete AI response
                 ai_response_summary = summarize_response(full_response)
