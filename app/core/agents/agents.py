@@ -128,7 +128,7 @@ def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     program_extractor_llm = llm.with_structured_output(ProgramExtractionOutput)
     user_input = state.get("rewritten_query", "")
     content = state.get("content",[])
-    rules = state.get("system_rules", "")
+    rules = state.get("system_rules_context", "")
 
     messages = [
         SystemMessage(content=PROGRAM_EXTRACTION_PROMPT),
@@ -170,7 +170,7 @@ def sg_bot_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
     content = state.get("content", [])
-    rules = state.get("system_rules", "")
+    rules = state.get("system_rules_context", "")
 
     formated_hist = formatted_history_with_summary(chat_history)
     messages = [
@@ -242,7 +242,7 @@ def child_parent_retriever_agent(state: State) -> list:
     retriever = create_filtered_retriever(state, excluder=False)
     try:
         children = retriever.invoke(rewritten_query)
-        with open("data/parent_json.json", "r") as f:
+        with open("formatted_programs_with_converted_prices.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
         results = []
