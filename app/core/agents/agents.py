@@ -349,20 +349,23 @@ def retriever_selection_agent(state: State) -> dict:
         print(f"Error in retriever_selection_agent: {e}")
         return {"retriever_intent": "NEW"}  # Default to NEW on error
 
-def three_way_question_classifier_agent(state: State) -> dict:
+def four_way_question_classifier_agent(state: State) -> dict:
     """
-    Classify the user's query into three categories: program_selection, rules, or general.
+    Classify the user's query into four categories: program_selection, rules, follow_up, or general.
     """
-    from app.core.src.models import ThreeWayQueryClassifier
+    from app.core.src.models import FourWayQueryClassifier
     
     rewritten_query = state.get("rewritten_query", "")
-    
+    chat_history = state.get("messages", [])
+
+    formated_hist = formatted_history_with_summary(chat_history)
+
     # Use structured output for more reliable classification
-    classifier_llm = llm.with_structured_output(ThreeWayQueryClassifier)
+    classifier_llm = llm.with_structured_output(FourWayQueryClassifier)
     
     messages = [
-        SystemMessage(content=THREE_WAY_CLASSIFIER_PROMPT),
-        HumanMessage(content=three_way_classifier_extend(rewritten_query=rewritten_query))
+        SystemMessage(content=FOUR_WAY_CLASSIFIER_PROMPT),
+        HumanMessage(content=four_way_classifier_extend(rewritten_query=rewritten_query, chat_history=formated_hist))
     ]
 
     try:
@@ -370,7 +373,7 @@ def three_way_question_classifier_agent(state: State) -> dict:
         return {"question_category": response.question_category}
         
     except Exception as e:
-        print(f"Error in three_way_question_classifier_agent: {e}")
+        print(f"Error in four_way_question_classifier_agent: {e}")
         return {"question_category": "general"}  # Default to general
 
 def rules_agent(state: State) -> str:
@@ -419,21 +422,19 @@ def k_value_generator_agent(state: State) -> dict:
         # Fallback to default k value
         return {"dynamic_k": 12}
 
-def rules_prompt_agent(state: State) -> str:
+def follow_up_agent(state: State) -> dict:
     """
-    Handle rules and system explanation questions.
+    Handle follow-up questions and responses.
     """
     user_input = state.get("rewritten_query", "")
 
-
     messages = [
-        SystemMessage(content=RULES_SYSTEM_PROMPT),
-        HumanMessage(content=system_rules_prompt_extend(user_input=user_input))
+        SystemMessage(content=FOLLOW_UP_PROMPT),
+        HumanMessage(content=follow_up_prompt_extend(user_input=user_input))
     ]
-    
     try:
         response = llm.invoke(messages)
-        return {"system_rules": response.content.strip()}
+        return {"response": response.content.strip()}
     except Exception as e:
-        print(f"Error in rules_prompt_agent: {e}")
+        print(f"Error in follow_up_agent: {e}")
         return None

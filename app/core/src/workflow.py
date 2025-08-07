@@ -6,10 +6,10 @@ question_classifier_agent,
 child_parent_retriever_agent,
 retriever_selection_agent,
 child_parent_retriever_agent_excludeer,
-three_way_question_classifier_agent,
+four_way_question_classifier_agent,
+follow_up_agent,
 rules_agent,
-k_value_generator_agent,
-rules_prompt_agent
+k_value_generator_agent
 )
 from app.db.database.manager import db
 
@@ -50,7 +50,7 @@ class WorkFlow:
         self.general_question_agent = general_question_agent
         self.sg_bot_agent = sg_bot_agent
         self.rules_agent = rules_agent
-        self.rules_prompt_agent = rules_prompt_agent
+        self.follow_up_agent = follow_up_agent
         self.graph = self._build_graph()
         self.current_run_id = None 
     
@@ -62,33 +62,35 @@ class WorkFlow:
         graph.add_node("extract_program_type", self.extract_program_type_agent)
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
-        graph.add_node("three_way_classifier", three_way_question_classifier_agent)
+        graph.add_node("follow_up", self.follow_up_agent)
+        graph.add_node("four_way_classifier", four_way_question_classifier_agent)
         graph.add_node("k_value_generator", k_value_generator_agent)
         graph.add_node("retriever_selection", retriever_selection_agent)
         graph.add_node("child_parent_retriever", child_parent_retriever_agent) 
         graph.add_node("child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer)
         graph.add_node("sg_bot", self.sg_bot_agent)
-        graph.add_node("system_rules", self.rules_prompt_agent)
         
         # Connect nodes
         graph.add_edge(START, "rewrite_query")
-        graph.add_edge("rewrite_query", "three_way_classifier")
+        graph.add_edge("rewrite_query", "four_way_classifier")
         
-        # Three-way conditional routing
+        # Four-way conditional routing
         graph.add_conditional_edges(
-            "three_way_classifier",
+            "four_way_classifier",
             lambda state: state.get("question_category", "general"),
             {
-                "program_selection": "system_rules",   # Continue in program selection flow
+                "program_selection": "extract_program_type",   # Continue in program selection flow
                 "rules": "rules",                             # Route to rules explanation
+                "follow_up": "follow_up",                     # Route to follow-up agent
                 "general": "general_question"                 # Route to general LLM
             }
         )
         
-        # End nodes for rules and general questions
+        # End nodes for rules, follow_up, and general questions
         graph.add_edge("general_question", END)
         graph.add_edge("rules", END)
-        graph.add_edge("system_rules", "extract_program_type")  # Connect system rules to program extraction
+        graph.add_edge("follow_up", END)
+        
         # Continue with program selection flow
         graph.add_edge("extract_program_type", "k_value_generator")
         graph.add_edge("k_value_generator", "retriever_selection")
@@ -120,7 +122,7 @@ class WorkFlow:
         Returns a generator that yields content chunks and run_id as the final item.
         """
         # Define nodes that can stream (only one will execute per request)
-        STREAMING_NODES = ["general_question", "rules", "sg_bot"]
+        STREAMING_NODES = ["general_question", "rules", "follow_up", "sg_bot"]
         
         conversation_history = conversation_history or []
 
