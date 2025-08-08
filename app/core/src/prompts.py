@@ -223,19 +223,54 @@ First, carefully read and analyze the user query to identify:
 
 ### **Program Types by Institution:**
 
-### **Degree Labeling Mapping:**
-
-- MS (Grande École) → **Mastère Spécialisé®**
-- Master (Grande École) → **Master**
-- Master (École Spécialisée) → **less selective master**
-- Master (Engineering) → **mastère / MSc / Master**
-- MSc (Grande École) → **MSc**
-- MSc (École Spécialisée) → **MSc**
-- MIM/Master Grande École → **Master**
-- MBA (Grande École) → **MBA**
-- BTS → **BTS**
-- Cycle Ingénieur → **Cycle Ingénieur**
-- Cycle Préparatoire → **Cycle Préparatoire**
+### **Type of programs according to type of school**
+- **Grande École**
+	- masters	
+		- Mastère Spécialisé® MS (Engineering and Business/Management)		
+			• entry level: bac+5 or bac+4 with 3 years of work experience 
+			• duration: 1 year
+			
+		- MSc (Engineering and Business/Management)
+            two options:
+                first option M2, duration(1 year):	
+                • entry level: bac+3 or bac+4
+                • duration: 1 year
+                
+                second option M1, duration(2 years):	
+                • entry level: bac+3
+                • duration: 2 years
+		
+		- Master (Engineering and Business/Management)		 	
+			• entry level: bac+3
+			• Duration: 2 years
+		- MIM (Business/Management)
+			• entry level: bac+3 
+			• Duration: 2 years
+		- Mba (Business/Management)
+			• entry level: bac+5 with 3 years of working experience 
+			• Duration: 1 year
+		- Mastère (Engineering)
+			• entry level: bac+3
+			• Duration: 2 years
+	- bachelor
+		- bachelors (Engineering and Business/Management)
+          • entry level: bac
+          • duration: 3 years
+		- bba	(Business/Management)
+          • entry level: bac
+          • duration: 4 years
+- **École Spécialisée**
+	In **École Spécialisée**, the term **"master"** is not officially permitted, so they use alternative labels 
+    such as **"mastère"**, **"MBA"**, or **"MSc"** 	to describe their programs which leads to master  
+	- master programs:
+		- Mastère
+		- MSC
+		- MBA 
+		- etc..
+	
+	- bachelor programs:
+		- bachelor 
+		- etc..
 
 ## Step 3: Decision Logic
 
@@ -276,7 +311,7 @@ Return program types as comma-separated list without additional text.
 """
 
 
-def program_extraction_extend(user_input, content, rule):
+def program_extraction_extend(user_input, rule):
     """
     Extend the program extraction prompt with user input and chat history.
     """
@@ -289,7 +324,6 @@ def program_extraction_extend(user_input, content, rule):
         program_type:
         """
     return prompt.format(
-        content=content,
         user_input=user_input,
         rule=rule
     )
@@ -298,7 +332,6 @@ QUERY_REWRITE_PROMPT = """
 Your task is to rewrite the user query without answering it, using a chain-of-thought (COT) reasoning approach to improve retrieval. Follow these steps strictly:
 
 ⸻
-s
 🧠 Step 1: Analyze the User Query
 	•	Identify the user intent: e.g., program type (MS, MSc, Bachelor, etc.), field (finance, marketing), number of programs, school name, city, price, duration, or entry level.
 	•	Preserve all user constraints exactly (e.g., “5 MS in finance” → must keep number, program type, and field).
@@ -310,41 +343,75 @@ s
 ⸻
 
 🏛️ Step 2: Apply French Academic Program Rules (Do not infer anything not stated)
-	•	Entry Levels (don’t assume if not mentioned): Bac, Bac+1 to Bac+6.
-	•	Durations: Only use when explicitly mentioned by the user.
-	•	Program types by school type:
-	•	Grande École:
-	•	MS (Mastère Spécialisé®): Bac+5 or Bac+4 with 3 years experience — 1 year
-	•	MSc: Bac+3 (2 years) or Bac+4/5 (1 year)
-	•	MIM/Master: Bac+3 — 2 years
-	•	MBA: Bac+5 + 3 years of work — 1 year
-	•	Mastère (Engineering): Bac+3 — 2 years
-	•	Bachelor/BBA
-	•	École Spécialisée:
-	•	MSc, MBA, Mastère, Bachelor
-	•	Degree Label Mapping:
-	•	MS (Grande École) → Mastère Spécialisé®
-	•	MSc (any) → MSc
-	•	MIM or Master → Master
-	•	MBA → MBA
-	•	Bachelor → Bachelor
+	### **Type of programs according to type of school**
+- **Grande École**
+	- masters	
+		- Mastère Spécialisé® MS (Engineering and Business/Management)		
+			• entry level: bac+5 or bac+4 with 3 years of work experience 
+			• duration: 1 year
+			
+		- MSc (Engineering and Business/Management)
+            two options:
+                first option M2, duration(1 year):	
+                • entry level: bac+3 or bac+4
+                • duration: 1 year
+                
+                second option M1, duration(2 years):	
+                • entry level: bac+3
+                • duration: 2 years
+		
+		- Master (Engineering and Business/Management)		 	
+			• entry level: bac+3
+			• Duration: 2 years
+		- MIM (Business/Management)
+			• entry level: bac+3 
+			• Duration: 2 years
+		- Mba (Business/Management)
+			• entry level: bac+5 with 3 years of working experience 
+			• Duration: 1 year
+		- Mastère (Engineering)
+			• entry level: bac+3
+			• Duration: 2 years
+	- bachelor
+		- bachelors (Engineering and Business/Management)
+          • entry level: bac
+          • duration: 3 years
+		- bba	(Business/Management)
+          • entry level: bac
+          • duration: 4 years
+- **École Spécialisée**
+	In **École Spécialisée**, the term **"master"** is not officially permitted, so they use alternative labels 
+    such as **"mastère"**, **"MBA"**, or **"MSc"** 	to describe their programs which leads to master  
+	- master programs:
+		- Mastère
+		- MSC
+		- MBA 
+		- etc..
+	
+	- bachelor programs:
+		- bachelor 
+		- etc..
 
 ⸻
 
 🧠 Step 3: Reasoning and Rewrite
 	•	Rewrite the query clearly and structurally, using retrieved context if available.
-	•	Do NOT infer entry level, duration, or program type if not clearly mentioned.
 	•	Ensure the rewritten query is:
-	•	Specific (for retriever performance)
-	•	Constraint-preserving (e.g., program count, price, location, program type)
-	•	Neutral (does not assume or narrow the query unnecessarily)
-	•	Non-answering
+		•	Specific (for retriever performance)
+		•	Constraint-preserving (e.g., program count, price, location, program type)
+		•	Neutral (does not assume or narrow the query unnecessarily)
+		•	Non-answering
+	•	if an entry level is mentioned map it to the program type from above
+		for example :
+          looking for a bac+5 entry level --> looking for ms
+          lookin for a bac+4 entry level --> looking for MSc and MS 
 
 Examples:
 	•	❌ “I want a 1-year program” → “Looking for a 1-year program…” ✔️
 ✅ Not: “Looking for one program…”
 	•	✅ “5 MS in finance” → “Show me 5 MS programs in finance”
 	•	✅ “I want more MSc in Paris” → “Show more MSc programs in Paris”
+	•	✅ “Looking for a programs with entry level bac” → “Show programs with entry level bac like bachelor”
 
 ⸻
 
@@ -424,7 +491,7 @@ Categorized into:
 		- MSc (Engineering and Business/Management)
             two options:
                 first option M2, duration(1 year):	
-                • entry level: bac+4 or bac+5
+                • entry level: bac+4 or bac+4
                 • duration: 1 year
                 
                 second option M1, duration(2 years):	
@@ -445,11 +512,14 @@ Categorized into:
 			• Duration: 2 years
 	- bachelor
 		- bachelors (Engineering and Business/Management)
+          • entry level: bac
+          • duration: 3 years
 		- bba	(Business/Management)
+          • entry level: bac
+          • duration: 4 years
 - **École Spécialisée**
 	In **École Spécialisée**, the term **"master"** is not officially permitted, so they use alternative labels 
     such as **"mastère"**, **"MBA"**, or **"MSc"** 	to describe their programs which leads to master  
-	
 	- master programs:
 		- Mastère
 		- MSC
@@ -459,6 +529,7 @@ Categorized into:
 	- bachelor programs:
 		- bachelor 
 		- etc..
+          
 ### **Institutional Recognition**
 Split between:
 - **Ministry of Education** (issues recognized **Master** degrees)
@@ -863,7 +934,7 @@ POST-BACHELOR OPTIONS
 MSc PROGRAMS
 	•	Highly specialized from Day 1
 	•	Mostly in English (some are bilingual or French)
-	•	1-year MSc: for Bac+4 or Bac+5
+	•	1-year MSc: for Bac+3 or Bac+4
 	•	2-year MSc: for Bac+3
 	•	Often include mandatory internships
 	•	Not recognized by Ministry of Education, but may be CGE-labeled
