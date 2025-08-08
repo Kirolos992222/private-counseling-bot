@@ -80,7 +80,6 @@ def create_filtered_retriever(persist_directory: str, state: State, excluder: bo
     k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 10)
     
     
-    k_value+=3
     if filter_keyword and not excluder:
         retriever = vectorstore.as_retriever(
             search_type="mmr",
