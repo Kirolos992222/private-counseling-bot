@@ -148,7 +148,7 @@ def sg_bot_agent(state: State) -> str:
         HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=formatted_content, rule=rules))
     ]
     try:
-        response = llm.invoke(messages)
+        response = llm_google.invoke(messages)
         return {"response":response.content.strip()}
     except Exception as e:
         print(f"Error in sg_bot_agent: {e}")
@@ -209,15 +209,20 @@ def child_parent_retriever_agent(state: State) -> list:
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
     rewritten_query = state.get("rewritten_query", "")
-    retriever = create_filtered_retriever(state, excluder=False)
+    full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
+    specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
+    retriever = create_filtered_retriever(full_vectorstore, state, excluder=False)
+    specialization_retriever = create_filtered_retriever(specialization_vectorstore, state, excluder=False, child_parent_splitter=False)
     try:
         children = retriever.invoke(rewritten_query)
+        specialization_outputs = specialization_retriever.invoke(rewritten_query)
         with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
+        ids.extend([doc.metadata['id'] for doc in specialization_outputs])
         results = []
         for id, document in parent_docs.items():
-            if id in ids:
+            if id in set(ids):
                 results.append(document)
         return {"content": results}
     except Exception as e:
@@ -230,16 +235,20 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
     """
     rewritten_query = state.get("rewritten_query", "")
     exclude_ids = state.get("exclude_ids", [])
-    
-    retriever = create_filtered_retriever(state, excluder=True, exclude_ids=exclude_ids)
+    full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
+    specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
+    retriever = create_filtered_retriever(full_vectorstore, state, excluder=True, exclude_ids=exclude_ids)
+    specialization_retriever = create_filtered_retriever(specialization_vectorstore, state, excluder=True, exclude_ids=exclude_ids, child_parent_splitter=False)
     try:
         children = retriever.invoke(rewritten_query)
+        specialization_outputs = specialization_retriever.invoke(rewritten_query)
         with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
             parent_docs = json.load(f)
         ids = [doc.metadata['id'] for doc in children]
+        ids.extend([doc.metadata['id'] for doc in specialization_outputs])
         results = []
         for id, document in parent_docs.items():
-            if id in ids:
+            if id in set(ids):
                 results.append(document)
         
         # Update exclude_ids with the current ids
@@ -390,7 +399,7 @@ def follow_up_agent(state: State) -> dict:
         HumanMessage(content=follow_up_prompt_extend(user_input=user_input))
     ]
     try:
-        response = llm.invoke(messages)
+        response = llm_google.invoke(messages)
         return {"response": response.content.strip()}
     except Exception as e:
         print(f"Error in follow_up_agent: {e}")
