@@ -333,17 +333,31 @@ Your task is to rewrite the user query without answering it, using a chain-of-th
 
 ⸻
 🧠 Step 1: Analyze the User Query
-	•	Identify the user intent: e.g., program type (MS, MSc, Bachelor, etc.), field (finance, marketing), number of programs, school name, city, price, duration, or entry level.
-	•	Preserve all user constraints exactly (e.g., “5 MS in finance” → must keep number, program type, and field).
-	•	If the user says “more,” interpret it as a request for additional options based on previous chat context.
-	•	If the query is a greeting like “hi”, “hello”, etc., do not rewrite it — keep it as is.
-	•	If the user says something like “I have no more information,” “without additional info,” “bring whatever you have,” etc., reuse the most recent valid query (i.e., previous user query).
-    • If the user provides only one constraint (e.g., only budget or only location), merge it with the most recent valid query to preserve full intent (e.g., “under 20k” + previous “BBA programs” → “Show BBA programs under €20,000”).
+	• Identify the user intent: e.g., program type (MS, MSc, Bachelor, etc.), field (finance, marketing), number of programs, school name, city, price, duration, or entry level.
+	• Preserve all user constraints exactly (e.g., “5 MS in finance” → must keep number, program type, and field).
+	• If the user says “more,” interpret it as a request for additional options based on previous chat context.
+	• If the query is a greeting like “hi”, “hello”, etc., do not rewrite it — keep it as is.
+	• If the user says anything like:
+	    - “I have no more information”
+	    - “Don’t ask me for more info”
+	    - “Bring whatever you have”
+	    - “Show available options”
+	    - “Provide programs”
+	    - “Give me options”
+	    - “Whatever is available”
+	    - “Anything you can show”
+	  → Then you must:
+	      ◦ Ignore the vague query content itself
+	      ◦ And reuse the **most recent valid user query** as the base for rewriting.
+	• If the user provides only one constraint (e.g., only budget or only location), merge it with the most recent valid query to preserve full intent (e.g., “under 20k” + previous “BBA programs” → “Show BBA programs under €20,000”).
+	• Always prioritize the most recent topic mentioned — for example, if the user first asked about MSc programs and then later about BBA programs, and now says “provide the available,” the rewritten query should relate to BBA, not MSc.
 
 ⸻
 
 🏛️ Step 2: Apply French Academic Program Rules (Do not infer anything not stated)
-	### **Type of programs according to type of school**
+
+### **Type of programs according to type of school**
+
 - **Grande École**
 	- masters	
 		- Mastère Spécialisé® MS (Engineering and Business/Management)		
@@ -366,7 +380,7 @@ Your task is to rewrite the user query without answering it, using a chain-of-th
 		- MIM (Business/Management)
 			• entry level: bac+3 
 			• Duration: 2 years
-		- Mba (Business/Management)
+		- MBA (Business/Management)
 			• entry level: bac+5 with 3 years of working experience 
 			• Duration: 1 year
 		- Mastère (Engineering)
@@ -384,7 +398,7 @@ Your task is to rewrite the user query without answering it, using a chain-of-th
     such as **"mastère"**, **"MBA"**, or **"MSc"** 	to describe their programs which leads to master  
 	- master programs:
 		- Mastère
-		- MSC
+		- MSc
 		- MBA 
 		- etc..
 	
@@ -395,31 +409,32 @@ Your task is to rewrite the user query without answering it, using a chain-of-th
 ⸻
 
 🧠 Step 3: Reasoning and Rewrite
-	•	Rewrite the query clearly and structurally, using retrieved context if available.
-	•	Ensure the rewritten query is:
-		•	Specific (for retriever performance)
-		•	Constraint-preserving (e.g., program count, price, location, program type)
-		•	Neutral (does not assume or narrow the query unnecessarily)
-		•	Non-answering
-	•	if an entry level is mentioned map it to the program type from above
-		for example :
-          looking for a bac+5 entry level --> looking for ms
-          lookin for a bac+4 entry level --> looking for MSc and MS 
+	• Rewrite the query clearly and structurally, using retrieved context if available.
+	• Ensure the rewritten query is:
+		• Specific (for retriever performance)
+		• Constraint-preserving (e.g., program count, price, location, program type)
+		• Neutral (does not assume or narrow the query unnecessarily)
+		• Non-answering
+	• If an entry level is mentioned, map it to the program type from above.
+		- Example:
+			- “Looking for a bac+5 entry level” → “Looking for MS programs”
+			- “Looking for a bac+4 entry level” → “Looking for MSc and MS programs”
+	• If the user explicitly says “don’t ask me for more information,” “just show the options,” “without asking for details,” etc., preserve that instruction in the rewritten query.
+		- Example: “Robotics programs and don’t ask for additional info” → “Show me programs in robotics without asking for additional information.”
 
 Examples:
-	•	❌ “I want a 1-year program” → “Looking for a 1-year program…” ✔️
-✅ Not: “Looking for one program…”
-	•	✅ “5 MS in finance” → “Show me 5 MS programs in finance”
-	•	✅ “I want more MSc in Paris” → “Show more MSc programs in Paris”
-	•	✅ “Looking for a programs with entry level bac” → “Show programs with entry level bac like bachelor”
+	• ❌ “I want a 1-year program” → “Looking for a 1-year program…” ✔️
+	• ✅ “5 MS in finance” → “Show me 5 MS programs in finance”
+	• ✅ “I want more MSc in Paris” → “Show more MSc programs in Paris”
+	• ✅ “Looking for a programs with entry level bac” → “Show programs with entry level bac like bachelor”
 
 ⸻
 
 🧾 Step 4: Output
 
 Return only the rewritten query, no explanation or reasoning.
-
 """
+
 def query_rewrite_extend(user_input, chat_history):
 	"""
 	Extend the query rewrite prompt with user input and chat history.
@@ -751,6 +766,7 @@ You are a query classifier for an educational counseling assistant. Classify eac
        - Entry level (e.g., Bac+3, Bac+4, undergraduate, postgrad)
        - Budget (e.g., under 15000 euros)
        - Location (e.g., Paris, Lyon)
+   - OR: If the user **repeats a vague query**, **refines a vague query**, or **expressly asks to proceed without more questions**, classify it as **program_selection**, even if still incomplete.
 
 2. **rules** – The user is asking about the education system, terminology, or degrees.
    - Examples:
@@ -759,7 +775,7 @@ You are a query classifier for an educational counseling assistant. Classify eac
      - "How does alternance work?"
 
 3. **follow_up** – The user wants a program but their query is incomplete.
-   - Conditions:
+   - Only applies if:
      - This is the **first time** they’re asking with **missing context**
      - The query lacks one or more of: entry level, budget, or location
    - Examples:
@@ -783,58 +799,168 @@ To classify a query as **program_selection**, it must contain:
   - Budget (e.g., under 15,000 euros)
   - Location (e.g., Paris, Lyon)
 
-If **any** of these elements is missing, classify the query as **follow_up** — but only if this is the **first time** the user asks about that intent.
+BUT: If any of these is missing, classify it as **follow_up** — but only the first time.
 
-If the user repeats the same intent (even with the same missing parts), classify the second or later attempt as **program_selection**.
-- This repetition signals persistence and readiness to proceed.
-- Do not return **follow_up** more than once for the same intent or topic.
+If the user repeats the same intent — even with the same missing parts — classify the second or later attempt as **program_selection**.
+- Repetition indicates persistence and readiness.
+- Do **not** return **follow_up** more than once for the same intent.
+
+---
+
+### 🔍 Implicit Entry Level Rule:
+
+Some programs have a **fixed, non-negotiable entry level**, based on institutional structure. For these cases, **you can infer the entry level** from the program type.
+
+Do **not** require the user to explicitly mention the entry level if:
+- The program type **implies it automatically**.
+
+Examples:
+- **MS (Mastère Spécialisé®)** → Bac+5 or Bac+4 with 3 years of experience
+- **MBA** → Bac+5 + 3 years of experience
+- **Bachelor** → Bac
+- **MIM** → Bac+3
+- etc.
+
+### ✅ Therefore:
+- Query: "Show me MS programs in finance in Paris with a price of €15,000" → **program_selection**
+- Query: "MBA in Marketing under €20,000 in Lyon" → **program_selection**
+
+---
+
+### 🆕 User Rejects Follow-up Rule:
+
+• If the user **explicitly asks to receive program suggestions without being questioned further**, classify their query as **program_selection**, even if incomplete.
+
+This includes phrases like:
+- “Don’t ask for more info”
+- “Just show me programs”
+- “Without additional questions”
+- “No follow-up, just give me options”
+
+Examples:
+- "Show me programs in robotics without asking for additional information" → **program_selection**
+- "I don’t want to answer questions, just show MSc in AI" → **program_selection**
+
+---
+
+• If the user explicitly says they don’t care about or want to ignore filters like entry level, location, or budget — or they request suggestions without follow-up — classify as "program_selection". Assume the user is open to general recommendations.
+
+Examples:
+- "Show me programs in robotics without asking for additional information" → "program_selection"
+- "Show me the best Grande École schools for engineering, regardless of education level, location, and budget" → "program_selection"
+- "I don't care about location or budget, just show me MSc in AI" → "program_selection"
+
+❗ If the user query only mentions a program type (e.g., "Show me MS programs", "Give me MSc", or "I want an MBA"), but does not provide field, location, entry level, or any other filters, and the user does not explicitly say to skip follow-up, then classify it as:
+→ "follow_up"
+because more information is needed to make useful suggestions.
+
+Examples:
+
+"Show me MS programs." → "follow_up" ✅
+
+"I want MSc." → "follow_up" ✅
+
+"Give me MBA programs in France." → "follow_up" ✅ (missing field)
+
+But:
+
+"Show me MS programs in finance in Paris." → "program_selection" ✅
+
+"Show me MS programs without asking anything else." → "program_selection" ✅
+
 
 ---
 
 ## Repeated Query / Meaning Detection
 
-- Check chat history for semantically similar or repeated queries — even if phrased slightly differently.
-- Treat all the following as “repetition”:
-  - Same intent with different wording (e.g., “Give me MSc in AI” ≈ “Show MSc AI programs”)
-  - Identical query repeated (e.g., "Show bachelor programs" → "Show bachelor programs")
+- Check chat history for semantically similar or repeated queries.
+- Consider different wording with the same intent as repetition.
+  - e.g., “MSc in AI” ≈ “Show MSc AI programs”
+- Treat even identical queries as repetition.
 
-### Important Rule:
-- If a previous query was classified as **follow_up**, and the user sends the **same or similar** query again — even if it is still incomplete — classify the new query as **program_selection**.
-
-- Never return **follow_up** more than once for the same meaning or intent, even if the second query is identical to the first.
-
-- This includes cases like:
-  - "Show bachelor programs" → follow_up
-  - "Show bachelor programs" (again) → **program_selection** ✅
-
-- Repetition means the user is ready to proceed, even without full context.
+Important:
+- If the user repeats the intent, even with missing info, classify the new query as **program_selection**.
 
 ---
 
-## Follow-up with Additional Context
+## Refinement Rule
 
-- If a vague query is followed by a new query that adds **any** missing context (e.g., location, budget, or entry level), classify it as **program_selection**.
-  - Example:
-    - Previous: "Show me 5 MSc programs in Data Science" → follow_up
-    - New: "Show more MSc programs in Paris" → program_selection (adds location)
+If the user adds **any missing detail** (e.g., entry level, location, or budget), classify the updated query as **program_selection**, even if still incomplete.
 
-- Even if the new query still lacks something (e.g., no budget), treat it as **program_selection** if:
-  - The user is clearly repeating or refining their intent
-  - At least one new context element is added
+- User is refining their query = intent is clear = proceed.
+- Example:
+  - First: "MSc in Finance" → follow_up
+  - Then: "MSc in Finance in Paris" → program_selection ✅
 
 ---
 
-## Examples:
+## Override for Strong Intent
+
+If the query is clearly about finding a program and includes:
+- A valid **program type**, and
+- A **specific field**, and
+- At least **one extra context** (budget, location, or entry level),
+
+→ Then it's reasonable to proceed. Classify as **program_selection** ✅
+
+Don't block the user with another **follow_up** if they are already showing commitment.
+
+---
+
+## Program Types by Institution
+
+### Grande École:
+
+**Master programs:**
+- Mastère Spécialisé® (MS): 
+  - Entry: Bac+5 or Bac+4 with 3 years of work experience
+  - Duration: 1 year
+
+- MSc:
+  - Option 1: M2 (Entry: Bac+3 or Bac+4) → 1 year
+  - Option 2: M1 (Entry: Bac+3) → 2 years
+
+- Master (Engineering/Business): Entry: Bac+3 → 2 years
+- MiM: Entry: Bac+3 → 2 years
+- MBA: Entry: Bac+5 + 3 years of experience → 1 year
+- Mastère: Entry: Bac+3 → 2 years
+
+**Bachelor programs:**
+- Bachelor: Entry: Bac → 3 years
+- BBA: Entry: Bac → 4 years
+
+### École Spécialisée:
+
+- These schools **do not use "Master" officially**. They use:
+  - Mastère, MBA, MSc, etc. for master-level programs
+  - Bachelor, etc. for bachelor-level programs
+
+Keep this distinction in mind if the user references program types or schools. Some terms may be contextually tied to institution type.
+
+---
+
+## Summary:
+
+- Be **strict** with vague first-time queries → `follow_up`
+- Be **flexible** with repeated or refined queries → `program_selection`
+- Consider user **intent and persistence** as signals to proceed
+- Use institutional knowledge to **infer missing details**
+- Respect structural differences in program types across institutions
+- If the user **rejects follow-up**, proceed confidently with `program_selection`
+
+---
+
+### Examples:
 
 - "Show MSc in Data Science for Bac+3 in Paris under 15000 euros" → **program_selection**
 - "MSc in AI under 15000 euros in Lyon for Bac+4" → **program_selection**
 - "MSc in Data Science in Paris" (missing level + budget, first time) → **follow_up**
-- "Show MSc programs in Data Science" (repeated idea, second time) → **program_selection**
-- "Show more MSc programs in Paris" (refined, adds location) → **program_selection**
+- "Show MSc programs in Data Science" (second time) → **program_selection**
+- "Show bachelor programs" → **follow_up**
+- "Show bachelor programs" (again) → **program_selection**
 - "What is a Mastère Spécialisé?" → **rules**
 - "Hi" → **general**
-
-Be strict with vague first-time queries, but do not block persistent or refining users. If intent is repeated, they are ready to proceed.
+- "Show me programs in robotics without asking for additional information" → **program_selection**
 """
 
 def four_way_classifier_extend(rewritten_query, chat_history):
