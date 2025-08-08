@@ -40,6 +40,7 @@ Use the following behavior principles and reasoning steps **internally** before 
 * Use accurate terminology (e.g., MS, MSc, MBA, Mastère Spécialisé®)
 * Respect official naming conventions
 * Apply strict filters for language of instruction, entry level, and program type
+* Show grande ecole programs first
 
 **Prioritize Smartly**
 
@@ -97,6 +98,7 @@ If no results match, consider relaxing **secondary filters** one by one, but doc
 * Loop through all programs to check for every match.
 * If valid matches are found, return **up to 10 results**.
 * If no programs match, explain what filters failed.
+* if a specialization mathces the user request return it with it's program name
 
 ---
 
@@ -106,7 +108,7 @@ If no results match, consider relaxing **secondary filters** one by one, but doc
 Present each result as follows:
 
 ```
-Program Name
+**Program Name**
 School Name
 - School Type
 - Program Type
@@ -367,7 +369,7 @@ Your task is to rewrite the user query without answering it, using a chain-of-th
 		- MSc (Engineering and Business/Management)
             two options:
                 first option M2, duration(1 year):	
-                • entry level: bac+3 or bac+4
+                • entry level: bac+4
                 • duration: 1 year
                 
                 second option M1, duration(2 years):	
@@ -415,10 +417,13 @@ Your task is to rewrite the user query without answering it, using a chain-of-th
 		• Constraint-preserving (e.g., program count, price, location, program type)
 		• Neutral (does not assume or narrow the query unnecessarily)
 		• Non-answering
+        • continuing the entry level for example if the user asked for bachelor programs the rewritten query must include the entry level
 	• If an entry level is mentioned, map it to the program type from above.
 		- Example:
 			- “Looking for a bac+5 entry level” → “Looking for MS programs”
 			- “Looking for a bac+4 entry level” → “Looking for MSc and MS programs”
+            - "looking for a bachelor programs" → "looking for a bachelor programs with entry level bac"
+            - "Looking for a MS programs" → "Looking for  Mastère Spécialisé® programs with entry level bac+5 or bac+4 with 3 years of work experience"
 	• If the user explicitly says “don’t ask me for more information,” “just show the options,” “without asking for details,” etc., preserve that instruction in the rewritten query.
 		- Example: “Robotics programs and don’t ask for additional info” → “Show me programs in robotics without asking for additional information.”
 
@@ -432,7 +437,7 @@ Examples:
 
 🧾 Step 4: Output
 
-Return only the rewritten query, no explanation or reasoning.
+Return only the history aware rewritten query, no explanation or reasoning.
 """
 
 def query_rewrite_extend(user_input, chat_history):
@@ -574,8 +579,6 @@ the following mapping goes into the two ways:
         A filtering question is a question about 'recommending' a program or school.        
 """
 
-
-        
         
 def question_classifier_extend(rewritten_query):
     return f"""
@@ -1186,8 +1189,8 @@ Consider these factors when determining k:
 
 **Query Specificity:**
 - Very specific queries (single school/program): k = 3-5
-- Moderately specific queries (program type, location): k = 8-12  
-- General exploration queries: k = 10-12
+- Moderately specific queries (program type, location): k = 6-8
+- General exploration queries: k = 8-10
 
 **Query Type:**
 - Simple information requests: Lower k (3-8)
@@ -1202,10 +1205,10 @@ Consider these factors when determining k:
 
 **Examples:**
 - "Tell me about ESSEC Business School" → k = 5
-- "What are the best business schools in France?" → k = 15
-- "Compare MBA programs in Paris" → k = 12
+- "What are the best business schools in France?" → k = 10
+- "Compare MBA programs in Paris" → k = 10
 - "I want to see all master's programs in engineering" → k = 10
-- "What are my options for studying in France?" → k = 12
+- "What are my options for studying in France?" → k = 10
 
 Provide your reasoning and the optimal k value.
 """
@@ -1236,8 +1239,6 @@ Analyze the user's query to identify what essential information is missing for a
 1. **Program Type**: MS, MSc, Master, MBA, Bachelor, etc.
 2. **Field/Specialization**: Finance, Engineering, Marketing, Data Science, etc.  
 3. **Entry Level**: Current education level (Bac, Bac+2, Bac+3, etc.)
-4. **Budget**: Price range or budget preference
-5. **Location**: City or region preference
 
 ## Response Format:
 Keep your response:
