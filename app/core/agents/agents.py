@@ -6,7 +6,7 @@ from app.core.retrievers.chroma_retriever import create_retriever
 from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
 from app.core.retrievers.child_parent_retriever import *
 from dotenv import load_dotenv
-from langchain.retrievers import MergerRetriever
+from langchain_google_genai import ChatGoogleGenerativeAI
 import json 
 from utils.logging_info import get_logger
 
@@ -22,6 +22,12 @@ o1_llm = ChatOpenAI(
     model="gpt-4o",
     temperature=0.5
 )
+
+llm_google = ChatGoogleGenerativeAI(
+    model="gemini-2.5-pro",
+    temperature=0.0
+    )
+
 
 def formated_content(content):
     """
@@ -42,74 +48,27 @@ def formatted_history_with_summary(history):
     
     for msg in history:
         if isinstance(msg, HumanMessage):
-            formatted_messages.append(f"User: {msg.content}")
+            formatted_messages.append(f"Human: {msg.content}")
         elif hasattr(msg, 'role'):
             # Handle dictionary format with role key
             if msg.get('role') == 'user':
-                formatted_messages.append(f"User: {msg.get('content', '')}")
+                formatted_messages.append(f"Human: {msg.get('content', '')}")
             elif msg.get('role') == 'assistant':
                 # Use summary if available, otherwise use content
                 summary = msg.get('summary', '')
                 content = msg.get('content', '')
                 text_to_use = summary if summary.strip() else content
-                formatted_messages.append(f"Assistant: {text_to_use}")
+                formatted_messages.append(f"AI: {text_to_use}")
+                formatted_messages.append(f"\n {"="*100} \n")
         else:
             # For AI messages, use summary if available, otherwise use content
             summary = getattr(msg, 'summary', '') if hasattr(msg, 'summary') else ''
             content = msg.content if hasattr(msg, 'content') else str(msg)
             text_to_use = summary if summary.strip() else content
-            formatted_messages.append(f"Assistant: {text_to_use}")
+            formatted_messages.append(f"AI: {text_to_use}")
+            formatted_messages.append(f"\n {"="*100} \n")
     return "\n".join(formatted_messages)
 
-def format_numbered_history(formated_hist):
-    """
-    Convert formatted history into a specific format.
-    
-    Input: "User: hi\nAssistant: The AI assistant introduced itself..."
-    Output: "Human: hi\nAI: The AI assistant introduced itself...\n======\n"
-    """
-    if not formated_hist:
-        return ""
-    
-    lines = formated_hist.split('\n')
-    formatted_lines = []
-    current_response_lines = []
-    
-    for line in lines:
-        if line.strip().startswith('User:'):
-            # If we have accumulated response lines, add them with separator
-            if current_response_lines:
-                formatted_lines.extend(current_response_lines)
-                formatted_lines.append("======")
-                current_response_lines = []
-            
-            # Replace "User:" with "Human:"
-            formatted_lines.append(line.replace('User:', 'Human:', 1))
-                
-        elif line.strip().startswith('Assistant:'):
-            # Start a new response
-            ai_content = line.replace('Assistant:', '', 1).strip()
-            current_response_lines = [f"AI: [{ai_content}]"]
-                
-        elif current_response_lines:
-            # This is a continuation of the current response
-            # Remove the closing bracket from the last line and add this line content
-            if current_response_lines:
-                last_line = current_response_lines[-1]
-                if last_line.endswith(']'):
-                    current_response_lines[-1] = last_line[:-1] + ' ' + line.strip() + ']'
-                else:
-                    current_response_lines[-1] = last_line + ' ' + line.strip()
-        else:
-            # Handle any other lines that might be present
-            formatted_lines.append(line)
-    
-    # Add any remaining response lines at the end
-    if current_response_lines:
-        formatted_lines.extend(current_response_lines)
-        formatted_lines.append("======")
-    
-    return "\n".join(formatted_lines)
 
 def rewrite_query_agent(state: State) -> dict:
     """
@@ -126,7 +85,7 @@ def rewrite_query_agent(state: State) -> dict:
     ]    
 
     try:
-        response = o1_llm.invoke(messages_for_o1)
+        response = llm_google.invoke(messages_for_o1)
         rewritten_query = response.content.strip()
         return {'rewritten_query':rewritten_query}
     except Exception as e:
@@ -138,12 +97,11 @@ def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     Extract the program type from the user's query."""
     program_extractor_llm = llm.with_structured_output(ProgramExtractionOutput)
     user_input = state.get("rewritten_query", "")
-    content = state.get("content",[])
     rules = state.get("system_rules_context", "")
 
     messages = [
         SystemMessage(content=PROGRAM_EXTRACTION_PROMPT),
-        HumanMessage(content=program_extraction_extend(user_input=user_input, content=content, rule=rules))
+        HumanMessage(content=program_extraction_extend(user_input=user_input, rule=rules))
     ]
 
     try:
@@ -328,11 +286,10 @@ def retriever_selection_agent(state: State) -> dict:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
     formated_hist = formatted_history_with_summary(chat_history)
-    numbered_history = format_numbered_history(formated_hist)
     
     messages = [
         SystemMessage(content=RETRIEVER_SELECTION),
-        HumanMessage(content=retriever_selection_extend(numbered_history, user_input))
+        HumanMessage(content=retriever_selection_extend(formated_hist, user_input))
     ]
     
     try:
