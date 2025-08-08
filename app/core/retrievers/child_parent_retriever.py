@@ -1,3 +1,4 @@
+from langchain_chroma import Chroma
 from app.core.retrievers.child_parent_splitter import ChildParentSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from functools import lru_cache
@@ -17,14 +18,21 @@ def get_embeddings(model_name: str):
         _EMBEDDINGS_CACHE[model_name] = HuggingFaceEmbeddings(model_name=model_name)
     return _EMBEDDINGS_CACHE[model_name]
 
-def get_vectorstore(chroma_documents_path, persist_directory: str, embedding_function):
+def get_vectorstore(chroma_documents_path, persist_directory: str, embedding_function, child_parent_splitter: bool = True):
     """Get vectorstore, using cache if available."""
     cache_key = f"{persist_directory}_{id(embedding_function)}"
     if cache_key not in _VECTORSTORE_CACHE:
-        splitter = ChildParentSplitter(chroma_documents_path, heading)
-        splitter.create_child_documents()
-        print(f"Loading vectorstore from: {persist_directory}")
-        _VECTORSTORE_CACHE[cache_key] = splitter.create_vectorstore(persist_directory)    
+        if child_parent_splitter:
+            splitter = ChildParentSplitter(chroma_documents_path, heading)
+            splitter.create_child_documents()
+            print(f"Loading vectorstore from: {persist_directory}")
+            _VECTORSTORE_CACHE[cache_key] = splitter.create_vectorstore(persist_directory)    
+        else:
+            print(f"Loading vectorstore without child-parent splitting from: {persist_directory}")
+            _VECTORSTORE_CACHE[cache_key] = Chroma(
+                embedding_function=embedding_function,
+                persist_directory=persist_directory,
+            ) 
     return _VECTORSTORE_CACHE[cache_key]
 
 
@@ -58,13 +66,13 @@ def create_child_retriever(state: State):
             )
     return retriever
 
-def create_filtered_retriever(state: State, excluder: bool = False, exclude_ids: list = None):
+def create_filtered_retriever(persist_directory: str, state: State, excluder: bool = False, exclude_ids: list = None, child_parent_splitter: bool = True): 
     """
     Create a retriever for Grande Ecole documents.
     """
     config = RetrieverConfig()
     embeddings = get_embeddings(config.embeddings_name)
-    vectorstore = get_vectorstore('data/processed/chroma_documents.json', config.persist_directory, embeddings)
+    vectorstore = get_vectorstore('data/processed/chroma_documents.json', persist_directory, embeddings, child_parent_splitter)
     filter_keyword = state.get("program_type")
     
     # Use dynamic k if available, otherwise fall back to config k, then default
