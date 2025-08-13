@@ -337,7 +337,7 @@ def merger_retriever_id_excluder(state: State):
     return {"content": []}
 
 
-def retriever_selection_agent(state: State) -> dict:
+async def retriever_selection_agent(state: State) -> dict:
     """
     Classify user intent to determine if they want to revisit previous results or explore new topics.
     """
@@ -351,7 +351,7 @@ def retriever_selection_agent(state: State) -> dict:
     ]
 
     try:
-        response = llm.invoke(messages)
+        response = await llm.ainvoke(messages)
         intent = response.content.strip().upper()
 
         # Validate response and default to NEW if invalid
@@ -452,14 +452,17 @@ async def k_value_generator_agent(state: State) -> dict:
         return {"dynamic_k": 12}
 
 
-async def async_parallel_program_extractor_k_value_agent(state: State) -> dict:
+async def async_parallel_program_extractor_k_value_agent_retriever_selection(
+    state: State,
+) -> dict:
     """
     Async version: Run program extractor and k-value generator agents in parallel.
     Better for I/O-bound operations like API calls to LLMs.
     """
-    program_result, k_value_result = await asyncio.gather(
+    program_result, k_value_result, retriever_result = await asyncio.gather(
         extract_program_type_agent(state),
         k_value_generator_agent(state),
+        retriever_selection_agent(state),
         return_exceptions=True,
     )
 
@@ -467,6 +470,7 @@ async def async_parallel_program_extractor_k_value_agent(state: State) -> dict:
     for name, result in {
         "Program extraction": program_result,
         "K-value generation": k_value_result,
+        "Retriever selection": retriever_result,
     }.items():
         if isinstance(result, Exception):
             logger.error(f"{name} failed: {result}")
