@@ -55,9 +55,10 @@ class WorkFlow:
         graph.add_node("follow_up", self.follow_up_agent)
         graph.add_node("four_way_classifier", four_way_question_classifier_agent)
         graph.add_node(
-            "parallel_program_k_value", async_parallel_program_extractor_k_value_agent
+            "parallel_program_k_value_retriever_selection",
+            async_parallel_program_extractor_k_value_agent_retriever_selection,
         )
-        graph.add_node("retriever_selection", retriever_selection_agent)
+        # graph.add_node("retriever_selection", retriever_selection_agent)
         graph.add_node("child_parent_retriever", child_parent_retriever_agent)
         graph.add_node(
             "child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer
@@ -73,7 +74,7 @@ class WorkFlow:
             "four_way_classifier",
             lambda state: state.get("question_category", "general"),
             {
-                "program_selection": "parallel_program_k_value",
+                "program_selection": "parallel_program_k_value_retriever_selection",
                 "rules": "rules",
                 "follow_up": "follow_up",
                 "general": "general_question",
@@ -85,10 +86,9 @@ class WorkFlow:
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
 
-        # Continue with program selection flow - parallel node goes directly to retriever selection
-        graph.add_edge("parallel_program_k_value", "retriever_selection")
+        # Continue with program selection flow - parallel node connects to retriever selection via conditional edges
         graph.add_conditional_edges(
-            "retriever_selection",
+            "parallel_program_k_value_retriever_selection",
             lambda state: state.get("retriever_intent", "NEW"),
             {
                 "REPEAT": "child_parent_retriever",  # Use child-parent retriever for repeat queries
