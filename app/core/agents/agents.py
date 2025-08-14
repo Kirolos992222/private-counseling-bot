@@ -259,7 +259,11 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
         user_id = state.get("user_id")
         if conversation_id and user_id:
             try:
-                from app.db.database.manager import db
+                # from app.db.database.manager import db
+                # from app.db.database.database_facade import DatabaseFacade
+                from app.db.database.conversation_manager import ConversationManager
+                # db = DatabaseFacade()
+                db = ConversationManager()
                 db.update_conversation_exclude_ids(conversation_id, user_id, state["exclude_ids"])
             except Exception as e:
                 pass  # Error saving exclude_ids
