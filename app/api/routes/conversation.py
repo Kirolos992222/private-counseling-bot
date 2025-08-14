@@ -1,12 +1,13 @@
 from fastapi import APIRouter, HTTPException, status, Depends
-from app.db.database.manager import api, db
+# from app.db.database.manager import api, db
+from app.db.database.database_facade import DatabaseFacade
 from app.api.schems.schema import StandardResponse, ConversationCreate, ConversationResponse
 from ..helpers.auth_helpers import get_current_user
 from utils.logging_info import get_logger
 
 logger = get_logger()
 router = APIRouter()
-
+db = DatabaseFacade()
 
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(conversation_data: ConversationCreate):
@@ -15,7 +16,7 @@ async def create_conversation(conversation_data: ConversationCreate):
         # Get user from email in the request data
         current_user = await get_current_user(conversation_data.email)
         
-        result = api.create_new_chat(current_user["email"], conversation_data.title)
+        result = db.create_new_chat(current_user["email"], conversation_data.title)
 
         return StandardResponse(
             success=result["success"],
@@ -35,7 +36,7 @@ async def get_conversations(current_user: dict = Depends(get_current_user)):
     """Get all conversations for the current user"""
     try:
         logger.info(f"Fetching conversations for user: {current_user['_id']}")
-        conversations = db.get_user_conversations(current_user["_id"])
+        conversations = db.get_user_conversation(current_user["_id"])
         
         return StandardResponse(
             success=True,
@@ -83,7 +84,7 @@ async def get_conversation(
                 detail="Invalid conversation ID"
             )
         
-        conversation = api.load_conversation(conversation_id, current_user["email"])
+        conversation = db.load_conversation(conversation_id, current_user["email"])
         if not conversation["success"]:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found"

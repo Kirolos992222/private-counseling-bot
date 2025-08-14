@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 from fastapi.responses import StreamingResponse
-from app.db.database.manager import api, db
+# from app.db.database.manager import api, db
+from app.db.database.database_facade import DatabaseFacade
 from ..helpers.auth_helpers import get_current_user
 from ..helpers.chat_helpers import get_chat_history, get_summarized_chat_history, summarize_response, stream_message_with_workflow
 from app.core.src.workflow import bot
@@ -12,6 +13,8 @@ import json
 logger = get_logger()
 
 router = APIRouter()
+
+db = DatabaseFacade()
 
 with tracing_context(enabled=False):
     def update_message_summary_background(message_id: str, content: str):

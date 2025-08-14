@@ -1,11 +1,13 @@
 from typing import Optional, List, Dict, Any
 from pydantic import EmailStr
-from app.db.database.manager import db, api
+# from app.db.database.manager import db, api
+from app.db.database.database_facade import DatabaseFacade
 from app.core.src.workflow import bot
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_openai import ChatOpenAI
 from langsmith import tracing_context
 
+db = DatabaseFacade()
 
 llm = ChatOpenAI(
     model="gpt-4o",
@@ -14,7 +16,7 @@ llm = ChatOpenAI(
 
 def get_chat_history(conversation_id: str, user_email: EmailStr):
     """Get chat history for a user"""
-    hist = db.get_conversation_messages(conversation_id, user_email)
+    hist =  db.get_conversation_messages(conversation_id, user_email)
 
     history = []
     for msg in hist:
@@ -24,7 +26,7 @@ def get_chat_history(conversation_id: str, user_email: EmailStr):
 def get_summarized_chat_history(conversation_id: str, user_email: EmailStr):
     """Get chat history with summaries for more efficient context usage"""
     hist = db.get_conversation_messages(conversation_id, user_email)
-    
+
     history = []
     for msg in hist:
         history.append(
