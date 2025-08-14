@@ -41,6 +41,9 @@ class WorkFlow:
         self.sg_bot_agent = sg_bot_agent
         self.rules_agent = rules_agent
         self.follow_up_agent = follow_up_agent
+        self.question_classifier_agent = question_classifier_agent
+        self.retriever_selection_agent = retriever_selection_agent
+        self.four_way_question_classifier_agent = four_way_question_classifier_agent
         self.graph = self._build_graph()
         self.current_run_id = None
 
@@ -53,12 +56,12 @@ class WorkFlow:
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("follow_up", self.follow_up_agent)
-        graph.add_node("four_way_classifier", four_way_question_classifier_agent)
+        graph.add_node("four_way_classifier", self.four_way_question_classifier_agent)
         graph.add_node(
             "parallel_program_k_value_retriever_selection",
             async_parallel_program_extractor_k_value_agent_retriever_selection,
         )
-        # graph.add_node("retriever_selection", retriever_selection_agent)
+        graph.add_node("retriever_selection", self.retriever_selection_agent)
         graph.add_node("child_parent_retriever", child_parent_retriever_agent)
         graph.add_node(
             "child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer
