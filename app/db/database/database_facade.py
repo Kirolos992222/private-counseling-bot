@@ -51,11 +51,11 @@ class DatabaseFacade:
 
     def create_new_chat(self, user_email: str, title: str = "New Chat") -> dict:
         """Create a new conversation for the user."""
-        user = self.user_manager.get_user_by_email(user_email)
+        user = self.get_user_by_email(user_email)
         if not user:
             return {"success": False, "message": "User not found"}
 
-        conversation_id = self.conversation_manager.create_conversation(user["_id"], title)
+        conversation_id = self.create_conversation(user["_id"], title)
 
         if conversation_id:
             return {
@@ -70,7 +70,7 @@ class DatabaseFacade:
         """Load a specific conversation with its metadata."""
         try:
             # Get user first
-            user = self.user_manager.get_user_by_email(user_email)
+            user = self.get_user_by_email(user_email)
             if not user:
                 return {"success": False, "message": "User not found"}
             # Get conversation metadata
@@ -92,7 +92,7 @@ class DatabaseFacade:
         
     def get_user_dashboard(self, email: str) -> dict:
         """Get user info and conversations for dashboard."""
-        user = self.user_manager.get_user_by_email(email)
+        user = self.get_user_by_email(email)
         if not user:
             return {"success": False, "message": "User not found"}
         
