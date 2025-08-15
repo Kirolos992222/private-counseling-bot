@@ -1,14 +1,13 @@
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
-from app.api.services import ChatService
-from app.api.schems.schema import MessageCreate
+from app.api.schemas.schema import MessageCreate
 from utils.logging_info import get_logger
+from app.db.database.database_facade import database_facade
 
 logger = get_logger()
 router = APIRouter()
 
-# Initialize service
-chat_service = ChatService()
+
 
 
 @router.post("/conversations/{conversation_id}/messages/stream")

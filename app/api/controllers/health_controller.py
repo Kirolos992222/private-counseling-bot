@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.api.schems.schema import StandardResponse
+from app.api.schemas.schema import StandardResponse
 
 router = APIRouter()
 

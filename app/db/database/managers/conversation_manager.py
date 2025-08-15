@@ -1,6 +1,6 @@
 from typing import List, Optional
 from bson import ObjectId
-from repositories.conversation_repository import ConversationRepository
+from app.db.repositories.conversation_repository import ConversationRepository
 
 class ConversationManager:
 

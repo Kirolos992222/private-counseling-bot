@@ -4,7 +4,19 @@ from app.db.database.managers.user_manager import UserManager
 from bson import ObjectId
 from typing import List, Optional
 from utils.logging_info import get_logger
+from app.db.repositories.user_repository import UserRepository
+from app.db.repositories.conversation_repository import ConversationRepository
+from app.db.repositories.message_repository import MessageRepository
+from app.db.repositories.feedback_repository import FeedbackRepository
+
+
+user_repo = UserRepository()
+convo_repo = ConversationRepository()
+message_repo = MessageRepository()
+feedback_repo = FeedbackRepository()
+
 # TODO: decide the flow of conversation title so it can be implmented
+
 
 class DatabaseFacade:
     def __init__(self):
@@ -15,37 +27,41 @@ class DatabaseFacade:
 
     # User Management
     def create_user(self, username: str, email: str) -> str:
-        return self.user_manager.create_user(username, email)
+        return self.user_manager.create_user(username, email, user_repo)
     
     def login_user(self, email: str) -> dict:
-        return self.user_manager.login_user(email)
+        return self.user_manager.login_user(email, user_repo)
     
     def get_user_by_email(self, email: str) -> Optional[dict]:
-        return self.user_manager.get_user_by_email(email)
+        return self.user_manager.get_user_by_email(email, user_repo)
+    
+    def get_all_users(self) -> List[dict]:
+        """Get all users."""
+        return self.user_manager.get_all_users(user_repo)
     
     # Conversation Management
     def create_conversation(self, user_id: str, title: str = None) -> str:
-        return self.conversation_manager.create_conversation(user_id, title)
+        return self.conversation_manager.create_conversation(user_id, convo_repo, title)
     
     def get_user_conversation(self, user_id: str) -> dict:
         """Get all conversations for a user."""
-        return self.conversation_manager.get_user_conversations(user_id)
+        return self.conversation_manager.get_user_conversations(user_id, convo_repo)
     
     def delete_conversation(self, conversation_id: str, user_id: str) -> bool:
         """Delete a conversation and all its messages."""
-        return self.conversation_manager.delete_conversation(conversation_id, user_id)
+        return self.conversation_manager.delete_conversation(conversation_id, user_id, convo_repo)
     
     # Message Management
     def send_message(self, conversation_id: str, role: str, content: str, **kwargs) -> dict:
-        return self.message_manager.send_message(conversation_id, role, content, **kwargs)
+        return self.message_manager.send_message(message_repo, conversation_id, role, content, **kwargs)
     
     def update_message_summary(self, message_id: str, summary: str) -> bool:
         """Update the summary of a message."""
-        return self.message_manager.update_message_summary(message_id, summary)
+        return self.message_manager.update_message_summary(message_id, summary, message_repo)
     
     def update_message_content(self, message_id: str, content: str) -> bool:
         """Update the content of a message."""
-        return self.message_manager.update_message_content(message_id, content)
+        return self.message_manager.update_message_content(message_id, content, message_repo)
     
     # operations requires two managers
 
@@ -74,7 +90,7 @@ class DatabaseFacade:
             if not user:
                 return {"success": False, "message": "User not found"}
             # Get conversation metadata
-            conversation = self.conversation_manager.get_conversation(conversation_id, user["_id"])
+            conversation = self.conversation_manager.get_conversation(conversation_id, user["_id"], convo_repo)
             if not conversation:
                 return {"success": False, "message": "Conversation not found or access denied"}
             
@@ -96,7 +112,7 @@ class DatabaseFacade:
         if not user:
             return {"success": False, "message": "User not found"}
         
-        conversations = self.conversation_manager.get_user_conversations(user["_id"])
+        conversations = self.conversation_manager.get_user_conversations(user["_id"], convo_repo)
         
         return {
             "success": True,
@@ -112,17 +128,17 @@ class DatabaseFacade:
             if not user:
                 return []
             
-            conversation = self.conversation_manager.get_conversation(conversation_id, user["_id"])
+            conversation = self.conversation_manager.get_conversation(conversation_id, user["_id"], convo_repo)
             if not conversation:
                 return []
             
             # Get messages
-            messages = list(self.message_manager.messages.find(
-                {"conversation_id": conversation_id}
-            ).sort("timestamp", 1))
+            messages = self.message_manager.get_conversation_messages(conversation_id, message_repo)
             
+            # Convert ObjectId to string for JSON serialization
             for msg in messages:
-                msg["_id"] = str(msg["_id"])
+                if isinstance(msg.get("_id"), ObjectId):
+                    msg["_id"] = str(msg["_id"])
             
             return messages
         except Exception as e:
@@ -135,7 +151,7 @@ class DatabaseFacade:
         """Update conversation title based on first message if title is default."""
         try:
             # Check if the conversation has the default title
-            conversation = self.conversation_manager.get_conversation(conversation_id, user_id)
+            conversation = self.conversation_manager.get_conversation(conversation_id, user_id, convo_repo)
             if not conversation:
                 return
             
@@ -149,7 +165,7 @@ class DatabaseFacade:
                 
                 # Ensure we have a non-empty title
                 if new_title.strip():
-                    self.conversation_manager.update_conversation_title(conversation_id, user_id, new_title)
+                    self.conversation_manager.update_conversation_title(conversation_id, user_id, new_title, convo_repo)
                     self.logger.info(f"Updated conversation title to: {new_title}")
         except Exception as e:
             self.logger.error(f"Error updating conversation title: {e}")
@@ -158,6 +174,6 @@ database_facade = DatabaseFacade()
 
 
 print("Database object IDs:")
-print(f"ConversationManager DB: {id(database_facade.conversation_manager.db)}")
-print(f"MessageManager DB:      {id(database_facade.message_manager.db)}")  
-print(f"UserManager DB:         {id(database_facade.user_manager.db)}")
+# print(f"ConversationManager DB: {id(database_facade.conversation_manager.db)}")
+# print(f"MessageManager DB:      {id(database_facade.message_manager.db)}")  
+# print(f"UserManager DB:         {id(database_facade.user_manager.db)}")

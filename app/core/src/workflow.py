@@ -11,8 +11,6 @@ follow_up_agent,
 rules_agent,
 k_value_generator_agent
 )
-from app.db.database.manager import db
-
 
 from .models import *
 from langgraph.graph import StateGraph, START, END

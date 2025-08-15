@@ -33,7 +33,7 @@ class DatabaseConnectionManager:
             self.client.admin.command("ping")
             self.database = self.client[Config.DATABASE_NAME]
             self._is_connected = True
-            logger.info(f"✅ Connected to MongoDB: {Config.DATABASE_NAME}")
+            logger.info(f"Connected to MongoDB: {Config.DATABASE_NAME}")
             
         except (ConnectionFailure, ServerSelectionTimeoutError) as e:
             logger.error(f"Failed to connect to MongoDB: {e}")

@@ -36,4 +36,8 @@ class MessageManager(MessageRepository):
         """Update a message with new content (e.g., rewritten query)."""
         return message_repo.update_content(message_id, content)
 
+    def get_conversation_messages(self, conversation_id: str, message_repo: MessageRepository) -> list:
+        """Get all messages for a conversation."""
+        return message_repo.get_messages_by_conversation(conversation_id)
+
     

@@ -20,3 +20,7 @@ class UserManager(UserRepository):
     def login_user(self, email: str, user_repo: UserRepository) -> dict:
         """Handle user login."""
         return user_repo.login_user(email)
+    
+    def get_all_users(self, user_repo: UserRepository) -> list:
+        """Get all users."""
+        return user_repo.get_all_users()

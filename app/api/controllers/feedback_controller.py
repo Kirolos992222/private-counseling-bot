@@ -1,6 +1,5 @@
 from fastapi import APIRouter, HTTPException, status
-from app.api.services import FeedbackService
-from app.api.schems.schema import StandardResponse
+from app.api.schemas.schema import StandardResponse
 from utils.logging_info import get_logger
 from typing import Dict, Any
 
@@ -8,7 +7,6 @@ logger = get_logger()
 router = APIRouter()
 
 # Initialize service
-feedback_service = FeedbackService()
 
 
 @router.post("/feedback", response_model=StandardResponse)

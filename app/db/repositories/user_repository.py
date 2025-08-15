@@ -80,7 +80,10 @@ class UserRepository(BaseManager, IBaseRepository):
         from datetime import datetime
         try:
             # Check if user already exists
+            print("finding by email")
             existing_user = self.find_by_email(email)
+            print(existing_user)
+            print("found by email")
             if existing_user:
                 return str(existing_user["_id"])
             
@@ -91,6 +94,7 @@ class UserRepository(BaseManager, IBaseRepository):
                 "updated_at": datetime.utcnow()
             }
             
+            print("yasso says hi")
             result = self.users.insert_one(user_data)
             return str(result.inserted_id)
         except Exception as e:
@@ -133,3 +137,5 @@ class UserRepository(BaseManager, IBaseRepository):
             "user": None,
             "message": "Invalid email "
         }
+        
+    

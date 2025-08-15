@@ -1,16 +1,11 @@
 from fastapi import APIRouter, HTTPException, status, Depends
-from app.api.services import ConversationService, MessageService
 from app.api.helpers.auth_helpers import get_current_user
-from app.api.schems.schema import StandardResponse
+from app.api.schemas.schema import StandardResponse
 from utils.logging_info import get_logger
 from typing import Dict, Any
 
 logger = get_logger()
 router = APIRouter()
-
-# Initialize services
-conversation_service = ConversationService()
-message_service = MessageService()
 
 
 @router.post("/conversations", response_model=StandardResponse)
