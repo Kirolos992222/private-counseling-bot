@@ -1,6 +1,6 @@
-from app.db.database.conversation_manager import ConversationManager
-from app.db.database.message_manager import MessageManager 
-from app.db.database.user_manager import UserManager
+from app.db.database.managers.conversation_manager import ConversationManager
+from app.db.database.managers.message_manager import MessageManager 
+from app.db.database.managers.user_manager import UserManager
 from bson import ObjectId
 from typing import List, Optional
 from utils.logging_info import get_logger

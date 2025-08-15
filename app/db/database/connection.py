@@ -1,15 +1,12 @@
 """MongoDB connection management with dependency injection."""
-
-from typing import Optional, Generator
+from typing import Optional
 from pymongo import MongoClient
 from pymongo.database import Database
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
-from contextlib import contextmanager
-
 from app.config.config import Config
 from utils.logging_info import get_logger
-logger = get_logger()
 
+logger = get_logger()
 
 class DatabaseConnectionManager:
     """Database connection manager."""
@@ -32,7 +29,6 @@ class DatabaseConnectionManager:
                 connectTimeoutMS=5000,
                 socketTimeoutMS=5000,
             )
-            
             # Test connection
             self.client.admin.command("ping")
             self.database = self.client[Config.DATABASE_NAME]
@@ -59,7 +55,7 @@ class DatabaseConnectionManager:
         """Check if database is connected."""
         return self._is_connected and self.database is not None
 
-    def get_database(self) -> Database:
+    def ـget_database(self) -> Database:
         """Get database instance, connecting if necessary."""
         if not self.is_connected():
             self.connect()
@@ -69,26 +65,15 @@ class DatabaseConnectionManager:
 # Global database manager
 db_manager = DatabaseConnectionManager()
 
-
 def get_database() -> Database:
     """Dependency function for FastAPI."""
-    return db_manager.get_database()
-
+    return db_manager.ـget_database()
 
 def close_database_connection():
     """Close the global database connection."""
     global db_manager
     db_manager.disconnect()
 
-
-@contextmanager
-def get_database_context() -> Generator[Database, None, None]:
-    """Context manager for database operations."""
-    try:
-        yield get_database()
-    except Exception as e:
-        logger.error(f"Database operation failed: {e}")
-        raise
 
 
 
