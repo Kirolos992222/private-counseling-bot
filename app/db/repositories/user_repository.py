@@ -1,6 +1,8 @@
 from typing import List, Optional, Dict, Any
 from app.db.database.managers.base_manager import BaseManager
 from .interfaces.base_repo import IBaseRepository
+from datetime import datetime, timezone
+
 
 
 class UserRepository(BaseManager, IBaseRepository):
@@ -75,32 +77,48 @@ class UserRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error finding user by username {username}: {e}")
             return None
     
-    def create_user(self, username: str, email: str) -> str:
+    def create_user(self, username: str, email: str) -> dict:
         """Create new user with username and email."""
-        from datetime import datetime
         try:
             # Check if user already exists
-            print("finding by email")
             existing_user = self.find_by_email(email)
-            print(existing_user)
-            print("found by email")
             if existing_user:
-                return str(existing_user["_id"])
-            
+                return {
+                    "success": True,
+                    "user_id": str(existing_user["_id"]),
+                    "user": existing_user,
+                    "message": "User already exists"
+                }
+    
+            # Create new user
             user_data = {
                 "username": username,
                 "email": email,
-                "created_at": datetime.utcnow(),
-                "updated_at": datetime.utcnow()
+                "created_at": datetime.now(timezone.utc),
+                "updated_at": datetime.now(timezone.utc)
             }
-            
-            print("yasso says hi")
+    
             result = self.users.insert_one(user_data)
-            return str(result.inserted_id)
+            user_id = str(result.inserted_id)
+    
+            # Get the created user
+            new_user = self.find_by_id(user_id)
+    
+            return {
+                "success": True,
+                "user_id": user_id,
+                "user": new_user,
+                "message": "User created successfully"
+            }
         except Exception as e:
             self.logger.error(f"Error creating user {username}, {email}: {e}")
-            return None
-    
+            return {
+                "success": False,
+                "user_id": None,
+                "user": None,
+                "message": f"Error creating user: {str(e)}"
+        }
+            
     def get_all_users(self) -> List[Dict[str, Any]]:
         """Get all users."""
         try:
