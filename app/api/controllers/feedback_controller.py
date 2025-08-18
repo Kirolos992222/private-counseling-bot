@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from app.api.schemas.schema import StandardResponse
 from utils.logging_info import get_logger
 from typing import Dict, Any
+from app.db.database.database_facade import database_facade
 
 logger = get_logger()
 router = APIRouter()
@@ -32,13 +33,15 @@ async def create_feedback(request: Dict[str, Any]):
                 detail="Rating must be an integer between 1 and 5"
             )
         
-        result = feedback_service.create_feedback(
-            user_email=user_email,
+        result = database_facade.create_feedback(
+            user_id=user_email,
+            user_name=user_email,
             conversation_id=conversation_id,
             rating=rating,
             comment=comment,
             message_id=message_id,
-            langsmith_run_id=langsmith_run_id
+            langsmith_run_id=langsmith_run_id,
+            feedback_repo=None
         )
         
         if result["success"]:
@@ -74,7 +77,7 @@ async def get_conversation_feedback(conversation_id: str, email: str):
                 detail="User email is required"
             )
         
-        feedback_list = feedback_service.get_conversation_feedback(conversation_id, email)
+        feedback_list = database_facade.get_conversation_feedback(conversation_id, email)
         
         return StandardResponse(
             success=True,
@@ -96,7 +99,7 @@ async def get_conversation_feedback(conversation_id: str, email: str):
 async def get_user_feedback(email: str):
     """Get all feedback submitted by a user."""
     try:
-        feedback_list = feedback_service.get_user_feedback(email)
+        feedback_list = database_facade.get_user_feedback(email, feedback_repo=None)
         
         return StandardResponse(
             success=True,

@@ -24,18 +24,37 @@ class ConversationRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error finding conversation by ID {entity_id}: {e}")
             return None
     
-    def create(self, data: Dict[str, Any]) -> str:
-        """Create new conversation and return ID."""
+    def create(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        """Create new conversation and return structured result."""
+        from datetime import datetime
         try:
+            # Add required fields if not present
+            if "created_at" not in data:
+                data["created_at"] = datetime.utcnow()
+            if "updated_at" not in data:
+                data["updated_at"] = datetime.utcnow()
+            if "message_count" not in data:
+                data["message_count"] = 0
+            if "exclude_ids" not in data:
+                data["exclude_ids"] = []
+            
             # Convert user_id to ObjectId if it's a string
             if "user_id" in data and isinstance(data["user_id"], str):
                 data["user_id"] = ObjectId(data["user_id"])
             
             result = self.conversations.insert_one(data)
-            return str(result.inserted_id)
+            return {
+                "success": True,
+                "conversation_id": str(result.inserted_id),
+                "message": "Conversation created successfully"
+            }
         except Exception as e:
             self.logger.error(f"Error creating conversation: {e}")
-            return None
+            return {
+                "success": False,
+                "conversation_id": None,
+                "message": f"Error creating conversation: {str(e)}"
+            }
     
     def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
         """Update conversation by ID."""

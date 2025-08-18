@@ -4,7 +4,8 @@ from app.db.repositories.conversation_repository import ConversationRepository
 
 class ConversationManager:
 
-    def create_conversation(self, user_id: str, conversations_repo: ConversationRepository, title: str = None) -> str:
+    def create_conversation(self, user_id: str, conversations_repo: ConversationRepository, title: str = None) -> dict:
+        """Create conversation and return structured result."""
         return conversations_repo.create({"user_id": user_id, "title": title})
 
     def get_conversation(self, conversation_id: str, user_id: str, conversation_repo: ConversationRepository) -> Optional[dict]:

@@ -3,10 +3,10 @@ from app.api.helpers.auth_helpers import get_current_user
 from app.api.schemas.schema import StandardResponse
 from utils.logging_info import get_logger
 from typing import Dict, Any
+from app.db.database.database_facade import database_facade
 
 logger = get_logger()
 router = APIRouter()
-
 
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(request: Dict[str, Any]):
@@ -24,7 +24,7 @@ async def create_conversation(request: Dict[str, Any]):
         # Get user info
         current_user = await get_current_user(user_email)
         
-        result = conversation_service.create_conversation(current_user["_id"], title)
+        result = database_facade.create_conversation(current_user["_id"], title)
         
         if result["success"]:
             return StandardResponse(
@@ -61,7 +61,7 @@ async def get_user_conversations(email: str):
         # Get user info
         current_user = await get_current_user(email)
         
-        conversations = conversation_service.get_user_conversations(current_user["_id"])
+        conversations = database_facade.get_user_conversation(current_user["_id"]) #in facade
         
         return StandardResponse(
             success=True,
@@ -92,7 +92,7 @@ async def get_conversation(conversation_id: str, email: str):
         # Get user info
         current_user = await get_current_user(email)
         
-        conversation = conversation_service.get_conversation(conversation_id, current_user["_id"])
+        conversation = database_facade.get_user_conversation_with_id(conversation_id, current_user["_id"]) #in facade
         
         if conversation:
             return StandardResponse(
@@ -131,7 +131,7 @@ async def delete_conversation(conversation_id: str, request: Dict[str, Any]):
         # Get user info
         current_user = await get_current_user(user_email)
         
-        result = conversation_service.delete_conversation(conversation_id, current_user["_id"])
+        result = database_facade.delete_conversation(conversation_id, current_user["_id"])
         
         if result["success"]:
             return StandardResponse(
@@ -167,9 +167,9 @@ async def get_conversation_messages(conversation_id: str, email: str):
         
         # Get user info
         current_user = await get_current_user(email)
-        
-        messages = message_service.get_conversation_messages(conversation_id, current_user["_id"])
-        
+
+        messages = database_facade.get_conversation_messages(conversation_id, current_user["_id"])
+
         return StandardResponse(
             success=True,
             message="Messages retrieved successfully",
