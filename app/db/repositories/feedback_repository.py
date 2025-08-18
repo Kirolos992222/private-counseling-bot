@@ -12,10 +12,15 @@ class FeedbackRepository(BaseManager, IBaseRepository):
         self.feedback = self.db["feedback"]
 
     # Base Repository Methods
-    def find_by_id(self, entity_id: str) -> Optional[Dict[str, Any]]:
-        """Find feedback by ID."""
+    def find_by_id(self, entity_id: str, user_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        """Find feedback by ID, optionally filtered by user_id."""
+        
         try:
-            feedback = self.feedback.find_one({"_id": ObjectId(entity_id)})
+            query = {"_id": ObjectId(entity_id)}
+            if user_id:
+                query["user_id"] = ObjectId(user_id)
+                
+            feedback = self.feedback.find_one(query)
             if feedback:
                 feedback["_id"] = str(feedback["_id"])
                 feedback["user_id"] = str(feedback["user_id"])
@@ -27,30 +32,65 @@ class FeedbackRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error finding feedback by ID {entity_id}: {e}")
             return None
     
-    def create(self, data: Dict[str, Any]) -> str:
-        """Create new feedback and return ID."""
+    def create(
+            self,
+            user_id: str,
+            conversation_id: str,
+            rating: int,
+            user_name: str,
+            comment: Optional[str] = None,
+            message_id: Optional[str] = None,
+            langsmith_feedback_id: Optional[str] = None,
+            langsmith_run_id: Optional[str] = None
+            ) -> str:
+        """Create new feedback with full context."""
+        from datetime import datetime
         try:
-            # Convert ObjectId strings
-            if "user_id" in data and isinstance(data["user_id"], str):
-                data["user_id"] = ObjectId(data["user_id"])
-            if "conversation_id" in data and isinstance(data["conversation_id"], str):
-                data["conversation_id"] = ObjectId(data["conversation_id"])
-            if "message_id" in data and isinstance(data["message_id"], str):
-                data["message_id"] = ObjectId(data["message_id"])
+            feedback_data = {
+                "user_id": ObjectId(user_id),
+                "conversation_id": ObjectId(conversation_id),
+                "rating": rating,
+                "user_name": user_name,
+                "comment": comment,
+                "timestamp": datetime.utcnow(),
+                "langsmith_feedback_id": langsmith_feedback_id,
+                "langsmith_run_id": langsmith_run_id
+            }
             
-            result = self.feedback.insert_one(data)
+            if message_id:
+                feedback_data["message_id"] = ObjectId(message_id)
+            
+            result = self.feedback.insert_one(feedback_data)
             return str(result.inserted_id)
         except Exception as e:
             self.logger.error(f"Error creating feedback: {e}")
             return None
     
-    def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
-        """Update feedback by ID."""
+    # def create(self, data: Dict[str, Any]) -> str:
+    #     """Create new feedback and return ID."""
+    #     try:
+    #         # Convert ObjectId strings
+    #         if "user_id" in data and isinstance(data["user_id"], str):
+    #             data["user_id"] = ObjectId(data["user_id"])
+    #         if "conversation_id" in data and isinstance(data["conversation_id"], str):
+    #             data["conversation_id"] = ObjectId(data["conversation_id"])
+    #         if "message_id" in data and isinstance(data["message_id"], str):
+    #             data["message_id"] = ObjectId(data["message_id"])
+            
+    #         result = self.feedback.insert_one(data)
+    #         return str(result.inserted_id)
+    #     except Exception as e:
+    #         self.logger.error(f"Error creating feedback: {e}")
+    #         return None
+    
+    def update(self, entity_id: str, data: Dict[str, Any], user_id: Optional[str] = None) -> bool:
+        """Update feedback by ID, optionally filtered by user_id."""
         try:
-            result = self.feedback.update_one(
-                {"_id": ObjectId(entity_id)}, 
-                {"$set": data}
-            )
+            query = {"_id": ObjectId(entity_id)}
+            if user_id:
+                query["user_id"] = ObjectId(user_id)
+                
+            result = self.feedback.update_one(query, {"$set": data})
             return result.modified_count > 0
         except Exception as e:
             self.logger.error(f"Error updating feedback {entity_id}: {e}")
@@ -104,30 +144,3 @@ class FeedbackRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error finding feedback for user {user_id}: {e}")
             return []
     
-    def create_feedback(self, user_id: str, conversation_id: str, rating: int,
-                       user_name: str, comment: Optional[str] = None,
-                       message_id: Optional[str] = None,
-                       langsmith_feedback_id: Optional[str] = None,
-                       langsmith_run_id: Optional[str] = None) -> str:
-        """Create new feedback with full context."""
-        from datetime import datetime
-        try:
-            feedback_data = {
-                "user_id": ObjectId(user_id),
-                "conversation_id": ObjectId(conversation_id),
-                "rating": rating,
-                "user_name": user_name,
-                "comment": comment,
-                "timestamp": datetime.utcnow(),
-                "langsmith_feedback_id": langsmith_feedback_id,
-                "langsmith_run_id": langsmith_run_id
-            }
-            
-            if message_id:
-                feedback_data["message_id"] = ObjectId(message_id)
-            
-            result = self.feedback.insert_one(feedback_data)
-            return str(result.inserted_id)
-        except Exception as e:
-            self.logger.error(f"Error creating feedback: {e}")
-            return None
