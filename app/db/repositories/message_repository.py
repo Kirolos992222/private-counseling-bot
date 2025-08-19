@@ -122,4 +122,4 @@ class MessageRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error updating message summary {message_id}: {e}")
             return False
     def count_messages(self, conversation_id: str) -> int:
-        return self.messages.count_documents({"conversation_id": ObjectId(conversation_id)})
+        return self.messages.count_documents({"conversation_id": ObjectId(conversation_id)})  

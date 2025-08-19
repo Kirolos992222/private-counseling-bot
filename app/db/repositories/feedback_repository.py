@@ -105,42 +105,42 @@ class FeedbackRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error deleting feedback {entity_id}: {e}")
             return False
     
-    # Feedback-specific Methods
-    def find_by_conversation_id(self, conversation_id: str) -> List[Dict[str, Any]]:
-        """Get all feedback for a conversation."""
-        try:
-            feedbacks = list(self.feedback.find(
-                {"conversation_id": ObjectId(conversation_id)}
-            ).sort("timestamp", -1))
+    # # Feedback-specific Methods
+    # def find_by_conversation_id(self, conversation_id: str) -> List[Dict[str, Any]]:
+    #     """Get all feedback for a conversation."""
+    #     try:
+    #         feedbacks = list(self.feedback.find(
+    #             {"conversation_id": ObjectId(conversation_id)}
+    #         ).sort("timestamp", -1))
             
-            for fb in feedbacks:
-                fb["_id"] = str(fb["_id"])
-                fb["user_id"] = str(fb["user_id"])
-                fb["conversation_id"] = str(fb["conversation_id"])
-                if fb.get("message_id"):
-                    fb["message_id"] = str(fb["message_id"])
+    #         for fb in feedbacks:
+    #             fb["_id"] = str(fb["_id"])
+    #             fb["user_id"] = str(fb["user_id"])
+    #             fb["conversation_id"] = str(fb["conversation_id"])
+    #             if fb.get("message_id"):
+    #                 fb["message_id"] = str(fb["message_id"])
             
-            return feedbacks
-        except Exception as e:
-            self.logger.error(f"Error finding feedback for conversation {conversation_id}: {e}")
-            return []
+    #         return feedbacks
+    #     except Exception as e:
+    #         self.logger.error(f"Error finding feedback for conversation {conversation_id}: {e}")
+    #         return []
     
-    def find_by_user_id(self, user_id: str) -> List[Dict[str, Any]]:
-        """Get all feedback by user."""
-        try:
-            feedbacks = list(self.feedback.find(
-                {"user_id": ObjectId(user_id)}
-            ).sort("timestamp", -1))
+    # def find_by_user_id(self, user_id: str) -> List[Dict[str, Any]]:
+    #     """Get all feedback by user."""
+    #     try:
+    #         feedbacks = list(self.feedback.find(
+    #             {"user_id": ObjectId(user_id)}
+    #         ).sort("timestamp", -1))
             
-            for fb in feedbacks:
-                fb["_id"] = str(fb["_id"])
-                fb["user_id"] = str(fb["user_id"])
-                fb["conversation_id"] = str(fb["conversation_id"])
-                if fb.get("message_id"):
-                    fb["message_id"] = str(fb["message_id"])
+    #         for fb in feedbacks:
+    #             fb["_id"] = str(fb["_id"])
+    #             fb["user_id"] = str(fb["user_id"])
+    #             fb["conversation_id"] = str(fb["conversation_id"])
+    #             if fb.get("message_id"):
+    #                 fb["message_id"] = str(fb["message_id"])
             
-            return feedbacks
-        except Exception as e:
-            self.logger.error(f"Error finding feedback for user {user_id}: {e}")
-            return []
+    #         return feedbacks
+    #     except Exception as e:
+    #         self.logger.error(f"Error finding feedback for user {user_id}: {e}")
+    #         return []
     

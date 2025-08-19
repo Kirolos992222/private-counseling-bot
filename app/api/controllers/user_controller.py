@@ -50,7 +50,7 @@ async def login_user(request: Dict[str, Any]):
 # async def get_all_users():
 #     """Get all users (admin endpoint)."""
 #     try:
-#         users = user_service.get_all_users()
+#         users = database_facade.get_all_users()
         
 #         return StandardResponse(
 #             success=True,

@@ -61,7 +61,7 @@ async def get_user_conversations(email: str):
         # Get user info
         current_user = await get_current_user(email)
         
-        conversations = database_facade.get_user_conversation(current_user["_id"]) #in facade
+        conversations = database_facade.get_user_conversations(current_user["_id"]) #in facade
         
         return StandardResponse(
             success=True,
@@ -92,7 +92,7 @@ async def get_conversation(conversation_id: str, email: str):
         # Get user info
         current_user = await get_current_user(email)
         
-        conversation = database_facade.get_user_conversation_with_id(conversation_id, current_user["_id"]) #in facade
+        conversation = database_facade.get_user_conversation(conversation_id) #in facade
         
         if conversation:
             return StandardResponse(
@@ -117,32 +117,29 @@ async def get_conversation(conversation_id: str, email: str):
 
 
 @router.delete("/conversations/{conversation_id}", response_model=StandardResponse)
-async def delete_conversation(conversation_id: str, request: Dict[str, Any]):
+async def delete_conversation(conversation_id: str, email: str):
     """Delete a conversation."""
     try:
-        user_email = request.get("email")
-        
-        if not user_email:
+        if not email:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="User email is required"
             )
         
         # Get user info
-        current_user = await get_current_user(user_email)
+        current_user = await get_current_user(email)
         
-        result = database_facade.delete_conversation(conversation_id, current_user["_id"])
+        result = database_facade.delete_conversation(conversation_id)
         
-        if result["success"]:
+        if result:
             return StandardResponse(
                 success=True,
-                message=result["message"]
+                message="Conversation deleted successfully"
             )
         else:
-            status_code = status.HTTP_404_NOT_FOUND if "not found" in result["message"].lower() else status.HTTP_400_BAD_REQUEST
             raise HTTPException(
-                status_code=status_code,
-                detail=result["message"]
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Conversation not found or could not be deleted"
             )
     
     except HTTPException:
@@ -168,7 +165,7 @@ async def get_conversation_messages(conversation_id: str, email: str):
         # Get user info
         current_user = await get_current_user(email)
 
-        messages = database_facade.get_conversation_messages(conversation_id, current_user["_id"])
+        messages = database_facade.get_conversation_messages(conversation_id)
 
         return StandardResponse(
             success=True,

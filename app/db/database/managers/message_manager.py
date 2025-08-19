@@ -38,6 +38,6 @@ class MessageManager(MessageRepository):
 
     def get_conversation_messages(self, conversation_id: str, message_repo: MessageRepository) -> list:
         """Get all messages for a conversation."""
-        return message_repo.get_messages_by_conversation(conversation_id)
+        return message_repo.find_by_conversation_id(conversation_id)
 
     
