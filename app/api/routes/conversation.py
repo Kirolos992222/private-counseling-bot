@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 # from app.db.database.manager import api, db
 from app.db.database.database_facade import DatabaseFacade
-from app.api.schems.schema import StandardResponse, ConversationCreate, ConversationResponse
+from app.db.schemas import StandardResponse, ConversationCreate
 from ..helpers.auth_helpers import get_current_user
 from utils.logging_info import get_logger
 
@@ -54,7 +54,7 @@ async def get_conversations(current_user: dict = Depends(get_current_user)):
 async def delete_conversation(conversation_id: str, current_user: dict = Depends(get_current_user)):
     """Delete a conversation"""
     try:
-        success = db.delete_conversation(conversation_id, current_user["_id"])
+        success = db.delete_conversation(conversation_id)
 
         if success:
             return StandardResponse(success=True, message="Conversation deleted")
@@ -84,7 +84,7 @@ async def get_conversation(
                 detail="Invalid conversation ID"
             )
         
-        conversation = db.load_conversation(conversation_id, current_user["email"])
+        conversation = db.load_conversation(conversation_id)
         if not conversation["success"]:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found"
