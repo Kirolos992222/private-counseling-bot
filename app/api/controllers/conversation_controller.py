@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 from app.api.helpers.auth_helpers import get_current_user
+from app.api.helpers.clerk_auth import get_current_user_email
 from app.api.schemas.schema import StandardResponse
 from utils.logging_info import get_logger
 from typing import Dict, Any
@@ -9,19 +10,15 @@ logger = get_logger()
 router = APIRouter()
 
 @router.post("/conversations", response_model=StandardResponse)
-async def create_conversation(request: Dict[str, Any]):
+async def create_conversation(
+    request: Dict[str, Any],
+    user_email: str = Depends(get_current_user_email)
+):
     """Create a new conversation."""
     try:
-        user_email = request.get("email")
         title = request.get("title", "New Chat")
         
-        if not user_email:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User email is required"
-            )
-        
-        # Get user info
+        # Get user info using verified email from JWT
         current_user = await get_current_user(user_email)
         
         result = database_facade.create_conversation(current_user["_id"], title)
@@ -49,17 +46,11 @@ async def create_conversation(request: Dict[str, Any]):
 
 
 @router.get("/conversations", response_model=StandardResponse)
-async def get_user_conversations(email: str):
+async def get_user_conversations(user_email: str = Depends(get_current_user_email)):
     """Get all conversations for a user."""
     try:
-        if not email:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User email is required"
-            )
-        
-        # Get user info
-        current_user = await get_current_user(email)
+        # Get user info using verified email from JWT
+        current_user = await get_current_user(user_email)
         
         conversations = database_facade.get_user_conversations(current_user["_id"]) #in facade
         
@@ -80,17 +71,11 @@ async def get_user_conversations(email: str):
 
 
 @router.get("/conversations/{conversation_id}", response_model=StandardResponse)
-async def get_conversation(conversation_id: str, email: str):
+async def get_conversation(conversation_id: str, user_email: str = Depends(get_current_user_email)):
     """Get a specific conversation."""
     try:
-        if not email:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User email is required"
-            )
-        
-        # Get user info
-        current_user = await get_current_user(email)
+        # Get user info using verified email from JWT
+        current_user = await get_current_user(user_email)
         
         conversation = database_facade.get_user_conversation(conversation_id) #in facade
         
@@ -117,17 +102,11 @@ async def get_conversation(conversation_id: str, email: str):
 
 
 @router.delete("/conversations/{conversation_id}", response_model=StandardResponse)
-async def delete_conversation(conversation_id: str, email: str):
+async def delete_conversation(conversation_id: str, user_email: str = Depends(get_current_user_email)):
     """Delete a conversation."""
     try:
-        if not email:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User email is required"
-            )
-        
-        # Get user info
-        current_user = await get_current_user(email)
+        # Get user info using verified email from JWT
+        current_user = await get_current_user(user_email)
         
         result = database_facade.delete_conversation(conversation_id)
         
@@ -153,17 +132,11 @@ async def delete_conversation(conversation_id: str, email: str):
 
 
 @router.get("/conversations/{conversation_id}/messages", response_model=StandardResponse)
-async def get_conversation_messages(conversation_id: str, email: str):
+async def get_conversation_messages(conversation_id: str, user_email: str = Depends(get_current_user_email)):
     """Get all messages for a conversation."""
     try:
-        if not email:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User email is required"
-            )
-        
-        # Get user info
-        current_user = await get_current_user(email)
+        # Get user info using verified email from JWT
+        current_user = await get_current_user(user_email)
 
         messages = database_facade.get_conversation_messages(conversation_id)
 

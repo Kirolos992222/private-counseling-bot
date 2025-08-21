@@ -1,5 +1,5 @@
 from typing import Optional, List, Dict, Any
-from pydantic import EmailStr
+# from pydantic import EmailStr
 # from app.db.database.manager import db, api
 from app.db.database.database_facade import DatabaseFacade
 from app.core.src.workflow import bot
@@ -14,18 +14,18 @@ llm = ChatOpenAI(
     temperature=0.0,
 )
 
-def get_chat_history(conversation_id: str, user_email: EmailStr):
+def get_chat_history(conversation_id: str):
     """Get chat history for a user"""
-    hist =  db.get_conversation_messages(conversation_id, user_email)
+    hist =  db.get_conversation_messages(conversation_id)
 
     history = []
     for msg in hist:
         history.append({"role": msg["role"], "content": msg["content"]})
     return history
 
-def get_summarized_chat_history(conversation_id: str, user_email: EmailStr):
+def get_summarized_chat_history(conversation_id: str):
     """Get chat history with summaries for more efficient context usage"""
-    hist = db.get_conversation_messages(conversation_id, user_email)
+    hist = db.get_conversation_messages(conversation_id)
 
     history = []
     for msg in hist:

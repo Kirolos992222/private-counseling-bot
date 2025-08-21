@@ -1,5 +1,6 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from app.api.schemas.schema import StandardResponse
+from app.api.helpers.clerk_auth import get_current_user_email
 from utils.logging_info import get_logger
 from typing import Dict, Any
 from app.db.database.database_facade import database_facade
@@ -11,18 +12,11 @@ router = APIRouter()
 
 
 @router.post("/login", response_model=StandardResponse)
-async def login_user(request: Dict[str, Any]):
-    """Login user with email."""
+async def login_user(user_email: str = Depends(get_current_user_email)):
+    """Login user with JWT verification."""
     try:
-        email = request.get("email")
-        
-        if not email:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Email is required"
-            )
-        
-        result = database_facade.login_user(email)
+        # User email is already verified from JWT token
+        result = database_facade.login_user(user_email)
         
         if result["success"]:
             return StandardResponse(
@@ -67,17 +61,21 @@ async def login_user(request: Dict[str, Any]):
 
 
 @router.post("/register", response_model=StandardResponse)
-async def register_user(request: Dict[str, Any]):
+async def register_user(
+    request: Dict[str, Any], 
+    user_email: str = Depends(get_current_user_email)
+):
     """Register a new user account."""
     try:
         print("omar says hi")
         username = request.get("username")
-        email = request.get("email")
+        # Use verified email from JWT instead of request body
+        email = user_email
         
-        if not username or not email:
+        if not username:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Username and email are required"
+                detail="Username is required"
             )
         
         result = database_facade.create_user(username, email) #this is from user service

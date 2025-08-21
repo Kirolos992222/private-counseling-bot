@@ -1,5 +1,5 @@
 from typing import Literal, Annotated, List, Optional, Dict
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 from langgraph.graph.message import add_messages
 from langchain_core.documents import Document

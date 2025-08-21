@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useUser, SignInButton, SignUpButton } from '@clerk/clerk-react';
+import { useUser, useAuth, SignInButton, SignUpButton } from '@clerk/clerk-react';
 import ChatInterface from './components/chat/ChatInterface';
 import Header from './components/layout/Header';
-import { conversationService, authService } from './services/api';
+import { createApiServices } from './services/api';
 import { User, Conversation, Message } from './types';
 
 function App() {
   const { user: clerkUser, isLoaded, isSignedIn } = useUser();
+  const { getToken } = useAuth(); // Add this for JWT tokens
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversation, setCurrentConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -15,6 +16,9 @@ function App() {
   const [userInitialized, setUserInitialized] = useState(false);
   const [isRegistering, setIsRegistering] = useState(false);
   const [initializationError, setInitializationError] = useState<string | null>(null);
+
+  // Create API services with JWT token
+  const { authService, conversationService } = createApiServices(getToken);
 
   // Handle pending conversation selection after conversations load
   useEffect(() => {
@@ -38,6 +42,17 @@ function App() {
                       clerkUser.emailAddresses[0].emailAddress.split('@')[0] || 
                       `user_${Date.now()}`;
       console.log('🔐 Clerk user signed in:', { email: userEmail, username });
+      
+      // Test JWT token generation
+      getToken().then(token => {
+        console.log('🔍 JWT Token available:', !!token);
+        if (token) {
+          console.log('🔍 JWT Token preview:', token.substring(0, 100) + '...');
+        }
+      }).catch(err => {
+        console.error('❌ JWT Token error:', err);
+      });
+      
       initializeUser(userEmail, username);
     } else if (isLoaded && !isSignedIn) {
       // Reset state when user signs out
@@ -57,7 +72,7 @@ function App() {
       console.log('🔍 Checking if user exists in MongoDB:', email);
       
       // First try to load conversations (this checks if user exists in our MongoDB)
-      await loadConversations(email);
+      await loadConversations();
       console.log('✅ User found in MongoDB, initialization complete');
       setUserInitialized(true);
     } catch (error: any) {
@@ -68,11 +83,11 @@ function App() {
           console.log('📝 User not found in MongoDB, registering new user...');
           console.log('Registration details:', { email, username });
           
-          const registerResponse = await authService.register(email, username);
+          const registerResponse = await authService.register(username);
           console.log('✅ User registered successfully in MongoDB:', registerResponse.data);
           
           // Now try loading conversations again
-          await loadConversations(email);
+          await loadConversations();
           setUserInitialized(true);
           console.log('🎉 User initialization complete');
           
@@ -86,10 +101,10 @@ function App() {
             // Try with a unique username based on email + timestamp
             const uniqueUsername = `${email.split('@')[0]}_${Date.now()}`;
             try {
-              const retryResponse = await authService.register(email, uniqueUsername);
+              const retryResponse = await authService.register(uniqueUsername);
               console.log('✅ User registered with unique username:', retryResponse.data);
               
-              await loadConversations(email);
+              await loadConversations();
               setUserInitialized(true);
               console.log('🎉 User initialization complete after retry');
             } catch (retryError) {
@@ -112,10 +127,10 @@ function App() {
     }
   };
 
-  const loadConversations = async (email: string) => {
+  const loadConversations = async () => {
     try {
       setIsLoading(true);
-      const response = await conversationService.getUserConversations(email);
+      const response = await conversationService.getUserConversations();
       console.log('Load conversations response:', response.data);
       
       // Backend returns: { success: true, data: { conversations: [...] } }
@@ -136,14 +151,11 @@ function App() {
   };
 
   const handleCreateNewChat = async (): Promise<void> => {
-    if (!clerkUser?.emailAddresses[0]?.emailAddress) return;
-
     try {
       setIsLoading(true);
-      const userEmail = clerkUser.emailAddresses[0].emailAddress;
       
-      console.log('Creating new chat for user:', userEmail);
-      const response = await conversationService.createConversation(userEmail, 'New Chat');
+      console.log('Creating new chat for user');
+      const response = await conversationService.createConversation('New Chat');
       console.log('Create conversation response:', response.data);
 
       // Backend returns: { success: true, data: { conversation_id: "..." } }
@@ -151,7 +163,7 @@ function App() {
       if (responseData?.success && responseData?.data?.conversation_id) {
         console.log('✅ New chat created successfully, reloading conversations...');
         // Reload conversations to get the full conversation object
-        await loadConversations(userEmail);
+        await loadConversations();
       } else {
         console.error('❌ Unexpected response format:', responseData);
       }
@@ -163,16 +175,13 @@ function App() {
   };
 
   const handleSelectConversation = async (conversationId: string) => {
-    if (!clerkUser?.emailAddresses[0]?.emailAddress) return;
-
     try {
       setIsLoading(true);
-      const userEmail = clerkUser.emailAddresses[0].emailAddress;
       
       const conversation = conversations.find(c => c._id === conversationId);
       if (conversation) {
         setCurrentConversation(conversation);
-        const response = await conversationService.getMessages(conversationId, userEmail);
+        const response = await conversationService.getMessages(conversationId);
         console.log('Messages response:', response.data);
         
         // Handle backend response format
@@ -191,7 +200,6 @@ function App() {
   };
 
   const handleDeleteConversation = async (conversationId: string) => {
-    if (!clerkUser?.emailAddresses[0]?.emailAddress) return;
     if (!conversationId || conversationId === 'undefined') {
       console.error('❌ Cannot delete conversation: invalid ID:', conversationId);
       return;
@@ -199,8 +207,7 @@ function App() {
 
     try {
       console.log('🗑️ Deleting conversation:', conversationId);
-      const userEmail = clerkUser.emailAddresses[0].emailAddress;
-      await conversationService.deleteConversation(conversationId, userEmail);
+      await conversationService.deleteConversation(conversationId);
       
       setConversations(prev => prev.filter(c => c._id !== conversationId));
       
@@ -215,11 +222,10 @@ function App() {
   };
 
   const handleSendMessage = async (content: string) => {
-    if (!currentConversation || !clerkUser?.emailAddresses[0]?.emailAddress) return;
+    if (!currentConversation) return;
 
     try {
       setIsLoading(true);
-      const userEmail = clerkUser.emailAddresses[0].emailAddress;
       
       console.log('Sending message to conversation:', currentConversation._id);
       
@@ -235,7 +241,7 @@ function App() {
       setMessages(prev => [...prev, userMessage]);
 
       // Send message to backend
-      const response = await conversationService.sendMessage(currentConversation._id, content, userEmail);
+      const response = await conversationService.sendMessage(currentConversation._id, content);
       console.log('Send message response:', response);
 
       // For now, just reload messages to get the complete conversation
