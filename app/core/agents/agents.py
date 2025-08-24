@@ -73,7 +73,7 @@ def formatted_history_with_summary(history):
     return "\n".join(formatted_messages)
 
 
-def rewrite_query_agent(state: State) -> dict:
+async def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
     """
@@ -86,8 +86,14 @@ def rewrite_query_agent(state: State) -> dict:
     messages_for_o1 = [HumanMessage(content=combined_prompt)]
 
     try:
-        response = llm_google.invoke(messages_for_o1)
-        rewritten_query = response.content.strip()
+        full_response = ""
+        
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm_google.astream(messages_for_o1):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
+        
+        rewritten_query = full_response.strip()
         return {"rewritten_query": rewritten_query}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")
@@ -117,7 +123,7 @@ async def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
         return None
 
 
-def general_question_agent(state: State) -> str:
+async def general_question_agent(state: State) -> str:
     """
     Handle general questions by providing a logical response.
     """
@@ -135,16 +141,23 @@ def general_question_agent(state: State) -> str:
         ),
     ]
     try:
-        response = llm.invoke(messages)
-        return {"response": response.content.strip()}
+        full_response = ""
+        
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm.astream(messages):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
+        
+        return {"response": full_response.strip()}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
         return None
 
 
-def sg_bot_agent(state: State) -> str:
+async def sg_bot_agent(state: State) -> dict:
     """
-    Handle SG Bot queries by providing a logical response.
+    Handle SG Bot queries by providing a logical response with streaming support.
+    This will work with your existing astream_events detection.
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
@@ -153,6 +166,7 @@ def sg_bot_agent(state: State) -> str:
 
     formated_hist = formatted_history_with_summary(chat_history)
     formatted_content = formated_content(content)
+    
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
         HumanMessage(
@@ -164,15 +178,23 @@ def sg_bot_agent(state: State) -> str:
             )
         ),
     ]
+    
     try:
-        response = llm_google.invoke(messages)
-        return {"response": response.content.strip()}
+        full_response = ""
+        
+        # Use astream instead of invoke - this will trigger "on_chat_model_stream" events
+        async for chunk in llm_google.astream(messages):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
+                # The chunk will automatically be detected by your astream_events loop
+        
+        return {"response": full_response.strip()}
     except Exception as e:
         print(f"Error in sg_bot_agent: {e}")
         return None
 
 
-def question_classifier_agent(state: State) -> dict:
+async def question_classifier_agent(state: State) -> dict:
     """
     Classify the user's query as program selection (True) or general question (False).
     """
@@ -186,10 +208,15 @@ def question_classifier_agent(state: State) -> dict:
     ]
 
     try:
-        response = llm.invoke(messages)
+        full_response = ""
+        
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm.astream(messages):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
 
         # Parse boolean response
-        response_text = response.content.strip().lower()
+        response_text = full_response.strip().lower()
         is_program_selection = (
             response_text in ["true", "yes", "1"] or "true" in response_text
         )
@@ -201,7 +228,7 @@ def question_classifier_agent(state: State) -> dict:
         return {"is_program_selection": False}  # Default to general question
 
 
-def chroma_retriever_agent(state: State) -> list:
+async def chroma_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type.
     """
@@ -215,7 +242,7 @@ def chroma_retriever_agent(state: State) -> list:
         return None
 
 
-def ensemble_retriever_agent(state: State) -> list:
+async def ensemble_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type.
     """
@@ -229,7 +256,7 @@ def ensemble_retriever_agent(state: State) -> list:
         return None
 
 
-def child_parent_retriever_agent(state: State) -> list:
+async def child_parent_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
@@ -261,7 +288,7 @@ def child_parent_retriever_agent(state: State) -> list:
         return None
 
 
-def child_parent_retriever_agent_excludeer(state: State) -> list:
+async def child_parent_retriever_agent_excludeer(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
@@ -317,7 +344,7 @@ def child_parent_retriever_agent_excludeer(state: State) -> list:
         return None
 
 
-def merger_retriever_agent(state: State) -> list:
+async def merger_retriever_agent(state: State) -> list:
     """
     create a merger retriever that combines grande ecole and specialized schools.
     """
@@ -327,7 +354,7 @@ def merger_retriever_agent(state: State) -> list:
     return {"content": []}
 
 
-def merger_retriever_id_excluder(state: State):
+async def merger_retriever_id_excluder(state: State):
     """
     create a merger retriever that combines grande ecole and specialized schools with ID exclusion.
     """
@@ -351,8 +378,14 @@ async def retriever_selection_agent(state: State) -> dict:
     ]
 
     try:
-        response = await llm.ainvoke(messages)
-        intent = response.content.strip().upper()
+        full_response = ""
+        
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm.astream(messages):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
+        
+        intent = full_response.strip().upper()
 
         # Validate response and default to NEW if invalid
         if intent not in ["REPEAT", "NEW"]:
@@ -365,7 +398,7 @@ async def retriever_selection_agent(state: State) -> dict:
         return {"retriever_intent": "NEW"}  # Default to NEW on error
 
 
-def four_way_question_classifier_agent(state: State) -> dict:
+async def four_way_question_classifier_agent(state: State) -> dict:
     """
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
     """
@@ -389,7 +422,7 @@ def four_way_question_classifier_agent(state: State) -> dict:
     ]
 
     try:
-        response = classifier_llm.invoke(messages)
+        response = await classifier_llm.ainvoke(messages)
         return {"question_category": response.question_category}
 
     except Exception as e:
@@ -397,7 +430,7 @@ def four_way_question_classifier_agent(state: State) -> dict:
         return {"question_category": "general"}  # Default to general
 
 
-def rules_agent(state: State) -> str:
+async def rules_agent(state: State) -> str:
     """
     Handle rules and system explanation questions.
     """
@@ -415,8 +448,14 @@ def rules_agent(state: State) -> str:
         ),
     ]
     try:
-        response = llm.invoke(messages)
-        return {"response": response.content.strip()}
+        full_response = ""
+        
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm.astream(messages):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
+        
+        return {"response": full_response.strip()}
     except Exception as e:
         logger.error(f"Error in rules_agent: {e}")
         return None
@@ -480,7 +519,7 @@ async def async_parallel_program_extractor_k_value_agent_retriever_selection(
     return combined_result
 
 
-def follow_up_agent(state: State) -> dict:
+async def follow_up_agent(state: State) -> dict:
     """
     Handle follow-up questions and responses.
     """
@@ -491,8 +530,14 @@ def follow_up_agent(state: State) -> dict:
         HumanMessage(content=follow_up_prompt_extend(user_input=user_input)),
     ]
     try:
-        response = llm_google.invoke(messages)
-        return {"response": response.content.strip()}
+        full_response = ""
+        
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm_google.astream(messages):
+            if hasattr(chunk, 'content') and chunk.content:
+                full_response += chunk.content
+        
+        return {"response": full_response.strip()}
     except Exception as e:
         print(f"Error in follow_up_agent: {e}")
         return None
