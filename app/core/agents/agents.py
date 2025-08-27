@@ -1,14 +1,16 @@
-from app.core.src.models import State, ProgramExtractionOutput, RetrieverConfig, KValueOutput
+from app.core.src.models import State, ProgramExtractionOutput, KValueOutput
 from app.core.src.prompts import *
-from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
-from app.core.retrievers.chroma_retriever import create_retriever
-from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
-from app.core.retrievers.child_parent_retriever import *
+# from app.core.retrievers.chroma_retriever import create_retriever
+# from app.core.retrievers.ensemble_retriever import create_ensemble_retriever
+# from app.core.retrievers.child_parent_retriever import *
+from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 import json 
 from utils.logging_info import get_logger
+import os 
 
 logger = get_logger(__name__)
 load_dotenv()
@@ -28,8 +30,7 @@ llm_google = ChatGoogleGenerativeAI(
     temperature=0.0
     )
 
-
-def formated_content(content):
+def format_content(content):
     """
     Format the content for better readability.
     """
@@ -40,7 +41,7 @@ def formated_content(content):
     else:
         return str(content)
 
-def formatted_history_with_summary(history):
+def format_history_with_summary(history):
     """
     Format the conversation history including user inputs and summarized AI responses.
     """
@@ -48,11 +49,11 @@ def formatted_history_with_summary(history):
     
     for msg in history:
         if isinstance(msg, HumanMessage):
-            formatted_messages.append(f"Human: {msg.content}")
+            formatted_messages.append(f"Human: {msg.rewritten_query if hasattr(msg, 'rewritten_query') else msg.content}")
         elif hasattr(msg, 'role'):
             # Handle dictionary format with role key
             if msg.get('role') == 'user':
-                formatted_messages.append(f"Human: {msg.get('content', '')}")
+                formatted_messages.append(f"Human: {msg.get('rewritten_query', '')}")
             elif msg.get('role') == 'assistant':
                 # Use summary if available, otherwise use content
                 summary = msg.get('summary', '')
@@ -69,7 +70,6 @@ def formatted_history_with_summary(history):
             formatted_messages.append(f"\n {"="*100} \n")
     return "\n".join(formatted_messages)
 
-
 def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
@@ -77,7 +77,7 @@ def rewrite_query_agent(state: State) -> dict:
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = formatted_history_with_summary(chat_history)
+    formated_hist = format_history_with_summary(chat_history)
 
     combined_prompt = f"{QUERY_REWRITE_PROMPT}\n\n{query_rewrite_extend(user_input=user_input, chat_history=formated_hist)}"
     messages_for_o1 = [
@@ -119,7 +119,7 @@ def general_question_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = formatted_history_with_summary(chat_history)
+    formated_hist = format_history_with_summary(chat_history)
 
     messages = [
         SystemMessage(content=GENERAL_SYSTEM_PROMPT),
@@ -141,11 +141,11 @@ def sg_bot_agent(state: State) -> str:
     content = state.get("content", [])
     rules = state.get("system_rules_context", "")
 
-    formated_hist = formatted_history_with_summary(chat_history)
-    formatted_content = formated_content(content)
+    formatted_hist = format_history_with_summary(chat_history)
+    formatted_content = format_content(content)
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
-        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formated_hist, content=formatted_content, rule=rules))
+        HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formatted_hist, content=formatted_content, rule=rules))
     ]
     try:
         response = llm_google.invoke(messages)
@@ -182,96 +182,79 @@ def chroma_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type.
     """
+    directory = os.getenv("persist_directory")
+    embeddings_name = os.getenv("embeddings_name")
+    k = os.getenv("k")
     rewritten_query = state.get("rewritten_query", "")
-    retriever = create_retriever(state)
+    filter_keyword = state.get("program_type")
+    retriever = FilterRetriever(directory=directory, embedding_name=embeddings_name)
     try:
-        results = retriever.invoke(rewritten_query)
-        return {"content": results}
+        results = retriever.invoke(rewritten_query, filter_keyword=filter_keyword, k_value=k)
+        return results
     except Exception as e:
         print(f"Error in chroma_retriever_agent: {e}")
         return None
     
-def ensemble_retriever_agent(state: State) -> list:
-    """
-    Retrieve documents based on the user's query and program type.
-    """
-    rewritten_query = state.get("rewritten_query", "")
-    retriever = create_ensemble_retriever(state)
-    try:
-        results = retriever.invoke(rewritten_query)
-        return {"content": results}
-    except Exception as e:
-        print(f"Error in chroma_retriever_agent: {e}")
-        return None
+# def ensemble_retriever_agent(state: State) -> list:
+#     """
+#     Retrieve documents based on the user's query and program type.
+#     """
+#     rewritten_query = state.get("rewritten_query", "")
+#     retriever = create_ensemble_retriever(state)
+#     try:
+#         results = retriever.invoke(rewritten_query)
+#         return {"content": results}
+#     except Exception as e:
+#         print(f"Error in chroma_retriever_agent: {e}")
+#         return None
+
+# def child_parent_retriever_agent(state: State) -> list:
+#     """
+#     Retrieve documents based on the user's query and program type using child-parent splitting.
+#     """
+#     rewritten_query = state.get("rewritten_query", "")
+#     full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
+#     specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
+#     retriever = create_filtered_retriever(full_vectorstore, state, excluder=False)
+#     specialization_retriever = create_filtered_retriever(specialization_vectorstore, state, excluder=False, child_parent_splitter=False)
+#     try:
+#         children = retriever.invoke(rewritten_query)
+#         specialization_outputs = specialization_retriever.invoke(rewritten_query)
+#         with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
+#             parent_docs = json.load(f)
+#         ids = [doc.metadata['id'] for doc in children]
+#         ids.extend([doc.metadata['id'] for doc in specialization_outputs])
+#         results = []
+#         for id, document in parent_docs.items():
+#             if id in set(ids):
+#                 results.append(document)
+#         return {"content": results}
+#     except Exception as e:
+#         print(f"Error in child_parent_retriever_agent: {e}")
+#         return None
 
 def child_parent_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
+    json_dir = os.getenv("json_dir")
+    embeddings_name = os.getenv("embeddings_name")
     rewritten_query = state.get("rewritten_query", "")
+    program_type = state.get("program_type", [])
     full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
     specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
-    retriever = create_filtered_retriever(full_vectorstore, state, excluder=False)
-    specialization_retriever = create_filtered_retriever(specialization_vectorstore, state, excluder=False, child_parent_splitter=False)
-    try:
-        children = retriever.invoke(rewritten_query)
-        specialization_outputs = specialization_retriever.invoke(rewritten_query)
-        with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
-            parent_docs = json.load(f)
-        ids = [doc.metadata['id'] for doc in children]
-        ids.extend([doc.metadata['id'] for doc in specialization_outputs])
-        results = []
-        for id, document in parent_docs.items():
-            if id in set(ids):
-                results.append(document)
-        return {"content": results}
-    except Exception as e:
-        print(f"Error in child_parent_retriever_agent: {e}")
-        return None
+    exclude_ids = state.get("exclude_ids")
+    k = state.get("dynamic_k")
+    retriever_intent = state.get("retriever_intent")
 
-def child_parent_retriever_agent_excludeer(state: State) -> list:
-    """
-    Retrieve documents based on the user's query and program type using child-parent splitting.
-    """
-    rewritten_query = state.get("rewritten_query", "")
-    exclude_ids = state.get("exclude_ids", [])
-    full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
-    specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
-    retriever = create_filtered_retriever(full_vectorstore, state, excluder=True, exclude_ids=exclude_ids)
-    specialization_retriever = create_filtered_retriever(specialization_vectorstore, state, excluder=True, exclude_ids=exclude_ids, child_parent_splitter=False)
-    try:
-        children = retriever.invoke(rewritten_query)
-        specialization_outputs = specialization_retriever.invoke(rewritten_query)
-        with open("data/processed/formatted_programs_with_converted_prices.json", "r") as f:
-            parent_docs = json.load(f)
-        ids = [doc.metadata['id'] for doc in children]
-        ids.extend([doc.metadata['id'] for doc in specialization_outputs])
-        results = []
-        for id, document in parent_docs.items():
-            if id in set(ids):
-                results.append(document)
+    if retriever_intent == "NEW":
+        exclude = True
+    else: 
+        exclude = False
         
-        # Update exclude_ids with the current ids
-        state["exclude_ids"].extend(ids)
-        
-        # Immediately save to database if we have the needed info
-        conversation_id = state.get("conversation_id")
-        user_id = state.get("user_id")
-        if conversation_id and user_id:
-            try:
-                # from app.db.database.manager import db
-                # from app.db.database.database_facade import DatabaseFacade
-                from app.db.database.conversation_manager import ConversationManager
-                # db = DatabaseFacade()
-                db = ConversationManager()
-                db.update_conversation_exclude_ids(conversation_id, user_id, state["exclude_ids"])
-            except Exception as e:
-                pass  # Error saving exclude_ids
-        
-        return {"content": results, "exclude_ids": state["exclude_ids"]}
-    except Exception as e:
-        print(f"Error in child_parent_retriever_agent: {e}")
-        return None
+    retriever = ChildParentRetriever(full_vectorstore, embeddings_name, specialization_vectorstore)
+    results = retriever.multiple_invoke(rewritten_query, json_dir, k, program_type, exclude, exclude_ids)
+    return results
 
 def merger_retriever_agent(state: State) -> list:
     """
@@ -291,14 +274,13 @@ def merger_retriever_id_excluder(state: State):
     # specialized_schools_retriever = create_unfiltered_retriever(excluder=True, exclude_ids=exclude_ids)
     return {"content": []}
 
-
 def retriever_selection_agent(state: State) -> dict:
     """
     Classify user intent to determine if they want to revisit previous results or explore new topics.
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
-    formated_hist = formatted_history_with_summary(chat_history)
+    formated_hist = format_history_with_summary(chat_history)
     
     messages = [
         SystemMessage(content=RETRIEVER_SELECTION),
@@ -328,14 +310,14 @@ def four_way_question_classifier_agent(state: State) -> dict:
     rewritten_query = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = formatted_history_with_summary(chat_history)
+    formatted_hist = format_history_with_summary(chat_history)
 
     # Use structured output for more reliable classification
     classifier_llm = llm.with_structured_output(FourWayQueryClassifier)
     
     messages = [
         SystemMessage(content=FOUR_WAY_CLASSIFIER_PROMPT),
-        HumanMessage(content=four_way_classifier_extend(rewritten_query=rewritten_query, chat_history=formated_hist))
+        HumanMessage(content=four_way_classifier_extend(rewritten_query=rewritten_query, chat_history=formatted_hist))
     ]
 
     try:
@@ -353,11 +335,11 @@ def rules_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = formatted_history_with_summary(chat_history)
+    formatted_hist = format_history_with_summary(chat_history)
 
     messages = [
         SystemMessage(content=RULES_SYSTEM_PROMPT),
-        HumanMessage(content=rules_prompt_extend(user_input=user_input, chat_history=formated_hist))
+        HumanMessage(content=rules_prompt_extend(user_input=user_input, chat_history=formatted_hist))
     ]
     try:
         response = llm.invoke(messages)
@@ -366,18 +348,17 @@ def rules_agent(state: State) -> str:
         logger.error(f"Error in rules_agent: {e}")
         return None
     
-
 def k_value_generator_agent(state: State) -> dict:
     """
     Generate optimal k value based on user query analysis.
     """
     user_input = state.get("rewritten_query", state.get("query", ""))
     chat_history = state.get("messages", [])
-    formated_hist = formatted_history_with_summary(chat_history)
+    formatted_hist = format_history_with_summary(chat_history)
 
     messages = [
         SystemMessage(content=K_VALUE_GENERATION_PROMPT),
-        HumanMessage(content=k_value_prompt_extend(user_input=user_input, chat_history=formated_hist))
+        HumanMessage(content=k_value_prompt_extend(user_input=user_input, chat_history=formatted_hist))
     ]
     
     try:

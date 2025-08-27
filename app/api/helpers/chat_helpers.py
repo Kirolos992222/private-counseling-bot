@@ -30,7 +30,7 @@ def get_summarized_chat_history(conversation_id: str):
     history = []
     for msg in hist:
         history.append(
-            {"role": msg["role"], "content": msg["content"], "summary": msg.get("summary", "")}
+            {"role": msg["role"], "content": msg["content"], "summary": msg.get("summary", ""), "rewritten_query": msg.get("rewritten_query", "")}
         )
     
     return history

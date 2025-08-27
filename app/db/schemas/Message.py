@@ -16,6 +16,7 @@ class Message(BaseModel):
     langsmith_run_id: Optional[str] = Field(None, description="LangSmith run ID for tracing")
     workflow_metadata: Optional[dict] = Field(None, description="Workflow execution metadata")
     summary: Optional[str] = Field(None, description="Cached summary of the message content")
+    rewritten_query: Optional[str] = Field(default=None, description="The rewritten query for the conversation")
     
         
     def is_user_message(self) -> bool:

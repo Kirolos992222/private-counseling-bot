@@ -15,8 +15,9 @@ class Conversation(BaseModel):
     message_count: int = Field(default=0, ge=0)
     last_message_at: Optional[datetime] = None
     last_message_timestamp: Optional[datetime] = None
-    exclude_ids: List[str] = Field(default_factory=list, description="List of document IDs to exclude in this conversation")
+    excluded_ids: List[str] = Field(default_factory=list, description="List of document IDs to exclude in this conversation")
     
+
     class Config:
         """Pydantic configuration."""
         json_encoders = {

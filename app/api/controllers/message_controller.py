@@ -3,6 +3,7 @@ from fastapi.responses import StreamingResponse
 from app.api.schemas.schema import StandardResponse, MessageCreate
 from utils.logging_info import get_logger
 from app.db.database.database_facade import database_facade
+from app.api.services.chat_service import ChatService
 
 
 logger = get_logger()
@@ -14,6 +15,7 @@ router = APIRouter()
 @router.post("/conversations/{conversation_id}/messages/stream")
 async def stream_message(conversation_id: str, message_data: MessageCreate):
     """Stream a message response from a conversation using the chat service."""
+    chat_service = ChatService(conversation_id)
     try:
         if not message_data.content:
             raise HTTPException(
@@ -29,10 +31,10 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
             )
         
         # Stream response through chat service
-        response_generator = chat_service.stream_chat_response(
-            conversation_id=conversation_id,
-            user_email=message_data.email,
-            message_content=message_data.content
+        response_generator = chat_service.stream_chat(
+            user_input=message_data.content,
+            conversation_messages=chat_service.conversation_messages,
+            excluded_ids=chat_service.excluded_ids
         )
         
         return StreamingResponse(

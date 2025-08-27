@@ -47,22 +47,24 @@ class DatabaseFacade:
         """Create a new conversation and return structured response."""
         return self.conversation_manager.create_conversation(user_id, convo_repo, title)
     
-    def get_user_conversations(self, user_id: str) -> dict:
+    def get_user_conversation(self, user_id: str) -> dict:
         """Get all conversations for a user."""
         return self.conversation_manager.get_user_conversations(user_id, convo_repo)
     
-    def get_user_conversation(self, conversation_id: str) -> Optional[Dict[str, Any]]:
+    def get_conversation(self, conversation_id: str) -> Optional[Dict[str, Any]]:
         """Get conversation by ID."""
         return self.conversation_manager.get_conversation(conversation_id, convo_repo)
     
     def delete_conversation(self, conversation_id: str) -> bool:
         """Delete a conversation and all its messages."""
         return self.conversation_manager.delete_conversation(conversation_id, convo_repo)
-    
+    def update_excluded_ids(self, conversation_id: str, exclude_ids: list):
+        """update excluded ids in the database"""
+        return self.conversation_manager.update_conversation_excluded_ids(conversation_id, exclude_ids, convo_repo)
     # Message Management
-    def send_message(self, conversation_id: str, role: str, content: str, **kwargs) -> dict:
-        return self.message_manager.send_message(message_repo, conversation_id, role, content, **kwargs)
-    
+    def send_message(self, conversation_id: str, role: str, content: str, summary: Optional[str], rewritten_query: Optional[str],  **kwargs) -> dict:
+        return self.message_manager.send_message(message_repo, conversation_id, role, content, summary, rewritten_query, **kwargs)
+
     def update_message_summary(self, message_id: str, summary: str) -> bool:
         """Update the summary of a message."""
         return self.message_manager.update_message_summary(message_id, summary, message_repo)
@@ -70,10 +72,12 @@ class DatabaseFacade:
     def update_message_content(self, message_id: str, content: str) -> bool:
         """Update the content of a message."""
         return self.message_manager.update_message_content(message_id, content, message_repo)
-    
-    
-    #Feedback Management 
-    
+ 
+    def update_message_rewritten_query(self, message_id: str, rewritten_query: str) -> bool:
+        """Update the rewritten query of a message."""
+        return self.message_manager.update_message_rewritten_query(message_id, rewritten_query, message_repo)
+
+    #Feedback Management
     def create_feedback(
             self,
             user_id: str,
@@ -199,6 +203,7 @@ class DatabaseFacade:
                     self.logger.info(f"Updated conversation title to: {new_title}")
         except Exception as e:
             self.logger.error(f"Error updating conversation title: {e}")
+
             
             
 

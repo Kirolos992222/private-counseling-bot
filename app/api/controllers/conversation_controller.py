@@ -52,7 +52,7 @@ async def get_user_conversations(user_email: str = Depends(get_current_user_emai
         # Get user info using verified email from JWT
         current_user = await get_current_user(user_email)
         
-        conversations = database_facade.get_user_conversations(current_user["_id"]) #in facade
+        conversations = database_facade.get_user_conversation(current_user["_id"]) #in facade
         
         return StandardResponse(
             success=True,
@@ -138,7 +138,7 @@ async def get_conversation_messages(conversation_id: str, user_email: str = Depe
         # Get user info using verified email from JWT
         current_user = await get_current_user(user_email)
 
-        messages = database_facade.get_conversation_messages(conversation_id)
+        messages = database_facade.get_conversation(conversation_id)
 
         return StandardResponse(
             success=True,

@@ -112,7 +112,7 @@ class ConversationRepository(BaseManager, IBaseRepository):
             self.logger.error(f"Error updating conversation title {conversation_id}: {e}")
             return False
     
-    def update_exclude_ids(self, conversation_id: str, exclude_ids: List[str]) -> bool:
+    def update_excluded_ids(self, conversation_id: str, exclude_ids: List[str]) -> bool:
         """Update conversation exclude_ids."""
         from datetime import datetime
         try:

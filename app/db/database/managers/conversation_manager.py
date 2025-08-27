@@ -22,10 +22,10 @@ class ConversationManager:
         """Update conversation title."""
         return conversations_repo.update_title(conversation_id, title)
 
-    def update_conversation_exclude_ids(self, conversation_id: str, exclude_ids: List[str], conversations_repo: ConversationRepository) -> bool:
+    def update_conversation_excluded_ids(self, conversation_id: str, exclude_ids: List[str], conversations_repo: ConversationRepository) -> bool:
         """Update conversation exclude_ids."""
-        return conversations_repo.update_exclude_ids(conversation_id, exclude_ids)        
-
+        return conversations_repo.update_excluded_ids(conversation_id, exclude_ids)
+    
     def delete_conversation(self, conversation_id: str, conversations_repo: ConversationRepository) -> bool:
         """Delete a conversation and all its messages."""
         return conversations_repo.delete(conversation_id)

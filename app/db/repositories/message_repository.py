@@ -78,7 +78,8 @@ class MessageRepository(BaseManager, IBaseRepository):
     def create_message(self, conversation_id: str, role: str, content: str, 
                       langsmith_run_id: Optional[str] = None, 
                       workflow_metadata: Optional[Dict] = None,
-                      summary: Optional[str] = None) -> str:
+                      summary: Optional[str] = None,
+                      rewritten_query: Optional[str] = None) -> str:
         """Create new message with conversation context."""
         from datetime import datetime
         try:
@@ -89,7 +90,8 @@ class MessageRepository(BaseManager, IBaseRepository):
                 "timestamp": datetime.utcnow(),
                 "langsmith_run_id": langsmith_run_id,
                 "workflow_metadata": workflow_metadata or {},
-                "summary": summary
+                "summary": summary,
+                "rewritten_query": rewritten_query
             }
             
             result = self.messages.insert_one(message_data)
@@ -121,5 +123,19 @@ class MessageRepository(BaseManager, IBaseRepository):
         except Exception as e:
             self.logger.error(f"Error updating message summary {message_id}: {e}")
             return False
+    
+    def update_rewritten_query(self, message_id: str, rewritten_query: str) -> bool:
+        """Update message rewritten query."""
+        try:
+            result = self.messages.update_one(
+                {"_id": ObjectId(message_id)},
+                {"$set": {"rewritten_query": rewritten_query}}
+            )
+            return result.modified_count > 0
+        except Exception as e:
+            self.logger.error(f"Error updating message rewritten query {message_id}: {e}")
+            return False
+        
     def count_messages(self, conversation_id: str) -> int:
         return self.messages.count_documents({"conversation_id": ObjectId(conversation_id)})  
+    

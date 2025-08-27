@@ -12,7 +12,8 @@ class MessageManager(MessageRepository):
         content: str,
         langsmith_run_id: str = None,
         workflow_metadata: dict = None,
-        summary: str = None
+        summary: str = None,
+        rewritten_query: str = None
     ) -> str:
         """Add a message to a conversation."""
         return message_repo.create_message(
@@ -21,7 +22,8 @@ class MessageManager(MessageRepository):
             content=content,
             langsmith_run_id=langsmith_run_id,
             workflow_metadata=workflow_metadata,
-            summary=summary
+            summary=summary,
+            rewritten_query=rewritten_query
         )
 
     def get_message_count(self, conversation_id: str, message_repo: MessageRepository) -> int:
@@ -35,6 +37,10 @@ class MessageManager(MessageRepository):
     def update_message_content(self, message_id: str, content: str, message_repo: MessageRepository) -> bool:
         """Update a message with new content (e.g., rewritten query)."""
         return message_repo.update_content(message_id, content)
+    
+    def update_message_rewritten_query(self, message_id: str, rewritten_query: str, message_repo: MessageRepository) -> bool:
+        """Update a message with its rewritten query."""
+        return message_repo.update_rewritten_query(message_id, rewritten_query)
 
     def get_conversation_messages(self, conversation_id: str, message_repo: MessageRepository) -> list:
         """Get all messages for a conversation."""
