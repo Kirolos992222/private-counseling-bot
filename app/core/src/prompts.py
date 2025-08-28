@@ -1,4 +1,15 @@
-from langchain_core.messages import HumanMessage
+from langsmith import Client
+import os 
+
+def pull_prompt_from_langsmith(prompt_name: str):
+    """Pull prompt from LangSmith hub"""
+    try:
+        client = Client(api_key=os.getenv("LANGSMITH_API_KEY"))
+        prompt = client.pull_prompt(prompt_name)
+        return prompt
+    except Exception as e:
+        print(f"Error pulling prompt {prompt_name}: {e}")
+        return None
 
 GENERAL_SYSTEM_PROMPT = """
 You are StudentGator Bot, a specialized assistant for the counselling and sales team at StudentGator (an EdTech company).
@@ -984,7 +995,7 @@ Classify this query as one of: program_selection, rules, follow_up, or general
 """
 
 # Rules system prompt
-RULES_SYSTEM_PROMPT = """
+RULES_PROMPT = """
 
 You are a **Rule Advisor** for the French education system. Your primary role is to provide guidance about different educational programs in France according to established rules.
 
@@ -1364,6 +1375,7 @@ Keep your response:
 - **Encouraging and supportive**
 - **Professional but friendly**
 
+
 ## Response Strategy:
 1. **Brief acknowledgment** of their interest
 2. **Ask for missing information** that would help provide better recommendations
@@ -1403,3 +1415,4 @@ User Query: {user_input}
         user_input=user_input
           )
      
+
