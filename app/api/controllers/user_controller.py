@@ -17,16 +17,19 @@ async def login_user(user_email: str = Depends(get_current_user_email)):
         # User email is already verified from JWT token
         result = user_service.get_user_by_email(user_email)
         
-        if result["success"]:
+        # Add debug logging to see what result contains
+        logger.info(f"Login result: {result}")
+        
+        if result.get("success"):
             return StandardResponse(
                 success=True,
-                message=result["message"],
-                data={"user": result["user"]}
+                message=result.get("message", "User logged in successfully"),
+                data={"user": result.get("user")}
             )
         else:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail=result["message"]
+                detail=result.get("message", "User not found")
             )
     
     except HTTPException:
@@ -37,6 +40,7 @@ async def login_user(user_email: str = Depends(get_current_user_email)):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Internal server error"
         )
+
 
 @router.post("/register", response_model=StandardResponse)
 async def register_user(
@@ -55,7 +59,11 @@ async def register_user(
                 detail="Username is required"
             )
         
-        result = user_service.create_user(username, email) #this is from user service
+        user_data = {
+            "username": username,
+            "email": email
+        }
+        result = user_service.create_user(user_data) #this is from user service
         #call function from db facade
         print(f"result = {result}")
         

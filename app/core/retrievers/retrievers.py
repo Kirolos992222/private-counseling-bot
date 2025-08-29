@@ -25,51 +25,82 @@ class FilterRetriever(RetrieverInterface):
     def __init__(self, directory: str, embedding_name: str,):
         self.directory = directory
         self.embedding_name = embedding_name
-        self.vectorstore = BasicVectorstore(directory, embedding_name).get_vectorstore()
+        try:
+            self.vectorstore = BasicVectorstore(directory, embedding_name).get_vectorstore()
+        except Exception as e:
+            print(f"⚠️ Warning: Failed to initialize vectorstore: {e}")
+            self.vectorstore = None
         self.filter_keyword = None
         self.k_value = None
         self.retriever = self._create()
         
 
     def _create(self):
-        if self.filter_keyword:
-            self.retriever = self.vectorstore.as_retriever(
-                search_type="mmr",
-                search_kwargs={
-                    "k": self.k_value,
-                    "filter": {"program_type": {"$in": self.filter_keyword}},
-                    "lambda_mult": 0.7,
-                },
-            )
-        else:
-            self.retriever = self.vectorstore.as_retriever(
-                search_kwargs={
-                    "filter": {
-                        "program_type": {
-                            "$in": [
-                                "less selective master",
-                                "Mastère Spécialisé®",
-                                "MSc",
-                                "BBA",
-                                "Other",
-                                "Bachelor",
-                                "MBA",
-                                "Cycle Préparatoire",
-                                "BTS",
-                            ]
-                        }
+        if self.vectorstore is None:
+            print("⚠️ Warning: Vectorstore is None, retriever will return empty results")
+            return self
+            
+        try:
+            if self.filter_keyword:
+                # Use ChromaDB compatible filter format
+                self.retriever = self.vectorstore.as_retriever(
+                    search_type="mmr",
+                    search_kwargs={
+                        "k": self.k_value,
+                        "where": {"program_type": {"$in": self.filter_keyword}},
+                        "lambda_mult": 0.7,
                     },
-                    "k": self.k_value,
-                }
-            )
+                )
+            else:
+                # Use ChromaDB compatible filter format
+                self.retriever = self.vectorstore.as_retriever(
+                    search_kwargs={
+                        "k": self.k_value,
+                        "where": {
+                            "program_type": {
+                                "$in": [
+                                    "less selective master",
+                                    "Mastère Spécialisé®",
+                                    "MSc",
+                                    "BBA",
+                                    "Other",
+                                    "Bachelor",
+                                    "MBA",
+                                    "Cycle Préparatoire",
+                                    "BTS",
+                                ]
+                            }
+                        },
+                    }
+                )
+        except Exception as e:
+            print(f"⚠️ Warning: Failed to create retriever: {e}")
+            # Fallback to basic retriever without filters
+            try:
+                self.retriever = self.vectorstore.as_retriever(
+                    search_kwargs={"k": self.k_value or 10}
+                )
+            except Exception as e2:
+                print(f"⚠️ Warning: Failed to create basic retriever: {e2}")
+                self.retriever = None
+            
         return self
 
     def invoke(self, rewritten_query, filter_keyword, k_value):
         self.filter_keyword = filter_keyword
         self.k_value = k_value
         self._create()
-        results = self.retriever.invoke(rewritten_query)
-        return {"content": results}
+        
+        if self.vectorstore is None or self.retriever is None:
+            print("⚠️ Warning: Retriever not available, returning empty results")
+            return {"content": []}
+            
+        try:
+            results = self.retriever.invoke(rewritten_query)
+            return {"content": results}
+        except Exception as e:
+            print(f"⚠️ Warning: Retrieval failed: {e}")
+            return {"content": []}
     
     def multiple_invoke(self, rewritten_query: str, parent_json_directory: Optional[str]):
         pass
@@ -128,31 +159,70 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
 
 
     def invoke(self, rewritten_query: str, k: int, filter_keyword: str, exclude: bool, parent_json_directory: str, exclude_ids: list):
-        filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
-        children_result = self.full_retriever.invoke(rewritten_query, filter_conditions, k)['content']
-        with open(parent_json_directory, "r") as f:
-            parent_data = json.load(f)
+        try:
+            filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
+            children_result = self.full_retriever.invoke(rewritten_query, filter_conditions, k)
+            
+            # Extract content from the result
+            children_docs = children_result.get('content', []) if children_result else []
+            
+            with open(parent_json_directory, "r") as f:
+                parent_data = json.load(f)
 
-        ids = [doc.metadata['id'] for doc in children_result]
-        results = []
-        for doc_id, document in parent_data.items():
-            if doc_id in ids:
-                results.append(document)    
-        return {"content": results}
+            ids = []
+            # Extract IDs from Document objects
+            for doc in children_docs:
+                if hasattr(doc, 'metadata') and 'id' in doc.metadata:
+                    ids.append(doc.metadata['id'])
+                elif isinstance(doc, dict) and 'id' in doc:
+                    ids.append(doc['id'])
+                    
+            results = []
+            for doc_id, document in parent_data.items():
+                if doc_id in ids:
+                    results.append(document)
+                    
+            return {"content": results}
+            
+        except Exception as e:
+            print(f"⚠️ Warning: ChildParentRetriever invoke failed: {e}")
+            return {"content": []}
 
     def multiple_invoke(self, rewritten_query: str, parent_json_directory: str, k: int, filter_keyword: str, exclude: bool, exclude_ids: list):
-        filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
-        children_result = self.full_retriever.invoke(rewritten_query, filter_conditions, k)
-        specialization_result = self.specialization_retriever.invoke(rewritten_query, filter_conditions, k)
+        try:
+            filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
+            children_result = self.full_retriever.invoke(rewritten_query, filter_conditions, k)
+            specialization_result = self.specialization_retriever.invoke(rewritten_query, filter_conditions, k)
 
-        with open(parent_json_directory, "r") as f:
-            parent_docs = json.load(f)
-        
-        ids = [doc.metadata['id'] for doc in children_result]
-        ids.extend([doc.metadata['id'] for doc in specialization_result])
-        results = []
-        for doc_id, document in parent_docs.items():
-            if doc_id in set(ids):
-                results.append(document)
-        return {"content": results}
+            # Extract content from the results
+            children_docs = children_result.get('content', []) if children_result else []
+            specialization_docs = specialization_result.get('content', []) if specialization_result else []
+
+            with open(parent_json_directory, "r") as f:
+                parent_docs = json.load(f)
+            
+            ids = []
+            # Extract IDs from Document objects
+            for doc in children_docs:
+                if hasattr(doc, 'metadata') and 'id' in doc.metadata:
+                    ids.append(doc.metadata['id'])
+                elif isinstance(doc, dict) and 'id' in doc:
+                    ids.append(doc['id'])
+                    
+            for doc in specialization_docs:
+                if hasattr(doc, 'metadata') and 'id' in doc.metadata:
+                    ids.append(doc.metadata['id'])
+                elif isinstance(doc, dict) and 'id' in doc:
+                    ids.append(doc['id'])
+                    
+            results = []
+            for doc_id, document in parent_docs.items():
+                if doc_id in set(ids):
+                    results.append(document)
+                    
+            return {"content": results}
+            
+        except Exception as e:
+            print(f"⚠️ Warning: ChildParentRetriever multiple_invoke failed: {e}")
+            return {"content": []}
     

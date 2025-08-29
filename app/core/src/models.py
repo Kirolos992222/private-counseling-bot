@@ -67,27 +67,7 @@ class ProgramExtractionOutput(BaseModel):
         "BTS",
         "Cycle Ingénieur",
     ], description="List of program types")
-    
-    class Config:
-        arbitrary_types_allowed = True
-        extra = "forbid"
-        
-    def __reduce__(self):
-        return (self.__class__, (self.program_type,))
-    
-    def dict(self, **kwargs):
-        return {"program_type": self.program_type}
 
 class KValueOutput(BaseModel):
     k_value: int = Field(..., ge=1, le=50, description="Number of documents to retrieve (between 1 and 50)")
     reasoning: str = Field(..., description="Brief explanation for the chosen k value")
-    
-    class Config:
-        arbitrary_types_allowed = True
-        extra = "forbid"
-        
-    def __reduce__(self):
-        return (self.__class__, (self.k_value, self.reasoning))
-    
-    def dict(self, **kwargs):
-        return {"k_value": self.k_value, "reasoning": self.reasoning}

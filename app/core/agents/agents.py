@@ -92,10 +92,9 @@ def rewrite_query_agent(state: State) -> dict:
         print(f"Error in rewrite_query: {e}")
         return None
 
-def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
+def extract_program_type_agent(state: State) -> dict:
     """ 
     Extract the program type from the user's query."""
-    program_extractor_llm = llm.with_structured_output(ProgramExtractionOutput)
     user_input = state.get("rewritten_query", "")
     rules = state.get("system_rules_context", "")
 
@@ -105,12 +104,56 @@ def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     ]
 
     try:
-        response = program_extractor_llm.invoke(messages)
-        program_type = response.program_type
-        return {'program_type': program_type}
+        response = llm.invoke(messages)
+        response_text = response.content
+        
+        # Parse the response to extract program types
+        # Default to all program types if parsing fails
+        program_types = [
+            "less selective master",
+            "Mastère Spécialisé®", 
+            "MSc",
+            "BBA",
+            "Other",
+            "Bachelor",
+            "Master",
+            "MBA",
+            "Cycle Préparatoire",
+            "BTS",
+            "Cycle Ingénieur",
+        ]
+        
+        # Try to extract specific program types from the response
+        if "Mastère Spécialisé" in response_text or "MS" in response_text:
+            program_types = ["Mastère Spécialisé®"]
+        elif "MSc" in response_text:
+            program_types = ["MSc"]
+        elif "BBA" in response_text:
+            program_types = ["BBA"]
+        elif "Bachelor" in response_text:
+            program_types = ["Bachelor"]
+        elif "Master" in response_text and "Mastère" not in response_text:
+            program_types = ["Master"]
+        elif "MBA" in response_text:
+            program_types = ["MBA"]
+        
+        return {'program_type': program_types}
     except Exception as e:
         print(f"Error in extract_program_type: {e}")
-        return None
+        # Return default program types on error
+        return {'program_type': [
+            "less selective master",
+            "Mastère Spécialisé®", 
+            "MSc",
+            "BBA",
+            "Other",
+            "Bachelor",
+            "Master",
+            "MBA",
+            "Cycle Préparatoire",
+            "BTS",
+            "Cycle Ingénieur",
+        ]}
 
 def general_question_agent(state: State) -> str:
     """
@@ -132,7 +175,7 @@ def general_question_agent(state: State) -> str:
         print(f"Error in general_question_agent: {e}")
         return None
     
-def sg_bot_agent(state: State) -> str:
+def sg_bot_agent(state: State) -> dict:
     """
     Handle SG Bot queries by providing a logical response.
     """
@@ -142,17 +185,24 @@ def sg_bot_agent(state: State) -> str:
     rules = state.get("system_rules_context", "")
 
     formatted_hist = format_history_with_summary(chat_history)
-    formatted_content = format_content(content)
+    
+    # Handle empty or missing content gracefully
+    if not content or (isinstance(content, list) and len(content) == 0):
+        formatted_content = "No specific program information found. Please provide a general response based on available knowledge."
+    else:
+        formatted_content = format_content(content)
+    
     messages = [
         SystemMessage(content=SYSTEM_PROMPT),
         HumanMessage(content=system_prompt_extend(user_input=user_input, chat_history=formatted_hist, content=formatted_content, rule=rules))
     ]
     try:
         response = llm_google.invoke(messages)
-        return {"response":response.content.strip()}
+        return {"response": response.content.strip()}
     except Exception as e:
-        print(f"Error in sg_bot_agent: {e}")
-        return None
+        print(f"❌ Error in sg_bot_agent: {e}")
+        # Return a fallback response instead of None
+        return {"response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists."}
 
 def question_classifier_agent(state: State) -> dict:
     """
@@ -178,22 +228,36 @@ def question_classifier_agent(state: State) -> dict:
         print(f"Error in question_classifier_agent: {e}")
         return {"is_program_selection": False}  # Default to general question
     
-def chroma_retriever_agent(state: State) -> list:
+def chroma_retriever_agent(state: State) -> dict:
     """
     Retrieve documents based on the user's query and program type.
     """
-    directory = os.getenv("persist_directory")
-    embeddings_name = os.getenv("embeddings_name")
-    k = os.getenv("k")
+    # Provide fallback values for environment variables
+    directory = os.getenv("persist_directory", "data/chroma_langchain_db")
+    embeddings_name = os.getenv("embeddings_name", "intfloat/e5-large-v2")
+    k = int(os.getenv("k", "10"))
+    
     rewritten_query = state.get("rewritten_query", "")
     filter_keyword = state.get("program_type")
-    retriever = FilterRetriever(directory=directory, embedding_name=embeddings_name)
+    
+    print(f"🔍 ChromaRetriever using directory: {directory}, embeddings: {embeddings_name}, k: {k}")
+    
     try:
+        retriever = FilterRetriever(directory=directory, embedding_name=embeddings_name)
         results = retriever.invoke(rewritten_query, filter_keyword=filter_keyword, k_value=k)
-        return results
+        
+        # Ensure we return a valid result even if retrieval fails
+        if results and "content" in results and results["content"]:
+            print(f"✅ ChromaRetriever found {len(results['content'])} results")
+            return results
+        else:
+            print("⚠️ Warning: No retrieval results found, returning fallback response")
+            return {"content": []}
+            
     except Exception as e:
-        print(f"Error in chroma_retriever_agent: {e}")
-        return None
+        print(f"❌ Error in chroma_retriever_agent: {e}")
+        # Return empty content instead of None to prevent workflow issues
+        return {"content": []}
     
 # def ensemble_retriever_agent(state: State) -> list:
 #     """
@@ -233,18 +297,20 @@ def chroma_retriever_agent(state: State) -> list:
 #         print(f"Error in child_parent_retriever_agent: {e}")
 #         return None
 
-def child_parent_retriever_agent(state: State) -> list:
+def child_parent_retriever_agent(state: State) -> dict:
     """
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
-    json_dir = os.getenv("json_dir")
-    embeddings_name = os.getenv("embeddings_name")
+    # Provide fallback values for environment variables
+    json_dir = os.getenv("json_dir", "data/parent_data_with_links.json")
+    embeddings_name = os.getenv("embeddings_name", "intfloat/e5-large-v2")
+    
     rewritten_query = state.get("rewritten_query", "")
     program_type = state.get("program_type", [])
     full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
     specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
-    exclude_ids = state.get("exclude_ids")
-    k = state.get("dynamic_k")
+    exclude_ids = state.get("exclude_ids", [])
+    k = state.get("dynamic_k", 10)
     retriever_intent = state.get("retriever_intent")
 
     if retriever_intent == "NEW":
@@ -252,9 +318,24 @@ def child_parent_retriever_agent(state: State) -> list:
     else: 
         exclude = False
         
-    retriever = ChildParentRetriever(full_vectorstore, embeddings_name, specialization_vectorstore)
-    results = retriever.multiple_invoke(rewritten_query, json_dir, k, program_type, exclude, exclude_ids)
-    return results
+    print(f"🔍 ChildParentRetriever using json_dir: {json_dir}, k: {k}, exclude: {exclude}")
+        
+    try:
+        retriever = ChildParentRetriever(full_vectorstore, embeddings_name, specialization_vectorstore)
+        results = retriever.multiple_invoke(rewritten_query, json_dir, k, program_type, exclude, exclude_ids)
+        
+        # Ensure we return a valid result
+        if results and "content" in results and results["content"]:
+            print(f"✅ ChildParentRetriever found {len(results['content'])} results")
+            return results
+        else:
+            print("⚠️ Warning: No child-parent retrieval results found, returning fallback response")
+            return {"content": []}
+            
+    except Exception as e:
+        print(f"❌ Error in child_parent_retriever_agent: {e}")
+        # Return empty content instead of None to prevent workflow issues  
+        return {"content": []}
 
 def merger_retriever_agent(state: State) -> list:
     """
@@ -305,24 +386,34 @@ def four_way_question_classifier_agent(state: State) -> dict:
     """
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
     """
-    from app.core.src.models import FourWayQueryClassifier
     
     rewritten_query = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
     formatted_hist = format_history_with_summary(chat_history)
 
-    # Use structured output for more reliable classification
-    classifier_llm = llm.with_structured_output(FourWayQueryClassifier)
-    
+    # Use regular LLM instead of structured output to avoid serialization issues
     messages = [
-        SystemMessage(content=FOUR_WAY_CLASSIFIER_PROMPT),
+        SystemMessage(content=FOUR_WAY_CLASSIFIER_PROMPT + 
+                     "\n\nPlease respond with ONLY one of these four categories: program_selection, rules, follow_up, general"),
         HumanMessage(content=four_way_classifier_extend(rewritten_query=rewritten_query, chat_history=formatted_hist))
     ]
 
     try:
-        response = classifier_llm.invoke(messages)
-        return {"question_category": response.question_category}
+        response = llm.invoke(messages)
+        content = response.content.strip().lower()
+        
+        # Map response to valid categories
+        if "program_selection" in content:
+            category = "program_selection"
+        elif "rules" in content:
+            category = "rules"
+        elif "follow_up" in content:
+            category = "follow_up"
+        else:
+            category = "general"
+            
+        return {"question_category": category}
         
     except Exception as e:
         print(f"Error in four_way_question_classifier_agent: {e}")
@@ -357,16 +448,32 @@ def k_value_generator_agent(state: State) -> dict:
     formatted_hist = format_history_with_summary(chat_history)
 
     messages = [
-        SystemMessage(content=K_VALUE_GENERATION_PROMPT),
+        SystemMessage(content=K_VALUE_GENERATION_PROMPT + "\n\nRespond with ONLY a number between 1 and 50 for the k value."),
         HumanMessage(content=k_value_prompt_extend(user_input=user_input, chat_history=formatted_hist))
     ]
     
     try:
-        # Use structured output to ensure we get valid k value
-        structured_llm = llm.with_structured_output(KValueOutput)
-        response = structured_llm.invoke(messages)
+        response = llm.invoke(messages)
+        response_text = response.content.strip()
         
-        return {"dynamic_k": response.k_value}
+        # Try to extract a number from the response
+        import re
+        numbers = re.findall(r'\d+', response_text)
+        
+        if numbers:
+            k_value = int(numbers[0])
+            # Ensure k_value is within valid range
+            k_value = max(1, min(50, k_value))
+        else:
+            # Fallback based on query characteristics
+            if len(user_input.split()) > 20:  # Long, detailed query
+                k_value = 15
+            elif "specific" in user_input.lower() or "exact" in user_input.lower():
+                k_value = 8
+            else:
+                k_value = 12
+        
+        return {"dynamic_k": k_value}
         
     except Exception as e:
         print(f"Error in k_value_generator_agent: {e}")
