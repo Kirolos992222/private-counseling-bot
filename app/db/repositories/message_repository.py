@@ -2,6 +2,8 @@ from typing import List, Optional, Dict, Any
 from app.db.database.managers.base_manager import BaseManager
 from .interfaces.base_repo import IBaseRepository
 from bson import ObjectId
+from app.db.schemas import Message
+from datetime import datetime, timezone
 
 
 class MessageRepository(BaseManager, IBaseRepository):
@@ -17,24 +19,28 @@ class MessageRepository(BaseManager, IBaseRepository):
         try:
             message = self.messages.find_one({"_id": ObjectId(entity_id)})
             if message:
-                message["_id"] = str(message["_id"])
-                message["conversation_id"] = str(message["conversation_id"])
-            return message
+                return message
         except Exception as e:
-            self.logger.error(f"Error finding message by ID {entity_id}: {e}")
+            self.logger.error(f"[DATABASE] Error finding message by ID {entity_id}: {e}")
             return None
     
     def create(self, data: Dict[str, Any]) -> str:
         """Create new message and return ID."""
         try:
-            # Convert conversation_id to ObjectId if it's a string
-            if "conversation_id" in data and isinstance(data["conversation_id"], str):
-                data["conversation_id"] = ObjectId(data["conversation_id"])
-            
-            result = self.messages.insert_one(data)
+            message = Message(
+                conversation_id=str(data["conversation_id"]),
+                role=data["role"],
+                content=data["content"],
+                timestamp=datetime.now(timezone.utc),
+                # langsmith_run_id=data.get("langsmith_run_id"),
+                # workflow_metadata=data.get("workflow_metadata"),
+                summary=data.get("summary"),
+                rewritten_query=data.get("rewritten_query")
+            )
+            result = self.messages.insert_one(dict(message))
             return str(result.inserted_id)
         except Exception as e:
-            self.logger.error(f"Error creating message: {e}")
+            self.logger.error(f"[DATABASE] Error creating message: {e}")
             return None
     
     def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
@@ -46,7 +52,7 @@ class MessageRepository(BaseManager, IBaseRepository):
             )
             return result.modified_count > 0
         except Exception as e:
-            self.logger.error(f"Error updating message {entity_id}: {e}")
+            self.logger.error(f"[DATABASE] Error updating message {entity_id}: {e}")
             return False
     
     def delete(self, entity_id: str) -> bool:
@@ -55,50 +61,26 @@ class MessageRepository(BaseManager, IBaseRepository):
             result = self.messages.delete_one({"_id": ObjectId(entity_id)})
             return result.deleted_count > 0
         except Exception as e:
-            self.logger.error(f"Error deleting message {entity_id}: {e}")
+            self.logger.error(f"[DATABASE] Error deleting message {entity_id}: {e}")
             return False
     
     # Message-specific Methods
-    def find_by_conversation_id(self, conversation_id: str) -> List[Dict[str, Any]]:
+    def find_all(self, conversation_id: str) -> List[Dict[str, Any]]:
         """Get all messages for a conversation."""
         try:
             messages = list(self.messages.find(
-                {"conversation_id": ObjectId(conversation_id)}
+                {"conversation_id": conversation_id}
             ).sort("timestamp", 1))
             
             for msg in messages:
                 msg["_id"] = str(msg["_id"])
-                msg["conversation_id"] = str(msg["conversation_id"])
+                if isinstance(msg["conversation_id"], ObjectId):
+                    msg["conversation_id"] = str(msg["conversation_id"])
             
             return messages
         except Exception as e:
-            self.logger.error(f"Error finding messages for conversation {conversation_id}: {e}")
+            self.logger.error(f"[DATABASE] Error finding messages for conversation {conversation_id}: {e}")
             return []
-    
-    def create_message(self, conversation_id: str, role: str, content: str, 
-                      langsmith_run_id: Optional[str] = None, 
-                      workflow_metadata: Optional[Dict] = None,
-                      summary: Optional[str] = None,
-                      rewritten_query: Optional[str] = None) -> str:
-        """Create new message with conversation context."""
-        from datetime import datetime
-        try:
-            message_data = {
-                "conversation_id": ObjectId(conversation_id),
-                "role": role,
-                "content": content,
-                "timestamp": datetime.utcnow(),
-                "langsmith_run_id": langsmith_run_id,
-                "workflow_metadata": workflow_metadata or {},
-                "summary": summary,
-                "rewritten_query": rewritten_query
-            }
-            
-            result = self.messages.insert_one(message_data)
-            return str(result.inserted_id)
-        except Exception as e:
-            self.logger.error(f"Error creating message for conversation {conversation_id}: {e}")
-            return None
     
     def update_content(self, message_id: str, content: str) -> bool:
         """Update message content."""
@@ -109,7 +91,7 @@ class MessageRepository(BaseManager, IBaseRepository):
             )
             return result.modified_count > 0
         except Exception as e:
-            self.logger.error(f"Error updating message content {message_id}: {e}")
+            self.logger.error(f"[DATABASE] Error updating message content {message_id}: {e}")
             return False
     
     def update_summary(self, message_id: str, summary: str) -> bool:
@@ -121,7 +103,7 @@ class MessageRepository(BaseManager, IBaseRepository):
             )
             return result.modified_count > 0
         except Exception as e:
-            self.logger.error(f"Error updating message summary {message_id}: {e}")
+            self.logger.error(f"[DATABASE] Error updating message summary {message_id}: {e}")
             return False
     
     def update_rewritten_query(self, message_id: str, rewritten_query: str) -> bool:
@@ -133,9 +115,13 @@ class MessageRepository(BaseManager, IBaseRepository):
             )
             return result.modified_count > 0
         except Exception as e:
-            self.logger.error(f"Error updating message rewritten query {message_id}: {e}")
+            self.logger.error(f"[DATABASE] Error updating message rewritten query {message_id}: {e}")
             return False
         
     def count_messages(self, conversation_id: str) -> int:
-        return self.messages.count_documents({"conversation_id": ObjectId(conversation_id)})  
+        try:
+            return self.messages.count_documents({"conversation_id": conversation_id})
+        except Exception as e:
+            self.logger.error(f"[DATABASE] Error counting messages for conversation {conversation_id}: {e}")
+            return 0
     

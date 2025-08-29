@@ -2,7 +2,8 @@ from typing import List, Optional, Dict, Any
 from app.db.database.managers.base_manager import BaseManager
 from .interfaces.base_repo import IBaseRepository
 from datetime import datetime, timezone
-
+from bson import ObjectId
+from app.db.schemas import User
 
 
 class UserRepository(BaseManager, IBaseRepository):
@@ -16,42 +17,48 @@ class UserRepository(BaseManager, IBaseRepository):
     def find_by_id(self, entity_id: str) -> Optional[Dict[str, Any]]:
         """Find user by ID."""
         try:
-            user = self.users.find_one({"_id": entity_id})
+            user = self.users.find_one({"_id": ObjectId(entity_id)})
             if user:
                 user["_id"] = str(user["_id"])
-            return user
+                return dict(user)
+            return None
+        
         except Exception as e:
-            self.logger.error(f"Error finding user by ID {entity_id}: {e}")
+            self.logger.error(f"[DATABASE] Error finding user by ID {entity_id}: {e}")
             return None
     
     def create(self, data: Dict[str, Any]) -> str:
         """Create new user and return ID."""
         try:
-            result = self.users.insert_one(data)
+            user = User(username = data.get("username"),
+                        email = data.get("email"),
+                        created_at = datetime.now(timezone.utc))
+            
+            result = self.users.insert_one(dict(user))
             return str(result.inserted_id)
         except Exception as e:
-            self.logger.error(f"Error creating user: {e}")
+            self.logger.error(f"[DATABASE] Error creating user: {e}")
             return None
     
     def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
         """Update user by ID."""
         try:
             result = self.users.update_one(
-                {"_id": entity_id}, 
+                {"_id": ObjectId(entity_id)}, 
                 {"$set": data}
             )
             return result.modified_count > 0
         except Exception as e:
-            self.logger.error(f"Error updating user {entity_id}: {e}")
+            self.logger.error(f"[DATABASE] Error updating user {entity_id}: {e}")
             return False
     
     def delete(self, entity_id: str) -> bool:
         """Delete user by ID."""
         try:
-            result = self.users.delete_one({"_id": entity_id})
+            result = self.users.delete_one({"_id": ObjectId(entity_id)})
             return result.deleted_count > 0
         except Exception as e:
-            self.logger.error(f"Error deleting user {entity_id}: {e}")
+            self.logger.error(f"[DATABASE] Error deleting user {entity_id}: {e}")
             return False
     
     # User-specific Methods
@@ -63,18 +70,8 @@ class UserRepository(BaseManager, IBaseRepository):
                 user["_id"] = str(user["_id"])
             return user
         except Exception as e:
-            self.logger.error(f"Error finding user by email {email}: {e}")
+            self.logger.error(f"[DATABASE] Error finding user by email {email}: {e}")
             return None
     
-    def get_all_users(self) -> List[Dict[str, Any]]:
-        """Get all users."""
-        try:
-            users = list(self.users.find({}))
-            for user in users:
-                user["_id"] = str(user["_id"])
-            return users
-        except Exception as e:
-            self.logger.error(f"Error getting all users: {e}")
-            return []
-        
-    
+    def find_all(self):
+        pass

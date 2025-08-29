@@ -27,3 +27,8 @@ class IBaseRepository(ABC):
     def delete(self, entity_id: str) -> bool:
         """Delete entity by ID."""
         pass
+
+    @abstractmethod
+    def find_all(self) -> list[Dict[str, Any]]:
+        """Find all entities."""
+        pass

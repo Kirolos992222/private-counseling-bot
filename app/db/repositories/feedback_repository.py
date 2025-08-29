@@ -143,4 +143,5 @@ class FeedbackRepository(BaseManager, IBaseRepository):
     #     except Exception as e:
     #         self.logger.error(f"Error finding feedback for user {user_id}: {e}")
     #         return []
-    
+    def find_all(self):
+        pass

@@ -19,7 +19,6 @@ feedback_repo = FeedbackRepository()
 
 # TODO: decide the flow of conversation title so it can be implmented
 
-
 class DatabaseFacade:
     def __init__(self):
         self.conversation_manager = ConversationManager()
