@@ -3,20 +3,19 @@ from app.api.schemas.schema import StandardResponse
 from app.api.helpers.clerk_auth import get_current_user_email
 from utils.logging_info import get_logger
 from typing import Dict, Any
-from app.db.database.database_facade import database_facade
+from app.api.services.user_services import UserService
 
 logger = get_logger()
 router = APIRouter()
 
-# Initialize service
-
+user_service = UserService()
 
 @router.post("/login", response_model=StandardResponse)
 async def login_user(user_email: str = Depends(get_current_user_email)):
     """Login user with JWT verification."""
     try:
         # User email is already verified from JWT token
-        result = database_facade.login_user(user_email)
+        result = user_service.get_user_by_email(user_email)
         
         if result["success"]:
             return StandardResponse(
@@ -39,27 +38,6 @@ async def login_user(user_email: str = Depends(get_current_user_email)):
             detail="Internal server error"
         )
 
-
-# @router.get("/users", response_model=StandardResponse)
-# async def get_all_users():
-#     """Get all users (admin endpoint)."""
-#     try:
-#         users = database_facade.get_all_users()
-        
-#         return StandardResponse(
-#             success=True,
-#             message="Users retrieved successfully",
-#             data={"users": users}
-#         )
-    
-#     except Exception as e:
-#         logger.error("Error in get_all_users endpoint: %s", e)
-#         raise HTTPException(
-#             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-#             detail="Internal server error"
-#         )
-
-
 @router.post("/register", response_model=StandardResponse)
 async def register_user(
     request: Dict[str, Any], 
@@ -67,7 +45,6 @@ async def register_user(
 ):
     """Register a new user account."""
     try:
-        print("omar says hi")
         username = request.get("username")
         # Use verified email from JWT instead of request body
         email = user_email
@@ -78,7 +55,7 @@ async def register_user(
                 detail="Username is required"
             )
         
-        result = database_facade.create_user(username, email) #this is from user service
+        result = user_service.create_user(username, email) #this is from user service
         #call function from db facade
         print(f"result = {result}")
         

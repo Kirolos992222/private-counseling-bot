@@ -5,9 +5,12 @@ from app.api.schemas.schema import StandardResponse
 from utils.logging_info import get_logger
 from typing import Dict, Any
 from app.db.database.database_facade import database_facade
+from app.api.services.conversation_services import ConversationService
 
 logger = get_logger()
 router = APIRouter()
+
+conversation_service = ConversationService()
 
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(
@@ -20,9 +23,9 @@ async def create_conversation(
         
         # Get user info using verified email from JWT
         current_user = await get_current_user(user_email)
-        
-        result = database_facade.create_conversation(current_user["_id"], title)
-        
+
+        result = conversation_service.create_conversation(current_user["_id"], title)
+
         if result["success"]:
             return StandardResponse(
                 success=True,
@@ -51,9 +54,9 @@ async def get_user_conversations(user_email: str = Depends(get_current_user_emai
     try:
         # Get user info using verified email from JWT
         current_user = await get_current_user(user_email)
-        
-        conversations = database_facade.get_user_conversation(current_user["_id"]) #in facade
-        
+
+        conversations = conversation_service.get_user_conversations(current_user["_id"]) #in facade
+
         return StandardResponse(
             success=True,
             message="Conversations retrieved successfully",
@@ -71,14 +74,11 @@ async def get_user_conversations(user_email: str = Depends(get_current_user_emai
 
 
 @router.get("/conversations/{conversation_id}", response_model=StandardResponse)
-async def get_conversation(conversation_id: str, user_email: str = Depends(get_current_user_email)):
+async def get_conversation(conversation_id: str):
     """Get a specific conversation."""
     try:
-        # Get user info using verified email from JWT
-        current_user = await get_current_user(user_email)
-        
-        conversation = database_facade.get_user_conversation(conversation_id) #in facade
-        
+        conversation = conversation_service.get_conversation(conversation_id) #in facade
+
         if conversation:
             return StandardResponse(
                 success=True,
@@ -102,54 +102,26 @@ async def get_conversation(conversation_id: str, user_email: str = Depends(get_c
 
 
 @router.delete("/conversations/{conversation_id}", response_model=StandardResponse)
-async def delete_conversation(conversation_id: str, user_email: str = Depends(get_current_user_email)):
+async def delete_conversation(conversation_id: str):
     """Delete a conversation."""
     try:
-        # Get user info using verified email from JWT
-        current_user = await get_current_user(user_email)
-        
-        result = database_facade.delete_conversation(conversation_id)
-        
-        if result:
+        result = conversation_service.delete_conversation(conversation_id)
+
+        if result["success"]:
             return StandardResponse(
                 success=True,
-                message="Conversation deleted successfully"
+                message=result["message"]
             )
         else:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Conversation not found or could not be deleted"
+                detail=result["message"]
             )
-    
+
     except HTTPException:
         raise
     except Exception as e:
         logger.error("Error in delete_conversation endpoint: %s", e)
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Internal server error"
-        )
-
-
-@router.get("/conversations/{conversation_id}/messages", response_model=StandardResponse)
-async def get_conversation_messages(conversation_id: str, user_email: str = Depends(get_current_user_email)):
-    """Get all messages for a conversation."""
-    try:
-        # Get user info using verified email from JWT
-        current_user = await get_current_user(user_email)
-
-        messages = database_facade.get_conversation(conversation_id)
-
-        return StandardResponse(
-            success=True,
-            message="Messages retrieved successfully",
-            data={"messages": messages}
-        )
-    
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error("Error in get_conversation_messages endpoint: %s", e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Internal server error"

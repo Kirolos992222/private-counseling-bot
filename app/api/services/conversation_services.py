@@ -1,0 +1,197 @@
+"""
+Conversation Services Module
+
+This module provides service functions to handle operations related to conversations.
+It serves as an intermediary between the controllers and the repositories.
+"""
+
+from typing import Dict, List, Optional, Any
+from app.db.repositories.conversation_repository import ConversationRepository
+
+
+class ConversationService:
+    """Service for conversation operations."""
+    
+    def __init__(self, conversation_repository: ConversationRepository = None):
+        """Initialize with repository or create a new one if not provided."""
+        self.conversation_repository = conversation_repository or ConversationRepository()
+    
+    def create_conversation(self, conversation_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Create a new conversation.
+        
+        Args:
+            conversation_data: Dictionary containing conversation information
+            
+        Returns:
+            Dictionary with operation result and conversation ID
+        """
+        try:
+            conversation_id = self.conversation_repository.create(conversation_data)
+            
+            if conversation_id:
+                return {
+                    "success": True,
+                    "conversation_id": conversation_id,
+                    "message": "Conversation created successfully"
+                }
+            else:
+                return {
+                    "success": False,
+                    "conversation_id": None,
+                    "message": "Failed to create conversation"
+                }
+        except Exception as e:
+            return {
+                "success": False,
+                "conversation_id": None,
+                "message": f"Error creating conversation: {str(e)}"
+            }
+    
+    def get_conversation(self, conversation_id: str) -> Optional[Dict[str, Any]]:
+        """
+        Get a conversation by its ID.
+        
+        Args:
+            conversation_id: ID of the conversation to retrieve
+            
+        Returns:
+            Conversation data or None if not found
+        """
+        conversation = self.conversation_repository.find_by_id(conversation_id)
+        if conversation:
+            return {"success": True, "conversation": conversation}
+        return {"success": False, "message": "Conversation not found"}
+
+    def update_conversation(self, conversation_id: str, update_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Update a conversation.
+        
+        Args:
+            conversation_id: ID of the conversation to update
+            update_data: Data to update in the conversation
+            
+        Returns:
+            Dictionary with operation result
+        """
+        result = self.conversation_repository.update(conversation_id, update_data)
+        
+        if result:
+            return {
+                "success": True,
+                "message": "Conversation updated successfully"
+            }
+        else:
+            return {
+                "success": False,
+                "message": "Failed to update conversation"
+            }
+    
+    def delete_conversation(self, conversation_id: str) -> Dict[str, Any]:
+        """
+        Delete a conversation.
+        
+        Args:
+            conversation_id: ID of the conversation to delete
+            
+        Returns:
+            Dictionary with operation result
+        """
+        result = self.conversation_repository.delete(conversation_id)
+        
+        if result:
+            return {
+                "success": True,
+                "message": "Conversation deleted successfully"
+            }
+        else:
+            return {
+                "success": False,
+                "message": "Failed to delete conversation"
+            }
+    
+    def get_user_conversations(self, user_id: str) -> List[Dict[str, Any]]:
+        """
+        Get all conversations for a user.
+        
+        Args:
+            user_id: ID of the user
+            
+        Returns:
+            List of conversations for the user
+        """
+        conversations = self.conversation_repository.find_all(user_id)
+        if conversations:
+            return {"success": True, "conversations": conversations}
+        return {"success": False, "message": "No conversations found"}
+
+    def update_conversation_title(self, conversation_id: str, title: str) -> Dict[str, Any]:
+        """
+        Update conversation title.
+        
+        Args:
+            conversation_id: ID of the conversation
+            title: New title for the conversation
+            
+        Returns:
+            Dictionary with operation result
+        """
+        result = self.conversation_repository.update_title(conversation_id, title)
+        
+        if result:
+            return {
+                "success": True,
+                "message": "Conversation title updated successfully"
+            }
+        else:
+            return {
+                "success": False,
+                "message": "Failed to update conversation title"
+            }
+    
+    def update_excluded_ids(self, conversation_id: str, exclude_ids: List[str]) -> Dict[str, Any]:
+        """
+        Update conversation excluded_ids.
+        
+        Args:
+            conversation_id: ID of the conversation
+            exclude_ids: List of document IDs to exclude from the conversation
+            
+        Returns:
+            Dictionary with operation result
+        """
+        result = self.conversation_repository.update_excluded_ids(conversation_id, exclude_ids)
+        
+        if result:
+            return {
+                "success": True,
+                "message": "Conversation excluded IDs updated successfully"
+            }
+        else:
+            return {
+                "success": False,
+                "message": "Failed to update conversation excluded IDs"
+            }
+    
+    def increment_message_count(self, conversation_id: str) -> Dict[str, Any]:
+        """
+        Increment message count for a conversation.
+        
+        Args:
+            conversation_id: ID of the conversation
+            
+        Returns:
+            Dictionary with operation result
+        """
+        result = self.conversation_repository.increment_message_count(conversation_id)
+        
+        if result:
+            return {
+                "success": True,
+                "message": "Message count incremented successfully"
+            }
+        else:
+            return {
+                "success": False,
+                "message": "Failed to increment message count"
+            }
