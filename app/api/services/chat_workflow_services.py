@@ -51,11 +51,7 @@ class ChatWorkflowService:
             if not conversation:
                 # Create a new conversation with a default title
                 title = "New conversation"
-                conversation_data = {
-                    "user_id": user_id,
-                    "title": title
-                }
-                create_result = self.conversation_service.create_conversation(conversation_data)
+                create_result = self.conversation_service.create_conversation(user_id, title)
                 if not create_result["success"]:
                     return {
                         "success": False,

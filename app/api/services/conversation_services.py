@@ -16,17 +16,24 @@ class ConversationService:
         """Initialize with repository or create a new one if not provided."""
         self.conversation_repository = conversation_repository or ConversationRepository()
     
-    def create_conversation(self, conversation_data: Dict[str, Any]) -> Dict[str, Any]:
+    def create_conversation(self, user_id: str, title: str = "New Chat") -> Dict[str, Any]:
         """
         Create a new conversation.
         
         Args:
-            conversation_data: Dictionary containing conversation information
+            user_id: ID of the user creating the conversation
+            title: Title for the conversation
             
         Returns:
             Dictionary with operation result and conversation ID
         """
         try:
+            # Create conversation data dictionary
+            conversation_data = {
+                "user_id": user_id,
+                "title": title
+            }
+            
             conversation_id = self.conversation_repository.create(conversation_data)
             
             if conversation_id:
@@ -121,9 +128,7 @@ class ConversationService:
             List of conversations for the user
         """
         conversations = self.conversation_repository.find_all(user_id)
-        if conversations:
-            return {"success": True, "conversations": conversations}
-        return {"success": False, "message": "No conversations found"}
+        return conversations if conversations else []
 
     def update_conversation_title(self, conversation_id: str, title: str) -> Dict[str, Any]:
         """

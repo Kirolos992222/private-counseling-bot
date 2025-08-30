@@ -126,10 +126,7 @@ class MessageService:
             List of messages in the conversation
         """
         messages = self.message_repository.find_all(conversation_id)
-        if messages:
-            return {"success": True, "messages": messages}
-        else:
-            return {"success": False, "message": "No messages found"}
+        return messages if messages else []
 
     def update_message_content(self, message_id: str, content: str) -> Dict[str, Any]:
         """
@@ -214,3 +211,38 @@ class MessageService:
             Number of messages in the conversation
         """ 
         return self.message_repository.count_messages(conversation_id)
+
+    def send_message(self, conversation_id: str, role: str, content: str, summary: Optional[str] = None, rewritten_query: Optional[str] = None) -> Optional[str]:
+        """
+        Send a message by creating it in the database.
+        
+        Args:
+            conversation_id: ID of the conversation
+            role: Role of the message sender (user/assistant)
+            content: Content of the message
+            summary: Optional summary of the message
+            rewritten_query: Optional rewritten query
+            
+        Returns:
+            Message ID if successful, None otherwise
+        """
+        try:
+            message_data = {
+                "conversation_id": conversation_id,
+                "role": role,
+                "content": content,
+                "summary": summary,
+                "rewritten_query": rewritten_query
+            }
+            
+            message_id = self.message_repository.create(message_data)
+            
+            if message_id:
+                # Update message count in the conversation
+                self.conversation_repository.increment_message_count(conversation_id)
+                return message_id
+            else:
+                return None
+                
+        except Exception as e:
+            return None
