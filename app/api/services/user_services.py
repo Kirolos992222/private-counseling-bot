@@ -28,7 +28,7 @@ class UserService:
         """
         try:
             user_found = self.get_user_by_email(user_data.get("email"))
-            if user_found:
+            if user_found.get("success"):
                 return {
                     "success": False,
                     "user_id": None,
@@ -37,10 +37,13 @@ class UserService:
             user_id = self.user_repository.create(user_data)
             
             if user_id:
+                # Retrieve the created user to return in the response
+                created_user = self.get_user(user_id)
                 return {
                     "success": True,
                     "user_id": user_id,
-                    "message": "User created successfully"
+                    "message": "User created successfully",
+                    "user": created_user
                 }
             else:
                 return {

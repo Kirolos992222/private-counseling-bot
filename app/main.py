@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from app.api.controllers import (
     user_router, 
     conversation_router, 
-    message_router, 
+    # message_router, 
     feedback_router, 
     health_router
 )
@@ -56,6 +56,6 @@ app.add_middleware(
 
 app.include_router(user_router, prefix="/api", tags=["Authentication", "Users"])
 app.include_router(conversation_router, prefix="/api", tags=["Conversations"])
-app.include_router(message_router, prefix="/api", tags=["Messages"])
+# app.include_router(message_router, prefix="/api", tags=["Messages"])
 app.include_router(health_router, prefix="/api", tags=["Health"])
 app.include_router(feedback_router, prefix="/api", tags=["Feedback"])
