@@ -6,6 +6,7 @@ from app.core.src.workflow import bot
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_openai import ChatOpenAI
 from langsmith import tracing_context
+from app.core.src.prompts import pull_prompt_from_langsmith
 
 db = DatabaseFacade()
 
@@ -96,30 +97,11 @@ def summarize_response(response_content: str) -> str:
     """
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.1)
     
-    messages = [
-        SystemMessage(content="""You are a conversation summarizer. Your job is to create concise summaries of AI assistant responses for conversation history.
+    prompt = pull_prompt_from_langsmith("ai-summarize-prompt")
+    combined_prompt = prompt.format_messages(ai_response=response_content)
 
-Focus on:
-- Key program recommendations or information provided
-- Important decisions or guidance given
-- School names, program names, and specific details
-- Requirements, costs, or application guidance mentioned
-
-Keep the summary:
-- Concise (2-3 sentences maximum)
-- Factual and specific
-- Preserving important names and details
-- Written in past tense (e.g., "Recommended X programs", "Explained Y requirements")
-
-Do NOT include:
-- Greetings or pleasantries
-- Generic advice
-"""),
-        HumanMessage(content=f"Please summarize the following AI response:\n\n{response_content}")
-    ]
-    
     try:
-        response = llm.invoke(messages)
+        response = llm.invoke(combined_prompt)
         return response.content
     except Exception as e:
         return response_content[:200] + "..." if len(response_content) > 200 else response_content

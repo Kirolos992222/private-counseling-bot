@@ -19,6 +19,7 @@ from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 
+
 def concatenate_strings(outputs: list):
     """
     Concatenate streaming outputs into a single string.
@@ -26,7 +27,7 @@ def concatenate_strings(outputs: list):
     """
     if not outputs:
         return ""
-    
+
     result = []
     for output in outputs:
         if isinstance(output, str):
@@ -37,8 +38,9 @@ def concatenate_strings(outputs: list):
                 result.append(str(output))
         else:
             result.append(str(output))
-    
+
     return "".join(result)
+
 
 class WorkFlow:
 
@@ -49,57 +51,62 @@ class WorkFlow:
         self.sg_bot_agent = sg_bot_agent
         self.rules_agent = rules_agent
         self.follow_up_agent = follow_up_agent
+        self.question_classifier_agent = question_classifier_agent
+        self.retriever_selection_agent = retriever_selection_agent
+        self.four_way_question_classifier_agent = four_way_question_classifier_agent
         self.graph = self._build_graph()
-        self.current_run_id = None 
-    
+        self.current_run_id = None
+
     def _build_graph(self):
         graph = StateGraph(State)
-        
+
         # Add nodes
         graph.add_node("rewrite_query", self.rewrite_query_agent)
         graph.add_node("extract_program_type", self.extract_program_type_agent)
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("follow_up", self.follow_up_agent)
-        graph.add_node("four_way_classifier", four_way_question_classifier_agent)
-        graph.add_node("k_value_generator", k_value_generator_agent)
-        graph.add_node("retriever_selection", retriever_selection_agent)
+        graph.add_node("four_way_classifier", self.four_way_question_classifier_agent)
+        graph.add_node(
+            "parallel_program_k_value_retriever_selection",
+            async_parallel_program_extractor_k_value_agent_retriever_selection,
+        )
+        graph.add_node("retriever_selection", self.retriever_selection_agent)
         graph.add_node("child_parent_retriever", child_parent_retriever_agent)
-        graph.add_node("chroma_retriever", chroma_retriever_agent)
+        graph.add_node(
+            "child_parent_retriever_excludeer", child_parent_retriever_agent_excludeer
+        )
         graph.add_node("sg_bot", self.sg_bot_agent)
-        
+
         # Connect nodes
         graph.add_edge(START, "rewrite_query")
         graph.add_edge("rewrite_query", "four_way_classifier")
-        
+
         # Four-way conditional routing
         graph.add_conditional_edges(
             "four_way_classifier",
             lambda state: state.get("question_category", "general"),
             {
-                "program_selection": "extract_program_type",   # Continue in program selection flow
-                "rules": "rules",                             # Route to rules explanation
-                "follow_up": "follow_up",                     # Route to follow-up agent
-                "general": "general_question"                 # Route to general LLM
-            }
+                "program_selection": "parallel_program_k_value_retriever_selection",
+                "rules": "rules",
+                "follow_up": "follow_up",
+                "general": "general_question",
+            },
         )
-        
+
         # End nodes for rules, follow_up, and general questions
         graph.add_edge("general_question", END)
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
-        
-        # Continue with program selection flow
-        graph.add_edge("extract_program_type", "k_value_generator")
-        graph.add_edge("k_value_generator", "retriever_selection")
-        # graph.add_conditional_edges(
-        # "retriever_selection",
-        # lambda state: state.get("retriever_intent", "NEW"),
-        # {
-        #     "REPEAT": "child_parent_retriever",   # Use child-parent retriever for repeat queries
-        #     "NEW": "child_parent_retriever_excludeer"    # Use child-parent retriever with ID exclusion for new queries
-        # })
-        graph.add_edge("retriever_selection", "child_parent_retriever")
+        # Continue with program selection flow - parallel node connects to retriever selection via conditional edges
+        graph.add_conditional_edges(
+            "parallel_program_k_value_retriever_selection",
+            lambda state: state.get("retriever_intent", "NEW"),
+            {
+                "REPEAT": "child_parent_retriever",  # Use child-parent retriever for repeat queries
+                "NEW": "child_parent_retriever_excludeer",  # Use child-parent retriever with ID exclusion for new queries
+            },
+        )
         graph.add_edge("child_parent_retriever", "sg_bot")
         graph.add_edge("sg_bot", END)
 
@@ -193,6 +200,7 @@ class WorkFlow:
         user_message: str,
         excluded_ids: list = None,  
         formated_history: Optional[List[Dict[str, Any]]] = None,
+
     ):
         """
         stream user messages 
@@ -211,18 +219,24 @@ class WorkFlow:
         rewritten_query = None
         current_exclude_ids = None
         is_content_yielded = False
+
         async for event in self.graph.astream_events(initial_state, version="v1"):
             # Capture streaming from whichever endpoint node runs
-            if (event["event"] == "on_chat_model_stream" and 
-                event["metadata"].get("langgraph_node") in STREAMING_NODES):
-                
+            if (
+                event["event"] == "on_chat_model_stream"
+                and event["metadata"].get("langgraph_node") in STREAMING_NODES
+            ):
+
                 chunk = event["data"]["chunk"]
                 if hasattr(chunk, 'content') and chunk.content:
                     is_content_yielded = True
+
                     yield chunk.content
-            
+
             # Also capture state changes for exclude_ids tracking
-            elif event["event"] == "on_chain_end" and event["metadata"].get("langgraph_node"):
+            elif event["event"] == "on_chain_end" and event["metadata"].get(
+                "langgraph_node"
+            ):
                 node_data = event["data"].get("output", {})
                 if isinstance(node_data, dict):
                     if "exclude_ids" in node_data:

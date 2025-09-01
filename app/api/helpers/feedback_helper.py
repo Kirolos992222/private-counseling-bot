@@ -18,10 +18,10 @@ class FeedbackService:
     def _init_client(self):
         """Initialize LangSmith client with environment variables."""
         try:
-            api_key = os.getenv("LANGCHAIN_API_KEY")
+            api_key = os.getenv("LANGSMITH_API_KEY")
             if not api_key:
-                raise ValueError("LANGCHAIN_API_KEY not found in environment")
-            
+                raise ValueError("LANGSMITH_API_KEY not found in environment")
+
             self.client = Client(api_key=api_key)
             logger.info("LangSmith feedback client initialized")
 
