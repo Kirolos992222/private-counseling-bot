@@ -1,5 +1,10 @@
 from langchain_core.messages import HumanMessage, SystemMessage
-from app.core.src.models import State, ProgramExtractionOutput, KValueOutput, FourWayQueryClassifier
+from app.core.src.models import (
+    State,
+    ProgramExtractionOutput,
+    KValueOutput,
+    FourWayQueryClassifier,
+)
 from app.core.src.prompts import *
 from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
@@ -23,6 +28,7 @@ def format_content(content):
     else:
         return str(content)
 
+
 def format_history_with_summary(history):
     """
     Format the conversation history including user inputs and summarized AI responses.
@@ -31,12 +37,14 @@ def format_history_with_summary(history):
 
     for msg in history:
         if isinstance(msg, HumanMessage):
-            formatted_messages.append(f"Human: {msg.rewritten_query if hasattr(msg, 'rewritten_query') else msg.content}")
-        elif hasattr(msg, 'role'):
+            formatted_messages.append(
+                f"Human: {msg.rewritten_query if hasattr(msg, 'rewritten_query') else msg.content}"
+            )
+        elif hasattr(msg, "role"):
             # Handle dictionary format with role key
-            if msg.get('role') == 'user':
+            if msg.get("role") == "user":
                 formatted_messages.append(f"Human: {msg.get('rewritten_query', '')}")
-            elif msg.get('role') == 'assistant':
+            elif msg.get("role") == "assistant":
                 # Use summary if available, otherwise use content
                 summary = msg.get("summary", "")
                 content = msg.get("content", "")
@@ -63,22 +71,25 @@ async def rewrite_query_agent(state: State) -> dict:
     formated_hist = format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input, chat_history=formated_hist)
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formated_hist
+    )
     # messages_for_o1 = [HumanMessage(content=combined_prompt)]
 
     try:
         full_response = ""
-        
+
         # Use astream instead of invoke for streaming support
         async for chunk in llm_google_flash.astream(combined_prompt):
-            if hasattr(chunk, 'content') and chunk.content:
+            if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
-        
+
         rewritten_query = full_response.strip()
         return {"rewritten_query": rewritten_query}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")
         return None
+
 
 async def four_way_question_classifier_agent(state: State) -> dict:
     """
@@ -89,12 +100,13 @@ async def four_way_question_classifier_agent(state: State) -> dict:
 
     formatted_hist = format_history_with_summary(chat_history)
 
-
     # Use structured output for more reliable classification
     classifier_llm = llm_google_flash.with_structured_output(FourWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
-    combined_prompt = prompt.format_messages(rewritten_query=rewritten_query, chat_history=formatted_hist)
+    combined_prompt = prompt.format_messages(
+        rewritten_query=rewritten_query, chat_history=formatted_hist
+    )
 
     try:
         response = await classifier_llm.ainvoke(combined_prompt)
@@ -104,35 +116,41 @@ async def four_way_question_classifier_agent(state: State) -> dict:
         print(f"Error in four_way_question_classifier_agent: {e}")
         return {"question_category": "general"}  # Default to general
 
+
 async def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     """
     # Extract the program type from the user's query."""
     user_input = state.get("rewritten_query", "")
 
     prompt = pull_prompt_from_langsmith("program-extraction-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input)    
+    combined_prompt = prompt.format_messages(user_input=user_input)
 
     try:
+        program_type_llm = llm_google_flash.with_structured_output(
+            ProgramExtractionOutput
+        )
 
-        response = await llm_google_flash.ainvoke(combined_prompt)
+        response = await program_type_llm.ainvoke(combined_prompt)
         program_type = response.program_type
         return {"program_type": program_type}
     except Exception as e:
         print(f"Error in extract_program_type: {e}")
         # Return default program types on error
-        return {'program_type': [
-            "less selective master",
-            "Mastère Spécialisé®", 
-            "MSc",
-            "BBA",
-            "Other",
-            "Bachelor",
-            "Master",
-            "MBA",
-            "Cycle Préparatoire",
-            "BTS",
-            "Cycle Ingénieur",
-        ]}
+        return {
+            "program_type": [
+                "less selective master",
+                "Mastère Spécialisé®",
+                "MSc",
+                "BBA",
+                "Other",
+                "Bachelor",
+                "Master",
+                "MBA",
+                "Cycle Préparatoire",
+                "BTS",
+                "Cycle Ingénieur",
+            ]
+        }
 
 
 async def general_question_agent(state: State) -> str:
@@ -145,19 +163,22 @@ async def general_question_agent(state: State) -> str:
     formated_hist = format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("general-question-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input, chat_history=formated_hist)
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formated_hist
+    )
     try:
         full_response = ""
-        
+
         # Use astream instead of invoke for streaming support
-        async for chunk in llm.astream(combined_prompt):
-            if hasattr(chunk, 'content') and chunk.content:
+        async for chunk in llm_4o.astream(combined_prompt):
+            if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
-        
+
         return {"response": full_response.strip()}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
         return None
+
 
 async def sg_bot_agent(state: State) -> dict:
     """
@@ -169,7 +190,7 @@ async def sg_bot_agent(state: State) -> dict:
     content = state.get("content", [])
 
     formatted_hist = format_history_with_summary(chat_history)
-    
+
     # Handle empty or missing content gracefully
     if not content or (isinstance(content, list) and len(content) == 0):
         formatted_content = "No specific program information found. Please provide a general response based on available knowledge."
@@ -178,7 +199,9 @@ async def sg_bot_agent(state: State) -> dict:
 
     prompt = pull_prompt_from_langsmith("system-prompt")
 
-    combined_prompt = prompt.format_messages(user_input=user_input, chat_history=formatted_hist, content=formatted_content)
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formatted_hist, content=formatted_content
+    )
     try:
         response = llm_google_pro.invoke(combined_prompt)
         return {"response": response.content.strip()}
@@ -186,7 +209,9 @@ async def sg_bot_agent(state: State) -> dict:
     except Exception as e:
         print(f"❌ Error in sg_bot_agent: {e}")
         # Return a fallback response instead of None
-        return {"response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists."}
+        return {
+            "response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists."
+        }
 
 
 async def chroma_retriever_agent(state: State) -> list:
@@ -202,99 +227,108 @@ async def chroma_retriever_agent(state: State) -> list:
         print(f"Error in chroma_retriever_agent: {e}")
         return None
 
-async def child_parent_retriever_agent(state: State) -> list:
 
+async def child_parent_retriever_agent(state: State) -> list:
     """
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
     # Provide fallback values for environment variables
-    json_dir = os.getenv("json_dir", "data/parent_data_with_links.json")
-    embeddings_name = os.getenv("embeddings_name", "intfloat/e5-large-v2")
-    
+    json_dir = os.getenv("json_dir")
+    embeddings_name = os.getenv("embeddings_name")
+
     rewritten_query = state.get("rewritten_query", "")
     program_type = state.get("program_type", [])
-    full_vectorstore = 'data/vector_store/nd_intfloat_e5_large'
-    specialization_vectorstore = 'data/vector_store/specialization_intfloat_e5_large_json'
+    full_vectorstore = os.getenv("full_vectorstore")
+    specialization_vectorstore = os.getenv("specialization_vectorstore")
     exclude_ids = state.get("exclude_ids", [])
     k = state.get("dynamic_k", 10)
     retriever_intent = state.get("retriever_intent")
 
     if retriever_intent == "NEW":
         exclude = True
-    else: 
+    else:
         exclude = False
-        
-    print(f"🔍 ChildParentRetriever using json_dir: {json_dir}, k: {k}, exclude: {exclude}")
-        
+
+    print(
+        f"🔍 ChildParentRetriever using json_dir: {json_dir}, k: {k}, exclude: {exclude}"
+    )
+
     try:
-        retriever = ChildParentRetriever(full_vectorstore, embeddings_name, specialization_vectorstore)
-        results = retriever.multiple_invoke(rewritten_query, json_dir, k, program_type, exclude, exclude_ids)
-        
+        retriever = ChildParentRetriever(
+            full_vectorstore, embeddings_name, specialization_vectorstore
+        )
+        results = retriever.multiple_invoke(
+            rewritten_query, json_dir, k, program_type, exclude, exclude_ids
+        )
+
         # Ensure we return a valid result
         if results and "content" in results and results["content"]:
             print(f"✅ ChildParentRetriever found {len(results['content'])} results")
             return results
         else:
-            print("⚠️ Warning: No child-parent retrieval results found, returning fallback response")
+            print(
+                "⚠️ Warning: No child-parent retrieval results found, returning fallback response"
+            )
             return {"content": []}
     except:
         pass
 
-async def child_parent_retriever_agent_excludeer(state: State) -> list:
-    """
-    Retrieve documents based on the user's query and program type using child-parent splitting.
-    """
-    rewritten_query = state.get("rewritten_query", "")
-    exclude_ids = state.get("exclude_ids", [])
-    full_vectorstore = "data/vector_store/nd_intfloat_e5_large"
-    specialization_vectorstore = (
-        "data/vector_store/specialization_intfloat_e5_large_json"
-    )
-    retriever = create_filtered_retriever(
-        full_vectorstore, state, excluder=True, exclude_ids=exclude_ids
-    )
-    specialization_retriever = create_filtered_retriever(
-        specialization_vectorstore,
-        state,
-        excluder=True,
-        exclude_ids=exclude_ids,
-        child_parent_splitter=False,
-    )
-    try:
-        children = retriever.invoke(rewritten_query)
-        specialization_outputs = specialization_retriever.invoke(rewritten_query)
-        with open(
-            "data/processed/formatted_programs_with_converted_prices.json", "r"
-        ) as f:
-            parent_docs = json.load(f)
-        ids = [doc.metadata["id"] for doc in children]
-        ids.extend([doc.metadata["id"] for doc in specialization_outputs])
-        results = []
-        for id, document in parent_docs.items():
-            if id in set(ids):
-                results.append(document)
 
-        # Update exclude_ids with the current ids
-        state["exclude_ids"].extend(ids)
+# async def child_parent_retriever_agent_excludeer(state: State) -> list:
+#     """
+#     Retrieve documents based on the user's query and program type using child-parent splitting.
+#     """
+#     rewritten_query = state.get("rewritten_query", "")
+#     exclude_ids = state.get("exclude_ids", [])
+#     full_vectorstore = "data/vector_store/nd_intfloat_e5_large"
+#     specialization_vectorstore = (
+#         "data/vector_store/specialization_intfloat_e5_large_json"
+#     )
+#     retriever = create_filtered_retriever(
+#         full_vectorstore, state, excluder=True, exclude_ids=exclude_ids
+#     )
+#     specialization_retriever = create_filtered_retriever(
+#         specialization_vectorstore,
+#         state,
+#         excluder=True,
+#         exclude_ids=exclude_ids,
+#         child_parent_splitter=False,
+#     )
+#     try:
+#         children = retriever.invoke(rewritten_query)
+#         specialization_outputs = specialization_retriever.invoke(rewritten_query)
+#         with open(
+#             "data/processed/formatted_programs_with_converted_prices.json", "r"
+#         ) as f:
+#             parent_docs = json.load(f)
+#         ids = [doc.metadata["id"] for doc in children]
+#         ids.extend([doc.metadata["id"] for doc in specialization_outputs])
+#         results = []
+#         for id, document in parent_docs.items():
+#             if id in set(ids):
+#                 results.append(document)
 
-        # Immediately save to database if we have the needed info
-        conversation_id = state.get("conversation_id")
-        user_id = state.get("user_id")
-        if conversation_id and user_id:
-            try:
-                from app.db.database.manager import db
+#         # Update exclude_ids with the current ids
+#         state["exclude_ids"].extend(ids)
 
-                db.update_conversation_exclude_ids(
-                    conversation_id, user_id, state["exclude_ids"]
-                )
-            except Exception as e:
-                pass  # Error saving exclude_ids
+#         # Immediately save to database if we have the needed info
+#         conversation_id = state.get("conversation_id")
+#         user_id = state.get("user_id")
+#         if conversation_id and user_id:
+#             try:
+#                 from app.db.database.manager import db
 
-        return {"content": results, "exclude_ids": state["exclude_ids"]}
-    except Exception as e:
-        print(f"❌ Error in child_parent_retriever_agent: {e}")
-        # Return empty content instead of None to prevent workflow issues  
-        return {"content": []}
+#                 db.update_conversation_exclude_ids(
+#                     conversation_id, user_id, state["exclude_ids"]
+#                 )
+#             except Exception as e:
+#                 pass  # Error saving exclude_ids
+
+#         return {"content": results, "exclude_ids": state["exclude_ids"]}
+#     except Exception as e:
+#         print(f"❌ Error in child_parent_retriever_agent: {e}")
+#         # Return empty content instead of None to prevent workflow issues
+#         return {"content": []}
 
 
 async def retriever_selection_agent(state: State) -> dict:
@@ -305,15 +339,17 @@ async def retriever_selection_agent(state: State) -> dict:
     chat_history = state.get("messages", [])
     formated_hist = format_history_with_summary(chat_history)
     prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input, chat_history=formated_hist)
-    
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formated_hist
+    )
+
     try:
-        full_response = ""    
+        full_response = ""
         # Use astream instead of invoke for streaming support
         async for chunk in llm_google_flash.astream(combined_prompt):
-            if hasattr(chunk, 'content') and chunk.content:
+            if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
-        
+
         intent = full_response.strip().upper()
 
         # Validate response and default to NEW if invalid
@@ -336,7 +372,9 @@ async def k_value_generator_agent(state: State) -> dict:
     formatted_hist = format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input, chat_history=formatted_hist)
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formatted_hist
+    )
 
     try:
         # Use structured output to ensure we get valid k value
@@ -360,23 +398,23 @@ async def rules_agent(state: State) -> str:
 
     formatted_hist = format_history_with_summary(chat_history)
 
-
     prompt = pull_prompt_from_langsmith("rules-agent-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input, chat_history=formated_hist)
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formatted_hist
+    )
 
     try:
         full_response = ""
-        
+
         # Use astream instead of invoke for streaming support
-        async for chunk in llm.astream(combined_prompt):
-            if hasattr(chunk, 'content') and chunk.content:
+        async for chunk in llm_4o.astream(combined_prompt):
+            if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
-        
+
         return {"response": full_response.strip()}
     except Exception as e:
         logger.error(f"Error in rules_agent: {e}")
         return None
-
 
 
 async def async_parallel_program_extractor_k_value_agent_retriever_selection(
@@ -412,17 +450,22 @@ async def follow_up_agent(state: State) -> dict:
     Handle follow-up questions and responses.
     """
     user_input = state.get("rewritten_query", "")
-
+    chat_history = state.get("messages", [])
+    formatted_hist = format_history_with_summary(chat_history)
+    print(formatted_hist)
+    print(chat_history)
     prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input) 
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=formatted_hist
+    )
     try:
         full_response = ""
-        
+
         # Use astream instead of invoke for streaming support
-        async for chunk in llm_google.astream(combined_prompt):
-            if hasattr(chunk, 'content') and chunk.content:
+        async for chunk in llm_google_pro.astream(combined_prompt):
+            if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
-        
+
         return {"response": full_response.strip()}
     except Exception as e:
         print(f"Error in follow_up_agent: {e}")
