@@ -22,23 +22,24 @@ services:
     volumes:
       - redis-data:/data
       
-  # app:
-  #   build:
-  #     context: ..
-  #     dockerfile: Docker/Dockerfile
-  #   container_name: counselling-bot
-  #   ports:
-  #     - "8100:8100"
-  #   depends_on:
-  #     - mongodb
-  #     - redis
-  #   env_file:
-  #     - ../.env
-  #   volumes:
-  #     - hf-models:/app/models
-  #   networks:
-  #     - backend
-  #   restart: always
+  app:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    image: counselling-bot:latest
+    container_name: counselling-bot
+    ports:
+      - "8100:8100"
+    depends_on:
+      - mongodb
+      - redis
+    env_file:
+      - ../.env
+    volumes:
+      - hf-models:/app/models
+    networks:
+      - backend
+    restart: always
 
 networks:
   backend:
