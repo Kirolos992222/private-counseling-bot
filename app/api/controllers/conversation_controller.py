@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi import APIRouter, HTTPException, status, Depends, Query
 from app.api.helpers.auth_helpers import get_current_user
 from app.api.helpers.clerk_auth import get_current_user_email
 from app.api.schemas.schema import StandardResponse
@@ -15,14 +15,14 @@ conversation_service = ConversationService()
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(
     request: Dict[str, Any],
-    user_email: str = Depends(get_current_user_email)
+    email: str = Query(..., description="User email address")
 ):
     """Create a new conversation."""
     try:
         title = request.get("title", "New Chat")
         
-        # Get user info using verified email from JWT
-        current_user = await get_current_user(user_email)
+        # Get user info using email from query parameter
+        current_user = await get_current_user(email)
 
         result = conversation_service.create_conversation(current_user["_id"], title)
 
@@ -49,11 +49,11 @@ async def create_conversation(
 
 
 @router.get("/conversations", response_model=StandardResponse)
-async def get_user_conversations(user_email: str = Depends(get_current_user_email)):
+async def get_user_conversations(email: str = Query(..., description="User email address")):
     """Get all conversations for a user."""
     try:
-        # Get user info using verified email from JWT
-        current_user = await get_current_user(user_email)
+        # Get user info using email from query parameter
+        current_user = await get_current_user(email)
 
         conversations = conversation_service.get_user_conversations(current_user["_id"]) #in facade
 

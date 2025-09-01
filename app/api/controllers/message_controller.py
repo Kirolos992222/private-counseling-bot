@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi import APIRouter, HTTPException, status, Depends, Query
 from fastapi.responses import StreamingResponse
 from app.api.schemas.schema import StandardResponse, MessageCreate
 from utils.logging_info import get_logger
@@ -14,12 +14,9 @@ message_service = MessageService()
 
 
 @router.get("/conversations/{conversation_id}/messages", response_model=StandardResponse)
-async def get_conversation_messages(conversation_id: str, user_email: str = Depends(get_current_user_email)):
+async def get_conversation_messages(conversation_id: str):
     """Get all messages for a conversation."""
     try:
-        # Get user info using verified email from JWT
-        current_user = await get_current_user(user_email)
-
         messages = message_service.get_conversation_messages(conversation_id)
 
         return StandardResponse(

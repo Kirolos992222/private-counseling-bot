@@ -6,8 +6,8 @@ import { createApiServices } from './services/api';
 import { User, Conversation, Message } from './types';
 
 function App() {
-  const { user: clerkUser, isLoaded, isSignedIn } = useUser();
-  const { getToken } = useAuth(); // Add this for JWT tokens
+  const {user: clerkUser, isLoaded, isSignedIn } = useUser();
+  const {getToken } = useAuth(); // Add this for JWT tokens
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversation, setCurrentConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
