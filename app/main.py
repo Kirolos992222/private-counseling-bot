@@ -2,8 +2,18 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+# from dotenv import load_dotenv
 
-from app.api.routes import auth, users, conversation, messages, health, feedback
+# # Load environment variables from .env file
+# load_dotenv()
+
+from app.api.controllers import (
+    user_router, 
+    conversation_router, 
+    message_router, 
+    feedback_router, 
+    health_router
+)
 
 app = FastAPI(
     title="Chatbot API",
@@ -34,9 +44,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "http://localhost:8000",
+        "http://localhost:8001",
         "http://127.0.0.1:3000",
-        "http://127.0.0.1:8000",
+        "http://127.0.0.1:8001",
         "*"  # Allow all origins for debugging
     ],
     allow_credentials=True,
@@ -44,9 +54,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth.router, prefix="/api", tags=["Authentication"])
-app.include_router(users.router, prefix="/api", tags=["Users"])
-app.include_router(conversation.router, prefix="/api", tags=["Conversations"])
-app.include_router(messages.router, prefix="/api", tags=["Messages"])
-app.include_router(health.router, prefix="/api", tags=["Health"])
-app.include_router(feedback.router, prefix="/api", tags=["Feedback"])
+app.include_router(user_router, prefix="/api", tags=["Authentication", "Users"])
+app.include_router(conversation_router, prefix="/api", tags=["Conversations"])
+app.include_router(message_router, prefix="/api", tags=["Messages"])
+app.include_router(health_router, prefix="/api", tags=["Health"])
+app.include_router(feedback_router, prefix="/api", tags=["Feedback"])

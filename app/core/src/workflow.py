@@ -1,6 +1,16 @@
-from app.core.agents.agents import *
-from app.db.database.manager import db
-
+from app.core.agents.agents import (rewrite_query_agent, 
+extract_program_type_agent, 
+general_question_agent,
+sg_bot_agent,
+question_classifier_agent,
+child_parent_retriever_agent,
+retriever_selection_agent,
+chroma_retriever_agent, 
+four_way_question_classifier_agent,
+follow_up_agent,
+rules_agent,
+k_value_generator_agent
+)
 
 from .models import *
 from langgraph.graph import StateGraph, START, END
@@ -88,7 +98,6 @@ class WorkFlow:
         graph.add_edge("general_question", END)
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
-
         # Continue with program selection flow - parallel node connects to retriever selection via conditional edges
         graph.add_conditional_edges(
             "parallel_program_k_value_retriever_selection",
@@ -99,64 +108,118 @@ class WorkFlow:
             },
         )
         graph.add_edge("child_parent_retriever", "sg_bot")
-        graph.add_edge("child_parent_retriever_excludeer", "sg_bot")
         graph.add_edge("sg_bot", END)
 
         return graph.compile()
 
-    @traceable(name="Counseling-Bot", reduce_fn=concatenate_strings)
+    
+    # async def stream_workflow(
+    #     self,
+    #     user_message: str,
+    #     conversation_history: Optional[List[Dict[str, Any]]] = None,
+    #     conversation_id: Optional[str] = None,
+    #     current_user: Optional[str] = None,
+    #     db_manager = None,
+    # ):
+    #     """
+    #     Stream user message processing through the compiled graph.
+    #     Streams from whichever endpoint node executes based on routing decision.
+    #     Returns a generator that yields content chunks and run_id as the final item.
+    #     """
+    #     # Define nodes that can stream (only one will execute per request)
+    #     STREAMING_NODES = ["general_question", "rules", "follow_up", "sg_bot"]
+        
+    #     conversation_history = conversation_history or []
+
+    #     # Try to get current run_id - it should be set by the tracing_context wrapper
+    #     current_run = get_current_run_tree()
+    #     self.current_run_id = str(current_run.id) if current_run else None
+        
+    #     # If we don't have a run_id, the tracing context isn't set up properly
+    #     if not self.current_run_id:
+    #         pass  # Tracing context not properly initialized
+
+    #     # Load existing exclude_ids from conversation if available
+    #     existing_exclude_ids = []
+    #     if db_manager and conversation_id and current_user['_id']:
+    #         try:
+    #             conversation = db_manager.get_conversation(conversation_id, current_user['_id'])
+    #             if conversation and "exclude_ids" in conversation:
+    #                 existing_exclude_ids = conversation["exclude_ids"]
+    #         except Exception as e:
+    #             pass  # Error loading exclude_ids
+
+    #     initial_state = State(
+    #         query=user_message,
+    #         messages=conversation_history,
+    #         conversation_id=conversation_id,
+    #         user_id=current_user['_id'],
+    #         exclude_ids=existing_exclude_ids,
+    #     )
+
+    #     # Store a reference to track state changes
+    #     current_exclude_ids = existing_exclude_ids.copy()
+    #     rewritten_query = None
+    #     content_yielded = False
+        
+    #     # Stream events from whichever node executes based on routing
+    #     async for event in self.graph.astream_events(initial_state, version="v1"):
+    #         # Capture streaming from whichever endpoint node runs
+    #         if (event["event"] == "on_chat_model_stream" and 
+    #             event["metadata"].get("langgraph_node") in STREAMING_NODES):
+                
+    #             chunk = event["data"]["chunk"]
+    #             if hasattr(chunk, 'content') and chunk.content:
+    #                 content_yielded = True
+    #                 yield chunk.content
+            
+    #         # Also capture state changes for exclude_ids tracking
+    #         elif event["event"] == "on_chain_end" and event["metadata"].get("langgraph_node"):
+    #             node_data = event["data"].get("output", {})
+    #             if isinstance(node_data, dict):
+    #                 if "exclude_ids" in node_data:
+    #                     current_exclude_ids = node_data["exclude_ids"]
+    #                 if "rewritten_query" in node_data:
+    #                     rewritten_query = node_data["rewritten_query"]
+
+    #     # Save updated exclude_ids back to conversation
+    #     if db_manager and conversation_id and current_user['_id']:
+    #         try:
+    #             if current_exclude_ids != existing_exclude_ids:
+    #                 db_manager.update_conversation_exclude_ids(conversation_id, current_user['_id'], current_exclude_ids)
+    #         except Exception as e:
+    #             pass  # Error saving exclude_ids
+        
+    #     # Yield the run_id as the final item if content was yielded
+    #     if content_yielded:
+    #         # Yield a special completion marker with run_id and rewritten_query
+    #         yield {"__stream_complete__": True, "run_id": self.current_run_id, "rewritten_query": rewritten_query}
+    # @traceable(name="Counseling-Bot", reduce_fn=concatenate_strings)
     async def stream_workflow(
         self,
         user_message: str,
-        conversation_history: Optional[List[Dict[str, Any]]] = None,
-        conversation_id: Optional[str] = None,
-        current_user: Optional[str] = None,
-        db_manager=None,
+        excluded_ids: list = None,  
+        formated_history: Optional[List[Dict[str, Any]]] = None,
+
     ):
         """
-        Stream user message processing through the compiled graph.
-        Streams from whichever endpoint node executes based on routing decision.
-        Returns a generator that yields content chunks and run_id as the final item.
+        stream user messages 
+        ARGS: 
+        user_message: query
+        excluded_ids: list of IDs to exclude from the retriever 
+        formated_history: list of previous messages in the conversation that is summarized and formated 
         """
         # Define nodes that can stream (only one will execute per request)
         STREAMING_NODES = ["general_question", "rules", "follow_up", "sg_bot"]
-
-        conversation_history = conversation_history or []
-
-        # Try to get current run_id - it should be set by the tracing_context wrapper
-        current_run = get_current_run_tree()
-        self.current_run_id = str(current_run.id) if current_run else None
-
-        # If we don't have a run_id, the tracing context isn't set up properly
-        if not self.current_run_id:
-            pass  # Tracing context not properly initialized
-
-        # Load existing exclude_ids from conversation if available
-        existing_exclude_ids = []
-        if db_manager and conversation_id and current_user["_id"]:
-            try:
-                conversation = db_manager.get_conversation(
-                    conversation_id, current_user["_id"]
-                )
-                if conversation and "exclude_ids" in conversation:
-                    existing_exclude_ids = conversation["exclude_ids"]
-            except Exception as e:
-                pass  # Error loading exclude_ids
-
         initial_state = State(
             query=user_message,
-            messages=conversation_history,
-            conversation_id=conversation_id,
-            user_id=current_user["_id"],
-            exclude_ids=existing_exclude_ids,
+            messages=formated_history,
+            exclude_ids=excluded_ids,
         )
-
-        # Store a reference to track state changes
-        current_exclude_ids = existing_exclude_ids.copy()
         rewritten_query = None
-        content_yielded = False
+        current_exclude_ids = None
+        is_content_yielded = False
 
-        # Stream events from whichever node executes based on routing
         async for event in self.graph.astream_events(initial_state, version="v1"):
             # Capture streaming from whichever endpoint node runs
             if (
@@ -165,8 +228,9 @@ class WorkFlow:
             ):
 
                 chunk = event["data"]["chunk"]
-                if hasattr(chunk, "content") and chunk.content:
-                    content_yielded = True
+                if hasattr(chunk, 'content') and chunk.content:
+                    is_content_yielded = True
+
                     yield chunk.content
 
             # Also capture state changes for exclude_ids tracking
@@ -179,25 +243,11 @@ class WorkFlow:
                         current_exclude_ids = node_data["exclude_ids"]
                     if "rewritten_query" in node_data:
                         rewritten_query = node_data["rewritten_query"]
-
-        # Save updated exclude_ids back to conversation
-        if db_manager and conversation_id and current_user["_id"]:
-            try:
-                if current_exclude_ids != existing_exclude_ids:
-                    db_manager.update_conversation_exclude_ids(
-                        conversation_id, current_user["_id"], current_exclude_ids
-                    )
-            except Exception as e:
-                pass  # Error saving exclude_ids
-
+        
         # Yield the run_id as the final item if content was yielded
-        if content_yielded:
+        if is_content_yielded:
             # Yield a special completion marker with run_id and rewritten_query
-            yield {
-                "__stream_complete__": True,
-                "run_id": self.current_run_id,
-                "rewritten_query": rewritten_query,
-            }
+            yield {"__stream_complete__": True, "run_id": self.current_run_id, "rewritten_query": rewritten_query, "excluded_ids": current_exclude_ids}
 
 
 bot = WorkFlow()

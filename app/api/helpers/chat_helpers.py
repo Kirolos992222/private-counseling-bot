@@ -1,35 +1,37 @@
 from typing import Optional, List, Dict, Any
-from pydantic import EmailStr
-from app.db.database.manager import db, api
+# from pydantic import EmailStr
+# from app.db.database.manager import db, api
+from app.db.database.database_facade import DatabaseFacade
 from app.core.src.workflow import bot
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_openai import ChatOpenAI
 from langsmith import tracing_context
 from app.core.src.prompts import pull_prompt_from_langsmith
 
+db = DatabaseFacade()
 
 llm = ChatOpenAI(
     model="gpt-4o",
     temperature=0.0,
 )
 
-def get_chat_history(conversation_id: str, user_email: EmailStr):
+def get_chat_history(conversation_id: str):
     """Get chat history for a user"""
-    hist = db.get_conversation_messages(conversation_id, user_email)
+    hist =  db.get_conversation_messages(conversation_id)
 
     history = []
     for msg in hist:
         history.append({"role": msg["role"], "content": msg["content"]})
     return history
 
-def get_summarized_chat_history(conversation_id: str, user_email: EmailStr):
+def get_summarized_chat_history(conversation_id: str):
     """Get chat history with summaries for more efficient context usage"""
-    hist = db.get_conversation_messages(conversation_id, user_email)
-    
+    hist = db.get_conversation_messages(conversation_id)
+
     history = []
     for msg in hist:
         history.append(
-            {"role": msg["role"], "content": msg["content"], "summary": msg.get("summary", "")}
+            {"role": msg["role"], "content": msg["content"], "summary": msg.get("summary", ""), "rewritten_query": msg.get("rewritten_query", "")}
         )
     
     return history

@@ -1048,7 +1048,7 @@
 
     <script>
         // API Configuration
-        const API_BASE = 'http://34.135.66.112:8000/api';
+        const API_BASE = 'http://localhost:8001/api';
 
         // Global state
         let conversations = [];
@@ -1122,8 +1122,38 @@
                 showChatInterface();
                 initializeApp();
             } else {
-                showLoginPage();
+                // Check if we're in development mode by trying to login with dev user
+                tryDevLogin();
             }
+        }
+
+        // Try to login with development user for testing
+        async function tryDevLogin() {
+            try {
+                const response = await fetch(`${API_BASE}/login?email=dev-user@example.com`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
+                        console.log('🧪 Development mode: Auto-logged in with dev user');
+                        currentUser = result.data.user;
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        showChatInterface();
+                        initializeApp();
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.log('Dev login failed, showing login page');
+            }
+            
+            // Fallback to login page
+            showLoginPage();
         }
 
         // Authentication handlers
@@ -1391,6 +1421,14 @@
 
         // Check if current conversation has messages
         function checkConversationHasMessages(messages) {
+            // Ensure messages is an array
+            if (!Array.isArray(messages)) {
+                console.warn('Messages is not an array:', messages);
+                currentConversationHasMessages = false;
+                updateNewChatButtonState();
+                return;
+            }
+            
             // Filter out system/welcome messages and only count user/assistant messages
             const realMessages = messages.filter(msg => 
                 msg.role === 'user' || msg.role === 'assistant'
@@ -1402,6 +1440,12 @@
         // Find an empty conversation (one without messages)
         async function findEmptyConversation() {
             try {
+                // Ensure conversations is an array
+                if (!Array.isArray(conversations)) {
+                    console.warn('Conversations is not an array:', conversations);
+                    return null;
+                }
+                
                 for (const conversation of conversations) {
                     // First validate conversation has a valid _id
                     if (!conversation._id || conversation._id === 'undefined' || conversation._id === 'null') {
@@ -1417,7 +1461,13 @@
                     
                     // If message_count is 0 or undefined, check the actual messages
                     const messagesResult = await apiCall(`/conversations/${conversation._id}/messages`);
-                    const messages = messagesResult.data.messages || [];
+                    let messages = [];
+                    if (messagesResult && messagesResult.data && Array.isArray(messagesResult.data.messages)) {
+                        messages = messagesResult.data.messages;
+                    } else {
+                        console.warn('Invalid messages data received for conversation:', conversation._id, messagesResult);
+                        messages = [];
+                    }
                     
                     // Check if this conversation has any real messages
                     const realMessages = messages.filter(msg => 
@@ -1524,6 +1574,11 @@
                         created_at: new Date().toISOString(),
                         updated_at: new Date().toISOString()
                     };
+                    
+                    // Ensure conversations is an array before using unshift
+                    if (!Array.isArray(conversations)) {
+                        conversations = [];
+                    }
                     conversations.unshift(newConversation); // Add to beginning of array
                     
                     // Update UI without making additional API calls
@@ -1558,10 +1613,17 @@
         async function loadConversations() {
             try {
                 const result = await apiCall('/conversations');
-                conversations = result.data.conversations || [];
+                if (result && result.data && Array.isArray(result.data.conversations)) {
+                    conversations = result.data.conversations;
+                } else {
+                    console.warn('Invalid conversations data received:', result);
+                    conversations = [];
+                }
                 renderConversations();
             } catch (error) {
                 console.error('Failed to load conversations:', error);
+                conversations = []; // Ensure conversations is always an array
+                renderConversations(); // Still render empty state
             }
         }
 
@@ -1625,6 +1687,11 @@
                         created_at: new Date().toISOString(),
                         updated_at: new Date().toISOString()
                     };
+                    
+                    // Ensure conversations is an array before using unshift
+                    if (!Array.isArray(conversations)) {
+                        conversations = [];
+                    }
                     conversations.unshift(newConversation); // Add to beginning of array
                     
                     // Update UI without making additional API calls
@@ -1743,7 +1810,13 @@
                 
                 // Load messages
                 const messagesResult = await apiCall(`/conversations/${conversationId}/messages`);
-                const messages = messagesResult.data.messages || [];
+                let messages = [];
+                if (messagesResult && messagesResult.data && Array.isArray(messagesResult.data.messages)) {
+                    messages = messagesResult.data.messages;
+                } else {
+                    console.warn('Invalid messages data received:', messagesResult);
+                    messages = [];
+                }
                 
                 // Check if conversation has messages and update button state
                 checkConversationHasMessages(messages);
@@ -1764,6 +1837,12 @@
         // IMPROVED: Render messages with markdown support
         function renderMessages(messages) {
             const container = document.getElementById('messagesContainer');
+            
+            // Ensure messages is an array
+            if (!Array.isArray(messages)) {
+                console.warn('Messages is not an array in renderMessages:', messages);
+                messages = [];
+            }
             
             if (messages.length === 0) {
                 container.innerHTML = `
@@ -1873,6 +1952,11 @@
                             created_at: new Date().toISOString(),
                             updated_at: new Date().toISOString()
                         };
+                        
+                        // Ensure conversations is an array before using unshift
+                        if (!Array.isArray(conversations)) {
+                            conversations = [];
+                        }
                         conversations.unshift(newConversation); // Add to beginning of array
                         
                         renderConversations();
@@ -1947,13 +2031,11 @@
                 const response = await fetch(`${API_BASE}/conversations/${currentConversationId}/messages/stream`, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                        'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
                         content: content,
-                        role: 'user',
-                        email: currentUser.email
+                        role: 'user'
                     })
                 });
 
@@ -1987,7 +2069,28 @@
                             try {
                                 const data = JSON.parse(dataStr);
                                 
-                                if (data.type === 'content') {
+                                // Handle error data
+                                if (data.error) {
+                                    throw new Error(data.message || 'Stream error');
+                                }
+                                
+                                // Handle simple string chunks (what the backend actually sends)
+                                if (typeof data === 'string') {
+                                    // Remove jumping dots on first content chunk
+                                    if (fullResponse === '') {
+                                        streamingContent.classList.remove('streaming');
+                                    }
+                                    // Add new chunk to response
+                                    fullResponse += data;
+                                    // Update UI with rendered markdown
+                                    streamingContent.innerHTML = renderMarkdown(fullResponse);
+                                    // Scroll to bottom
+                                    const container = document.getElementById('messagesContainer');
+                                    container.scrollTop = container.scrollHeight;
+                                }
+                                
+                                // Handle legacy complex format (if backend changes)
+                                else if (data.type === 'content') {
                                     // Remove jumping dots on first content chunk
                                     if (fullResponse === '') {
                                         streamingContent.classList.remove('streaming');

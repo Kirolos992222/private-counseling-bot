@@ -23,10 +23,10 @@ class FeedbackService:
                 raise ValueError("LANGSMITH_API_KEY not found in environment")
 
             self.client = Client(api_key=api_key)
-            logger.info("✅ LangSmith feedback client initialized")
+            logger.info("LangSmith feedback client initialized")
 
         except Exception as e:
-            logger.error(f"❌ Failed to initialize LangSmith client: {e}")
+            logger.error(f"Failed to initialize LangSmith client: {e}")
             raise e
     
     def create_feedback(
@@ -75,7 +75,7 @@ class FeedbackService:
                 source_info={"source": feedback_data["feedback_source"]}
             )
 
-            logger.info(f"✅ Feedback submitted for run {run_id}: {score}/5 stars")
+            logger.info(f"Feedback submitted for run {run_id}: {score}/5 stars")
 
             return {
                 "success": True,
@@ -87,7 +87,7 @@ class FeedbackService:
             
         except Exception as e:
             error_msg = f"Failed to submit feedback: {str(e)}"
-            logger.error(f"❌ {error_msg}")
+            logger.error(f"{error_msg}")
             raise ValueError(error_msg)
 
     def is_available(self) -> bool:

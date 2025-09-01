@@ -12,16 +12,3 @@ class User(BaseModel):
     email: EmailStr
     created_at: datetime = Field(default_factory=datetime.now)
     
-    class Config:
-        """Pydantic configuration."""
-        json_encoders = {
-            datetime: lambda v: v.isoformat()
-        }
-    
-    @classmethod
-    def from_dict(cls, data: dict) -> 'User':
-        """Create User instance from MongoDB document."""
-        if '_id' in data:
-            data['id'] = str(data['_id'])
-            del data['_id']
-        return cls(**data)
