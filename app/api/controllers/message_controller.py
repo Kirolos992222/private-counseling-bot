@@ -14,12 +14,9 @@ message_service = MessageService()
 
 
 @router.get("/conversations/{conversation_id}/messages", response_model=StandardResponse)
-async def get_conversation_messages(conversation_id: str, email: str = Query(..., description="User email address")):
+async def get_conversation_messages(conversation_id: str):
     """Get all messages for a conversation."""
     try:
-        # Get user info using email from query parameter
-        current_user = await get_current_user(email)
-
         messages = message_service.get_conversation_messages(conversation_id)
 
         return StandardResponse(
