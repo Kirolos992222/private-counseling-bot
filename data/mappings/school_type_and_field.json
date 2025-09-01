@@ -1,0 +1,566 @@
+{
+    "ICART École du management de la culture et du marché de l’art": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "3A (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "3W Academy (EDH Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "AIVANCITY": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "Albert School": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "Atelier Chardon Savard (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Atelier De Sèvres (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Audencia": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "BELLECOUR (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "BESIGN School": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "BRASSART École des Métiers de la Création": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Brest Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "Burgundy School of Business": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "CEFAM (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "CESI": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "CIFACOM (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "CLCF (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Clermont School of Business": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "Cours Florent (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "CREAD École d'Architecte d'Intérieur": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "CY Tech": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "Digital Campus (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "EAC (Groupe AD Éducation)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "European Business School (GA ÉDUCATION)": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ECAM LaSalle": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "ECE (OMNES Group)": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "École 89 (GA ÉDUCATION)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "École Bleue (EDH Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "École de Condé (Groupe AD Éducation)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "École Ferrières": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "École HEAD": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "École Supérieure de Design (Yschools)": {
+        "school_type": "nan",
+        "field": "DO NOT SEND APPLICATIONS"
+    },
+    "École Supérieure de Tourisme (Yschools)": {
+        "school_type": "nan",
+        "field": "DO NOT SEND APPLICATIONS"
+    },
+    "École Supérieure du Parfum & de la Cosmétique (Groupe AD Éducation)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "EDC Paris Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "EFAP École des nouveau métiers de la communication": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "EFJ École du nouveau journalisme": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "EFREI": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "ELIJE (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "EM Normandie Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "EM Strasbourg Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "EMLV Business School (Léonard de Vinci)": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "emlyon business school": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "EPITA": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "EPSI (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "ESAIL (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "ESAIP": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "ESAM (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESARC (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESCE International Business School (OMNES Group)": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ESD École Supérieure du Digital (Groupe AD Éducation)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "ESDES Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ÉSEC École de Cinéma & Audiovisuel": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "ESG ACT (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Aix-en-Provence (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Bordeaux (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG FINANCE (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Immobilier (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG LUXE (GALILEO Luxe)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Lyon (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Montpellier (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Nantes (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Rennes (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG RH (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Rouen (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG SPORT (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Strasbourg (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Toulouse (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG TOURISME (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESG Tours (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESGCI (GALILEO Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESILV": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "ESMD (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESP École supérieure de Publicité (Groupe AD Éducation)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ESSCA Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ESTP": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "EXCELIA Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "FERRANDI Paris": {
+        "school_type": "Grande Ecole ",
+        "field": "Arts Schools "
+    },
+    "FFOLLOZZ (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "HEIP (OMNES Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "HETIC (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "ICD (IGENSIA Group)": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ICN Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "IDRAC (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IEFT (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IESA (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "IÉSEG School of Management": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "IET (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IFA Paris (EDH Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "IFAG (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IGEFI (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IGS-RH (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IHEDREA (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IIM La grande école du digital": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "ILERI (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IMIS (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IMSI (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IMT Atlantique": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "IMT Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "INSEEC (OMNES Group)": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "Institut Culinaire de France (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Institut National de Gemmologie (Groupe AD Éducation)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "International University of Monaco (OMNES Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "IPAG Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "IPI (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "IPSA": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "ISC Paris Grande École de Commerce": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ISCPA (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "ISEP": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "ISTEC Business School Paris": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "ISTITUTO MARANGONI (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "ITM Paris (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "JUNIA HEI": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "JUNIA ISA": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "JUNIA ISEN": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "KEDGE Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "La Web School Factory": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "LISAA (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "MBA ESG (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "Merkure Business School (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "Montpellier Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "MoPA École Internationale du Cinéma d'Animation": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Narratiiv (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "NEOMA Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "Paris School of Business": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "Paris School Of Technology & Business (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    },
+    "PENNINGHEN (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Rennes School of Business": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "RUBIKA": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "SKEMA Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "South Champagne Business School (Yschools)": {
+        "school_type": "nan",
+        "field": "DO NOT SEND APPLICATIONS"
+    },
+    "STRATE (Galileo Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Sup Career (OMNES Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "Sup de Com (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "Sup de Création (OMNES Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Arts Schools "
+    },
+    "Sup de Luxe": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "Sup de Pub (OMNES Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "SupBiotech": {
+        "school_type": "Grande Ecole ",
+        "field": "Engineering "
+    },
+    "The American Business School of Paris (IGENSIA Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
+    },
+    "Toulouse Business School": {
+        "school_type": "Grande Ecole ",
+        "field": "Business School  "
+    },
+    "WIS (FIGS Group)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Engineering "
+    }
+}
