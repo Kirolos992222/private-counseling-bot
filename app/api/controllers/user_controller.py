@@ -1,8 +1,6 @@
-from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi import APIRouter, HTTPException, status
 from app.api.schemas.schema import StandardResponse, UserLogin, UserRegister
-from app.api.helpers.clerk_auth import get_current_user_email
 from utils.logging_info import get_logger
-from typing import Dict, Any
 from app.api.services.user_services import UserService
 
 logger = get_logger()
@@ -41,7 +39,6 @@ async def login_user(user_data: UserLogin):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Internal server error"
         )
-
 
 @router.post("/register", response_model=StandardResponse)
 async def register_user(
