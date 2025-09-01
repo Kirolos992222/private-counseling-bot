@@ -15,7 +15,6 @@ class State(TypedDict):
     exclude_ids: List[str]
     question_category: str | None
     dynamic_k: int | None
-    system_rules: str
     retriever_intent: str | None
 
 class QueryClassifier(BaseModel):
@@ -23,7 +22,6 @@ class QueryClassifier(BaseModel):
         ...,
         description="binary classifier for programs"
     )
-
 
 class FourWayQueryClassifier(BaseModel):
     question_category: Literal["program_selection", "rules", "follow_up", "general"] = Field(
