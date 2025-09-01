@@ -1,0 +1,17 @@
+from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+llm_4o = ChatOpenAI(
+    model="gpt-4o",
+    temperature=0.0,
+)
+
+llm_google_flash = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0.0,
+)
+
+llm_google_pro = ChatGoogleGenerativeAI(
+    model="gemini-2.5-pro",
+    temperature=0.0,
+)
