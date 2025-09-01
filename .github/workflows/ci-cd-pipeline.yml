@@ -57,6 +57,7 @@ jobs:
     - name: Build and run application
       run: |
         # Build new image and start container in detached mode
+        cd Docker
         docker compose up -d
         
         # Wait a moment for container to start
@@ -83,7 +84,7 @@ jobs:
         # Push tagged image to Docker Hub
         docker push ${{ secrets.DOCKER_HUB_USERNAME }}/counselling-bot:${COMMIT_SHA}
         
-        echo "✅ Image pushed as: ${{ secrets.DOCKER_HUB_USERNAME }}/counselling-bot:${COMMIT_SHA}"
+        echo "Image pushed as: ${{ secrets.DOCKER_HUB_USERNAME }}/counselling-bot:${COMMIT_SHA}"
 
   # Notification job - provides summary
   notify:
@@ -96,10 +97,10 @@ jobs:
     - name: Pipeline Status
       run: |
         if [ "${{ needs.deploy.result }}" == "success" ]; then
-          echo "✅ Pipeline completed successfully!"
-          echo "🚀 Application deployed and image pushed to Docker Hub"
+          echo "Pipeline completed successfully!"
+          echo "Application deployed and image pushed to Docker Hub"
         else
-          echo "❌ Pipeline failed!"
-          echo "📋 Check the logs in the Actions tab for details"
+          echo "Pipeline failed!"
+          echo "Check the logs in the Actions tab for details"
           exit 1
         fi
