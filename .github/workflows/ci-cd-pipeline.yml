@@ -14,6 +14,9 @@ jobs:
     name: Code Quality Checks
     
     steps:
+    - name: Stop MongoDB containers
+      run: docker compose -f Docker/docker-compose.yml down -v || true
+
     - name: Checkout code
       uses: actions/checkout@v4
     
