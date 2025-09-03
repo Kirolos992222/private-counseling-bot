@@ -58,19 +58,28 @@ class StandardResponse(BaseModel):
 
 
 class FeedbackRequest(BaseModel):
-    """Feedback request for a chat message."""
+    """Feedback request schema for creating feedback."""
 
-    run_id: Optional[str] = None
-    score: int  # 1-5 star rating
-    comment: Optional[str] = None
-    message_id: Optional[str] = None  # Alternative identifier if run_id not available
+    email: EmailStr = Field(..., description="User email address")
+    conversation_id: str = Field(..., description="ID of the conversation")
+    rating: int = Field(..., ge=1, le=5, description="Rating between 1 and 5")
+    comment: Optional[str] = Field(None, description="Optional feedback comment")
+    message_id: Optional[str] = Field(
+        None, description="ID of the specific message being rated"
+    )
+    langsmith_run_id: Optional[str] = Field(
+        None, description="LangSmith run ID for tracking"
+    )
 
     class Config:
         json_schema_extra = {
             "example": {
-                "run_id": "abc123-def456-ghi789",
-                "score": 4,
+                "email": "user@example.com",
+                "conversation_id": "conv_123456",
+                "rating": 4,
                 "comment": "Very helpful response!",
+                "message_id": "msg_789012",
+                "langsmith_run_id": "run_345678",
             }
         }
 
@@ -80,4 +89,4 @@ class FeedbackResponse(BaseModel):
 
     success: bool
     message: str
-    run_id: str
+    feedback_id: str = Field(..., description="ID of the created feedback")
