@@ -102,25 +102,27 @@ jobs:
         # Configure git safe directory
         git config --global --add safe.directory "$WORKSPACE_DIR" || true
         
-        # Force reset any existing git state
-        git reset --hard HEAD 2>/dev/null || true
-        git clean -fdx 2>/dev/null || true
+        # Complete cleanup - remove everything including .git
+        sudo rm -rf .git 2>/dev/null || true
+        sudo rm -rf * 2>/dev/null || true
+        sudo rm -rf .* 2>/dev/null || true
         
-        # If not a git repo or corrupted, reinitialize
-        if ! git status &>/dev/null; then
-          rm -rf .git 2>/dev/null || true
-          git init
-          git remote add origin https://github.com/SG-AI-Team/counselling-bot.git || true
-        fi
-        
-        # Fetch and checkout the latest deployment branch
-        git fetch origin deployment --depth=1 || exit 1
-        git checkout -B deployment origin/deployment || exit 1
+        # Fresh git clone approach
+        echo "Performing fresh git clone..."
+        git clone --branch deployment --depth 1 https://github.com/SG-AI-Team/counselling-bot.git . || exit 1
         
         # Verify checkout was successful
         echo "Successfully checked out to commit: $(git rev-parse HEAD)"
         echo "Workspace contents after checkout:"
         ls -la
+        
+        # Check for .gitignore issues
+        echo "Checking .gitignore for Docker exclusions:"
+        if [ -f ".gitignore" ]; then
+          grep -i docker .gitignore || echo "No Docker entries in .gitignore"
+        else
+          echo "No .gitignore file found"
+        fi
         
         # Specifically check for Docker directory and files
         if [ -d "Docker" ]; then
@@ -130,6 +132,8 @@ jobs:
             echo "docker-compose.yml found successfully"
           else
             echo "WARNING: docker-compose.yml not found in Docker directory"
+            echo "Searching entire workspace for docker-compose files:"
+            find . -name "*docker-compose*" -type f 2>/dev/null || echo "No docker-compose files found anywhere"
           fi
         else
           echo "WARNING: Docker directory not found after checkout"
@@ -155,22 +159,54 @@ jobs:
         echo "Current commit: $(git rev-parse HEAD 2>/dev/null || echo 'Unknown')"
         
         echo "Workspace structure:"
-        find . -maxdepth 2 -type d | sort
+        find . -maxdepth 3 -type f | head -20
+        
+        # Check what files Git knows about
+        echo "Files tracked by Git:"
+        git ls-files | grep -i docker || echo "No Docker files tracked by Git"
         
         # Critical check for Docker files
         if [ ! -d "Docker" ]; then
           echo "CRITICAL ERROR: Docker directory missing after checkout!"
-          exit 1
+          echo "Attempting to create Docker directory and fetch files directly..."
+          mkdir -p Docker
+          
+          # Try to get the files directly from GitHub
+          curl -H "Authorization: token $GITHUB_TOKEN" \
+               -o Docker/docker-compose.yml \
+               https://raw.githubusercontent.com/SG-AI-Team/counselling-bot/deployment/Docker/docker-compose.yml || echo "Failed to download docker-compose.yml"
+               
+          curl -H "Authorization: token $GITHUB_TOKEN" \
+               -o Docker/Dockerfile \
+               https://raw.githubusercontent.com/SG-AI-Team/counselling-bot/deployment/Docker/Dockerfile || echo "Failed to download Dockerfile"
         fi
         
         if [ ! -f "Docker/docker-compose.yml" ]; then
           echo "CRITICAL ERROR: docker-compose.yml missing!"
           echo "Docker directory contents:"
           ls -la Docker/
-          exit 1
+          
+          echo "Attempting to download docker-compose.yml directly..."
+          curl -H "Authorization: token $GITHUB_TOKEN" \
+               -o Docker/docker-compose.yml \
+               https://raw.githubusercontent.com/SG-AI-Team/counselling-bot/deployment/Docker/docker-compose.yml || echo "Failed to download docker-compose.yml"
+               
+          # Check if download was successful
+          if [ -f "Docker/docker-compose.yml" ]; then
+            echo "Successfully downloaded docker-compose.yml"
+            ls -la Docker/
+          else
+            echo "Failed to retrieve docker-compose.yml - checking repository structure..."
+            # List the repository structure to see what's available
+            curl -H "Authorization: token $GITHUB_TOKEN" \
+                 https://api.github.com/repos/SG-AI-Team/counselling-bot/contents/Docker?ref=deployment || echo "Failed to list Docker directory contents"
+            exit 1
+          fi
         fi
         
         echo "Checkout verification successful - all required files present"
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
 
     # Step 1.5: Fix permissions after checkout
     - name: Fix permissions after checkout
