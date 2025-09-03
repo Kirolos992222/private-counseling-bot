@@ -51,21 +51,39 @@ jobs:
     # Complete cleanup with proper permissions
     - name: Complete workspace cleanup
       run: |
-        # Stop all containers and remove volumes
-        docker compose -f Docker/docker-compose.yml down -v || true
-        
-        # Fix permissions recursively on the entire workspace (including hidden files)
+        # Fix permissions recursively on the entire workspace first (most important)
         sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -type d -exec chmod 755 {} + 2>/dev/null || true
         sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -type f -exec chmod 644 {} + 2>/dev/null || true
         sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
         
-        # Remove the workspace directory completely with force
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/{*,.*} 2>/dev/null || true
+        # Specifically handle Docker directory which often has permission issues
+        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker/ 2>/dev/null || true
+        sudo chmod -R 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker/ 2>/dev/null || true
+        
+        # Remove the workspace directory completely with force (use separate commands for better control)
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/* 2>/dev/null || true
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/.* 2>/dev/null || true
         
         # Ensure the directory exists and has proper permissions for checkout
         mkdir -p /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
         sudo chown $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
         sudo chmod 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+      continue-on-error: true
+
+    # Extra step: Force remove Docker directory that's causing permission issues
+    - name: Force remove problematic Docker directory
+      run: |
+        # Use the most aggressive approach to remove the Docker directory
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
+        sudo umount /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
+        
+        # Also try to fix any immutable attributes that might be set
+        sudo chattr -R -i /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
+        sudo chattr -R -a /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
+        
+        # Final cleanup attempt
+        sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -name "Docker" -type d -exec rm -rf {} + 2>/dev/null || true
       continue-on-error: true
 
     # Step 1: Source Checkout
@@ -81,6 +99,16 @@ jobs:
         sudo find . -type f -exec chmod 644 {} + || true
         # Make scripts executable
         sudo find . -name "*.sh" -exec chmod +x {} + || true
+        
+        # Specifically fix Docker directory permissions
+        if [ -d "Docker" ]; then
+          sudo chown -R $USER:$USER Docker/ || true
+          sudo chmod -R 755 Docker/ || true
+          sudo find Docker/ -type f -exec chmod 644 {} + || true
+        fi
+        
+        # List permissions to verify
+        ls -la Docker/ 2>/dev/null || echo "Docker directory not found (expected after checkout)"
       continue-on-error: true
 
     # Step 2: Environment Cleanup
@@ -155,3 +183,4 @@ jobs:
           echo "Check the logs in the Actions tab for details"
           exit 1
         fi
+        
