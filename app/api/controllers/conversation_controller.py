@@ -1,11 +1,12 @@
 from fastapi import APIRouter, HTTPException, status, Depends, Query
 from app.api.helpers.auth_helpers import get_current_user
-from app.api.schemas.schema import StandardResponse
+from app.api.schemas.schema import StandardResponse, ConversationCreate  # Add ConversationCreate import
 from utils.logging_info import get_logger
 from typing import Dict, Any
 from app.db.database.database_facade import database_facade
 from app.api.services.conversation_services import ConversationService
 from app.api.services.user_services import UserService
+
 
 logger = get_logger()
 router = APIRouter()
@@ -16,18 +17,19 @@ user_service = UserService()
 
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(
-    request: Dict[str, Any],
+    request: ConversationCreate,
     email: str = Query(..., description="User email address"),
-    username: str = Query(..., description="Your User Name"),
+    username: str = Query("default_user", description="Your User Name"),  # Make username optional with default
 ):
     """Create a new conversation."""
     try:
-        title = request.get("title", "New Chat")
+        title = request.title
 
         # Try to get existing user, if not found create new user
         try:
             current_user = await get_current_user(email)
         except HTTPException as e:
+
             if e.status_code in [
                 status.HTTP_404_NOT_FOUND,
                 status.HTTP_401_UNAUTHORIZED,
