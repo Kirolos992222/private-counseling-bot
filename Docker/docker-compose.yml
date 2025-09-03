@@ -5,7 +5,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ./mongodb:/data/db
+      - mongodb-data:/data/db
     networks:
       - backend
     restart: always
@@ -47,3 +47,4 @@ networks:
 volumes:
   hf-models:
   redis-data:
+  mongodb-data:
