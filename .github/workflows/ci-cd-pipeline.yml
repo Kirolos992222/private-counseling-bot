@@ -41,6 +41,14 @@ jobs:
     - name: Stop MongoDB containers
       run: docker compose -f Docker/docker-compose.yml down -v || true
 
+    # Fix permissions before checkout
+    - name: Fix permissions for cleanup
+      run: |
+        # Fix permissions on the entire working directory
+        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+        sudo chmod -R 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+      continue-on-error: true
+
     # Step 1: Source Checkout
     - name: Checkout latest code
       uses: actions/checkout@v4
