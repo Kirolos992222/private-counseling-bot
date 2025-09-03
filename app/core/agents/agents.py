@@ -94,7 +94,7 @@ async def four_way_question_classifier_agent(state: State) -> dict:
     formatted_hist = format_history_with_summary(chat_history)
 
     # Use structured output for more reliable classification
-    classifier_llm = llm_google_flash.with_structured_output(FourWayQueryClassifier)
+    classifier_llm = llm_4o.with_structured_output(FourWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
     combined_prompt = prompt.format(
@@ -257,7 +257,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         results = retriever.multiple_invoke(
             rewritten_query=rewritten_query,
             parent_json_directory=json_dir,
-            k=k,
+            k=(k + 5),
             filter_keyword=program_type,
             exclude=exclude,
             exclude_ids=exclude_ids,
