@@ -39,7 +39,14 @@ jobs:
     steps:
 
     - name: Stop MongoDB containers
-      run: docker compose -f Docker/docker-compose.yml down -v || true
+      run: |
+        # Change to the correct directory and stop containers
+        cd /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
+        docker compose down -v 2>/dev/null || true
+        # Also try from the workspace root if Docker folder exists
+        cd /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
+        docker compose -f Docker/docker-compose.yml down -v 2>/dev/null || true
+      continue-on-error: true
 
     # Complete cleanup with proper permissions
     - name: Complete workspace cleanup
@@ -47,32 +54,54 @@ jobs:
         # Stop all containers and remove volumes
         docker compose -f Docker/docker-compose.yml down -v || true
         
-        # Fix permissions on the entire workspace
-        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
-        sudo chmod -R 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+        # Fix permissions recursively on the entire workspace (including hidden files)
+        sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -type d -exec chmod 755 {} + 2>/dev/null || true
+        sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -type f -exec chmod 644 {} + 2>/dev/null || true
+        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
         
-        # Remove the workspace directory completely
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/* || true
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/.* || true
+        # Remove the workspace directory completely with force
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/{*,.*} 2>/dev/null || true
+        
+        # Ensure the directory exists and has proper permissions for checkout
+        mkdir -p /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+        sudo chown $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+        sudo chmod 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
       continue-on-error: true
 
     # Step 1: Source Checkout
     - name: Checkout latest code
       uses: actions/checkout@v4
 
+    # Step 1.5: Fix permissions after checkout
+    - name: Fix permissions after checkout
+      run: |
+        # Ensure all files and directories have proper permissions
+        sudo chown -R $USER:$USER . || true
+        sudo find . -type d -exec chmod 755 {} + || true
+        sudo find . -type f -exec chmod 644 {} + || true
+        # Make scripts executable
+        sudo find . -name "*.sh" -exec chmod +x {} + || true
+      continue-on-error: true
+
     # Step 2: Environment Cleanup
     - name: Clean up existing containers and images
       run: |
         # Stop and remove any running containers for this app
-        docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
-        docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm
+        docker ps -q --filter "name=counselling-bot" | xargs -r docker stop || true
+        docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm || true
         
         # Clean up MongoDB data directory with proper permissions
+        sudo chown -R $USER:$USER Docker/mongodb/ 2>/dev/null || true
+        sudo chmod -R 755 Docker/mongodb/ 2>/dev/null || true
         sudo rm -rf Docker/mongodb/ || true
         
         # Remove old images of this app (keep latest for rollback)
         docker images --format "table {{.Repository}}:{{.Tag}}\t{{.ID}}" | \
         grep "counselling-bot" | tail -n +2 | awk '{print $2}' | xargs -r docker rmi -f || true
+        
+        # Clean up any dangling images and volumes
+        docker image prune -f || true
+        docker volume prune -f || true
       continue-on-error: true    
     
     # Step 3: Build & Run with Docker Compose
