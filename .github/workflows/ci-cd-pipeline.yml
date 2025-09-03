@@ -41,19 +41,24 @@ jobs:
     - name: Stop MongoDB containers
       run: docker compose -f Docker/docker-compose.yml down -v || true
 
-    # Fix permissions before checkout
-    - name: Fix permissions for cleanup
+    # Complete cleanup with proper permissions
+    - name: Complete workspace cleanup
       run: |
-        # Fix permissions on the entire working directory
+        # Stop all containers and remove volumes
+        docker compose -f Docker/docker-compose.yml down -v || true
+        
+        # Fix permissions on the entire workspace
         sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
         sudo chmod -R 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+        
+        # Remove the workspace directory completely
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/* || true
+        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/.* || true
       continue-on-error: true
 
     # Step 1: Source Checkout
     - name: Checkout latest code
       uses: actions/checkout@v4
-      with:
-        clean: true
 
     # Step 2: Environment Cleanup
     - name: Clean up existing containers and images
@@ -69,6 +74,7 @@ jobs:
         docker images --format "table {{.Repository}}:{{.Tag}}\t{{.ID}}" | \
         grep "counselling-bot" | tail -n +2 | awk '{print $2}' | xargs -r docker rmi -f || true
       continue-on-error: true    
+    
     # Step 3: Build & Run with Docker Compose
     - name: Build and run application
       run: |
