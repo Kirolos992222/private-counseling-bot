@@ -39,252 +39,41 @@ jobs:
     steps:
 
     - name: Stop MongoDB containers
-      run: |
-        # Change to the correct directory and stop containers
-        cd /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
-        docker compose down -v 2>/dev/null || true
-        # Also try from the workspace root if Docker folder exists
-        cd /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
-        docker compose -f Docker/docker-compose.yml down -v 2>/dev/null || true
-      continue-on-error: true
+      run: docker compose -f Docker/docker-compose.yml down -v || true
 
-    # Complete cleanup with proper permissions
-    - name: Complete workspace cleanup
+    # Fix permissions before checkout
+    - name: Fix permissions for cleanup
       run: |
-        # Fix permissions recursively on the entire workspace first (most important)
-        sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -type d -exec chmod 755 {} + 2>/dev/null || true
-        sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -type f -exec chmod 644 {} + 2>/dev/null || true
-        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
-        
-        # Specifically handle Docker directory which often has permission issues
-        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker/ 2>/dev/null || true
-        sudo chmod -R 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker/ 2>/dev/null || true
-        
-        # Remove the workspace directory completely with force (use separate commands for better control)
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/* 2>/dev/null || true
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/.* 2>/dev/null || true
-        
-        # Ensure the directory exists and has proper permissions for checkout
-        mkdir -p /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
-        sudo chown $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
-        sudo chmod 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
-      continue-on-error: true
-
-    # Extra step: Force remove Docker directory that's causing permission issues
-    - name: Force remove problematic Docker directory
-      run: |
-        # Use the most aggressive approach to remove the Docker directory
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
-        sudo umount /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
-        sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
-
-        # Also try to fix any immutable attributes that might be set
-        sudo chattr -R -i /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
-        sudo chattr -R -a /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
-        
-        # Final cleanup attempt
-        sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -name "Docker" -type d -exec rm -rf {} + 2>/dev/null || true
-        
-        # Nuclear option: completely reset the workspace permissions and ownership
-        sudo chown -R omar_magdy:omar_magdy /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
-        sudo chmod -R 777 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
+        # Fix permissions on the entire working directory
+        sudo chown -R $USER:$USER /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
+        sudo chmod -R 755 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ || true
       continue-on-error: true
 
     # Step 1: Source Checkout
-    - name: Manual git checkout (bypass actions/checkout issues)
-      run: |
-        # Set the workspace directory
-        WORKSPACE_DIR="/home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot"
-        
-        # Ensure we're in the right directory
-        cd "$WORKSPACE_DIR" || exit 1
-        
-        # Configure git safe directory
-        git config --global --add safe.directory "$WORKSPACE_DIR" || true
-        
-        # Complete cleanup - remove everything including .git
-        sudo rm -rf .git 2>/dev/null || true
-        sudo rm -rf * 2>/dev/null || true
-        sudo rm -rf .* 2>/dev/null || true
-        
-        # Fresh git clone approach
-        echo "Performing fresh git clone..."
-        git clone --branch deployment --depth 1 https://github.com/SG-AI-Team/counselling-bot.git . || exit 1
-        
-        # Verify checkout was successful
-        echo "Successfully checked out to commit: $(git rev-parse HEAD)"
-        echo "Workspace contents after checkout:"
-        ls -la
-        
-        # Check for .gitignore issues
-        echo "Checking .gitignore for Docker exclusions:"
-        if [ -f ".gitignore" ]; then
-          grep -i docker .gitignore || echo "No Docker entries in .gitignore"
-        else
-          echo "No .gitignore file found"
-        fi
-        
-        # Specifically check for Docker directory and files
-        if [ -d "Docker" ]; then
-          echo "Docker directory contents:"
-          ls -la Docker/
-          if [ -f "Docker/docker-compose.yml" ]; then
-            echo "docker-compose.yml found successfully"
-          else
-            echo "WARNING: docker-compose.yml not found in Docker directory"
-            echo "Searching entire workspace for docker-compose files:"
-            find . -name "*docker-compose*" -type f 2>/dev/null || echo "No docker-compose files found anywhere"
-          fi
-        else
-          echo "WARNING: Docker directory not found after checkout"
-        fi
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-
-    # Fallback: Use actions/checkout if manual approach fails
-    - name: Checkout latest code (fallback)
-      if: failure()
+    - name: Checkout latest code
       uses: actions/checkout@v4
       with:
         clean: true
-        fetch-depth: 0
-        token: ${{ github.token }}
-        
-    # Verify checkout worked (either manual or fallback)
-    - name: Verify checkout success
-      run: |
-        echo "Current working directory: $(pwd)"
-        echo "Git status:"
-        git status --porcelain || echo "Not a git repository"
-        echo "Current commit: $(git rev-parse HEAD 2>/dev/null || echo 'Unknown')"
-        
-        echo "Workspace structure:"
-        find . -maxdepth 3 -type f | head -20
-        
-        # Check what files Git knows about
-        echo "Files tracked by Git:"
-        git ls-files | grep -i docker || echo "No Docker files tracked by Git"
-        
-        # Critical check for Docker files
-        if [ ! -d "Docker" ]; then
-          echo "CRITICAL ERROR: Docker directory missing after checkout!"
-          echo "Attempting to create Docker directory and fetch files directly..."
-          mkdir -p Docker
-          
-          # Try to get the files directly from GitHub
-          curl -H "Authorization: token $GITHUB_TOKEN" \
-               -o Docker/docker-compose.yml \
-               https://raw.githubusercontent.com/SG-AI-Team/counselling-bot/deployment/Docker/docker-compose.yml || echo "Failed to download docker-compose.yml"
-               
-          curl -H "Authorization: token $GITHUB_TOKEN" \
-               -o Docker/Dockerfile \
-               https://raw.githubusercontent.com/SG-AI-Team/counselling-bot/deployment/Docker/Dockerfile || echo "Failed to download Dockerfile"
-        fi
-        
-        if [ ! -f "Docker/docker-compose.yml" ]; then
-          echo "CRITICAL ERROR: docker-compose.yml missing!"
-          echo "Docker directory contents:"
-          ls -la Docker/
-          
-          echo "Attempting to download docker-compose.yml directly..."
-          curl -H "Authorization: token $GITHUB_TOKEN" \
-               -o Docker/docker-compose.yml \
-               https://raw.githubusercontent.com/SG-AI-Team/counselling-bot/deployment/Docker/docker-compose.yml || echo "Failed to download docker-compose.yml"
-               
-          # Check if download was successful
-          if [ -f "Docker/docker-compose.yml" ]; then
-            echo "Successfully downloaded docker-compose.yml"
-            ls -la Docker/
-          else
-            echo "Failed to retrieve docker-compose.yml - checking repository structure..."
-            # List the repository structure to see what's available
-            curl -H "Authorization: token $GITHUB_TOKEN" \
-                 https://api.github.com/repos/SG-AI-Team/counselling-bot/contents/Docker?ref=deployment || echo "Failed to list Docker directory contents"
-            exit 1
-          fi
-        fi
-        
-        echo "Checkout verification successful - all required files present"
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-
-    # Step 1.5: Fix permissions after checkout
-    - name: Fix permissions after checkout
-      run: |
-        # Ensure all files and directories have proper permissions
-        sudo chown -R $USER:$USER . || true
-        sudo find . -type d -exec chmod 755 {} + || true
-        sudo find . -type f -exec chmod 644 {} + || true
-        # Make scripts executable
-        sudo find . -name "*.sh" -exec chmod +x {} + || true
-        
-        # Specifically fix Docker directory permissions
-        if [ -d "Docker" ]; then
-          sudo chown -R $USER:$USER Docker/ || true
-          sudo chmod -R 755 Docker/ || true
-          sudo find Docker/ -type f -exec chmod 644 {} + || true
-        fi
-        
-        # List permissions to verify
-        ls -la Docker/ 2>/dev/null || echo "Docker directory not found (expected after checkout)"
-      continue-on-error: true
 
     # Step 2: Environment Cleanup
     - name: Clean up existing containers and images
       run: |
         # Stop and remove any running containers for this app
-        docker ps -q --filter "name=counselling-bot" | xargs -r docker stop || true
-        docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm || true
+        docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
+        docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm
         
         # Clean up MongoDB data directory with proper permissions
-        sudo chown -R $USER:$USER Docker/mongodb/ 2>/dev/null || true
-        sudo chmod -R 755 Docker/mongodb/ 2>/dev/null || true
         sudo rm -rf Docker/mongodb/ || true
         
         # Remove old images of this app (keep latest for rollback)
         docker images --format "table {{.Repository}}:{{.Tag}}\t{{.ID}}" | \
         grep "counselling-bot" | tail -n +2 | awk '{print $2}' | xargs -r docker rmi -f || true
-        
-        # Clean up any dangling images and volumes
-        docker image prune -f || true
-        docker volume prune -f || true
       continue-on-error: true    
-    
     # Step 3: Build & Run with Docker Compose
     - name: Build and run application
       run: |
-        # Verify the workspace structure first
-        echo "Current working directory: $(pwd)"
-        echo "Directory contents:"
-        ls -la
-        
-        # Check if Docker directory exists
-        if [ ! -d "Docker" ]; then
-          echo "ERROR: Docker directory not found!"
-          echo "Available directories:"
-          find . -type d -name "*ocker*" -o -name "*docker*" 2>/dev/null || echo "No Docker-related directories found"
-          exit 1
-        fi
-        
-        # Check if docker-compose.yml exists
-        if [ ! -f "Docker/docker-compose.yml" ]; then
-          echo "ERROR: docker-compose.yml not found in Docker directory!"
-          echo "Contents of Docker directory:"
-          ls -la Docker/
-          
-          # Look for docker-compose files elsewhere
-          echo "Searching for docker-compose files:"
-          find . -name "*docker-compose*" -type f 2>/dev/null || echo "No docker-compose files found"
-          exit 1
-        fi
-        
-        # Change to Docker directory and build
-        cd Docker
-        echo "Building and starting containers from: $(pwd)"
-        echo "Docker compose file contents:"
-        cat docker-compose.yml
-        
         # Build new image and start container in detached mode
+        cd Docker
         docker compose up -d
         
         # Wait a moment for container to start
