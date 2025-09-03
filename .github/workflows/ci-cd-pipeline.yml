@@ -54,11 +54,13 @@ jobs:
         docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
         docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm
         
+        # Clean up MongoDB data directory with proper permissions
+        sudo rm -rf Docker/mongodb/ || true
+        
         # Remove old images of this app (keep latest for rollback)
         docker images --format "table {{.Repository}}:{{.Tag}}\t{{.ID}}" | \
         grep "counselling-bot" | tail -n +2 | awk '{print $2}' | xargs -r docker rmi -f || true
-      continue-on-error: true
-    
+      continue-on-error: true    
     # Step 3: Build & Run with Docker Compose
     - name: Build and run application
       run: |
