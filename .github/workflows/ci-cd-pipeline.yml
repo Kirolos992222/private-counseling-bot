@@ -77,18 +77,60 @@ jobs:
         sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
         sudo umount /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
         sudo rm -rf /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/Docker 2>/dev/null || true
-        
+
         # Also try to fix any immutable attributes that might be set
         sudo chattr -R -i /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
         sudo chattr -R -a /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
         
         # Final cleanup attempt
         sudo find /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ -name "Docker" -type d -exec rm -rf {} + 2>/dev/null || true
+        
+        # Nuclear option: completely reset the workspace permissions and ownership
+        sudo chown -R omar_magdy:omar_magdy /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
+        sudo chmod -R 777 /home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot/ 2>/dev/null || true
       continue-on-error: true
 
     # Step 1: Source Checkout
-    - name: Checkout latest code
+    - name: Manual git checkout (bypass actions/checkout issues)
+      run: |
+        # Set the workspace directory
+        WORKSPACE_DIR="/home/omar_magdy/counselling-bot/actions-runner/_work/counselling-bot/counselling-bot"
+        
+        # Ensure we're in the right directory
+        cd "$WORKSPACE_DIR" || exit 1
+        
+        # Configure git safe directory
+        git config --global --add safe.directory "$WORKSPACE_DIR" || true
+        
+        # Force reset any existing git state
+        git reset --hard HEAD 2>/dev/null || true
+        git clean -fdx 2>/dev/null || true
+        
+        # If not a git repo or corrupted, reinitialize
+        if ! git status &>/dev/null; then
+          rm -rf .git 2>/dev/null || true
+          git init
+          git remote add origin https://github.com/SG-AI-Team/counselling-bot.git || true
+        fi
+        
+        # Fetch and checkout the latest deployment branch
+        git fetch origin deployment --depth=1 || exit 1
+        git checkout -B deployment origin/deployment || exit 1
+        
+        # Verify checkout was successful
+        echo "Successfully checked out to commit: $(git rev-parse HEAD)"
+        ls -la Docker/ 2>/dev/null || echo "Docker directory not found after checkout"
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+
+    # Fallback: Use actions/checkout if manual approach fails
+    - name: Checkout latest code (fallback)
+      if: failure()
       uses: actions/checkout@v4
+      with:
+        clean: true
+        fetch-depth: 1
+        token: ${{ github.token }}
 
     # Step 1.5: Fix permissions after checkout
     - name: Fix permissions after checkout
@@ -183,4 +225,3 @@ jobs:
           echo "Check the logs in the Actions tab for details"
           exit 1
         fi
-        
