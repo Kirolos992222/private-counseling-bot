@@ -29,7 +29,7 @@ services:
     image: counselling-bot:latest
     container_name: counselling-bot
     ports:
-      - "8100:8100"
+      - "8000:8000"
     depends_on:
       - mongodb
       - redis
