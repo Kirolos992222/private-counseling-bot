@@ -10,7 +10,7 @@ from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
 import asyncio
 from utils.logging_info import get_logger
-
+import os
 from .llms import llm_4o, llm_google_flash, llm_google_pro
 
 logger = get_logger(__name__)
@@ -202,7 +202,7 @@ async def sg_bot_agent(state: State) -> dict:
     content = state.get("content")
 
     formatted_hist = format_history_with_summary(chat_history)
-    formatted_content = format_content(formatted_hist)
+    formatted_content = format_content(content)
 
     prompt = pull_prompt_from_langsmith("system-prompt")
 
@@ -224,64 +224,134 @@ async def sg_bot_agent(state: State) -> dict:
         }
 
 
-async def chroma_retriever_agent(state: State) -> list:
-    """
-    Retrieve documents based on the user's query and program type.
-    """
-    rewritten_query = state.get("rewritten_query", "")
-    retriever = create_retriever(state)
-    try:
-        results = retriever.invoke(rewritten_query)
-        return {"content": results}
-    except Exception as e:
-        print(f"Error in chroma_retriever_agent: {e}")
-        return None
+# async def chroma_retriever_agent(state: State) -> list:
+#     """
+#     Retrieve documents based on the user's query and program type.
+#     """
+#     rewritten_query = state.get("rewritten_query", "")
+#     retriever = create_retriever(state)
+#     try:
+#         results = retriever.invoke(rewritten_query)
+#         return {"content": results}
+#     except Exception as e:
+#         print(f"Error in chroma_retriever_agent: {e}")
+#         return None
 
 
-async def child_parent_retriever_agent(state: State) -> list:
+
+async def child_parent_retriever_agent(state: State) -> dict:
     """
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
-    # Provide fallback values for environment variables
-    json_dir = os.getenv("json_dir")
-    embeddings_name = os.getenv("embeddings_name")
-
-    rewritten_query = state.get("rewritten_query", "")
-    program_type = state.get("program_type", [])
-    full_vectorstore = os.getenv("full_vectorstore")
-    specialization_vectorstore = os.getenv("specialization_vectorstore")
-    exclude_ids = state.get("exclude_ids", [])
-    k = state.get("dynamic_k", 10)
-    retriever_intent = state.get("retriever_intent")
-    print(retriever_intent)
-    if retriever_intent == "NEW":
-        exclude = True
-    else:
-        exclude = False
-
-    print(
-        f"🔍 ChildParentRetriever using json_dir: {json_dir}, k: {k}, exclude: {exclude}"
-    )
-
     try:
-        retriever = ChildParentRetriever(
-            full_vectorstore, embeddings_name, specialization_vectorstore
-        )
-        results = retriever.multiple_invoke(
-            rewritten_query, json_dir, k, program_type, exclude, exclude_ids
+        # Environment variable validation with fallbacks
+        json_dir = os.getenv("json_dir")
+        if not json_dir:
+            logger.error("json_dir environment variable not set")
+            return {"content": []}
+        
+        embeddings_name = os.getenv("embeddings_name")
+        if not embeddings_name:
+            logger.error("embeddings_name environment variable not set")
+            return {"content": []}
+        
+        full_vectorstore = os.getenv("full_vectorstore")
+        if not full_vectorstore:
+            logger.error("full_vectorstore environment variable not set")
+            return {"content": []}
+        
+        specialization_vectorstore = os.getenv("specialization_vectorstore")
+        # This one can be optional, so no error if not set
+
+        # Extract state values with proper defaults
+        rewritten_query = state.get("rewritten_query", "")
+        program_type = state.get("program_type", [])
+        exclude_ids = state.get("exclude_ids", [])
+        k = state.get("dynamic_k", 10)
+        retriever_intent = state.get("retriever_intent", "NEW")
+
+        # Validate required values
+        if not rewritten_query.strip():
+            logger.warning("Empty rewritten_query, returning empty results")
+            return {"content": []}
+
+        # Determine exclude flag based on intent
+        exclude = True if retriever_intent == "NEW" else False
+
+        logger.info(
+            f"🔍 ChildParentRetriever using json_dir: {json_dir}, "
+            f"k: {k}, exclude: {exclude}, program_type: {program_type}"
         )
 
-        # Ensure we return a valid result
-        if results and "content" in results and results["content"]:
-            print(f"✅ ChildParentRetriever found {len(results['content'])} results")
-            return results
-        else:
-            print(
-                "⚠️ Warning: No child-parent retrieval results found, returning fallback response"
-            )
+        # Initialize retriever
+        retriever = ChildParentRetriever(
+            full_vectorstore, 
+            embeddings_name, 
+            specialization_vectorstore
+        )
+
+        # Perform retrieval
+        results = retriever.multiple_invoke(
+            rewritten_query=rewritten_query,
+            parent_json_directory=json_dir,
+            k=k,
+            filter_keyword=program_type,
+            exclude=exclude,
+            exclude_ids=exclude_ids
+        )
+
+        # Validate and process results
+        if not results:
+            logger.warning("Retriever returned None results")
             return {"content": []}
-    except:
-        pass
+        
+        if not isinstance(results, dict):
+            logger.warning(f"Retriever returned unexpected type: {type(results)}")
+            return {"content": []}
+        
+        content = results.get("content", [])
+        if not content:
+            logger.info("No retrieval results found")
+            return {"content": []}
+        
+        # Extract document IDs for exclude_ids tracking
+        new_exclude_ids = []
+        for doc in content:
+            if isinstance(doc, dict):
+                # For parent documents (dict format)
+                doc_id = doc.get("id")
+                if doc_id:
+                    new_exclude_ids.append(doc_id)
+            elif hasattr(doc, 'metadata'):
+                # For Document objects
+                doc_id = doc.metadata.get("id")
+                if doc_id:
+                    new_exclude_ids.append(doc_id)
+
+        # Update exclude_ids list
+        updated_exclude_ids = list(set(exclude_ids + new_exclude_ids))
+
+        logger.info(
+            f"✅ ChildParentRetriever found {len(content)} results, "
+            f"added {len(new_exclude_ids)} new exclude IDs"
+        )
+
+        return {
+            "content": content,
+            "exclude_ids": updated_exclude_ids
+        }
+
+    except FileNotFoundError as e:
+        logger.error(f"File not found in child_parent_retriever_agent: {e}")
+        return {"content": []}
+    
+    except json.JSONDecodeError as e:
+        logger.error(f"JSON decode error in child_parent_retriever_agent: {e}")
+        return {"content": []}
+    
+    except Exception as e:
+        logger.error(f"❌ Unexpected error in child_parent_retriever_agent: {e}")
+        return {"content": []}
 
 
 # async def child_parent_retriever_agent_excludeer(state: State) -> list:
