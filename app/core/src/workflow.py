@@ -37,10 +37,12 @@ class WorkFlow:
         self.sg_bot_agent = sg_bot_agent
         self.rules_agent = rules_agent
         self.follow_up_agent = follow_up_agent
-        self.four_way_question_classifier_agent = four_way_question_classifier_agent
+        self.five_way_question_classifier_agent = five_way_question_classifier_agent
         self.async_parallel_program_extractor_k_value_agent_retriever_selection = (
             async_parallel_program_extractor_k_value_agent_retriever_selection
         )
+        self.primo_arrivant_agent = primo_arrivant_agent
+        self.child_parent_retriever_agent = child_parent_retriever_agent
         self.graph = self._build_graph()
         self.current_run_id = None
 
@@ -52,30 +54,33 @@ class WorkFlow:
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("follow_up", self.follow_up_agent)
-        graph.add_node("four_way_classifier", four_way_question_classifier_agent)
-        graph.add_node("child_parent_retriever", child_parent_retriever_agent)
+        graph.add_node("five_way_classifier", self.five_way_question_classifier_agent)
+        graph.add_node("child_parent_retriever", self.child_parent_retriever_agent)
         graph.add_node(
             "async_parallel_program_extractor_k_value",
-            async_parallel_program_extractor_k_value_agent_retriever_selection,
+            self.async_parallel_program_extractor_k_value_agent_retriever_selection,
         )
         graph.add_node("sg_bot", self.sg_bot_agent)
+        graph.add_node("primo_arrivant_agent", self.primo_arrivant_agent)
 
         # Connect nodes
         graph.add_edge(START, "rewrite_query")
-        graph.add_edge("rewrite_query", "four_way_classifier")
+        graph.add_edge("rewrite_query", "five_way_classifier")
 
-        # Four-way conditional routing
+        # Five-way conditional routing
         graph.add_conditional_edges(
-            "four_way_classifier",
+            "five_way_classifier",
             lambda state: state.get("question_category", "general"),
             {
                 "program_selection": "async_parallel_program_extractor_k_value",
                 "rules": "rules",
                 "follow_up": "follow_up",
                 "general": "general_question",
+                "primo_arrivant": "primo_arrivant_agent",
             },
         )
 
+        graph.add_edge("primo_arrivant_agent", END)
         graph.add_edge("general_question", END)
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
@@ -102,7 +107,13 @@ class WorkFlow:
         try:
 
             # Define nodes that can stream
-            STREAMING_NODES = ["general_question", "rules", "follow_up", "sg_bot"]
+            STREAMING_NODES = [
+                "general_question",
+                "rules",
+                "follow_up",
+                "sg_bot",
+                "primo_arrivant_agent",
+            ]
 
             # Try to get current run_id from tracing context
             current_run = get_current_run_tree()
