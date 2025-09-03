@@ -10,17 +10,6 @@ services:
       - backend
     restart: always
     command: ["mongod", "--quiet"]
-  
-  redis:
-    image: redis:latest
-    container_name: redis
-    ports:
-      - "6379:6379"
-    networks:
-      - backend
-    restart: always
-    volumes:
-      - redis-data:/data
       
   app:
     build:
@@ -32,7 +21,6 @@ services:
       - "8000:8000"
     depends_on:
       - mongodb
-      - redis
     env_file:
       - ../.env
     volumes:
