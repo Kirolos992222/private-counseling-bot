@@ -56,6 +56,32 @@ def format_history_with_summary(history):
     return "\n".join(formatted_messages)
 
 
+async def primo_arrivant_agent(state: State) -> str:
+    """
+    Handle general questions by providing a logical response.
+    """
+    user_input = state.get("rewritten_query", "")
+    chat_history = state.get("messages", [])
+
+    formated_hist = format_history_with_summary(chat_history)
+    print(formated_hist)
+    prompt = pull_prompt_from_langsmith("primo_arrivant_prompt")
+    combined_prompt = prompt.format(question=user_input, chat_history=formated_hist)
+    messages = [HumanMessage(content=combined_prompt)]
+    try:
+        full_response = ""
+
+        # Use astream instead of invoke for streaming support
+        async for chunk in llm_4o.astream(messages):
+            if hasattr(chunk, "content") and chunk.content:
+                full_response += chunk.content
+
+        return {"response": full_response.strip()}
+    except Exception as e:
+        print(f"Error in primo_arrivant_agent: {e}")
+        return None
+
+
 async def rewrite_query_agent(state: State) -> dict:
     """
     Rewrite the query in the state based on the query type.
@@ -84,7 +110,7 @@ async def rewrite_query_agent(state: State) -> dict:
         return None
 
 
-async def four_way_question_classifier_agent(state: State) -> dict:
+async def five_way_question_classifier_agent(state: State) -> dict:
     """
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
     """
@@ -94,7 +120,7 @@ async def four_way_question_classifier_agent(state: State) -> dict:
     formatted_hist = format_history_with_summary(chat_history)
 
     # Use structured output for more reliable classification
-    classifier_llm = llm_4o.with_structured_output(FourWayQueryClassifier)
+    classifier_llm = llm_4o.with_structured_output(FiveWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
     combined_prompt = prompt.format(
