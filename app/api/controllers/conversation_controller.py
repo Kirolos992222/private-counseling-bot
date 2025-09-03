@@ -13,9 +13,12 @@ router = APIRouter()
 conversation_service = ConversationService()
 user_service = UserService()
 
+
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(
-    request: Dict[str, Any], email: str = Query(..., description="User email address"), username: str = Query(..., description="Your User Name")
+    request: Dict[str, Any],
+    email: str = Query(..., description="User email address"),
+    username: str = Query(..., description="Your User Name"),
 ):
     """Create a new conversation."""
     try:
@@ -25,22 +28,26 @@ async def create_conversation(
         try:
             current_user = await get_current_user(email)
         except HTTPException as e:
-            if e.status_code in [status.HTTP_404_NOT_FOUND, status.HTTP_401_UNAUTHORIZED]:
+            if e.status_code in [
+                status.HTTP_404_NOT_FOUND,
+                status.HTTP_401_UNAUTHORIZED,
+            ]:
                 # User not found or unauthorized (user doesn't exist), create new user
-                logger.info(f"User with email {email} not found (status: {e.status_code}). Creating new user.")
-                
+                logger.info(
+                    f"User with email {email} not found (status: {e.status_code}). Creating new user."
+                )
+
                 # Create new user
-                create_user_result = user_service.create_user({
-                    "email": email,
-                    "username": username
-                })
-                
+                create_user_result = user_service.create_user(
+                    {"email": email, "username": username}
+                )
+
                 if not create_user_result["success"]:
                     raise HTTPException(
                         status_code=status.HTTP_400_BAD_REQUEST,
-                        detail=f"Failed to create user: {create_user_result['message']}"
+                        detail=f"Failed to create user: {create_user_result['message']}",
                     )
-                
+
                 # Get the newly created user
                 try:
                     current_user = await get_current_user(email)
@@ -55,7 +62,7 @@ async def create_conversation(
                     else:
                         raise HTTPException(
                             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                            detail="Failed to retrieve newly created user"
+                            detail="Failed to retrieve newly created user",
                         )
             else:
                 # Re-raise if it's a different HTTP exception
