@@ -30,10 +30,22 @@ def get_chat_history(conversation_id: str):
 
 def get_summarized_chat_history(conversation_id: str):
     """Get chat history with summaries for more efficient context usage"""
-    hist = message_service.get_conversation_messages(conversation_id)
+    print(f"🔍 Getting conversation history for: {conversation_id}")
+    
+    try:
+        hist = message_service.get_conversation_messages(conversation_id)
+        print(f"📝 Raw messages from DB: {len(hist)}")
+        
+        if hist:
+            print(f"📋 Sample message: {hist[0] if hist else 'None'}")
+    
+    except Exception as e:
+        print(f"❌ Error retrieving messages: {e}")
+        hist = []
 
     history = []
-    for msg in hist:
+    for i, msg in enumerate(hist):
+        print(f"📄 Processing message {i}: role={msg.get('role')}, content_length={len(msg.get('content', ''))}")
         history.append(
             {
                 "role": msg["role"],
@@ -43,8 +55,8 @@ def get_summarized_chat_history(conversation_id: str):
             }
         )
 
+    print(f"✅ Returning {len(history)} formatted messages")
     return history
-
 
 # async def stream_message_with_workflow(
 #     user_message: str,
@@ -104,12 +116,14 @@ def summarize_response(response_content: str) -> str:
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.1)
 
     prompt = pull_prompt_from_langsmith("ai-summarize-prompt")
-    combined_prompt = prompt.format_messages(ai_response=response_content)
+    combined_prompt = prompt.format(ai_response=response_content)
+    messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        response = llm.invoke(combined_prompt)
+        response = llm.invoke(messages)
         return response.content
     except Exception as e:
+        print(f"Error in summarize_response: {e}")
         return (
             response_content[:200] + "..."
             if len(response_content) > 200

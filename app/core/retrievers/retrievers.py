@@ -8,7 +8,9 @@ class BasicRetriever(RetrieverInterface):
     def __init__(self, directory: str, embedding_name: str):
         self.directory = directory
         self.embedding_name = embedding_name
-        self.vectorstore = BasicVectorstore(self.directory, self.embedding_name).get_vectorstore()
+        # ✅ Get the actual Chroma vectorstore, not the wrapper
+        vectorstore_wrapper = BasicVectorstore(self.directory, self.embedding_name)
+        self.vectorstore = vectorstore_wrapper.get_vectorstore()
         self.retriever = self._create(self.vectorstore)
 
     def _create(self, vectorstore):
@@ -26,9 +28,11 @@ class FilterRetriever(RetrieverInterface):
         self.directory = directory
         self.embedding_name = embedding_name
         try:
-            self.vectorstore = BasicVectorstore(directory, embedding_name).get_vectorstore()
+            self.vectorstore_wrapper = BasicVectorstore(directory, embedding_name)
+            self.vectorstore = self.vectorstore_wrapper.get_vectorstore()  # ✅ Get the actual Chroma vectorstore
         except Exception as e:
             print(f"⚠️ Warning: Failed to initialize vectorstore: {e}")
+            self.vectorstore_wrapper = None
             self.vectorstore = None
         self.filter_keyword = None
         self.k_value = None
@@ -42,7 +46,7 @@ class FilterRetriever(RetrieverInterface):
             
         try:
             if self.filter_keyword:
-                # Use ChromaDB compatible filter format
+                # ✅ Use the actual Chroma vectorstore (not the wrapper)
                 self.retriever = self.vectorstore.as_retriever(
                     search_type="mmr",
                     search_kwargs={
@@ -52,7 +56,7 @@ class FilterRetriever(RetrieverInterface):
                     },
                 )
             else:
-                # Use ChromaDB compatible filter format
+                # ✅ Use the actual Chroma vectorstore (not the wrapper)
                 self.retriever = self.vectorstore.as_retriever(
                     search_kwargs={
                         "k": self.k_value,
@@ -86,6 +90,7 @@ class FilterRetriever(RetrieverInterface):
             
         return self
 
+    # ✅ Rest of the methods remain the same...
     def invoke(self, rewritten_query, filter_keyword, k_value):
         self.filter_keyword = filter_keyword
         self.k_value = k_value

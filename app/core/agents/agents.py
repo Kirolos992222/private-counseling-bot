@@ -71,16 +71,19 @@ async def rewrite_query_agent(state: State) -> dict:
     formated_hist = format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formated_hist
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]   
     # messages_for_o1 = [HumanMessage(content=combined_prompt)]
 
     try:
         full_response = ""
 
         # Use astream instead of invoke for streaming support
-        async for chunk in llm_google_flash.astream(combined_prompt):
+        async for chunk in llm_google_flash.astream(messages):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
 
@@ -104,12 +107,15 @@ async def four_way_question_classifier_agent(state: State) -> dict:
     classifier_llm = llm_google_flash.with_structured_output(FourWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         rewritten_query=rewritten_query, chat_history=formatted_hist
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
 
     try:
-        response = await classifier_llm.ainvoke(combined_prompt)
+        response = await classifier_llm.ainvoke(messages)
         return {"question_category": response.question_category}
 
     except Exception as e:
@@ -123,14 +129,17 @@ async def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
     user_input = state.get("rewritten_query", "")
 
     prompt = pull_prompt_from_langsmith("program-extraction-prompt")
-    combined_prompt = prompt.format_messages(user_input=user_input)
+    combined_prompt = prompt.format(user_input=user_input)
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
 
     try:
         program_type_llm = llm_google_flash.with_structured_output(
             ProgramExtractionOutput
         )
 
-        response = await program_type_llm.ainvoke(combined_prompt)
+        response = await program_type_llm.ainvoke(messages)
         program_type = response.program_type
         return {"program_type": program_type}
     except Exception as e:
@@ -161,16 +170,19 @@ async def general_question_agent(state: State) -> str:
     chat_history = state.get("messages", [])
 
     formated_hist = format_history_with_summary(chat_history)
-
+    print(formated_hist)
     prompt = pull_prompt_from_langsmith("general-question-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formated_hist
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
     try:
         full_response = ""
 
         # Use astream instead of invoke for streaming support
-        async for chunk in llm_4o.astream(combined_prompt):
+        async for chunk in llm_4o.astream(messages):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
 
@@ -185,25 +197,23 @@ async def sg_bot_agent(state: State) -> dict:
     Handle SG Bot queries by providing a logical response with streaming support.
     This will work with your existing astream_events detection.
     """
-    user_input = state.get("rewritten_query", "")
-    chat_history = state.get("messages", [])
-    content = state.get("content", [])
+    user_input = state.get("rewritten_query")
+    chat_history = state.get("messages")
+    content = state.get("content")
 
     formatted_hist = format_history_with_summary(chat_history)
-
-    # Handle empty or missing content gracefully
-    if not content or (isinstance(content, list) and len(content) == 0):
-        formatted_content = "No specific program information found. Please provide a general response based on available knowledge."
-    else:
-        formatted_content = format_content(content)
+    formatted_content = format_content(formatted_hist)
 
     prompt = pull_prompt_from_langsmith("system-prompt")
 
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formatted_hist, content=formatted_content
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
     try:
-        response = llm_google_pro.invoke(combined_prompt)
+        response = llm_google_pro.invoke(messages)
         return {"response": response.content.strip()}
 
     except Exception as e:
@@ -243,7 +253,7 @@ async def child_parent_retriever_agent(state: State) -> list:
     exclude_ids = state.get("exclude_ids", [])
     k = state.get("dynamic_k", 10)
     retriever_intent = state.get("retriever_intent")
-
+    print(retriever_intent)
     if retriever_intent == "NEW":
         exclude = True
     else:
@@ -339,14 +349,17 @@ async def retriever_selection_agent(state: State) -> dict:
     chat_history = state.get("messages", [])
     formated_hist = format_history_with_summary(chat_history)
     prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formated_hist
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
 
     try:
         full_response = ""
         # Use astream instead of invoke for streaming support
-        async for chunk in llm_google_flash.astream(combined_prompt):
+        async for chunk in llm_google_flash.astream(messages):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
 
@@ -372,14 +385,16 @@ async def k_value_generator_agent(state: State) -> dict:
     formatted_hist = format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formatted_hist
     )
-
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
     try:
         # Use structured output to ensure we get valid k value
         structured_llm = llm_google_flash.with_structured_output(KValueOutput)
-        response = await structured_llm.ainvoke(combined_prompt)
+        response = await structured_llm.ainvoke(messages)
 
         return {"dynamic_k": response.k_value}
 
@@ -399,15 +414,18 @@ async def rules_agent(state: State) -> str:
     formatted_hist = format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("rules-agent-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formatted_hist
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
 
     try:
         full_response = ""
 
         # Use astream instead of invoke for streaming support
-        async for chunk in llm_4o.astream(combined_prompt):
+        async for chunk in llm_4o.astream(messages):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
 
@@ -449,20 +467,23 @@ async def follow_up_agent(state: State) -> dict:
     """
     Handle follow-up questions and responses.
     """
-    user_input = state.get("rewritten_query", "")
-    chat_history = state.get("messages", [])
+    user_input = state.get("rewritten_query")
+    chat_history = state.get("messages")
     formatted_hist = format_history_with_summary(chat_history)
     print(formatted_hist)
     print(chat_history)
     prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
-    combined_prompt = prompt.format_messages(
+    combined_prompt = prompt.format(
         user_input=user_input, chat_history=formatted_hist
     )
+    messages = [
+        HumanMessage(content=combined_prompt)
+    ]
     try:
         full_response = ""
 
         # Use astream instead of invoke for streaming support
-        async for chunk in llm_google_pro.astream(combined_prompt):
+        async for chunk in llm_google_pro.astream(messages):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
 

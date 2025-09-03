@@ -2,114 +2,170 @@ from abc import ABC
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import logging
-import redis
-import pickle
 import os
 import time
+import hashlib
+import json
+from pathlib import Path
+from threading import Lock
 
 class BasicVectorstore(ABC):
     _embedding_cache = {}
-    _redis = None
-    _local_cache = {}  # Fallback for when Redis is unavailable
+    _vectorstore_cache = {}  # Memory cache for vectorstores
+    _cache_metadata = {}     # Metadata for cache validation
+    _cache_lock = Lock()     # Thread safety
     
-    @classmethod
-    def get_redis(cls):
-        """Get or initialize Redis connection with exponential backoff retry."""
-        if cls._redis is None:
-            redis_host = os.getenv("REDIS_HOST", "localhost")
-            redis_port = int(os.getenv("REDIS_PORT", 6379))
-            redis_password = os.getenv("REDIS_PASSWORD", None)
-            max_retries = 3
-            retry_count = 0
-            
-            while retry_count < max_retries:
-                try:
-                    cls._redis = redis.Redis(
-                        host=redis_host, 
-                        port=redis_port,
-                        password=redis_password,
-                        decode_responses=False,
-                        socket_timeout=5,  # 5 seconds timeout
-                        socket_connect_timeout=5
-                    )
-                    # Test connection
-                    cls._redis.ping()
-                    logging.info(f"Successfully connected to Redis at {redis_host}:{redis_port}")
-                    break
-                except (redis.exceptions.ConnectionError, redis.exceptions.TimeoutError) as e:
-                    retry_count += 1
-                    wait_time = 2 ** retry_count  # Exponential backoff
-                    logging.warning(f"Redis connection attempt {retry_count} failed: {str(e)}. "
-                                f"Retrying in {wait_time} seconds...")
-                    time.sleep(wait_time)
-                    
-            if cls._redis is None:
-                logging.error("Failed to connect to Redis after multiple attempts. Using local cache only.")
-                
-        return cls._redis
-
+    # Class-level configuration
+    MAX_CACHE_SIZE = 5       # Maximum number of vectorstores to keep in memory
+    CACHE_TTL = 3600         # 1 hour TTL for memory cache
+    
     def __init__(self, directory: str, embedding_name: str):
-        self.directory = directory
-        self.embedding_name = embedding_name
-        self.embedding_function = self._get_embeddings()
-        self.vectorstore = self._get_vectorstore()
-        
-        # Set cache metrics
         self.cache_hits = 0
         self.cache_misses = 0
+        self.directory = directory
+        self.embedding_name = embedding_name
+        self.cache_key = self._generate_cache_key()
+        self.embedding_function = self._get_embeddings()
+        self.vectorstore = self._get_vectorstore()
+
+    def _generate_cache_key(self) -> str:
+        """Generate a unique cache key based on directory and embedding model"""
+        key_string = f"{self.directory}_{self.embedding_name}"
+        return hashlib.md5(key_string.encode()).hexdigest()
 
     def _get_embeddings(self):
+        """Cache embedding models in memory"""
         if self.embedding_name not in self._embedding_cache:
-            self._embedding_cache[self.embedding_name] = HuggingFaceEmbeddings(model_name=self.embedding_name)
+            logging.info(f"Loading embedding model: {self.embedding_name}")
+            self._embedding_cache[self.embedding_name] = HuggingFaceEmbeddings(
+                model_name=self.embedding_name
+            )
         return self._embedding_cache[self.embedding_name]
 
-    def _get_vectorstore(self):
-        start_time = time.time()
-        # Create a cache key based on directory and embedding model
-        cache_key = f"vectorstore:{self.directory}_{self.embedding_name}"
-        
-        # Try Redis first (if available)
-        redis_client = self.get_redis()
-        if redis_client:
-            try:
-                cached_store = redis_client.get(cache_key)
-                if cached_store:
-                    try:
-                        vectorstore = pickle.loads(cached_store)
-                        self.cache_hits += 1
-                        logging.info(f"Redis cache hit for {cache_key} ({time.time() - start_time:.2f}s)")
-                        return vectorstore
-                    except Exception as e:
-                        logging.warning(f"Failed to deserialize vectorstore from Redis: {str(e)}")
-            except Exception as e:
-                logging.warning(f"Redis error when getting vectorstore: {str(e)}")
-        
-        # If Redis fails or no cache hit, try local memory cache
-        if cache_key in self._local_cache:
-            self.cache_hits += 1
-            logging.info(f"Local cache hit for {cache_key}")
-            return self._local_cache[cache_key]
+    def _get_directory_hash(self) -> str:
+        """Get hash of vectorstore directory contents for cache validation"""
+        try:
+            db_path = Path(self.directory)
+            if not db_path.exists():
+                return "empty"
             
-        # No cache hit, create a new vectorstore
+            # Get modification times of all files in the directory
+            file_times = []
+            for file_path in db_path.rglob("*"):
+                if file_path.is_file():
+                    file_times.append(str(file_path.stat().st_mtime))
+            
+            # Create hash from all file modification times
+            content = "_".join(sorted(file_times))
+            return hashlib.md5(content.encode()).hexdigest()
+        except Exception as e:
+            logging.warning(f"Could not get directory hash: {e}")
+            return str(time.time())
+
+    def _is_cache_valid(self) -> bool:
+        """Check if cached vectorstore is still valid"""
+        with self._cache_lock:
+            if self.cache_key not in self._cache_metadata:
+                return False
+            
+            metadata = self._cache_metadata[self.cache_key]
+            current_time = time.time()
+            
+            # Check TTL
+            if current_time - metadata['timestamp'] > self.CACHE_TTL:
+                logging.info(f"Cache expired for {self.cache_key}")
+                return False
+            
+            # Check if directory contents changed
+            current_hash = self._get_directory_hash()
+            if current_hash != metadata['directory_hash']:
+                logging.info(f"Directory changed for {self.cache_key}")
+                return False
+            
+            return True
+
+    def _cleanup_old_cache(self):
+        """Remove old entries if cache is too large"""
+        with self._cache_lock:
+            if len(self._vectorstore_cache) >= self.MAX_CACHE_SIZE:
+                # Remove oldest entry
+                oldest_key = min(
+                    self._cache_metadata.keys(),
+                    key=lambda k: self._cache_metadata[k]['timestamp']
+                )
+                
+                logging.info(f"Removing old cache entry: {oldest_key}")
+                del self._vectorstore_cache[oldest_key]
+                del self._cache_metadata[oldest_key]
+
+    def _get_vectorstore(self):
+        """Get vectorstore with intelligent caching"""
+        start_time = time.time()
+        
+        # Check memory cache first
+        if self.cache_key in self._vectorstore_cache and self._is_cache_valid():
+            self.cache_hits += 1
+            logging.info(f"Memory cache hit for {self.cache_key} ({time.time() - start_time:.3f}s)")
+            return self._vectorstore_cache[self.cache_key]
+        
+        # Cache miss - load from disk
         self.cache_misses += 1
-        logging.info(f"Cache miss for {cache_key}, creating new vectorstore")
+        logging.info(f"Loading vectorstore from disk: {self.directory}")
         
         try:
-            vectorstore = Chroma(persist_directory=self.directory, embedding_function=self.embedding_function)
+            # Clean up old cache entries if needed
+            self._cleanup_old_cache()
             
-            # Update both caches
-            self._local_cache[cache_key] = vectorstore
+            # Create vectorstore
+            vectorstore = Chroma(
+                persist_directory=self.directory, 
+                embedding_function=self.embedding_function
+            )
             
-            if redis_client:
-                try:
-                    # Cache in Redis with expiration (24 hours = 86400 seconds)
-                    redis_client.setex(cache_key, 86400, pickle.dumps(vectorstore))
-                    logging.info(f"Vectorstore cached in Redis with 24h expiration")
-                except Exception as e:
-                    logging.warning(f"Failed to cache vectorstore in Redis: {str(e)}")
+            # Cache the vectorstore
+            with self._cache_lock:
+                self._vectorstore_cache[self.cache_key] = vectorstore
+                self._cache_metadata[self.cache_key] = {
+                    'timestamp': time.time(),
+                    'directory_hash': self._get_directory_hash(),
+                    'directory': self.directory,
+                    'embedding_name': self.embedding_name
+                }
             
-            logging.info(f"Vectorstore created in {time.time() - start_time:.2f}s")
+            load_time = time.time() - start_time
+            logging.info(f"Vectorstore loaded and cached in {load_time:.3f}s")
+            
             return vectorstore
+            
         except Exception as e:
-            logging.error(f"Error creating vectorstore: {str(e)}")
+            logging.error(f"Error loading vectorstore from {self.directory}: {e}")
             raise e
+
+    def get_vectorstore(self):
+        """Public method to get the vectorstore"""
+        return self.vectorstore
+    
+    def as_retriever(self, **kwargs):
+        """Delegate as_retriever to the underlying vectorstore"""
+        if self.vectorstore is None:
+            raise ValueError("Vectorstore is not initialized")
+        return self.vectorstore.as_retriever(**kwargs)
+    
+    @classmethod
+    def clear_cache(cls):
+        """Clear all cached vectorstores"""
+        with cls._cache_lock:
+            cls._vectorstore_cache.clear()
+            cls._cache_metadata.clear()
+            logging.info("Cleared all vectorstore caches")
+    
+    @classmethod
+    def get_cache_stats(cls):
+        """Get cache statistics"""
+        with cls._cache_lock:
+            return {
+                'cached_vectorstores': len(cls._vectorstore_cache),
+                'cache_keys': list(cls._cache_metadata.keys()),
+                'total_hits': sum(getattr(vs, 'cache_hits', 0) for vs in cls._vectorstore_cache.values()),
+                'total_misses': sum(getattr(vs, 'cache_misses', 0) for vs in cls._vectorstore_cache.values())
+            }

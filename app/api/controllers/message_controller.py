@@ -59,7 +59,6 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
         # Stream response through chat service
         response_generator = chat_service.stream_chat(
             user_input=message_data.content,
-            conversation_messages=chat_service.conversation_messages,
             excluded_ids=chat_service.excluded_ids
         )
         
