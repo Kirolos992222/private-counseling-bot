@@ -45,7 +45,13 @@ HEADERS = {
 
 class WebCrawler:
     def __init__(
-        self, english_site, french_site, depth, batch_size, max_concurrent_requests=10,path=".",
+        self,
+        english_site,
+        french_site,
+        depth,
+        batch_size,
+        max_concurrent_requests=10,
+        path=".",
     ):
         """
         Constructor for the WebCrawler class.
@@ -62,7 +68,7 @@ class WebCrawler:
         self.english_site = english_site
         self.french_site = french_site
         self.depth = depth
-        self.path=path
+        self.path = path
         self.batch_size = batch_size
         self.max_concurrent_requests = max_concurrent_requests
         self.html_dict = {}
@@ -196,7 +202,7 @@ class WebCrawler:
         """Saves the results to files."""
         os.mkdir(self.path)
         if all_links:
-            
+
             with open(f"{self.path}/urls.txt", "w", encoding="utf-8") as f:
                 for link in sorted(all_links):
                     f.write(f"{link}\n")
@@ -220,5 +226,3 @@ class WebCrawler:
         all_links = set.union(*results)
 
         await self.save_results(all_links)
-
-

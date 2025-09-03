@@ -5,13 +5,16 @@ import json
 import re
 import os
 
+
 def read_json_file(file_name):
     with open(file_name, "rb") as file:
         return json.load(file)
 
+
 def save_json_file(file_name, data):
     with open(file_name, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
+
 
 def classify_program(name):
     name_lower = name.lower()
@@ -93,6 +96,7 @@ def simple_fuzzy_match(text1, text2):
     text1 = strip_accents(text1).lower().strip()
     text2 = strip_accents(text2).lower().strip()
     return SequenceMatcher(None, text1, text2).ratio()
+
 
 def remove_emojis(text):
     return re.sub(r"[\U00010000-\U0010FFFF]", "", str(text))

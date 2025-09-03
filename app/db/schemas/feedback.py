@@ -1,4 +1,5 @@
 """Database schema for feedback system."""
+
 from datetime import datetime
 from typing import Optional
 from bson import ObjectId
@@ -6,7 +7,7 @@ from bson import ObjectId
 
 class FeedbackSchema:
     """Database schema for feedback collection."""
-    
+
     @staticmethod
     def create_document(
         user_id: str,
@@ -16,7 +17,7 @@ class FeedbackSchema:
         comment: Optional[str] = None,
         message_id: Optional[str] = None,
         langsmith_feedback_id: Optional[str] = None,
-        langsmith_run_id: Optional[str] = None
+        langsmith_run_id: Optional[str] = None,
     ) -> dict:
         """Create a feedback document for database storage."""
         return {
@@ -30,9 +31,9 @@ class FeedbackSchema:
             "langsmith_feedback_id": langsmith_feedback_id,
             "langsmith_run_id": langsmith_run_id,
             "created_at": datetime.utcnow(),
-            "updated_at": datetime.utcnow()
+            "updated_at": datetime.utcnow(),
         }
-    
+
     @staticmethod
     def to_response_format(document: dict) -> dict:
         """Convert database document to API response format."""
@@ -47,5 +48,5 @@ class FeedbackSchema:
             "langsmith_feedback_id": document.get("langsmith_feedback_id"),
             "langsmith_run_id": document.get("langsmith_run_id"),
             "created_at": document["created_at"],
-            "updated_at": document["updated_at"]
+            "updated_at": document["updated_at"],
         }

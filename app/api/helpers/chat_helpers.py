@@ -31,21 +31,23 @@ def get_chat_history(conversation_id: str):
 def get_summarized_chat_history(conversation_id: str):
     """Get chat history with summaries for more efficient context usage"""
     print(f"🔍 Getting conversation history for: {conversation_id}")
-    
+
     try:
         hist = message_service.get_conversation_messages(conversation_id)
         print(f"📝 Raw messages from DB: {len(hist)}")
-        
+
         if hist:
             print(f"📋 Sample message: {hist[0] if hist else 'None'}")
-    
+
     except Exception as e:
         print(f"❌ Error retrieving messages: {e}")
         hist = []
 
     history = []
     for i, msg in enumerate(hist):
-        print(f"📄 Processing message {i}: role={msg.get('role')}, content_length={len(msg.get('content', ''))}")
+        print(
+            f"📄 Processing message {i}: role={msg.get('role')}, content_length={len(msg.get('content', ''))}"
+        )
         history.append(
             {
                 "role": msg["role"],
@@ -57,6 +59,7 @@ def get_summarized_chat_history(conversation_id: str):
 
     print(f"✅ Returning {len(history)} formatted messages")
     return history
+
 
 # async def stream_message_with_workflow(
 #     user_message: str,

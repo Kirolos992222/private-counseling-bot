@@ -8,7 +8,8 @@ from app.core.src.models import RetrieverConfig, State
 _EMBEDDINGS_CACHE = {}
 _VECTORSTORE_CACHE = {}
 
-heading = "## 📅 Detailed Program Information" 
+heading = "## 📅 Detailed Program Information"
+
 
 @lru_cache(maxsize=5)  # Cache the last 5 embedding model configurations
 def get_embeddings(model_name: str):
@@ -18,7 +19,13 @@ def get_embeddings(model_name: str):
         _EMBEDDINGS_CACHE[model_name] = HuggingFaceEmbeddings(model_name=model_name)
     return _EMBEDDINGS_CACHE[model_name]
 
-def get_vectorstore(chroma_documents_path, persist_directory: str, embedding_function, child_parent_splitter: bool = True):
+
+def get_vectorstore(
+    chroma_documents_path,
+    persist_directory: str,
+    embedding_function,
+    child_parent_splitter: bool = True,
+):
     """Get vectorstore, using cache if available."""
     cache_key = f"{persist_directory}_{id(embedding_function)}"
     if cache_key not in _VECTORSTORE_CACHE:
@@ -26,13 +33,17 @@ def get_vectorstore(chroma_documents_path, persist_directory: str, embedding_fun
             splitter = ChildParentSplitter(chroma_documents_path, heading)
             splitter.create_child_documents()
             print(f"Loading vectorstore from: {persist_directory}")
-            _VECTORSTORE_CACHE[cache_key] = splitter.create_vectorstore(persist_directory)    
+            _VECTORSTORE_CACHE[cache_key] = splitter.create_vectorstore(
+                persist_directory
+            )
         else:
-            print(f"Loading vectorstore without child-parent splitting from: {persist_directory}")
+            print(
+                f"Loading vectorstore without child-parent splitting from: {persist_directory}"
+            )
             _VECTORSTORE_CACHE[cache_key] = Chroma(
                 embedding_function=embedding_function,
                 persist_directory=persist_directory,
-            ) 
+            )
     return _VECTORSTORE_CACHE[cache_key]
 
 
@@ -43,13 +54,13 @@ def create_child_retriever(state: State):
     config = RetrieverConfig()
     filter_keyword = state.get("program_type")
     print(filter_keyword)
-    
+
     # Use dynamic k if available, otherwise fall back to config k, then default
     dynamic_k = state.get("dynamic_k")
     k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 5)
-    
+
     print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
-    
+
     embeddings = get_embeddings(config.embeddings_name)
     vectorstore = get_vectorstore(config.persist_directory, embeddings)
 
@@ -66,20 +77,31 @@ def create_child_retriever(state: State):
             )
     return retriever
 
-def create_filtered_retriever(persist_directory: str, state: State, excluder: bool = False, exclude_ids: list = None, child_parent_splitter: bool = True): 
+
+def create_filtered_retriever(
+    persist_directory: str,
+    state: State,
+    excluder: bool = False,
+    exclude_ids: list = None,
+    child_parent_splitter: bool = True,
+):
     """
     Create a retriever for Grande Ecole documents.
     """
     config = RetrieverConfig()
     embeddings = get_embeddings(config.embeddings_name)
-    vectorstore = get_vectorstore('data/processed/chroma_documents.json', persist_directory, embeddings, child_parent_splitter)
+    vectorstore = get_vectorstore(
+        "data/processed/chroma_documents.json",
+        persist_directory,
+        embeddings,
+        child_parent_splitter,
+    )
     filter_keyword = state.get("program_type")
-    
+
     # Use dynamic k if available, otherwise fall back to config k, then default
     dynamic_k = state.get("dynamic_k")
     k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 10)
-    
-    
+
     if filter_keyword and not excluder:
         retriever = vectorstore.as_retriever(
             search_type="mmr",
@@ -89,9 +111,9 @@ def create_filtered_retriever(persist_directory: str, state: State, excluder: bo
                 "lambda_mult": 0.8,
             },
         )
-    else:     
+    else:
         filter_conditions = []
-        
+
         if exclude_ids:
             filter_conditions.append({"id": {"$nin": exclude_ids}})
 
@@ -105,7 +127,7 @@ def create_filtered_retriever(persist_directory: str, state: State, excluder: bo
                 filters = {"$and": filter_conditions}
             else:
                 filters = filter_conditions[0]
-                
+
             retriever = vectorstore.as_retriever(
                 search_type="mmr",
                 search_kwargs={

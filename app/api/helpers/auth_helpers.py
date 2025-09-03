@@ -1,6 +1,7 @@
 from fastapi import HTTPException, status, Query
 from pydantic import EmailStr
 from typing import Optional
+
 # from app.db.database.manager import db
 from app.db.database.database_facade import DatabaseFacade
 
@@ -25,4 +26,3 @@ async def get_current_user(email: Optional[EmailStr] = Query(None)):
         )
 
     return user
-

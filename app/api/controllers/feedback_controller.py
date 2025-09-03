@@ -20,19 +20,19 @@ async def create_feedback(request: Dict[str, Any]):
         comment = request.get("comment")
         message_id = request.get("message_id")
         langsmith_run_id = request.get("langsmith_run_id")
-        
+
         if not all([user_email, conversation_id, rating is not None]):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Email, conversation_id, and rating are required"
+                detail="Email, conversation_id, and rating are required",
             )
-        
+
         if not isinstance(rating, int) or not (1 <= rating <= 5):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Rating must be an integer between 1 and 5"
+                detail="Rating must be an integer between 1 and 5",
             )
-        
+
         result = database_facade.create_feedback(
             user_id=user_email,
             user_name=user_email,
@@ -41,57 +41,61 @@ async def create_feedback(request: Dict[str, Any]):
             comment=comment,
             message_id=message_id,
             langsmith_run_id=langsmith_run_id,
-            feedback_repo=None
+            feedback_repo=None,
         )
-        
+
         if result["success"]:
             return StandardResponse(
                 success=True,
                 message=result["message"],
-                data={"feedback_id": result["feedback_id"]}
+                data={"feedback_id": result["feedback_id"]},
             )
         else:
-            status_code = status.HTTP_404_NOT_FOUND if "not found" in result["message"].lower() else status.HTTP_400_BAD_REQUEST
-            raise HTTPException(
-                status_code=status_code,
-                detail=result["message"]
+            status_code = (
+                status.HTTP_404_NOT_FOUND
+                if "not found" in result["message"].lower()
+                else status.HTTP_400_BAD_REQUEST
             )
-    
+            raise HTTPException(status_code=status_code, detail=result["message"])
+
     except HTTPException:
         raise
     except Exception as e:
         logger.error("Error in create_feedback endpoint: %s", e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Internal server error"
+            detail="Internal server error",
         )
 
 
-@router.get("/conversations/{conversation_id}/feedback", response_model=StandardResponse)
+@router.get(
+    "/conversations/{conversation_id}/feedback", response_model=StandardResponse
+)
 async def get_conversation_feedback(conversation_id: str, email: str):
     """Get all feedback for a conversation."""
     try:
         if not email:
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="User email is required"
+                status_code=status.HTTP_400_BAD_REQUEST, detail="User email is required"
             )
-        
-        feedback_list = database_facade.get_conversation_feedback(conversation_id, email)
-        
+
+        feedback_list = database_facade.get_conversation_feedback(
+            conversation_id, email
+        )
+
         return StandardResponse(
             success=True,
             message="Feedback retrieved successfully",
-            data={"feedback": feedback_list}
+            data={"feedback": feedback_list},
         )
-    
+
     except HTTPException:
         raise
     except Exception as e:
         logger.error("Error in get_conversation_feedback endpoint: %s", e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Internal server error"
+            detail="Internal server error",
         )
 
 
@@ -100,16 +104,16 @@ async def get_user_feedback(email: str):
     """Get all feedback submitted by a user."""
     try:
         feedback_list = database_facade.get_user_feedback(email, feedback_repo=None)
-        
+
         return StandardResponse(
             success=True,
             message="User feedback retrieved successfully",
-            data={"feedback": feedback_list}
+            data={"feedback": feedback_list},
         )
-    
+
     except Exception as e:
         logger.error("Error in get_user_feedback endpoint: %s", e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Internal server error"
+            detail="Internal server error",
         )

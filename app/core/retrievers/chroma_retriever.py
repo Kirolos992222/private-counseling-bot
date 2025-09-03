@@ -1,4 +1,4 @@
-from langchain_chroma import Chroma 
+from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from app.core.src.models import RetrieverConfig, State
 from functools import lru_cache
@@ -6,6 +6,7 @@ from functools import lru_cache
 # Caches for embeddings models and vectorstores
 _EMBEDDINGS_CACHE = {}
 _VECTORSTORE_CACHE = {}
+
 
 @lru_cache(maxsize=5)  # Cache the last 5 embedding model configurations
 def get_embeddings(model_name: str):
@@ -15,16 +16,17 @@ def get_embeddings(model_name: str):
         _EMBEDDINGS_CACHE[model_name] = HuggingFaceEmbeddings(model_name=model_name)
     return _EMBEDDINGS_CACHE[model_name]
 
+
 def get_vectorstore(persist_directory: str, embedding_function):
     """Get vectorstore, using cache if available."""
     cache_key = f"{persist_directory}_{id(embedding_function)}"
     if cache_key not in _VECTORSTORE_CACHE:
         print(f"Loading vectorstore from: {persist_directory}")
         _VECTORSTORE_CACHE[cache_key] = Chroma(
-            persist_directory=persist_directory, 
-            embedding_function=embedding_function
+            persist_directory=persist_directory, embedding_function=embedding_function
         )
     return _VECTORSTORE_CACHE[cache_key]
+
 
 def create_retriever(state: State):
     """
@@ -37,13 +39,13 @@ def create_retriever(state: State):
     config = RetrieverConfig()
     filter_keyword = state.get("program_type")
     print(filter_keyword)
-    
+
     # Use dynamic k if available, otherwise fall back to config k, then default
     dynamic_k = state.get("dynamic_k")
     k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 5)
-    
+
     print(f"Using k value: {k_value} (dynamic: {dynamic_k is not None})")
-    
+
     # Use cached embeddings and vectorstore instead of creating new instances
     embeddings = get_embeddings(config.embeddings_name)
     vectorstore = get_vectorstore(config.persist_directory, embeddings)

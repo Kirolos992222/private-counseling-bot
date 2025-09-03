@@ -17,6 +17,7 @@ logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
+
 class CustomEmbeddings(Embeddings):
     def __init__(self, model_name: str):
         try:
@@ -65,8 +66,8 @@ class WebScrapper:
         for element in soup(["nav", "footer", "tab", "a"]):
             element.decompose()
         processed_text = soup.get_text(separator=" ")
-        processed_text = re.sub(r'(\n\s*){4,}', '\n \n \n ', processed_text)
-        clean_text = re.sub(r'(\n\s*){2,3}', '\n \n ', processed_text)
+        processed_text = re.sub(r"(\n\s*){4,}", "\n \n \n ", processed_text)
+        clean_text = re.sub(r"(\n\s*){2,3}", "\n \n ", processed_text)
         logging.info(f"Processed data from {url}")
         return clean_text, url
 

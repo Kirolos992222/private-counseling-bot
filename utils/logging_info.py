@@ -2,19 +2,22 @@ import logging
 import os
 from datetime import datetime
 
+
 def get_logger(name: str = "app", log_dir: str = "logs") -> logging.Logger:
     """
     Create and configure a logger instance.
-    
+
     Args:
         name (str): Name of the logger.
         log_dir (str): Directory where log files are saved.
-    
+
     Returns:
         logging.Logger: Configured logger instance.
     """
     os.makedirs(log_dir, exist_ok=True)
-    log_file = os.path.join(log_dir, f"{name}_{datetime.now().strftime('%Y-%m-%d')}.log")
+    log_file = os.path.join(
+        log_dir, f"{name}_{datetime.now().strftime('%Y-%m-%d')}.log"
+    )
 
     logger = logging.getLogger(name)
     logger.setLevel(logging.DEBUG)
@@ -31,8 +34,7 @@ def get_logger(name: str = "app", log_dir: str = "logs") -> logging.Logger:
 
         # Formatter
         formatter = logging.Formatter(
-            "[%(asctime)s] %(levelname)s in %(name)s: %(message)s",
-            "%Y-%m-%d %H:%M:%S"
+            "[%(asctime)s] %(levelname)s in %(name)s: %(message)s", "%Y-%m-%d %H:%M:%S"
         )
         file_handler.setFormatter(formatter)
         console_handler.setFormatter(formatter)

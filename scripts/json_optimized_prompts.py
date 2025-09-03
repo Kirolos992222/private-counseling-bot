@@ -151,13 +151,14 @@ Here are X programs matching your criteria:
 All reasoning steps above are for your internal guidance only. Do not display them unless asked.
 """
 
+
 def json_system_prompt_extend(user_input, chat_history, content):
     """
     Extend the JSON system prompt with context and user input.
-    
+
     Args:
         user_input: User's question
-        chat_history: Previous conversation 
+        chat_history: Previous conversation
         content: JSON-formatted program documents
     """
     prompt = """JSON CONTEXT:
@@ -172,10 +173,9 @@ QUESTION:
 Instructions: Parse each JSON document completely. Apply all user filters precisely using the structured fields. Return up to 10 matching programs in the specified format.
 """
     return prompt.format(
-        content=content,
-        chat_history=chat_history,
-        user_input=user_input
+        content=content, chat_history=chat_history, user_input=user_input
     )
+
 
 # Updated query rewrite prompt for JSON context
 JSON_QUERY_REWRITE_PROMPT = """Your task is to rewrite user queries for optimal JSON document filtering.
@@ -206,6 +206,7 @@ The system uses structured JSON documents with these key fields:
 Rewrite the query to be clear and structured for JSON document filtering:
 """
 
+
 def json_query_rewrite_extend(user_input, chat_history):
     """Enhanced query rewrite for JSON processing."""
     prompt = """
@@ -217,10 +218,8 @@ User Query:
 
 Rewritten Query (optimized for JSON filtering):
 """
-    return prompt.format(
-        user_input=user_input,
-        chat_history=chat_history
-    )
+    return prompt.format(user_input=user_input, chat_history=chat_history)
+
 
 # Example usage and comparison
 def compare_prompts():
@@ -231,15 +230,18 @@ def compare_prompts():
     print("- Longer descriptions increase token usage")
     print("- Ambiguous field boundaries")
     print("- Harder to apply multiple filters precisely")
-    
+
     print("\n🔹 JSON Prompt:")
     print("- Direct field access and filtering")
     print("- Compact structured data")
     print("- Clear field boundaries and types")
     print("- Easy multi-criteria filtering")
     print("- Better accuracy for complex queries")
-    
-    print("\n🎯 Recommendation: Use JSON format for better filtering accuracy and efficiency")
+
+    print(
+        "\n🎯 Recommendation: Use JSON format for better filtering accuracy and efficiency"
+    )
+
 
 if __name__ == "__main__":
     compare_prompts()

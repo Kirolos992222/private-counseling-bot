@@ -9,90 +9,105 @@ import re
 from typing import Dict, List, Any
 from langchain_core.documents import Document
 
+
 class ChromaDocumentCreator:
     """Creates ChromaDB Document objects from program data."""
-    
+
     def __init__(self, data_file: str):
         """Initialize with data file path."""
         self.data_file = data_file
         self.programs = []
-        
+
     def load_data(self) -> None:
         """Load program data from JSON file."""
-        with open(self.data_file, 'r', encoding='utf-8') as f:
+        with open(self.data_file, "r", encoding="utf-8") as f:
             self.programs = json.load(f)
         print(f"Loaded {len(self.programs)} programs")
-    
+
     def format_year_entries(self, year_name, entries):
         year_str = f"\n## 📅 {year_name.replace('_', ' ').title()} Entry\n"
-        
+
         # Separate general program info from specializations
         general_entry = None
         specialization_entries = []
-        
+
         for entry in entries:
-            specialization = entry.get('specialization', '').strip()
+            specialization = entry.get("specialization", "").strip()
             if specialization and specialization.lower() != "no specializations":
                 specialization_entries.append(entry)
             else:
                 general_entry = entry
-        
+
         # INTAKE SECTION - Show intake information prominently
         year_str += f"\n### 📆 **INTAKE INFORMATION**\n"
         year_str += "-" * 20 + "\n"
-        
+
         if general_entry:
-            intake_raw = general_entry.get('program_intake') or general_entry.get('intake', '[]')
+            intake_raw = general_entry.get("program_intake") or general_entry.get(
+                "intake", "[]"
+            )
             try:
                 if isinstance(intake_raw, list):
-                    intakes = ', '.join(intake_raw) if intake_raw else 'N/A'
+                    intakes = ", ".join(intake_raw) if intake_raw else "N/A"
                 else:
-                    intakes = ', '.join(ast.literal_eval(intake_raw)) if intake_raw != '[]' else 'N/A'
+                    intakes = (
+                        ", ".join(ast.literal_eval(intake_raw))
+                        if intake_raw != "[]"
+                        else "N/A"
+                    )
             except Exception:
-                intakes = str(intake_raw) if intake_raw else 'N/A'
-            
+                intakes = str(intake_raw) if intake_raw else "N/A"
+
             year_str += f"**Intake Periods:** {intakes}\n\n"
-            
+
             # Program Requirements
             year_str += "**Program Requirements:**\n"
-            
+
             # Entry Level
-            entry_level_raw = general_entry.get('entry_level', '[]')
+            entry_level_raw = general_entry.get("entry_level", "[]")
             try:
                 if isinstance(entry_level_raw, list):
-                    entry_levels = ', '.join(entry_level_raw)
+                    entry_levels = ", ".join(entry_level_raw)
                 else:
-                    entry_levels = ', '.join(ast.literal_eval(entry_level_raw))
+                    entry_levels = ", ".join(ast.literal_eval(entry_level_raw))
             except Exception:
                 entry_levels = str(entry_level_raw)
 
             # Campuses
-            campus_raw = general_entry.get('campus') or general_entry.get('campuses', '[]')
+            campus_raw = general_entry.get("campus") or general_entry.get(
+                "campuses", "[]"
+            )
             try:
                 if isinstance(campus_raw, list):
-                    campuses = ', '.join(campus_raw)
+                    campuses = ", ".join(campus_raw)
                 else:
-                    campuses = ', '.join(ast.literal_eval(campus_raw))
+                    campuses = ", ".join(ast.literal_eval(campus_raw))
             except Exception:
                 campuses = str(campus_raw)
 
             # Language
-            language = general_entry.get('intake_language') or general_entry.get('language', 'N/A')
-            
+            language = general_entry.get("intake_language") or general_entry.get(
+                "language", "N/A"
+            )
+
             # Price
-            price_val = general_entry.get('price')
+            price_val = general_entry.get("price")
             price = f"€{price_val}" if price_val else "N/A"
 
             # Duration
-            duration_val = general_entry.get('duration')
+            duration_val = general_entry.get("duration")
             duration = f"{duration_val} year(s)" if duration_val else "N/A"
 
             # Alternance
-            alternance = general_entry.get('alternance', 'Not Available')
+            alternance = general_entry.get("alternance", "Not Available")
 
             # Live in EU
-            live_in_eu_val = general_entry.get('live_in_eu')
-            live_in_eu = "Yes" if live_in_eu_val == "Yes" else ("No" if live_in_eu_val == "No" else "N/A")
+            live_in_eu_val = general_entry.get("live_in_eu")
+            live_in_eu = (
+                "Yes"
+                if live_in_eu_val == "Yes"
+                else ("No" if live_in_eu_val == "No" else "N/A")
+            )
 
             year_str += f"""• Entry Level: {entry_levels}
 • Campuses: {campuses}  
@@ -103,86 +118,94 @@ class ChromaDocumentCreator:
 • Live in EU Required: {live_in_eu}
 
 """
-        
+
         # SPECIALIZATIONS SECTION
         if specialization_entries:
             year_str += f"### 🎯 **SPECIALIZATIONS AVAILABLE**\n"
             year_str += "-" * 40 + "\n"
-            year_str += f"**Total Specializations Available:** {len(specialization_entries)}\n"
-            
+            year_str += (
+                f"**Total Specializations Available:** {len(specialization_entries)}\n"
+            )
+
             for idx, entry in enumerate(specialization_entries, 1):
-                specialization = entry.get('specialization', '').strip()
-                
+                specialization = entry.get("specialization", "").strip()
+
                 year_str += f"#### **{idx}. {specialization}**\n"
-                
+
                 # Specialization-specific details
                 spec_details = []
-                
+
                 # Intake for this specialization
-                intake_raw = entry.get('program_intake') or entry.get('intake', '[]')
+                intake_raw = entry.get("program_intake") or entry.get("intake", "[]")
                 try:
                     if isinstance(intake_raw, list):
-                        intakes = ', '.join(intake_raw) if intake_raw else 'Same as general'
+                        intakes = (
+                            ", ".join(intake_raw) if intake_raw else "Same as general"
+                        )
                     else:
-                        intakes = ', '.join(ast.literal_eval(intake_raw)) if intake_raw != '[]' else 'Same as general'
+                        intakes = (
+                            ", ".join(ast.literal_eval(intake_raw))
+                            if intake_raw != "[]"
+                            else "Same as general"
+                        )
                 except Exception:
-                    intakes = str(intake_raw) if intake_raw else 'Same as general'
-                
+                    intakes = str(intake_raw) if intake_raw else "Same as general"
+
                 spec_details.append(f"Intake: {intakes}")
-                
+
                 # Campuses for this specialization
-                campus_raw = entry.get('campus') or entry.get('campuses', '[]')
+                campus_raw = entry.get("campus") or entry.get("campuses", "[]")
                 try:
                     if isinstance(campus_raw, list):
-                        campuses = ', '.join(campus_raw)
+                        campuses = ", ".join(campus_raw)
                     else:
-                        campuses = ', '.join(ast.literal_eval(campus_raw))
+                        campuses = ", ".join(ast.literal_eval(campus_raw))
                 except Exception:
                     campuses = str(campus_raw)
-                
+
                 spec_details.append(f"Campuses: {campuses}")
 
                 # Language for this specialization
-                language = entry.get('intake_language') or entry.get('language', 'N/A')
+                language = entry.get("intake_language") or entry.get("language", "N/A")
                 spec_details.append(f"Language: {language}")
 
                 # Alternance for this specialization
-                alternance = entry.get('alternance', 'Not Available')
+                alternance = entry.get("alternance", "Not Available")
                 spec_details.append(f"Alternance: {alternance}")
-                
+
                 # Join all details with line breaks
                 year_str += "  " + "\n  ".join(spec_details) + "\n\n"
-        
+
         else:
             year_str += f"### 🎯 **SPECIALIZATIONS**\n"
             year_str += "**No specific specializations available for this year.**\n"
-        
+
         return year_str
 
     def generate_markdown_content(self, program: Dict[str, Any]) -> str:
         """Generate markdown content for a program using the new format."""
         # Format data to match expected structure
         data = {
-            'program_name': program.get('program', 'Unknown Program'),
-            'school_name': program.get('school', 'Unknown School'),
-            'program_type': program.get('program_type', 'Unknown Type'),
-            'school_type': program.get('school_type', 'Unknown'),
-            'field': program.get('field', 'Unknown Field'),
-            'rank': program.get('rank', '0'),
-            'price_range': program.get('price_range', 'N/A'),
-            'specializations': program.get('specializations', [])
+            "program_name": program.get("program", "Unknown Program"),
+            "school_name": program.get("school", "Unknown School"),
+            "program_type": program.get("program_type", "Unknown Type"),
+            "school_type": program.get("school_type", "Unknown"),
+            "field": program.get("field", "Unknown Field"),
+            "rank": program.get("rank", "0"),
+            "price_range": program.get("price_range", "N/A"),
+            "specializations": program.get("specializations", []),
         }
-        
+
         # Add year data
-        for year_key in ['year_1', 'year_2', 'year_3', 'year_4', 'year_5']:
+        for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
             if year_key in program:
                 data[year_key] = program[year_key]
-                
+
         # Convert price range format
         price_range = data.get("price_range", "N/A")
         if price_range != "N/A":
-            price_range = re.sub(r'€(\d+)-€(\d+)', r'from €\1 to €\2', price_range)
-        
+            price_range = re.sub(r"€(\d+)-€(\d+)", r"from €\1 to €\2", price_range)
+
         header = f"""
 # 🎓 {data['program_name']}
 
@@ -197,76 +220,77 @@ class ChromaDocumentCreator:
 
         years = []
         # Handle year data
-        for year_key in sorted([k for k in data.keys() if k.startswith('year_')]):
+        for year_key in sorted([k for k in data.keys() if k.startswith("year_")]):
             if year_key in data:
                 years.append(self.format_year_entries(year_key, data[year_key]))
 
         return header + "\n".join(years) + f"--------End of program--------"
-    
+
     def create_document(self, program: Dict[str, Any], doc_id: str) -> Dict[str, Any]:
         """Create a Document dictionary for ChromaDB."""
-        school = program.get('school', 'Unknown School')
-        school_type = program.get('school_type', 'Unknown')
-        
+        school = program.get("school", "Unknown School")
+        school_type = program.get("school_type", "Unknown")
+
         # Get program type from data (fallback to extraction if not available)
-        program_type = program.get('program_type')        
-        
+        program_type = program.get("program_type")
+
         # Generate markdown content
         page_content = self.generate_markdown_content(program)
-        
+
         # Create document structure as dictionary
         document = {
-            'page_content': page_content,
-            'metadata': {
-                'id': doc_id,
-                'program_type': program_type,
-                'school_type': school_type,
-                'school_name': school
-            }
+            "page_content": page_content,
+            "metadata": {
+                "id": doc_id,
+                "program_type": program_type,
+                "school_type": school_type,
+                "school_name": school,
+            },
         }
         return document
-    
+
     def create_all_documents(self) -> List[Dict[str, Any]]:
         """Create Document objects for all programs."""
         if not self.programs:
             self.load_data()
-        
+
         documents = []
-        
+
         for i, program in enumerate(self.programs):
             doc_id = f"program_{i+1:04d}"  # e.g., program_0001, program_0002
             document = self.create_document(program, doc_id)
             documents.append(document)
-        
+
         print(f"Created {len(documents)} document objects")
         return documents
-    
+
     def save_documents_json(self, output_file: str) -> None:
         """Save documents as JSON for inspection."""
         documents = self.create_all_documents()
-        
-        with open(output_file, 'w', encoding='utf-8') as f:
+
+        with open(output_file, "w", encoding="utf-8") as f:
             json.dump(documents, f, indent=2, ensure_ascii=False)
-        
+
         print(f"Saved documents to {output_file}")
-    
+
 
 def main():
     """Main function to create ChromaDB documents."""
     data_file = "programs/programs.json"
     output_file = "chroma_documents/chroma_documents.json"
-    
+
     print("🚀 Creating ChromaDB Document objects...")
-    
+
     creator = ChromaDocumentCreator(data_file)
-    
+
     # Create and save documents
     creator.save_documents_json(output_file)
-    
+
     # Show sample documents
     print("\n📄 Sample documents:")
-    
+
     print(f"\n✅ All documents saved to: {output_file}")
+
 
 if __name__ == "__main__":
     main()

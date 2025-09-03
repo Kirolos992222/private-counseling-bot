@@ -8,7 +8,7 @@ from app.db.schemas import User
 
 class UserRepository(BaseManager, IBaseRepository):
     """MongoDB implementation of user repository."""
-    
+
     def __init__(self, db=None):
         super().__init__(db)
         self.users = self.db["users"]
@@ -22,36 +22,35 @@ class UserRepository(BaseManager, IBaseRepository):
                 user["_id"] = str(user["_id"])
                 return dict(user)
             return None
-        
+
         except Exception as e:
             self.logger.error(f"[DATABASE] Error finding user by ID {entity_id}: {e}")
             return None
-    
+
     def create(self, data: Dict[str, Any]) -> str:
         """Create new user and return ID."""
         try:
-            user = User(username = data.get("username"),
-                        email = data.get("email"),
-                        created_at = datetime.now(timezone.utc))
-            
+            user = User(
+                username=data.get("username"),
+                email=data.get("email"),
+                created_at=datetime.now(timezone.utc),
+            )
+
             result = self.users.insert_one(dict(user))
             return str(result.inserted_id)
         except Exception as e:
             self.logger.error(f"[DATABASE] Error creating user: {e}")
             return None
-    
+
     def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
         """Update user by ID."""
         try:
-            result = self.users.update_one(
-                {"_id": ObjectId(entity_id)}, 
-                {"$set": data}
-            )
+            result = self.users.update_one({"_id": ObjectId(entity_id)}, {"$set": data})
             return result.modified_count > 0
         except Exception as e:
             self.logger.error(f"[DATABASE] Error updating user {entity_id}: {e}")
             return False
-    
+
     def delete(self, entity_id: str) -> bool:
         """Delete user by ID."""
         try:
@@ -60,7 +59,7 @@ class UserRepository(BaseManager, IBaseRepository):
         except Exception as e:
             self.logger.error(f"[DATABASE] Error deleting user {entity_id}: {e}")
             return False
-    
+
     # User-specific Methods
     def find_by_email(self, email: str) -> Optional[Dict[str, Any]]:
         """Find user by email."""
@@ -72,6 +71,6 @@ class UserRepository(BaseManager, IBaseRepository):
         except Exception as e:
             self.logger.error(f"[DATABASE] Error finding user by email {email}: {e}")
             return None
-    
+
     def find_all(self):
         pass

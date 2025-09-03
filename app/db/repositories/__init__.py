@@ -6,9 +6,9 @@ from .message_repository import MessageRepository
 from .feedback_repository import FeedbackRepository
 
 __all__ = [
-    'IBaseRepository',
-    'UserRepository',
-    'ConversationRepository', 
-    'MessageRepository',
-    'FeedbackRepository'
+    "IBaseRepository",
+    "UserRepository",
+    "ConversationRepository",
+    "MessageRepository",
+    "FeedbackRepository",
 ]

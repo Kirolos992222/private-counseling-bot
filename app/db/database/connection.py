@@ -1,4 +1,5 @@
 """MongoDB connection management with dependency injection."""
+
 from typing import Optional
 from pymongo import MongoClient
 from pymongo.database import Database
@@ -8,21 +9,22 @@ from utils.logging_info import get_logger
 
 logger = get_logger()
 
+
 class DatabaseConnectionManager:
     """Database connection manager."""
-    
+
     def __init__(self):
         self.client: Optional[MongoClient] = None
         self.database: Optional[Database] = None
         self._is_connected = False
-        
+
     def connect(self):
         """Connect to MongoDB."""
         if self._is_connected and self.client is not None:
             return
-            
+
         try:
-            
+
             self.client = MongoClient(
                 Config.MONGODB_URL,
                 serverSelectionTimeoutMS=5000,
@@ -34,14 +36,14 @@ class DatabaseConnectionManager:
             self.database = self.client[Config.DATABASE_NAME]
             self._is_connected = True
             logger.info(f"Connected to MongoDB: {Config.DATABASE_NAME}")
-            
+
         except (ConnectionFailure, ServerSelectionTimeoutError) as e:
             logger.error(f"Failed to connect to MongoDB: {e}")
             raise ConnectionError(f"Database connection failed: {e}")
         except Exception as e:
             logger.error(f"Unexpected error connecting to MongoDB: {e}")
             raise
-    
+
     def disconnect(self):
         """Disconnect from MongoDB."""
         if self.client:
@@ -50,7 +52,7 @@ class DatabaseConnectionManager:
             self.database = None
             self._is_connected = False
             logger.info("🔌 Database disconnected")
-    
+
     def is_connected(self) -> bool:
         """Check if database is connected."""
         return self._is_connected and self.database is not None
@@ -65,15 +67,13 @@ class DatabaseConnectionManager:
 # Global database manager
 db_manager = DatabaseConnectionManager()
 
+
 def get_database() -> Database:
     """Dependency function for FastAPI."""
     return db_manager.ـget_database()
+
 
 def close_database_connection():
     """Close the global database connection."""
     global db_manager
     db_manager.disconnect()
-
-
-
-

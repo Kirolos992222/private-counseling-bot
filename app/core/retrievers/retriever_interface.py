@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Optional
- 
+
+
 class RetrieverInterface(ABC):
     @abstractmethod
     def _create(
@@ -12,20 +13,19 @@ class RetrieverInterface(ABC):
         retriever_list: Optional[list],
     ):
         pass
-    
+
     @abstractmethod
     def invoke(self, rewritten_query: str, parent_json_directory: Optional[str]):
         pass
 
     @abstractmethod
-    def multiple_invoke(self, rewritten_query: str, parent_json_directory: Optional[str]):
+    def multiple_invoke(
+        self, rewritten_query: str, parent_json_directory: Optional[str]
+    ):
         pass
 
+
 class Excluding(ABC):
-        @abstractmethod
-        def _exclude_ids(self, filter_keyword: list, exclude: bool, exclude_ids: list):
-             pass
-
-
-
-
+    @abstractmethod
+    def _exclude_ids(self, filter_keyword: list, exclude: bool, exclude_ids: list):
+        pass

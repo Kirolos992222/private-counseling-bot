@@ -8,7 +8,5 @@ router = APIRouter()
 async def health_check():
     """Health check endpoint."""
     return StandardResponse(
-        success=True,
-        message="Service is healthy",
-        data={"status": "OK"}
+        success=True, message="Service is healthy", data={"status": "OK"}
     )

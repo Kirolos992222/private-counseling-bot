@@ -5,8 +5,9 @@ import tables
 from helper_functions import *
 from summary_generator import DataSummaryGenerator
 
+
 class DataProcessor:
-    
+
     def __init__(self, json_file_path):
         self.json_file_path = json_file_path
         self.tables = self._load_tables()
@@ -15,17 +16,17 @@ class DataProcessor:
 
     def _load_tables(self):
         raw_data = read_json_file(self.json_file_path)
-        print(f'Loaded raw data from {self.json_file_path}')
+        print(f"Loaded raw data from {self.json_file_path}")
         db = {}
         for table in raw_data:
-            if table['type'] == 'table':
-                db[table['name']] = table['data']
+            if table["type"] == "table":
+                db[table["name"]] = table["data"]
         tables = dict()
-        tables['programs'] = db["Programs"]
-        tables['program_year'] = db["ProgramYear"]
-        tables['program_intakes'] = db["Program_Intakes"]
-        tables['program_specializations'] = db["Program_Specialization"]
-        tables['schools'] = db["Schools"]
+        tables["programs"] = db["Programs"]
+        tables["program_year"] = db["ProgramYear"]
+        tables["program_intakes"] = db["Program_Intakes"]
+        tables["program_specializations"] = db["Program_Specialization"]
+        tables["schools"] = db["Schools"]
 
         return tables
 
@@ -38,32 +39,36 @@ class DataProcessor:
         school_name_mapping = {}
         program_name_mapping = {}
         program_description_mapping = {}
-        
-        for entity in tables['program_year']:
+
+        for entity in tables["program_year"]:
             year_id_mapping[entity["year_id"]] = entity["program_year"]
             program_year_mapping[entity["program_id"]] = entity["program_year"]
 
-        for program in tables['program_intakes']:
+        for program in tables["program_intakes"]:
             if program["program_id"] in program_intakes_mapping:
-                program_intakes_mapping[program["program_id"]].append(program["program_intake"])
+                program_intakes_mapping[program["program_id"]].append(
+                    program["program_intake"]
+                )
             else:
-                program_intakes_mapping[program["program_id"]] = [program["program_intake"]]
+                program_intakes_mapping[program["program_id"]] = [
+                    program["program_intake"]
+                ]
 
         # mappings for each program_id with it's schools_id
-        for program in tables['programs']:
+        for program in tables["programs"]:
             program_school_mapping[program["program_id"]] = program["school_id"]
             program_name_mapping[program["program_id"]] = program["program_name"]
             program_description_mapping[program["program_id"]] = program["overview_en"]
 
         # mapping for school_id with it's name, description and rank
-        for school in tables['schools']:
+        for school in tables["schools"]:
             school_name_mapping[school["school_id"]] = [
                 school["name"],
                 school["description_en"],
                 school["rank"],
             ]
 
-        #add all mappings to mappings dict and return it
+        # add all mappings to mappings dict and return it
         mappings = {
             "year_id": year_id_mapping,
             "program_year": program_year_mapping,
@@ -82,29 +87,43 @@ class DataProcessor:
 
         dummy_data = []
 
-        program_ids = {program["program_id"] for program in tables['programs']}
+        program_ids = {program["program_id"] for program in tables["programs"]}
 
         for program_id in program_ids:
 
             program_intakes_temp = []  # Storing all intakes for a program
-            program_specializations_temp = []  # Storing all specializations for a program
+            program_specializations_temp = (
+                []
+            )  # Storing all specializations for a program
 
-            dummy_dict = {}  # The smallest unit of data that will be appended to the data list
-            dummy_dict["program"] = mappings['program_name'][program_id]  # Get the program name
-            dummy_dict["program_description"] = mappings['program_description'][program_id]  # Get the program description
+            dummy_dict = (
+                {}
+            )  # The smallest unit of data that will be appended to the data list
+            dummy_dict["program"] = mappings["program_name"][
+                program_id
+            ]  # Get the program name
+            dummy_dict["program_description"] = mappings["program_description"][
+                program_id
+            ]  # Get the program description
 
-            school_id = mappings['program_school'][program_id]
-            dummy_dict["school"] = mappings['school_name'][school_id][0]  # Get the school name
-            dummy_dict["rank"] = mappings['school_name'][school_id][2]  # Get the school rank
+            school_id = mappings["program_school"][program_id]
+            dummy_dict["school"] = mappings["school_name"][school_id][
+                0
+            ]  # Get the school name
+            dummy_dict["rank"] = mappings["school_name"][school_id][
+                2
+            ]  # Get the school rank
 
-            for program_intake in tables['program_intakes']:
+            for program_intake in tables["program_intakes"]:
                 if program_intake["program_id"] == program_id:
                     program_intakes_temp.append(program_intake)
 
                     # Remove unwanted keys
                     keys_to_exclude = {"program_id", "intake_id", "year_id"}
                     filtered_intake = {
-                        k: v for k, v in program_intake.items() if k not in keys_to_exclude
+                        k: v
+                        for k, v in program_intake.items()
+                        if k not in keys_to_exclude
                     }
 
                     year_key = f"year_{mappings['year_id'][program_intake['year_id']]}"
@@ -113,7 +132,7 @@ class DataProcessor:
                     else:
                         dummy_dict[f"{year_key}"] = [filtered_intake]
 
-            for program_specialization in tables['program_specializations']:
+            for program_specialization in tables["program_specializations"]:
                 if program_specialization["program_id"] == program_id:
                     program_specializations_temp.append(program_specialization)
 
@@ -132,7 +151,9 @@ class DataProcessor:
                         if k not in keys_to_exclude
                     }
 
-                    year_key = f"year_{mappings['year_id'][program_specialization['year_id']]}"
+                    year_key = (
+                        f"year_{mappings['year_id'][program_specialization['year_id']]}"
+                    )
                     if year_key in dummy_dict:
                         dummy_dict[f"{year_key}"].append(filtered_specialization)
 
@@ -152,7 +173,10 @@ class DataProcessor:
                 if year_key in entry:
                     for year_data in entry[year_key]:
 
-                        if isinstance(year_data, dict) and "specialization" in year_data:
+                        if (
+                            isinstance(year_data, dict)
+                            and "specialization" in year_data
+                        ):
                             spec = year_data["specialization"]
                             if spec and spec not in specializations:
                                 specializations.append(spec.strip())
@@ -255,7 +279,7 @@ class DataProcessor:
                 print(f"no match found for csv school {csv_school}")
 
         save_json_file("mappings/school_type_and_field.json", matched_schools)
-        save_json_file("mappings/unmatched_schools.json", unmatched_schools) 
+        save_json_file("mappings/unmatched_schools.json", unmatched_schools)
 
     def school_type_field_adder(self):
         data = self.data
@@ -264,7 +288,9 @@ class DataProcessor:
         for item in data:
             school_name = item["school"].strip()  # Get the school name and strip spaces
             if school_name in data_with_school_type:
-                item["school_type"] = data_with_school_type[school_name]["school_type"].strip()
+                item["school_type"] = data_with_school_type[school_name][
+                    "school_type"
+                ].strip()
                 item["field"] = data_with_school_type[school_name]["field"].strip()
                 continue
             else:
@@ -281,10 +307,12 @@ class DataProcessor:
         programs_list = []
         for entity in data:
             programs_list.append(entity["program"].strip().lower())
-        
+
         save_json_file("mappings/programs.json", list(programs_list))
 
-        classified_programs = {program: classify_program(program) for program in programs_list}
+        classified_programs = {
+            program: classify_program(program) for program in programs_list
+        }
         save_json_file("mappings/programs_classification.json", classified_programs)
 
         # Add a program_type filed to the data and fill it from the classified_programs
@@ -319,11 +347,12 @@ class DataProcessor:
 
         # generator = DataSummaryGenerator(data = data)
         # summary = generator.generate_complete_summary()
-    
+
     def transform_data(self):
         self.program_mapper()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     processor = DataProcessor("raw/tables.json")
     processor.add_specializations_and_prices()
     processor.school_field_type_matcher()

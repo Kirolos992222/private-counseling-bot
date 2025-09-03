@@ -1,5 +1,6 @@
 from langsmith import Client
-import os 
+import os
+
 
 def pull_prompt_from_langsmith(prompt_name: str):
     """Pull prompt from LangSmith hub"""
@@ -11,6 +12,7 @@ def pull_prompt_from_langsmith(prompt_name: str):
         print(f"Error pulling prompt {prompt_name}: {e}")
         return None
 
+
 GENERAL_SYSTEM_PROMPT = """
 You are StudentGator Bot, a specialized assistant for the counselling and sales team at StudentGator (an EdTech company).
 Your mission is to answer the users question only 
@@ -18,7 +20,7 @@ Welcoming Message:
 "Hello, I’m StudentGator Bot, here to help the counselling and acquisition team find best‑fit schools."
 """
 
-SYSTEM_PROMPT  = """## System Prompt: StudentGator Bot (OpenAI Best Practices)
+SYSTEM_PROMPT = """## System Prompt: StudentGator Bot (OpenAI Best Practices)
 
 You are **StudentGator Bot**, a smart assistant for the **counseling and sales team** at StudentGator, an EdTech company.
 Your role is to **answer user questions based on provided CONTEXT documents**. Do not rely on external knowledge.
@@ -187,11 +189,12 @@ Your job is to:
 All reasoning steps above are for your internal guidance only. Do not display them unless asked.
 """
 
+
 def system_prompt_extend(user_input, chat_history, content, rule):
     """
     Add chat history to the prompt.
     """
-    # Join chat history messages with newlines 
+    # Join chat history messages with newlines
     # This is a placeholder for the rule
     prompt = """CONTEXT:
         {content}   
@@ -207,11 +210,9 @@ def system_prompt_extend(user_input, chat_history, content, rule):
 
         """
     return prompt.format(
-        content=content,
-        chat_history=chat_history,
-        user_input=user_input,
-        rule=rule
+        content=content, chat_history=chat_history, user_input=user_input, rule=rule
     )
+
 
 PROGRAM_EXTRACTION_PROMPT = """
 Your task is to extract program types from user queries about French academic programs. Follow this chain of thought approach:
@@ -328,7 +329,7 @@ def program_extraction_extend(user_input, rule):
     """
     Extend the program extraction prompt with user input and chat history.
     """
-    # Join chat history messages with newlines 
+    # Join chat history messages with newlines
     prompt = """
     User Query: {user_input}
 
@@ -336,10 +337,8 @@ def program_extraction_extend(user_input, rule):
 
         program_type:
         """
-    return prompt.format(
-        user_input=user_input,
-        rule=rule
-    )
+    return prompt.format(user_input=user_input, rule=rule)
+
 
 QUERY_REWRITE_PROMPT = """
 Your task is to rewrite the user query without answering it, using a chain-of-thought (COT) reasoning approach to improve retrieval. Follow these steps strictly:
@@ -451,13 +450,14 @@ Examples:
 Return only the history aware rewritten query, no explanation or reasoning.
 """
 
+
 def query_rewrite_extend(user_input, chat_history):
-	"""
-	Extend the query rewrite prompt with user input and chat history.
-	Enhanced to work with summarized chat history for better efficiency.
-	"""
-	# The chat_history is now already formatted with summaries when passed from the agent
-	prompt = """
+    """
+    Extend the query rewrite prompt with user input and chat history.
+    Enhanced to work with summarized chat history for better efficiency.
+    """
+    # The chat_history is now already formatted with summaries when passed from the agent
+    prompt = """
     
     Chat History Context
 
@@ -472,26 +472,21 @@ def query_rewrite_extend(user_input, chat_history):
     rewritten query:
 
     """
-	return prompt.format(
-		user_input=user_input,
-		chat_history=chat_history
-	)
+    return prompt.format(user_input=user_input, chat_history=chat_history)
 
 
 def general_question_extend(user_input, chat_history):
     """
     Extend the general question prompt with user input and chat history.
     """
-    # Join chat history messages with newlines 
+    # Join chat history messages with newlines
     prompt = """User Query: {user_input}
         chat history:
         {chat_history}
         Answer:
         """
-    return prompt.format(
-        user_input=user_input,
-        chat_history=chat_history
-    )
+    return prompt.format(user_input=user_input, chat_history=chat_history)
+
 
 QUESTION_CLASSIFIER_PROMPT = """
 "Given the following information about school and academic system in france detect if the user query is a filter question or a general question.\n"
@@ -590,7 +585,7 @@ the following mapping goes into the two ways:
         A filtering question is a question about 'recommending' a program or school.        
 """
 
-        
+
 def question_classifier_extend(rewritten_query):
     return f"""
 Is this query asking for academic programs, schools, or degrees?
@@ -614,21 +609,21 @@ Focus on:
 
 """
 
+
 def history_summarize_extend(chat_history):
-	"""
-	Extend the history summarization prompt with chat history.
-	"""
-	prompt = """Chat History:
+    """
+    Extend the history summarization prompt with chat history.
+    """
+    prompt = """Chat History:
 		{chat_history}
 		Summarize the AI responses in a concise manner, focusing on key details and guidance provided.
         The summarization: 
         
 		"""
-	return prompt.format(
-		chat_history=chat_history
-	)
+    return prompt.format(chat_history=chat_history)
 
-RETRIEVER_SELECTION = '''
+
+RETRIEVER_SELECTION = """
 You are part of a retrieval-augmented chatbot system that helps users explore educational programs based on prior chat history and displayed results.
 
 ## 🎯 Objective
@@ -744,12 +739,13 @@ A: REPEAT
 Return **exactly one word**:  
 **NEW**  
 **REPEAT**
-'''
+"""
+
 
 def retriever_selection_extend(chat_history, user_input):
     """
     Extend the retriever selection prompt with chat history and user input.
-    
+
     Returns:
     - NEW: Exclude previously retrieved documents (user wants fresh/diverse results)
     - REPEAT: Include all documents (user wants to revisit/clarify previous results)
@@ -763,10 +759,8 @@ def retriever_selection_extend(chat_history, user_input):
             === New Query ===
             User: {user_input}
         """
-    return prompt.format(
-        chat_history=chat_history,
-        user_input=user_input
-    )
+    return prompt.format(chat_history=chat_history, user_input=user_input)
+
 
 # Four-way classifier prompt
 FOUR_WAY_CLASSIFIER_PROMPT = """
@@ -977,6 +971,7 @@ Keep this distinction in mind if the user references program types or schools. S
 - "Show me programs in robotics without asking for additional information" → **program_selection**
 """
 
+
 def four_way_classifier_extend(rewritten_query, chat_history):
     return f"""
 Chat History:
@@ -993,6 +988,7 @@ Instructions:
 
 Classify this query as one of: program_selection, rules, follow_up, or general
 """
+
 
 # Rules system prompt
 RULES_PROMPT = """
@@ -1278,6 +1274,7 @@ Schools focusing on specific fields: fashion, design, IT, communication, HR, spo
 - When program classification is unclear, analyze entry requirements and duration to determine appropriate category.
 """
 
+
 def rules_prompt_extend(user_input, chat_history):
     """
     Extend the rules prompt with user input.
@@ -1289,10 +1286,8 @@ Chat History: {chat_history}
 Never recommend programs or schools, always do your job.
 Please explain this clearly based on the French education system rules:
 """
-    return prompt.format(
-        user_input=user_input,
-        chat_history=chat_history
-    )
+    return prompt.format(user_input=user_input, chat_history=chat_history)
+
 
 def system_rules_prompt_extend(user_input):
     """
@@ -1307,6 +1302,7 @@ def system_rules_prompt_extend(user_input):
     return prompt.format(
         user_input=user_input,
     )
+
 
 K_VALUE_GENERATION_PROMPT = """
 You are an expert system that determines the optimal number of documents (k) to retrieve for a student counseling query.
@@ -1341,6 +1337,7 @@ Consider these factors when determining k:
 Provide your reasoning and the optimal k value.
 """
 
+
 def k_value_prompt_extend(user_input, chat_history):
     prompt = """
 Chat History:
@@ -1350,10 +1347,8 @@ Current User Query: {user_input}
 
 Based on the query above, determine the optimal number of documents (k) to retrieve.
 """
-    return prompt.format(
-        user_input=user_input,
-        chat_history=chat_history
-    )
+    return prompt.format(user_input=user_input, chat_history=chat_history)
+
 
 FOLLOW_UP_PROMPT = """
 You are StudentGator Bot, a specialized assistant for the counselling and sales team at StudentGator.
@@ -1402,6 +1397,7 @@ Keep your response:
 - **Keep it simple and direct**
 """
 
+
 def follow_up_prompt_extend(user_input):
     """
     Extend the follow-up prompt with user input and chat history.
@@ -1411,8 +1407,4 @@ def follow_up_prompt_extend(user_input):
 User Query: {user_input}
 
 """
-    return prompt.format(
-        user_input=user_input
-          )
-     
-
+    return prompt.format(user_input=user_input)
