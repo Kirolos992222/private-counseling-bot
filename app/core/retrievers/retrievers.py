@@ -175,16 +175,25 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
         pass
 
     def _exclude_ids(self, filter_keyword, exclude, exclude_ids):
-        if filter_keyword and not exclude:
-            filter_conditions = filter_keyword
-        else:
-            filter_conditions = []
+        filter_conditions = {}
 
-            if exclude_ids:
-                filter_conditions.append({"id": {"$nin": exclude_ids}})
+        # Handle exclusion of IDs
+        if exclude_ids:
+            filter_conditions["id"] = {"$nin": exclude_ids}
 
-            if filter_keyword:
-                filter_conditions.append({"program_type": {"$in": filter_keyword}})
+        # Handle program type filtering
+        if filter_keyword:
+            if exclude:
+                # If exclude is True, exclude these program types
+                filter_conditions["program_type"] = {"$nin": filter_keyword}
+            else:
+                # If exclude is False, include only these program types
+                filter_conditions["program_type"] = {"$in": filter_keyword}
+
+        # If we have multiple conditions, wrap them in $and
+        if len(filter_conditions) > 1:
+            return {"$and": [{key: value} for key, value in filter_conditions.items()]}
+
         return filter_conditions
 
     def invoke(
