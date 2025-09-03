@@ -34,7 +34,7 @@ services:
       - mongodb
       - redis
     env_file:
-      - ../.env
+      - /home/omar_magdy/counselling-bot/.env
     volumes:
       - hf-models:/app/models
     networks:
