@@ -44,7 +44,9 @@ jobs:
     # Step 1: Source Checkout
     - name: Checkout latest code
       uses: actions/checkout@v4
-    
+      with:
+        clean: true
+
     # Step 2: Environment Cleanup
     - name: Clean up existing containers and images
       run: |
