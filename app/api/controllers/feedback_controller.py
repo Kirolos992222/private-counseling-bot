@@ -1,49 +1,39 @@
 from fastapi import APIRouter, HTTPException, status
-from app.api.schemas.schema import StandardResponse
+from app.api.schemas.schema import StandardResponse, FeedbackRequest
 from utils.logging_info import get_logger
-from typing import Dict, Any
-from app.db.database.database_facade import database_facade
+from ..services.feedback_service import FeedbackService
 
 logger = get_logger()
 router = APIRouter()
 
-# Initialize service
+feedback_service = FeedbackService()
 
 
 @router.post("/feedback", response_model=StandardResponse)
-async def create_feedback(request: Dict[str, Any]):
+async def create_feedback(request: FeedbackRequest):
     """Submit feedback for a conversation."""
     try:
-        user_email = request.get("email")
-        conversation_id = request.get("conversation_id")
-        rating = request.get("rating")
-        comment = request.get("comment")
-        message_id = request.get("message_id")
-        langsmith_run_id = request.get("langsmith_run_id")
 
-        if not all([user_email, conversation_id, rating is not None]):
+        if not all(
+            [request.email, request.conversation_id, request.rating is not None]
+        ):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Email, conversation_id, and rating are required",
             )
-
-        if not isinstance(rating, int) or not (1 <= rating <= 5):
+        if not isinstance(request.rating, int) or not (1 <= request.rating <= 5):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Rating must be an integer between 1 and 5",
             )
-
-        result = database_facade.create_feedback(
-            user_id=user_email,
-            user_name=user_email,
-            conversation_id=conversation_id,
-            rating=rating,
-            comment=comment,
-            message_id=message_id,
-            langsmith_run_id=langsmith_run_id,
-            feedback_repo=None,
+        result = feedback_service.create_feedback(
+            user_name=request.email,
+            conversation_id=request.conversation_id,
+            rating=request.rating,
+            comment=request.comment,
+            message_id=request.message_id,
+            langsmith_run_id=request.langsmith_run_id,
         )
-
         if result["success"]:
             return StandardResponse(
                 success=True,
@@ -79,8 +69,8 @@ async def get_conversation_feedback(conversation_id: str, email: str):
                 status_code=status.HTTP_400_BAD_REQUEST, detail="User email is required"
             )
 
-        feedback_list = database_facade.get_conversation_feedback(
-            conversation_id, email
+        feedback_list = feedback_service.get_conversation_feedback(
+            conversation_id, feedback_service.feedback_repo
         )
 
         return StandardResponse(
@@ -103,7 +93,9 @@ async def get_conversation_feedback(conversation_id: str, email: str):
 async def get_user_feedback(email: str):
     """Get all feedback submitted by a user."""
     try:
-        feedback_list = database_facade.get_user_feedback(email, feedback_repo=None)
+        feedback_list = feedback_service.get_user_feedback(
+            email, feedback_service.feedback_repo
+        )
 
         return StandardResponse(
             success=True,
