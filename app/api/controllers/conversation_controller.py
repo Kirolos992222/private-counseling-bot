@@ -5,23 +5,61 @@ from utils.logging_info import get_logger
 from typing import Dict, Any
 from app.db.database.database_facade import database_facade
 from app.api.services.conversation_services import ConversationService
+from app.api.services.user_services import UserService
 
 logger = get_logger()
 router = APIRouter()
 
 conversation_service = ConversationService()
-
+user_service = UserService()
 
 @router.post("/conversations", response_model=StandardResponse)
 async def create_conversation(
-    request: Dict[str, Any], email: str = Query(..., description="User email address")
+    request: Dict[str, Any], email: str = Query(..., description="User email address"), username: str = Query(..., description="Your User Name")
 ):
     """Create a new conversation."""
     try:
         title = request.get("title", "New Chat")
 
-        # Get user info using email from query parameter
-        current_user = await get_current_user(email)
+        # Try to get existing user, if not found create new user
+        try:
+            current_user = await get_current_user(email)
+        except HTTPException as e:
+            if e.status_code in [status.HTTP_404_NOT_FOUND, status.HTTP_401_UNAUTHORIZED]:
+                # User not found or unauthorized (user doesn't exist), create new user
+                logger.info(f"User with email {email} not found (status: {e.status_code}). Creating new user.")
+                
+                # Create new user
+                create_user_result = user_service.create_user({
+                    "email": email,
+                    "username": username
+                })
+                
+                if not create_user_result["success"]:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=f"Failed to create user: {create_user_result['message']}"
+                    )
+                
+                # Get the newly created user
+                try:
+                    current_user = await get_current_user(email)
+                    logger.info(f"Successfully created and authorized user: {email}")
+                except HTTPException:
+                    # If still can't get user after creation, there might be an auth issue
+                    # Let's get the user directly from the service instead
+                    user_result = user_service.get_user_by_email(email)
+                    if user_result["success"]:
+                        current_user = user_result["user"]
+                        logger.info(f"Retrieved newly created user directly: {email}")
+                    else:
+                        raise HTTPException(
+                            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                            detail="Failed to retrieve newly created user"
+                        )
+            else:
+                # Re-raise if it's a different HTTP exception
+                raise
 
         result = conversation_service.create_conversation(current_user["_id"], title)
 
