@@ -1,9 +1,6 @@
 """
 Feedback service for handling user feedback.
 """
-
-from app.db.database.managers.conversation_manager import ConversationManager
-from app.db.database.managers.feedback_manager import FeedbackManager
 from app.db.repositories.feedback_repository import FeedbackRepository
 from typing import List, Optional, Dict, Any
 
@@ -11,10 +8,6 @@ from typing import List, Optional, Dict, Any
 class FeedbackService:
     def __init__(self):
         self.feedback_repo = FeedbackRepository()
-        self.conversation_manager = ConversationManager()
-        self.feedback_manager = FeedbackManager(
-            self.feedback_repo, self.conversation_manager.get_conversation
-        )
 
     def create_feedback(
         self,
