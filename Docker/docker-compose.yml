@@ -34,3 +34,4 @@ networks:
 
 volumes:
   hf-models:
+  redis-data:
