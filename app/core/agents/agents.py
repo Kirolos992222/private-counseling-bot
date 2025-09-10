@@ -433,14 +433,15 @@ async def async_parallel_program_extractor_k_value_agent_retriever_selection(
 
     combined_result = {}
     for name, result in {
-        "Program extraction": program_result,
-        "K-value generation": k_value_result,
-        "Retriever selection": retriever_result,
+        "program_type": program_result,
+        "dynamic_k": k_value_result,
+        "retriever_intent": retriever_result,
     }.items():
         if isinstance(result, Exception):
             logger.error(f"{name} failed: {result}")
         elif result:
             combined_result.update(result)
+            print(f"dict {combined_result}")
 
     return combined_result
 
