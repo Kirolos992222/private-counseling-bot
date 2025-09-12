@@ -11,7 +11,6 @@ user_service = UserService()
 
 @router.post("/login", response_model=StandardResponse)
 async def login_user(
-    username: str = Query(..., description="Your username"),
     email: str = Query(..., description="Your email")
 ):
     try:
@@ -44,33 +43,37 @@ async def register_user(
     username: str = Query(..., description="Your username"),
     email: str = Query(..., description="Your email")
 ):
-    """Register a new user account."""
+    """Register a new user account or return existing user."""
     try:
-        # Using Pydantic model automatically validates required fields
-        username = username
-        email = email
-
+        # First check if user exists by email
+        existing_user = user_service.get_user_by_email(str(email))
+        
+        if existing_user["success"]:
+            # User exists, return their ID
+            return StandardResponse(
+                success=True,
+                message="User already exists",
+                data={"user_id": existing_user["user"]["_id"]},
+            )
+        
+        # User doesn't exist, create new user
         user_dict = {
             "username": str(username),
-            "email": str(email),  # Convert EmailStr to string for serialization
+            "email": str(email),
         }
-        result = user_service.create_user(user_dict)  # this is from user service
-        # call function from db facade
-        logger.info(f"Registration result: {result}")
-
+        result = user_service.create_user(user_dict)
         if result["success"]:
             return StandardResponse(
                 success=True,
-                message=result["message"],
-                data={"user": result["user"]},
+                message="New user created successfully",
+                data={"user_id": result["user"]["_id"]},
             )
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST, detail=result["message"]
-            )
+
     except Exception as e:
         logger.error("Error in register endpoint: %s", e)
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Internal server error",
+        # Instead of raising an error, return a response with success=False
+        return StandardResponse(
+            success=False,
+            message="Error processing request",
+            data=None,
         )

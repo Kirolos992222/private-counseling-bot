@@ -51,7 +51,7 @@ class UserService:
                 "message": f"Error creating user: {str(e)}",
             }
 
-    def get_user(self, user_id: str) -> Optional[Dict[str, Any]]:
+    def get_user(self, user_id: str) -> Dict[str, Any]:
         """
         Get a user by their ID.
 
@@ -59,9 +59,12 @@ class UserService:
             user_id: ID of the user to retrieve
 
         Returns:
-            User data or None if not found
+            Dictionary with success flag and user data
         """
-        return self.user_repository.find_by_id(user_id)
+        result = self.user_repository.find_by_id(user_id)
+        if result:
+            return {"success": True, "user": result}
+        return {"success": False, "message": "User not found"}
 
     def get_user_by_email(self, email: str) -> Optional[Dict[str, Any]]:
         """
