@@ -1,9 +1,3 @@
-"""
-Conversation Services Module
-
-This module provides service functions to handle operations related to conversations.
-It serves as an intermediary between the controllers and the repositories.
-"""
 
 from typing import Dict, List, Optional, Any
 from app.db.repositories.conversation_repository import ConversationRepository

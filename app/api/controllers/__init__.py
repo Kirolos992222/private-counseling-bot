@@ -8,6 +8,5 @@ __all__ = [
     "user_router",
     "conversation_router",
     "message_router",
-    "feedback_router",
     "health_router",
 ]
