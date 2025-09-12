@@ -1,12 +1,12 @@
 from typing import List, Optional, Dict, Any
-from app.db.database.managers.base_manager import BaseManager
 from .interfaces.base_repo import IBaseRepository
+from app.db.database.base_connection import BaseConnection
 from bson import ObjectId
 from datetime import datetime, timezone
 from app.db.schemas import Conversation
 
 
-class ConversationRepository(BaseManager, IBaseRepository):
+class ConversationRepository(BaseConnection,IBaseRepository):
     """MongoDB implementation of conversation repository."""
 
     def __init__(self, db=None):

@@ -1,13 +1,9 @@
-from typing import Optional, List, Dict, Any
-
 # from pydantic import EmailStr
 # from app.db.database.manager import db, api
 # from app.db.database.database_facade import DatabaseFacade
 from app.api.services.message_services import MessageService
-from app.core.src.workflow import bot
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import  HumanMessage
 from langchain_openai import ChatOpenAI
-from langsmith import tracing_context
 from app.core.src.prompts import pull_prompt_from_langsmith
 
 message_service = MessageService()

@@ -1,12 +1,11 @@
 from typing import List, Optional, Dict, Any
-from app.db.database.managers.base_manager import BaseManager
 from .interfaces.base_repo import IBaseRepository
 from bson import ObjectId
 from app.db.schemas import Message
 from datetime import datetime, timezone
+from app.db.database.base_connection import BaseConnection
 
-
-class MessageRepository(BaseManager, IBaseRepository):
+class MessageRepository(BaseConnection, IBaseRepository):
     """MongoDB implementation of message repository."""
 
     def __init__(self, db=None):
