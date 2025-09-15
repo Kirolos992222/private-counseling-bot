@@ -1,9 +1,11 @@
 import json
+import jwt
+import requests
 import pandas as pd
 from sqlalchemy import table
 import tables
 from helper_functions import *
-from summary_generator import DataSummaryGenerator
+from datetime import datetime, timedelta, timezone
 
 
 class DataProcessor:
@@ -13,20 +15,64 @@ class DataProcessor:
         self.tables = self._load_tables()
         self.mappings = self._create_mappings()
         self.data = self._create_data()
+        self.SECRET = "-_v7QkojB2-N-2u-w4OeXjBJLASKD1Sc6wQR8EHp0_9JIV6MmN6UJft20G9XUx4XuZz5eLda7xqbzja-CW09dA"
+        self.BASE_URL = "http://34.171.20.219:8000/instance2"
+        self.filtered_data = self._fetch_and_save_filtered_data()
+
+    def generate_token(self):
+        payload = {
+            "service": "ai-agent",
+            "exp": datetime.now(timezone.utc) + timedelta(minutes=120)
+        }
+        return jwt.encode(payload, self.SECRET, algorithm="HS256")
+
+    def call_endpoint(self, endpoint: str):
+        token = self.generate_token()
+        headers = {"Authorization": f"Bearer {token}"}
+        url = f"{self.BASE_URL}{endpoint}"
+
+        response = requests.get(url, headers=headers)
+        
+        if response.status_code == 200:
+            print(f"✅ Data from {endpoint}:")
+            return response.json()
+        else:
+            print(f"❌ Failed {response.status_code}: {response.text}")
+            return None
+        
+    def _fetch_and_save_filtered_data(self, output_path="data/raw/new_tables.json"):
+        """
+        Fetch data from API endpoints, filter out test data, and save to JSON file.
+        """
+        
+        print("Fetching data from API endpoints...")
+        schools = self.call_endpoint("/agent/all-schools")
+        programs = self.call_endpoint("/agent/all-programs")
+        years = self.call_endpoint("/agent/all-years")
+        intake = self.call_endpoint("/agent/all-program-intakes")
+        spe = self.call_endpoint("/agent/all-program-specializations")
+
+        filtered_schools = [school for school in schools['data'] if school['school_name'] != "test school"]
+        filtered_programs = [program for program in programs['data'] if program['program_name'].lower() != "test"]
+        
+        data_lst = [filtered_schools, filtered_programs, years['data'], intake['data'], spe['data']]
+        
+        with open(output_path, 'w', encoding='utf-8') as f:
+            json.dump(data_lst, f, indent=4, ensure_ascii=False)
+        
+        print(f"✅ Data saved to {output_path}")
+
 
     def _load_tables(self):
         raw_data = read_json_file(self.json_file_path)
         print(f"Loaded raw data from {self.json_file_path}")
-        db = {}
-        for table in raw_data:
-            if table["type"] == "table":
-                db[table["name"]] = table["data"]
+        
         tables = dict()
-        tables["programs"] = db["Programs"]
-        tables["program_year"] = db["ProgramYear"]
-        tables["program_intakes"] = db["Program_Intakes"]
-        tables["program_specializations"] = db["Program_Specialization"]
-        tables["schools"] = db["Schools"]
+        tables["schools"] = raw_data[0]  
+        tables["programs"] = raw_data[1]  
+        tables["program_year"] = raw_data[2]  
+        tables["program_intakes"] = raw_data[3]  
+        tables["program_specializations"] = raw_data[4]  
 
         return tables
 
@@ -63,7 +109,7 @@ class DataProcessor:
         # mapping for school_id with it's name, description and rank
         for school in tables["schools"]:
             school_name_mapping[school["school_id"]] = [
-                school["name"],
+                school["school_name"],
                 school["description_en"],
                 school["rank"],
             ]
@@ -158,7 +204,7 @@ class DataProcessor:
                         dummy_dict[f"{year_key}"].append(filtered_specialization)
 
             dummy_data.append(dummy_dict)
-        save_json_file("programs/raw_data.json", dummy_data)
+        save_json_file("data/programs/raw_data.json", dummy_data)
         return dummy_data
 
     def add_specializations_and_prices(self):
@@ -218,13 +264,13 @@ class DataProcessor:
                     entry["price_range"] = f"€{int(min_price)}-€{int(max_price)}"
             else:
                 entry["price_range"] = "Price not available"
-        save_json_file("programs/programs.json", data)
+        save_json_file("data/programs/programs.json", data)
         self.data = data  # Update the data attribute with the modified data
         return data
 
     def school_field_type_matcher(self):
         data = self.data
-        programs = pd.read_csv("raw/programs.csv")
+        programs = pd.read_csv("data/raw/programs.csv")
 
         # Replace all columns names spaces with underscores and lowercase them
         programs.columns = programs.columns.str.replace(" ", "_")
@@ -236,14 +282,6 @@ class DataProcessor:
             "grande_ecole_or_ecole_spécialisée"
         ].apply(remove_emojis)
 
-        # change all EBS European Business School (GA ÉDUCATION) to European Business School
-        programs["school_name"] = programs["school_name"].replace(
-            "EBS European Business School (GA ÉDUCATION)",
-            "European Business School (GA ÉDUCATION)",
-        )
-        programs["school_name"] = programs["school_name"].replace(
-            "ESILV (Léonard de Vinci)", "ESILV"
-        )
 
         csv_schools = programs["school_name"].unique().tolist()
         # make all school names lowercase and strip spaces
@@ -278,12 +316,12 @@ class DataProcessor:
                 unmatched_schools.append(csv_school)
                 print(f"no match found for csv school {csv_school}")
 
-        save_json_file("mappings/school_type_and_field.json", matched_schools)
-        save_json_file("mappings/unmatched_schools.json", unmatched_schools)
+        save_json_file("data/mappings/school_type_and_field.json", matched_schools)
+        save_json_file("data/mappings/unmatched_schools.json", unmatched_schools)
 
     def school_type_field_adder(self):
         data = self.data
-        data_with_school_type = read_json_file("mappings/school_type_and_field.json")
+        data_with_school_type = read_json_file("data/mappings/school_type_and_field.json")
         # add for each index of the list data the school type and field according to the school name
         for item in data:
             school_name = item["school"].strip()  # Get the school name and strip spaces
@@ -298,7 +336,7 @@ class DataProcessor:
                 item["school_type"] = None
                 item["field"] = None
 
-        save_json_file("programs/programs.json", data)
+        save_json_file("data/programs/programs.json", data)
         self.data = data  # Update the data attribute with the modified data
 
     def program_mapper(self):
@@ -308,12 +346,12 @@ class DataProcessor:
         for entity in data:
             programs_list.append(entity["program"].strip().lower())
 
-        save_json_file("mappings/programs.json", list(programs_list))
+        save_json_file("data/mappings/programs.json", list(programs_list))
 
         classified_programs = {
             program: classify_program(program) for program in programs_list
         }
-        save_json_file("mappings/programs_classification.json", classified_programs)
+        save_json_file("data/mappings/programs_classification.json", classified_programs)
 
         # Add a program_type filed to the data and fill it from the classified_programs
         for entity in data:
@@ -343,7 +381,7 @@ class DataProcessor:
                 if entity["school_type"] == "Ecole Spécialisée":
                     entity["program_type"] = "less selective master"
 
-        save_json_file("programs/programs.json", data)
+        save_json_file("data/programs/programs.json", data)
 
         # generator = DataSummaryGenerator(data = data)
         # summary = generator.generate_complete_summary()
@@ -353,7 +391,7 @@ class DataProcessor:
 
 
 if __name__ == "__main__":
-    processor = DataProcessor("raw/tables.json")
+    processor = DataProcessor("data/raw/new_tables.json")
     processor.add_specializations_and_prices()
     processor.school_field_type_matcher()
     processor.school_type_field_adder()
