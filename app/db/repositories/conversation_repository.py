@@ -34,7 +34,6 @@ class ConversationRepository(BaseConnection,IBaseRepository):
         try:
             conversation = Conversation(
                 user_id=data["user_id"],
-                title=data["title"],
                 created_at=datetime.now(timezone.utc),
                 message_count=0,
                 last_message_at=None,
