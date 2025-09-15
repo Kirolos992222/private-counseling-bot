@@ -22,7 +22,7 @@ async def login_user(
             return StandardResponse(
                 success=True,
                 message=result.get("message", "User logged in successfully"),
-                data={"user": result["user"]},
+                data={"user": result["user"]["_id"]},
             )
         else:
             raise HTTPException(

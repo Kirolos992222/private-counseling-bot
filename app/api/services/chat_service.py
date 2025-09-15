@@ -64,6 +64,7 @@ class ChatService:
 
     async def stream_chat(self, user_input: str, excluded_ids: list = None):
         full_response = ""
+        run_id = None
 
         try:
             print(f"DEBUG ChatService received:")
@@ -88,22 +89,27 @@ class ChatService:
             actual_excluded_ids = excluded_ids or self.excluded_ids
 
             # Stream only string content from workflow
+            # Stream only string content from workflow
             async for chunk in bot.stream_workflow(
                 user_input, actual_excluded_ids, langchain_messages
             ):
-                if chunk and isinstance(chunk, str):
+                if isinstance(chunk, str) and chunk:
                     full_response += chunk
                     # Send properly formatted SSE with JSON encoding
+                    if len(chunk) == 36 and chunk.count('-') == 4:
+                        continue
                     escaped_chunk = json.dumps(chunk, ensure_ascii=False)
                     yield f"data: {escaped_chunk}\n\n"
 
-            # After streaming is complete, get metadata and save to database
-            metadata = bot.get_stream_metadata()
+            # After streaming is complete, get the run_id from the workflow instance
+            run_id = getattr(bot, 'current_run_id', None)
+            
+            # After streaming is complete, get metadata from workflow instance attributes
+            stream_completed = getattr(bot, 'stream_completed', False)
+            rewritten_query = getattr(bot, 'rewritten_query', None)
+            current_excluded_ids = getattr(bot, 'current_exclude_ids', actual_excluded_ids)
 
-            if metadata.get("completed"):
-                rewritten_query = metadata.get("rewritten_query")
-                current_excluded_ids = metadata.get("excluded_ids", [])
-
+            if stream_completed:
                 # Save excluded IDs
                 if current_excluded_ids != actual_excluded_ids:
                     self._save_excluded_ids(current_excluded_ids, self.excluded_ids)
@@ -130,7 +136,9 @@ class ChatService:
                     )
                     print(f"✅ Saved assistant message to DB")
 
-            # Send completion signal
+            # Send completion signal with run_id
+            completion_data = {"status": "completed", "run_id": run_id}
+            yield f"data: {json.dumps(completion_data)}\n\n"
             yield "data: [DONE]\n\n"
 
         except Exception as e:
@@ -141,6 +149,6 @@ class ChatService:
             print(f"Full traceback: {traceback.format_exc()}")
 
             # Send error message in proper format
-            error_data = {"error": "Stream interrupted", "message": str(e)}
+            error_data = {"error": "Stream interrupted", "message": str(e), "run_id": run_id}
             yield f"data: {json.dumps(error_data)}\n\n"
             yield "data: [DONE]\n\n"

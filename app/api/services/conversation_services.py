@@ -192,7 +192,7 @@ class ConversationService:
         else:
             return {"success": False, "message": "Failed to increment message count"}
 
-    def generate_new_title(self, conversation_id: str, user_email: str = None) -> Dict[str, Any]:
+    def generate_new_title(self, conversation_id: str) -> Dict[str, Any]:
         """Generate new title for conversation based on message content."""
         try:
             message_service = MessageService()
