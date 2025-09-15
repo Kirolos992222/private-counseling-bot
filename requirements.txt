@@ -37,4 +37,4 @@ redis
 uvicorn
 pydantic[email]
 langchain_google_genai
-
+sentence-transformers
