@@ -20,7 +20,7 @@ jobs:
   deploy:
     needs: code-quality
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
-    runs-on: [self-hosted]   # 👈 run on your GCP VM
+    runs-on: self-hosted   # 👈 run on your GCP VM
     steps:
     - uses: actions/checkout@v4
     - name: Clean up old containers/images
@@ -38,7 +38,7 @@ jobs:
   notify:
     needs: deploy
     if: always()
-    runs-on: [self-hosted]
+    runs-on: self-hosted
     steps:
     - run: |
         if [ "${{ needs.deploy.result }}" == "success" ]; then
