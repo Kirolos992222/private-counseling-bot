@@ -1,6 +1,5 @@
 name: Counselling Bot CI/CD Pipeline
 
-# Trigger on pushes and pull requests to target branch
 on:
   push:
     branches: [ production ]
@@ -8,99 +7,43 @@ on:
     branches: [ production ]
 
 jobs:
-  # Code quality checks - runs on both PRs and pushes
   code-quality:
     runs-on: ubuntu-latest
-    name: Code Quality Checks
-    
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-    
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v4
       with:
         python-version: '3.9'
-    
-    - name: Install Black
-      run: pip install black
-    
-    - name: Check code formatting with Black
-      run: black --check .
-      # Pipeline fails if code is not properly formatted
+    - run: pip install black
+    - run: black --check .
 
-  # Main pipeline - runs only on pushes to target branch (post-merge)
   deploy:
-    needs: [code-quality]
+    needs: code-quality
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
-    runs-on: self-hosted
-    name: Build and Deploy
-    
+    runs-on: [self-hosted]   # 👈 run on your GCP VM
     steps:
-    # Step 1: Source Checkout
-    - name: Checkout latest code
-      uses: actions/checkout@v4
-    
-    # Step 2: Environment Cleanup
-    - name: Clean up existing containers and images
+    - uses: actions/checkout@v4
+    - name: Clean up old containers/images
       run: |
-        # Stop and remove any running containers for this app
         docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
         docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm
-        
-        # Remove old images of this app (keep latest for rollback)
-        docker images --format "table {{.Repository}}:{{.Tag}}\t{{.ID}}" | \
-        grep "counselling-bot" | tail -n +2 | awk '{print $2}' | xargs -r docker rmi -f || true
-      continue-on-error: true
-    
-    # Step 3: Build & Run with Docker Compose
-    - name: Build and run application
+        docker images "counselling-bot" -q | xargs -r docker rmi -f || true
+    - name: Build & Run
       run: |
-        # Build new image and start container in detached mode
         cd Docker
         docker compose up -d
-        
-        # Wait a moment for container to start
         sleep 10
-        
-        # Verify container is running
         docker compose ps
-    
-    # Step 4: Push Image to Docker Hub
-    - name: Login to Docker Hub
-      uses: docker/login-action@v3
-      with:
-        username: ${{ secrets.DOCKER_HUB_USERNAME }}
-        password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
-    
-    - name: Push image to Docker Hub
-      run: |
-        # Get the commit SHA for tagging
-        COMMIT_SHA=$(echo $GITHUB_SHA | cut -c1-7)
-        
-        # Tag the image with commit SHA
-        docker tag counselling-bot:latest ${{ secrets.DOCKER_HUB_USERNAME }}/counselling-bot:${COMMIT_SHA}
-        
-        # Push tagged image to Docker Hub
-        docker push ${{ secrets.DOCKER_HUB_USERNAME }}/counselling-bot:${COMMIT_SHA}
-        
-        echo "Image pushed as: ${{ secrets.DOCKER_HUB_USERNAME }}/counselling-bot:${COMMIT_SHA}"
 
-  # Notification job - provides summary
   notify:
-    needs: [deploy]
-    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/production'
-    runs-on: self-hosted
-    name: Pipeline Summary
-    
+    needs: deploy
+    if: always()
+    runs-on: [self-hosted]
     steps:
-    - name: Pipeline Status
-      run: |
+    - run: |
         if [ "${{ needs.deploy.result }}" == "success" ]; then
-          echo "Pipeline completed successfully!"
-          echo "Application deployed and image pushed to Docker Hub"
+          echo "✅ Pipeline completed and deployed on GCP VM"
         else
-          echo "Pipeline failed!"
-          echo "Check the logs in the Actions tab for details"
+          echo "❌ Pipeline failed, check logs in Actions tab"
           exit 1
         fi
