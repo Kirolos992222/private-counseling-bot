@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from app.db.schemas import Conversation
 
 
-class ConversationRepository(BaseConnection,IBaseRepository):
+class ConversationRepository(BaseConnection, IBaseRepository):
     """MongoDB implementation of conversation repository."""
 
     def __init__(self, db=None):

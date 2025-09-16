@@ -2,7 +2,7 @@
 # from app.db.database.manager import db, api
 # from app.db.database.database_facade import DatabaseFacade
 from app.api.services.message_services import MessageService
-from langchain_core.messages import  HumanMessage
+from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from app.core.src.prompts import pull_prompt_from_langsmith
 

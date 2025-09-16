@@ -10,9 +10,7 @@ user_service = UserService()
 
 
 @router.post("/login", response_model=StandardResponse)
-async def login_user(
-    email: str = Query(..., description="Your email")
-):
+async def login_user(email: str = Query(..., description="Your email")):
     try:
         # Use email from request body
         logger.info(f"Login attempt for email: {email}")
@@ -41,13 +39,13 @@ async def login_user(
 @router.post("/register", response_model=StandardResponse)
 async def register_user(
     username: str = Query(..., description="Your username"),
-    email: str = Query(..., description="Your email")
+    email: str = Query(..., description="Your email"),
 ):
     """Register a new user account or return existing user."""
     try:
         # First check if user exists by email
         existing_user = user_service.get_user_by_email(str(email))
-        
+
         if existing_user["success"]:
             # User exists, return their ID
             return StandardResponse(
@@ -55,7 +53,7 @@ async def register_user(
                 message="User already exists",
                 data={"user_id": existing_user["user"]["_id"]},
             )
-        
+
         # User doesn't exist, create new user
         user_dict = {
             "username": str(username),

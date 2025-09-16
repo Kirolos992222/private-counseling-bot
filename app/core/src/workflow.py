@@ -184,7 +184,7 @@ class WorkFlow:
 
             # Store final metadata in instance attributes (don't yield)
             self.stream_completed = content_yielded
-            
+
             # Return the run_id after streaming is complete
             yield self.current_run_id
 

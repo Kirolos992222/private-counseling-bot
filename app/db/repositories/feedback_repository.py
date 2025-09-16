@@ -3,6 +3,7 @@ from .interfaces.base_repo import IBaseRepository
 from bson import ObjectId
 from app.db.database.base_connection import BaseConnection
 
+
 class FeedbackRepository(BaseConnection, IBaseRepository):
     """MongoDB implementation of feedback repository."""
 

@@ -5,6 +5,7 @@ from bson import ObjectId
 from app.db.schemas import User
 from app.db.database.base_connection import BaseConnection
 
+
 class UserRepository(BaseConnection, IBaseRepository):
     """MongoDB implementation of user repository."""
 

@@ -22,7 +22,7 @@ class DataProcessor:
     def generate_token(self):
         payload = {
             "service": "ai-agent",
-            "exp": datetime.now(timezone.utc) + timedelta(minutes=120)
+            "exp": datetime.now(timezone.utc) + timedelta(minutes=120),
         }
         return jwt.encode(payload, self.SECRET, algorithm="HS256")
 
@@ -32,19 +32,19 @@ class DataProcessor:
         url = f"{self.BASE_URL}{endpoint}"
 
         response = requests.get(url, headers=headers)
-        
+
         if response.status_code == 200:
             print(f"✅ Data from {endpoint}:")
             return response.json()
         else:
             print(f"❌ Failed {response.status_code}: {response.text}")
             return None
-        
+
     def _fetch_and_save_filtered_data(self, output_path="data/raw/new_tables.json"):
         """
         Fetch data from API endpoints, filter out test data, and save to JSON file.
         """
-        
+
         print("Fetching data from API endpoints...")
         schools = self.call_endpoint("/agent/all-schools")
         programs = self.call_endpoint("/agent/all-programs")
@@ -52,27 +52,40 @@ class DataProcessor:
         intake = self.call_endpoint("/agent/all-program-intakes")
         spe = self.call_endpoint("/agent/all-program-specializations")
 
-        filtered_schools = [school for school in schools['data'] if school['school_name'] != "test school"]
-        filtered_programs = [program for program in programs['data'] if program['program_name'].lower() != "test"]
-        
-        data_lst = [filtered_schools, filtered_programs, years['data'], intake['data'], spe['data']]
-        
-        with open(output_path, 'w', encoding='utf-8') as f:
-            json.dump(data_lst, f, indent=4, ensure_ascii=False)
-        
-        print(f"✅ Data saved to {output_path}")
+        filtered_schools = [
+            school
+            for school in schools["data"]
+            if school["school_name"] != "test school"
+        ]
+        filtered_programs = [
+            program
+            for program in programs["data"]
+            if program["program_name"].lower() != "test"
+        ]
 
+        data_lst = [
+            filtered_schools,
+            filtered_programs,
+            years["data"],
+            intake["data"],
+            spe["data"],
+        ]
+
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(data_lst, f, indent=4, ensure_ascii=False)
+
+        print(f"✅ Data saved to {output_path}")
 
     def _load_tables(self):
         raw_data = read_json_file(self.json_file_path)
         print(f"Loaded raw data from {self.json_file_path}")
-        
+
         tables = dict()
-        tables["schools"] = raw_data[0]  
-        tables["programs"] = raw_data[1]  
-        tables["program_year"] = raw_data[2]  
-        tables["program_intakes"] = raw_data[3]  
-        tables["program_specializations"] = raw_data[4]  
+        tables["schools"] = raw_data[0]
+        tables["programs"] = raw_data[1]
+        tables["program_year"] = raw_data[2]
+        tables["program_intakes"] = raw_data[3]
+        tables["program_specializations"] = raw_data[4]
 
         return tables
 
@@ -282,7 +295,6 @@ class DataProcessor:
             "grande_ecole_or_ecole_spécialisée"
         ].apply(remove_emojis)
 
-
         csv_schools = programs["school_name"].unique().tolist()
         # make all school names lowercase and strip spaces
         csv_schools = [school.strip() for school in csv_schools]
@@ -321,7 +333,9 @@ class DataProcessor:
 
     def school_type_field_adder(self):
         data = self.data
-        data_with_school_type = read_json_file("data/mappings/school_type_and_field.json")
+        data_with_school_type = read_json_file(
+            "data/mappings/school_type_and_field.json"
+        )
         # add for each index of the list data the school type and field according to the school name
         for item in data:
             school_name = item["school"].strip()  # Get the school name and strip spaces
@@ -351,7 +365,9 @@ class DataProcessor:
         classified_programs = {
             program: classify_program(program) for program in programs_list
         }
-        save_json_file("data/mappings/programs_classification.json", classified_programs)
+        save_json_file(
+            "data/mappings/programs_classification.json", classified_programs
+        )
 
         # Add a program_type filed to the data and fill it from the classified_programs
         for entity in data:
