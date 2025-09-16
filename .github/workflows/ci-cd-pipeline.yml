@@ -3,9 +3,9 @@ name: Counselling Bot CI/CD Pipeline
 # Trigger on pushes and pull requests to target branch
 on:
   push:
-    branches: [ deployment ]
+    branches: [ production ]
   pull_request:
-    branches: [ deployment ]
+    branches: [ production ]
 
 jobs:
   # Code quality checks - runs on both PRs and pushes
@@ -32,7 +32,7 @@ jobs:
   # Main pipeline - runs only on pushes to target branch (post-merge)
   deploy:
     needs: [code-quality]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/deployment'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/production'
     runs-on: self-hosted
     name: Build and Deploy
     
@@ -89,7 +89,7 @@ jobs:
   # Notification job - provides summary
   notify:
     needs: [deploy]
-    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/deployment'
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/production'
     runs-on: self-hosted
     name: Pipeline Summary
     
