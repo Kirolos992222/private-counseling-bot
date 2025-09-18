@@ -22,6 +22,11 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
     runs-on: self-hosted   # 👈 run on your GCP VM
     steps:
+    
+    - name: Fix permissions for MongoDB data
+      run: |
+        sudo chown -R $USER:$USER Docker/mongodb || true
+
     - uses: actions/checkout@v4
 
     - name: Copy env file
