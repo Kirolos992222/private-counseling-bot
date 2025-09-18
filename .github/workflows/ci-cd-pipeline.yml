@@ -20,23 +20,23 @@ jobs:
   deploy:
     needs: code-quality
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
-    runs-on: self-hosted   # 👈 run on your GCP VM
+    runs-on: self-hosted
     steps:
-    
-    - name: Fix permissions for MongoDB data
+    - name: Fix permissions for Docker directory
       run: |
-        sudo chown -R $USER:$USER Docker/mongodb || true
-
+        sudo chown -R $USER:$USER Docker || true
+  
     - uses: actions/checkout@v4
-
+  
     - name: Copy env file
       run: cp /home/omar_magdy/counselling-bot/.env .env
-
+  
     - name: Clean up old containers/images
       run: |
         docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
         docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm
         docker images "counselling-bot" -q | xargs -r docker rmi -f || true
+  
     - name: Build & Run
       run: |
         cd Docker
