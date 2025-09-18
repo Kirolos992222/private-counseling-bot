@@ -23,6 +23,10 @@ jobs:
     runs-on: self-hosted   # 👈 run on your GCP VM
     steps:
     - uses: actions/checkout@v4
+
+    - name: Copy env file
+      run: cp /home/omar_magdy/counselling-bot/.env .env
+
     - name: Clean up old containers/images
       run: |
         docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
