@@ -47,6 +47,13 @@ class FilterRetriever(RetrieverInterface):
         directory: str,
         embedding_name: str,
     ):
+        """
+        a vector store wrapper.
+
+        Args:
+             - director, str: vector store directory
+             - embedding_name, str: name of embedding model
+        """
         self.directory = directory
         self.embedding_name = embedding_name
         try:
@@ -58,81 +65,49 @@ class FilterRetriever(RetrieverInterface):
             print(f"⚠️ Warning: Failed to initialize vectorstore: {e}")
             self.vectorstore_wrapper = None
             self.vectorstore = None
-        self.filter_keyword = None
-        self.k_value = None
-        self.retriever = self._create()
 
-    def _create(self):
-        if self.vectorstore is None:
-            print("⚠️ Warning: Vectorstore is None, retriever will return empty results")
-            return self
+    # ✅ Rest of the methods remain the same...
+    def invoke(self, config: RetrieverConfig):
+        """
+        returns documents from retriever
+
+        Args:
+            - config, RetrieverConfig: holds the args for the retriever
+
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        search_params = config.search_params
+        rewritten_query = config.rewritten_query
 
         try:
-            if self.filter_keyword:
-                # ✅ Use the actual Chroma vectorstore (not the wrapper)
-                self.retriever = self.vectorstore.as_retriever(
-                    search_type="mmr",
-                    search_kwargs={
-                        "k": self.k_value,
-                        "where": {"program_type": {"$in": self.filter_keyword}},
-                        "lambda_mult": 0.7,
-                    },
-                )
-            else:
-                # ✅ Use the actual Chroma vectorstore (not the wrapper)
-                self.retriever = self.vectorstore.as_retriever(
-                    search_kwargs={
-                        "k": self.k_value,
-                        "where": {
-                            "program_type": {
-                                "$in": [
-                                    "less selective master",
-                                    "Mastère Spécialisé®",
-                                    "MSc",
-                                    "BBA",
-                                    "Other",
-                                    "Bachelor",
-                                    "MBA",
-                                    "Cycle Préparatoire",
-                                    "BTS",
-                                ]
-                            }
-                        },
-                    }
-                )
+            # get all keyword args from config and pass to retriever
+            retriever = self.vectorstore.as_retriever(**search_params)
+
         except Exception as e:
             print(f"⚠️ Warning: Failed to create retriever: {e}")
             # Fallback to basic retriever without filters
             try:
-                self.retriever = self.vectorstore.as_retriever(
-                    search_kwargs={"k": self.k_value or 10}
+                retriever = self.vectorstore.as_retriever(
+                    search_kwargs={"k": config.search_params.get("search_kwargs", {}).get("k", "")
+                                        or 10}
                 )
             except Exception as e2:
                 print(f"⚠️ Warning: Failed to create basic retriever: {e2}")
-                self.retriever = None
+                retriever = None
 
-        return self
-
-    # ✅ Rest of the methods remain the same...
-    def invoke(self, rewritten_query, filter_keyword, k_value):
-        self.filter_keyword = filter_keyword
-        self.k_value = k_value
-        self._create()
-
-        if self.vectorstore is None or self.retriever is None:
+        if self.vectorstore is None or retriever is None:
             print("⚠️ Warning: Retriever not available, returning empty results")
             return {"content": []}
 
         try:
-            results = self.retriever.invoke(rewritten_query)
+            results = retriever.invoke(rewritten_query)
             return {"content": results}
         except Exception as e:
             print(f"⚠️ Warning: Retrieval failed: {e}")
             return {"content": []}
 
-    def multiple_invoke(
-        self, rewritten_query: str, parent_json_directory: Optional[str]
-    ):
+    def multiple_invoke(self, config: RetrieverConfig):
         pass
 
 
