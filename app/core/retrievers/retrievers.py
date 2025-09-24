@@ -12,18 +12,16 @@ class BasicRetriever(RetrieverInterface):
         # ✅ Get the actual Chroma vectorstore, not the wrapper
         vectorstore_wrapper = BasicVectorstore(self.directory, self.embedding_name)
         self.vectorstore = vectorstore_wrapper.get_vectorstore()
-        self.retriever = self._create(self.vectorstore)
 
-    def _create(self, vectorstore):
-        return vectorstore.as_retriever()
+    def invoke(self, config: RetrieverConfig):
+        search_params = config.search_params
+        rewritten_query = config.rewritten_query
 
-    def invoke(self, rewritten_query):
-        results = self.retriever.invoke(rewritten_query)
+        retriever = self.vectorstore.as_retriever(**search_params)
+        results = retriever.invoke(rewritten_query)
         return {"content": results}
 
-    def multiple_invoke(
-        self, rewritten_query: str, parent_json_directory: Optional[str]
-    ):
+    def multiple_invoke(self, config: RetrieverConfig):
         pass
 
 
