@@ -25,7 +25,4 @@ class RetrieverInterface(ABC):
         pass
 
 
-class Excluding(ABC):
-    @abstractmethod
-    def _exclude_ids(self, filter_keyword: list, exclude: bool, exclude_ids: list):
-        pass
+
