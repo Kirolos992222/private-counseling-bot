@@ -7,6 +7,13 @@ import json
 
 class BasicRetriever(RetrieverInterface):
     def __init__(self, directory: str, embedding_name: str):
+        """
+        a basic vector store wrapper with no custom logic.
+
+        Args:
+             - director, str: vector store directory
+             - embedding_name, str: name of embedding model
+        """
         self.directory = directory
         self.embedding_name = embedding_name
         # ✅ Get the actual Chroma vectorstore, not the wrapper
@@ -14,6 +21,15 @@ class BasicRetriever(RetrieverInterface):
         self.vectorstore = vectorstore_wrapper.get_vectorstore()
 
     def invoke(self, config: RetrieverConfig):
+        """
+        retrieve documents from the retriever
+
+        Args:
+            - config, RetrieverConfig: holds the args for the retriever
+
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
         search_params = config.search_params
         rewritten_query = config.rewritten_query
 
