@@ -145,59 +145,48 @@ class EnsembleRetrieverWrapper(RetrieverInterface):
         pass
 
 
-class ChildParentRetriever(RetrieverInterface, Excluding):
+class ChildParentRetriever(RetrieverInterface):
     def __init__(
         self,
         child_directory,
         embedding_name,
+        parent_json_dir,
         specialization_directory: Optional[str] = None,
     ):
+        """
+        Vector store wrapper with custom logic
+
+        Args:
+            - child_directory, str: directory of the vector store
+            - embedding_name, str: name of the embedding model
+            - parent_json_dir, str: directory of the parent json file
+            - specialization_directory, str: directory of the specialization directory
+        """
         self.child_directory = child_directory
         self.embedding_name = embedding_name
         self.specialization_directory = specialization_directory
-        self.full_retriever = FilterRetriever(self.child_directory, self.embedding_name)
-        self.specialization_retriever = FilterRetriever(
-            self.specialization_directory, self.embedding_name
-        )
+        self.full_retriever = FilterRetriever(self.child_directory,
+                                              self.embedding_name)
+        self.specialization_retriever = FilterRetriever(self.specialization_directory,
+                                                        self.embedding_name)
+        self.parent_json_directory = parent_json_dir
 
-    def _create(self):
-        pass
+    def invoke(self, config: RetrieverConfig):
+        """
+        Args:
+            - config, RetrieverConfig: holds the args for the retriever
 
-    def _exclude_ids(self, filter_keyword, exclude, exclude_ids):
-        filter_conditions = {}
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        rewritten_query = config.rewritten_query
+        search_params = config.search_params
 
-        # Handle exclusion of IDs
-        if exclude_ids:
-            filter_conditions["id"] = {"$nin": exclude_ids}
-
-        # Handle program type filtering
-        if filter_keyword:
-            if exclude:
-                # If exclude is True, exclude these program types
-                filter_conditions["program_type"] = {"$nin": filter_keyword}
-            else:
-                # If exclude is False, include only these program types
-                filter_conditions["program_type"] = {"$in": filter_keyword}
-
-        # If we have multiple conditions, wrap them in $and
-        if len(filter_conditions) > 1:
-            return {"$and": [{key: value} for key, value in filter_conditions.items()]}
-
-        return filter_conditions
-
-    def invoke(
-        self,
-        rewritten_query: str,
-        k: int,
-        filter_keyword: str,
-        exclude: bool,
-        parent_json_directory: str,
-        exclude_ids: list,
-    ):
         try:
-            filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
             children_result = self.full_retriever.invoke(
-                rewritten_query, filter_conditions, k
+                RetrieverConfig(
+                    rewritten_query=rewritten_query,
+                    search_params=search_params)
             )
 
             # Extract content from the result
@@ -205,7 +194,7 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
                 children_result.get("content", []) if children_result else []
             )
 
-            with open(parent_json_directory, "r") as f:
+            with open(self.parent_json_directory, "r") as f:
                 parent_data = json.load(f)
 
             ids = []
@@ -227,22 +216,28 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
             print(f"⚠️ Warning: ChildParentRetriever invoke failed: {e}")
             return {"content": []}
 
-    def multiple_invoke(
-        self,
-        rewritten_query: str,
-        parent_json_directory: str,
-        k: int,
-        filter_keyword: str,
-        exclude: bool,
-        exclude_ids: list,
-    ):
+    def multiple_invoke(self, config: RetrieverConfig):
+        """
+        Args:
+             - config, RetrieverConfig: holds the args for the retriever: rewritten query, search type, and search kwargs
+
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        rewritten_query = config.rewritten_query
+        search_params = config.search_params
+
         try:
-            filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
             children_result = self.full_retriever.invoke(
-                rewritten_query, filter_conditions, k
+                RetrieverConfig(
+                    rewritten_query=rewritten_query,
+                    search_params=search_params)
             )
+
             specialization_result = self.specialization_retriever.invoke(
-                rewritten_query, filter_conditions, k
+                RetrieverConfig(
+                    rewritten_query=rewritten_query,
+                    search_params=search_params)
             )
 
             # Extract content from the results
@@ -255,7 +250,7 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
                 else []
             )
 
-            with open(parent_json_directory, "r") as f:
+            with open(self.parent_json_directory, "r") as f:
                 parent_docs = json.load(f)
 
             ids = []
