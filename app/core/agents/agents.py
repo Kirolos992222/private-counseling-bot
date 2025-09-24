@@ -66,6 +66,7 @@ async def primo_arrivant_agent(state: State) -> str:
 
     formated_hist = format_history_with_summary(chat_history)
     print(formated_hist)
+    # Todo: If the following line returned 'None', This would raise an 'AttributeError' error
     prompt = pull_prompt_from_langsmith("primo_arrivant_prompt")
     combined_prompt = prompt.format(question=user_input, chat_history=formated_hist)
     messages = [HumanMessage(content=combined_prompt)]
