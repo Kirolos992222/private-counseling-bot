@@ -7,23 +7,37 @@ import json
 
 class BasicRetriever(RetrieverInterface):
     def __init__(self, directory: str, embedding_name: str):
+        """
+        a basic vector store wrapper with no custom logic.
+
+        Args:
+             - director, str: vector store directory
+             - embedding_name, str: name of embedding model
+        """
         self.directory = directory
         self.embedding_name = embedding_name
         # ✅ Get the actual Chroma vectorstore, not the wrapper
         vectorstore_wrapper = BasicVectorstore(self.directory, self.embedding_name)
         self.vectorstore = vectorstore_wrapper.get_vectorstore()
-        self.retriever = self._create(self.vectorstore)
 
-    def _create(self, vectorstore):
-        return vectorstore.as_retriever()
+    def invoke(self, config: RetrieverConfig):
+        """
+        retrieve documents from the retriever
 
-    def invoke(self, rewritten_query):
-        results = self.retriever.invoke(rewritten_query)
+        Args:
+            - config, RetrieverConfig: holds the args for the retriever
+
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        search_params = config.search_params
+        rewritten_query = config.rewritten_query
+
+        retriever = self.vectorstore.as_retriever(**search_params)
+        results = retriever.invoke(rewritten_query)
         return {"content": results}
 
-    def multiple_invoke(
-        self, rewritten_query: str, parent_json_directory: Optional[str]
-    ):
+    def multiple_invoke(self, config: RetrieverConfig):
         pass
 
 
@@ -33,6 +47,13 @@ class FilterRetriever(RetrieverInterface):
         directory: str,
         embedding_name: str,
     ):
+        """
+        a vector store wrapper.
+
+        Args:
+             - director, str: vector store directory
+             - embedding_name, str: name of embedding model
+        """
         self.directory = directory
         self.embedding_name = embedding_name
         try:
@@ -44,81 +65,49 @@ class FilterRetriever(RetrieverInterface):
             print(f"⚠️ Warning: Failed to initialize vectorstore: {e}")
             self.vectorstore_wrapper = None
             self.vectorstore = None
-        self.filter_keyword = None
-        self.k_value = None
-        self.retriever = self._create()
 
-    def _create(self):
-        if self.vectorstore is None:
-            print("⚠️ Warning: Vectorstore is None, retriever will return empty results")
-            return self
+    # ✅ Rest of the methods remain the same...
+    def invoke(self, config: RetrieverConfig):
+        """
+        returns documents from retriever
+
+        Args:
+            - config, RetrieverConfig: holds the args for the retriever
+
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        search_params = config.search_params
+        rewritten_query = config.rewritten_query
 
         try:
-            if self.filter_keyword:
-                # ✅ Use the actual Chroma vectorstore (not the wrapper)
-                self.retriever = self.vectorstore.as_retriever(
-                    search_type="mmr",
-                    search_kwargs={
-                        "k": self.k_value,
-                        "where": {"program_type": {"$in": self.filter_keyword}},
-                        "lambda_mult": 0.7,
-                    },
-                )
-            else:
-                # ✅ Use the actual Chroma vectorstore (not the wrapper)
-                self.retriever = self.vectorstore.as_retriever(
-                    search_kwargs={
-                        "k": self.k_value,
-                        "where": {
-                            "program_type": {
-                                "$in": [
-                                    "less selective master",
-                                    "Mastère Spécialisé®",
-                                    "MSc",
-                                    "BBA",
-                                    "Other",
-                                    "Bachelor",
-                                    "MBA",
-                                    "Cycle Préparatoire",
-                                    "BTS",
-                                ]
-                            }
-                        },
-                    }
-                )
+            # get all keyword args from config and pass to retriever
+            retriever = self.vectorstore.as_retriever(**search_params)
+
         except Exception as e:
             print(f"⚠️ Warning: Failed to create retriever: {e}")
             # Fallback to basic retriever without filters
             try:
-                self.retriever = self.vectorstore.as_retriever(
-                    search_kwargs={"k": self.k_value or 10}
+                retriever = self.vectorstore.as_retriever(
+                    search_kwargs={"k": config.search_params.get("search_kwargs", {}).get("k", "")
+                                        or 10}
                 )
             except Exception as e2:
                 print(f"⚠️ Warning: Failed to create basic retriever: {e2}")
-                self.retriever = None
+                retriever = None
 
-        return self
-
-    # ✅ Rest of the methods remain the same...
-    def invoke(self, rewritten_query, filter_keyword, k_value):
-        self.filter_keyword = filter_keyword
-        self.k_value = k_value
-        self._create()
-
-        if self.vectorstore is None or self.retriever is None:
+        if self.vectorstore is None or retriever is None:
             print("⚠️ Warning: Retriever not available, returning empty results")
             return {"content": []}
 
         try:
-            results = self.retriever.invoke(rewritten_query)
+            results = retriever.invoke(rewritten_query)
             return {"content": results}
         except Exception as e:
             print(f"⚠️ Warning: Retrieval failed: {e}")
             return {"content": []}
 
-    def multiple_invoke(
-        self, rewritten_query: str, parent_json_directory: Optional[str]
-    ):
+    def multiple_invoke(self, config: RetrieverConfig):
         pass
 
 
@@ -156,59 +145,48 @@ class EnsembleRetrieverWrapper(RetrieverInterface):
         pass
 
 
-class ChildParentRetriever(RetrieverInterface, Excluding):
+class ChildParentRetriever(RetrieverInterface):
     def __init__(
         self,
         child_directory,
         embedding_name,
+        parent_json_dir,
         specialization_directory: Optional[str] = None,
     ):
+        """
+        Vector store wrapper with custom logic
+
+        Args:
+            - child_directory, str: directory of the vector store
+            - embedding_name, str: name of the embedding model
+            - parent_json_dir, str: directory of the parent json file
+            - specialization_directory, str: directory of the specialization directory
+        """
         self.child_directory = child_directory
         self.embedding_name = embedding_name
         self.specialization_directory = specialization_directory
-        self.full_retriever = FilterRetriever(self.child_directory, self.embedding_name)
-        self.specialization_retriever = FilterRetriever(
-            self.specialization_directory, self.embedding_name
-        )
+        self.full_retriever = FilterRetriever(self.child_directory,
+                                              self.embedding_name)
+        self.specialization_retriever = FilterRetriever(self.specialization_directory,
+                                                        self.embedding_name)
+        self.parent_json_directory = parent_json_dir
 
-    def _create(self):
-        pass
+    def invoke(self, config: RetrieverConfig):
+        """
+        Args:
+            - config, RetrieverConfig: holds the args for the retriever
 
-    def _exclude_ids(self, filter_keyword, exclude, exclude_ids):
-        filter_conditions = {}
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        rewritten_query = config.rewritten_query
+        search_params = config.search_params
 
-        # Handle exclusion of IDs
-        if exclude_ids:
-            filter_conditions["id"] = {"$nin": exclude_ids}
-
-        # Handle program type filtering
-        if filter_keyword:
-            if exclude:
-                # If exclude is True, exclude these program types
-                filter_conditions["program_type"] = {"$nin": filter_keyword}
-            else:
-                # If exclude is False, include only these program types
-                filter_conditions["program_type"] = {"$in": filter_keyword}
-
-        # If we have multiple conditions, wrap them in $and
-        if len(filter_conditions) > 1:
-            return {"$and": [{key: value} for key, value in filter_conditions.items()]}
-
-        return filter_conditions
-
-    def invoke(
-        self,
-        rewritten_query: str,
-        k: int,
-        filter_keyword: str,
-        exclude: bool,
-        parent_json_directory: str,
-        exclude_ids: list,
-    ):
         try:
-            filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
             children_result = self.full_retriever.invoke(
-                rewritten_query, filter_conditions, k
+                RetrieverConfig(
+                    rewritten_query=rewritten_query,
+                    search_params=search_params)
             )
 
             # Extract content from the result
@@ -216,7 +194,7 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
                 children_result.get("content", []) if children_result else []
             )
 
-            with open(parent_json_directory, "r") as f:
+            with open(self.parent_json_directory, "r") as f:
                 parent_data = json.load(f)
 
             ids = []
@@ -238,22 +216,28 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
             print(f"⚠️ Warning: ChildParentRetriever invoke failed: {e}")
             return {"content": []}
 
-    def multiple_invoke(
-        self,
-        rewritten_query: str,
-        parent_json_directory: str,
-        k: int,
-        filter_keyword: str,
-        exclude: bool,
-        exclude_ids: list,
-    ):
+    def multiple_invoke(self, config: RetrieverConfig):
+        """
+        Args:
+             - config, RetrieverConfig: holds the args for the retriever: rewritten query, search type, and search kwargs
+
+        Returns:
+            - {'content': result}, result is the output of the retriever
+        """
+        rewritten_query = config.rewritten_query
+        search_params = config.search_params
+
         try:
-            filter_conditions = self._exclude_ids(filter_keyword, exclude, exclude_ids)
             children_result = self.full_retriever.invoke(
-                rewritten_query, filter_conditions, k
+                RetrieverConfig(
+                    rewritten_query=rewritten_query,
+                    search_params=search_params)
             )
+
             specialization_result = self.specialization_retriever.invoke(
-                rewritten_query, filter_conditions, k
+                RetrieverConfig(
+                    rewritten_query=rewritten_query,
+                    search_params=search_params)
             )
 
             # Extract content from the results
@@ -266,7 +250,7 @@ class ChildParentRetriever(RetrieverInterface, Excluding):
                 else []
             )
 
-            with open(parent_json_directory, "r") as f:
+            with open(self.parent_json_directory, "r") as f:
                 parent_docs = json.load(f)
 
             ids = []

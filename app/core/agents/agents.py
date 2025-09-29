@@ -7,6 +7,7 @@ import asyncio
 from utils.logging_info import get_logger
 import os
 from .llms import llm_4o, llm_google_flash, llm_google_pro
+from ..retrievers.search_params import child_parent_retriever_search_params
 
 logger = get_logger(__name__)
 load_dotenv()
@@ -65,6 +66,7 @@ async def primo_arrivant_agent(state: State) -> str:
 
     formated_hist = format_history_with_summary(chat_history)
     print(formated_hist)
+    # Todo: If the following line returned 'None', This would raise an 'AttributeError' error
     prompt = pull_prompt_from_langsmith("primo_arrivant_prompt")
     combined_prompt = prompt.format(question=user_input, chat_history=formated_hist)
     messages = [HumanMessage(content=combined_prompt)]
@@ -276,17 +278,22 @@ async def child_parent_retriever_agent(state: State) -> dict:
 
         # Initialize retriever
         retriever = ChildParentRetriever(
-            full_vectorstore, embeddings_name, specialization_vectorstore
+            full_vectorstore, embeddings_name, json_dir, specialization_vectorstore
+        )
+
+        search_params = child_parent_retriever_search_params(
+            program_type,
+            k,
+            exclude,
+            exclude_ids
         )
 
         # Perform retrieval
         results = retriever.multiple_invoke(
-            rewritten_query=rewritten_query,
-            parent_json_directory=json_dir,
-            k=(k + 5),
-            filter_keyword=program_type,
-            exclude=exclude,
-            exclude_ids=exclude_ids,
+            RetrieverConfig(
+                rewritten_query=rewritten_query,
+                search_params=search_params
+            )
         )
 
         # Validate and process results
