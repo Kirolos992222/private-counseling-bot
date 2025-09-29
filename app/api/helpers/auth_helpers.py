@@ -6,6 +6,7 @@ from typing import Optional
 # from app.db.database.database_facade import DatabaseFacade
 from app.api.services.user_services import UserService
 
+
 async def get_current_user(email: Optional[EmailStr] = Query(None)):
     """Get current user from email parameter"""
     if not email:

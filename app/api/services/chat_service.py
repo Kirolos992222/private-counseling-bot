@@ -96,18 +96,20 @@ class ChatService:
                 if isinstance(chunk, str) and chunk:
                     full_response += chunk
                     # Send properly formatted SSE with JSON encoding
-                    if len(chunk) == 36 and chunk.count('-') == 4:
+                    if len(chunk) == 36 and chunk.count("-") == 4:
                         continue
                     escaped_chunk = json.dumps(chunk, ensure_ascii=False)
                     yield f"data: {escaped_chunk}\n\n"
 
             # After streaming is complete, get the run_id from the workflow instance
-            run_id = getattr(bot, 'current_run_id', None)
-            
+            run_id = getattr(bot, "current_run_id", None)
+
             # After streaming is complete, get metadata from workflow instance attributes
-            stream_completed = getattr(bot, 'stream_completed', False)
-            rewritten_query = getattr(bot, 'rewritten_query', None)
-            current_excluded_ids = getattr(bot, 'current_exclude_ids', actual_excluded_ids)
+            stream_completed = getattr(bot, "stream_completed", False)
+            rewritten_query = getattr(bot, "rewritten_query", None)
+            current_excluded_ids = getattr(
+                bot, "current_exclude_ids", actual_excluded_ids
+            )
 
             if stream_completed:
                 # Save excluded IDs
@@ -149,6 +151,10 @@ class ChatService:
             print(f"Full traceback: {traceback.format_exc()}")
 
             # Send error message in proper format
-            error_data = {"error": "Stream interrupted", "message": str(e), "run_id": run_id}
+            error_data = {
+                "error": "Stream interrupted",
+                "message": str(e),
+                "run_id": run_id,
+            }
             yield f"data: {json.dumps(error_data)}\n\n"
             yield "data: [DONE]\n\n"

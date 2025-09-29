@@ -1,0 +1,2689 @@
+# Educational Programs Directory
+
+*Total Programs: 1330*
+
+## 📊 Quick Statistics
+
+- **Fields of Study:** 4
+- **Program Types:** 1
+- **School Types:** 3
+
+## 🎓 Programs by Field
+
+### Arts Schools (193 programs)
+
+- **[ BTS Audiovisuel ](./bts-audiovisuel.md)** - CIFACOM (Galileo Group) | €8990
+- **[ Bachelor Chocolaterie/Confiserie & Entrepreneuriat ](./bachelor-chocolaterieconfiserie-entrepreneuriat.md)** - Institut Culinaire de France (Galileo Group) | €11600
+- **[ Bachelor Marketing digital ](./bachelor-marketing-digital.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €7400-€9000
+- **[Acting in English](./acting-in-english.md)** - Cours Florent (Galileo Group) | €8500
+- **[Année passerelle chef de projet digital ](./année-passerelle-chef-de-projet-digital.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €9000
+- **[BTS Montage Vidéo Postproduction](./bts-montage-vidéo-postproduction.md)** - BRASSART École des Métiers de la Création | €6540-€8600
+- **[Bachelor Animateur 2D/3D ](./bachelor-animateur-2d3d.md)** - Atelier De Sèvres (Galileo Group) | €11490
+- **[Bachelor Animation](./bachelor-animation.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[Bachelor Animation 2D](./bachelor-animation-2d.md)** - BELLECOUR (Galileo Group) | €8900-€9400
+- **[Bachelor Animation 3D](./bachelor-animation-3d.md)** - BELLECOUR (Galileo Group) | €8900-€9400
+- **[Bachelor Arts culinaires sucrés & Entrepreneuriat ](./bachelor-arts-culinaires-sucrés-entrepreneuriat.md)** - Institut Culinaire de France (Galileo Group) | €12000
+- **[Bachelor Assistant Designer in Sustainable Innovation](./bachelor-assistant-designer-in-sustainable-innovation.md)** - BESIGN School  | €8500-€10600
+- **[Bachelor Chef de Projet Digital ](./bachelor-chef-de-projet-digital.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €7400-€9000
+- **[Bachelor Communication Culturelle](./bachelor-communication-culturelle.md)** - IESA (Galileo Group) | €8450-€9650
+- **[Bachelor Concept Art](./bachelor-concept-art.md)** - BELLECOUR (Galileo Group) | €8900-€9400
+- **[Bachelor Concepteur d'images 2D/3D](./bachelor-concepteur-dimages-2d3d.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[Bachelor Concepteur en Cinéma d'Animation](./bachelor-concepteur-en-cinéma-danimation.md)** - Atelier De Sèvres (Galileo Group) | €12090
+- **[Bachelor Cosmétiques & Luxe - Développement Commercial et Marketing](./bachelor-cosmétiques-luxe-développement-commercial-et-marketing.md)** - ITM Paris (Galileo Group) | €9400-€9990
+- **[Bachelor Création digitale](./bachelor-création-digitale.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €7400-€9000
+- **[Bachelor Design Graphique](./bachelor-design-graphique.md)** - BELLECOUR (Galileo Group) | €7500-€8500
+- **[Bachelor Design Graphique](./bachelor-design-graphique.md)** - CIFACOM (Galileo Group) | €7600-€8200
+- **[Bachelor Design d'Espace](./bachelor-design-despace.md)** - BELLECOUR (Galileo Group) | €7500-€8500
+- **[Bachelor Design de Mode](./bachelor-design-de-mode.md)** - BELLECOUR (Galileo Group) | €7500-€8500
+- **[Bachelor Design de Mode](./bachelor-design-de-mode.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[Bachelor Design de mode](./bachelor-design-de-mode.md)** - École de Condé (Groupe AD Éducation) | €7350-€9300
+- **[Bachelor Design d’espace](./bachelor-design-despace.md)** - École de Condé (Groupe AD Éducation) | €7350-€9300
+- **[Bachelor Design graphique](./bachelor-design-graphique.md)** - École de Condé (Groupe AD Éducation) | €7350-€9300
+- **[Bachelor Design produit](./bachelor-design-produit.md)** - École de Condé (Groupe AD Éducation) | €7350-€9300
+- **[Bachelor Designer de Mode](./bachelor-designer-de-mode.md)** - Atelier Chardon Savard (Galileo Group) | €2510-€11770
+- **[Bachelor Directeur de Production ](./bachelor-directeur-de-production.md)** - CIFACOM (Galileo Group) | Price not available
+- **[Bachelor Développeur Web](./bachelor-développeur-web.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €7400-€9000
+- **[Bachelor Fashion Business](./bachelor-fashion-business.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[Bachelor Fashion Business](./bachelor-fashion-business.md)** - ISTITUTO MARANGONI (Galileo Group) | €24600-€25300
+- **[Bachelor Fashion Business & Marketing](./bachelor-fashion-business-marketing.md)** - IFA Paris (EDH Group) | €9700-€10700
+- **[Bachelor Fashion Design](./bachelor-fashion-design.md)** - IFA Paris (EDH Group) | €9700-€10700
+- **[Bachelor Fashion Design](./bachelor-fashion-design.md)** - ISTITUTO MARANGONI (Galileo Group) | €24600-€25300
+- **[Bachelor Fashion Designer ](./bachelor-fashion-designer.md)** - Atelier Chardon Savard (Galileo Group) | €2510-€13620
+- **[Bachelor Fashion Styling & Creative Direction](./bachelor-fashion-styling-creative-direction.md)** - ISTITUTO MARANGONI (Galileo Group) | €24600-€25300
+- **[Bachelor Game Design](./bachelor-game-design.md)** - Sup de Création (OMNES Group) | €7950-€8900
+- **[Bachelor Game Design](./bachelor-game-design.md)** - BELLECOUR (Galileo Group) | €8900-€9400
+- **[Bachelor Gemmologue Expert](./bachelor-gemmologue-expert.md)** - Institut National de Gemmologie (Groupe AD Éducation) | €8600-€9500
+- **[Bachelor Graphic Design](./bachelor-graphic-design.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[Bachelor ICC - Industries Culturelles et Créatives](./bachelor-icc-industries-culturelles-et-créatives.md)** - IESA (Galileo Group) | €8450-€9650
+- **[Bachelor Illustration & bande dessinée](./bachelor-illustration-bande-dessinée.md)** - École de Condé (Groupe AD Éducation) | €7350-€9300
+- **[Bachelor Jeu vidéo](./bachelor-jeu-vidéo.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[Bachelor Maquillage & Coiffure](./bachelor-maquillage-coiffure.md)** - ITM Paris (Galileo Group) | €8550
+- **[Bachelor Maquilleur Mode & Beauté ](./bachelor-maquilleur-mode-beauté.md)** - ITM Paris (Galileo Group) | €8550
+- **[Bachelor Maquilleur cinéma & effets spéciaux](./bachelor-maquilleur-cinéma-effets-spéciaux.md)** - ITM Paris (Galileo Group) | €8550
+- **[Bachelor Marché de l'art](./bachelor-marché-de-lart.md)** - IESA (Galileo Group) | €8450-€9650
+- **[Bachelor Monteur Réalisateur](./bachelor-monteur-réalisateur.md)** - CIFACOM (Galileo Group) | Price not available
+- **[Bachelor Monteur-Truquiste](./bachelor-monteur-truquiste.md)** - CIFACOM (Galileo Group) | Price not available
+- **[Bachelor Motion & Animation](./bachelor-motion-animation.md)** - Sup de Création (OMNES Group) | €7950-€8900
+- **[Bachelor Motion Design](./bachelor-motion-design.md)** - CIFACOM (Galileo Group) | Price not available
+- **[Bachelor Photographie & Images animées](./bachelor-photographie-images-animées.md)** - École de Condé (Groupe AD Éducation) | €7650-€8900
+- **[Bachelor Production Culturelle](./bachelor-production-culturelle.md)** - IESA (Galileo Group) | €8450-€9650
+- **[Bachelor Préservation du patrimoine](./bachelor-préservation-du-patrimoine.md)** - École de Condé (Groupe AD Éducation) | €7950-€8750
+- **[Bachelor Pâtisserie & Entrepreneuriat ](./bachelor-pâtisserie-entrepreneuriat.md)** - Institut Culinaire de France (Galileo Group) | €11600
+- **[Bachelor Responsable Communication de Mode](./bachelor-responsable-communication-de-mode.md)** - Atelier Chardon Savard (Galileo Group) | €10870-€11670
+- **[Bachelor Techniques de l’animation 3D](./bachelor-techniques-de-lanimation-3d.md)** - École de Condé (Groupe AD Éducation) | €7350-€8050
+- **[Bachelor chef de projet culturel](./bachelor-chef-de-projet-culturel.md)** - EAC (Groupe AD Éducation) | €7300-€8050
+- **[Bachelor création et réalisation audiovisuelle](./bachelor-création-et-réalisation-audiovisuelle.md)** - Sup de Création (OMNES Group) | €7950-€8900
+- **[Bachelor design visuel et création graphique](./bachelor-design-visuel-et-création-graphique.md)** - Sup de Création (OMNES Group) | €7950-€8900
+- **[Bachelor in Arts Management](./bachelor-in-arts-management.md)** - IESA (Galileo Group) | €9650-€10050
+- **[Bachelor in Culinary Arts and Entrepreneurship](./bachelor-in-culinary-arts-and-entrepreneurship.md)** - FERRANDI Paris | €14700
+- **[Bachelor in F&B and Hospitality Management](./bachelor-in-fb-and-hospitality-management.md)** - FERRANDI Paris | €13900
+- **[Bachelor in Management et Tech Design](./bachelor-in-management-et-tech-design.md)** - RUBIKA | €10500
+- **[Bachelor marché de l’art](./bachelor-marché-de-lart.md)** - EAC (Groupe AD Éducation) | €7300-€8050
+- **[Bachelor marketing du luxe](./bachelor-marketing-du-luxe.md)** - EAC (Groupe AD Éducation) | €7300-€8050
+- **[Cycle Bachelor](./cycle-bachelor.md)** -  ICART École du management de la culture et du marché de l’art | €8000-€9150
+- **[Cycle Expert](./cycle-expert.md)** -  ICART École du management de la culture et du marché de l’art | €8680-€11880
+- **[Formation Animation 2D](./formation-animation-2d.md)** - RUBIKA | €9450
+- **[Formation Animation 3D](./formation-animation-3d.md)** - RUBIKA | €9450
+- **[Formation Animation 3D & Immersion](./formation-animation-3d-immersion.md)** - BRASSART École des Métiers de la Création | €6300-€8620
+- **[Formation Architecte d’intérieur](./formation-architecte-dintérieur.md)** - CREAD École d'Architecte d'Intérieur | €7900-€10420
+- **[Formation Arts Graphiques & Illustration](./formation-arts-graphiques-illustration.md)** - BRASSART École des Métiers de la Création | €6300-€8200
+- **[Formation Assistant Réalisateur](./formation-assistant-réalisateur.md)** - CLCF (Galileo Group) | €8750-€9990
+- **[Formation Cinéma](./formation-cinéma.md)** - CLCF (Galileo Group) | €8750-€10400
+- **[Formation Communication](./formation-communication.md)** - PENNINGHEN (Galileo Group) | €10990-€15990
+- **[Formation Création & Management pour l’industrie du Parfum](./formation-création-management-pour-lindustrie-du-parfum.md)** - École Supérieure du Parfum & de la Cosmétique (Groupe AD Éducation) | €8550-€10000
+- **[Formation Design Global](./formation-design-global.md)** - École Bleue (EDH Group) | €11740
+- **[Formation Design Produit](./formation-design-produit.md)** - RUBIKA | €9450
+- **[Formation Design Territoire(s) & Maîtrise d'usage(s)](./formation-design-territoires-maîtrise-dusages.md)** - STRATE (Galileo Group) | €11190
+- **[Formation Design Transport](./formation-design-transport.md)** - RUBIKA | €9450
+- **[Formation Designer 3D](./formation-designer-3d.md)** - RUBIKA | €9450
+- **[Formation Direction Artistique](./formation-direction-artistique.md)** - BRASSART École des Métiers de la Création | €6300-€9600
+- **[Formation Film Stop Motion](./formation-film-stop-motion.md)** - MoPA École Internationale du Cinéma d'Animation | €8340-€9060
+- **[Formation Film d'Animation 3D](./formation-film-danimation-3d.md)** - MoPA École Internationale du Cinéma d'Animation | €8340-€9060
+- **[Formation Formulation & Management pour l’industrie cosmétique](./formation-formulation-management-pour-lindustrie-cosmétique.md)** - École Supérieure du Parfum & de la Cosmétique (Groupe AD Éducation) | €9450
+- **[Formation Game Art](./formation-game-art.md)** - RUBIKA | €9450
+- **[Formation Game Design](./formation-game-design.md)** - RUBIKA | €9450
+- **[Formation Game Design & Jeux Vidéo](./formation-game-design-jeux-vidéo.md)** - BRASSART École des Métiers de la Création | €7360-€9600
+- **[Formation Game Programming](./formation-game-programming.md)** - RUBIKA | €9450
+- **[Formation Infographie Éco-conception](./formation-infographie-éco-conception.md)** - BRASSART École des Métiers de la Création | €6300-€8200
+- **[Formation Make-up Artist](./formation-make-up-artist.md)** - ITM Paris (Galileo Group) | €8550
+- **[Formation Monteur](./formation-monteur.md)** - CLCF (Galileo Group) | €8750-€9990
+- **[Formation Scripte](./formation-scripte.md)** - CLCF (Galileo Group) | €8750-€9750
+- **[Formation Scénariste](./formation-scénariste.md)** - CLCF (Galileo Group) | €8750-€9750
+- **[Formation Scénographie](./formation-scénographie.md)** - École Bleue (EDH Group) | €11740
+- **[Formation UX Design](./formation-ux-design.md)** - RUBIKA | €9450
+- **[Formation architecte d’intérieur](./formation-architecte-dintérieur.md)** - ESAIL (FIGS Group) | €8500-€11000
+- **[Formation cinéma et audiovisuel](./formation-cinéma-et-audiovisuel.md)** - ÉSEC École de Cinéma & Audiovisuel | €7850-€9780
+- **[Formation design UX & interaction(s)](./formation-design-ux-interactions.md)** - STRATE (Galileo Group) | €10400-€11190
+- **[Formation design d'Identité(s)](./formation-design-didentités.md)** - STRATE (Galileo Group) | €10400-€11190
+- **[Formation design d’espace(s)](./formation-design-despaces.md)** - STRATE (Galileo Group) | €10400-€11190
+- **[Formation design industriel & ingénierie](./formation-design-industriel-ingénierie.md)** - STRATE (Galileo Group) | €11190
+- **[Formation design mobilité(s) durable(s)](./formation-design-mobilités-durables.md)** - STRATE (Galileo Group) | €11190
+- **[Formation design produit(s)](./formation-design-produits.md)** - STRATE (Galileo Group) | €10400-€11190
+- **[Formation design prototypage](./formation-design-prototypage.md)** - STRATE (Galileo Group) | €9960
+- **[Formation design transport & mobilité(s)](./formation-design-transport-mobilités.md)** - STRATE (Galileo Group) | €10400-€11190
+- **[Formation designer d’intérieur](./formation-designer-dintérieur.md)** - ESAIL (FIGS Group) | €7500
+- **[Formation directeur de production](./formation-directeur-de-production.md)** - CLCF (Galileo Group) | €8750-€9750
+- **[Formation en Architecture Intérieure](./formation-en-architecture-intérieure.md)** - PENNINGHEN (Galileo Group) | €10990-€15990
+- **[Formation en Direction Artistique](./formation-en-direction-artistique.md)** - PENNINGHEN (Galileo Group) | €10990-€15990
+- **[Interior Architect & Design Program](./interior-architect-design-program.md)** - LISAA (Galileo Group) | €11740-€13440
+- **[MBA Fashion Entrepreneurship – Design Major](./mba-fashion-entrepreneurship-design-major.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA Fashion Entrepreneurship – Tech Major](./mba-fashion-entrepreneurship-tech-major.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA Fashion House Creative Direction](./mba-fashion-house-creative-direction.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA Fashion Image & Media Production](./mba-fashion-image-media-production.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA Fashion and Luxury Marketing](./mba-fashion-and-luxury-marketing.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA International Art Market](./mba-international-art-market.md)** -  ICART École du management de la culture et du marché de l’art | €11680-€11880
+- **[MBA Spécialisé Ingénierie Culturelle & Management](./mba-spécialisé-ingénierie-culturelle-management.md)** -  ICART École du management de la culture et du marché de l’art | €11680
+- **[MBA Spécialisé Music Business Management ](./mba-spécialisé-music-business-management.md)** -  ICART École du management de la culture et du marché de l’art | €11680
+- **[MBA Sustainable Fashion – Business Major](./mba-sustainable-fashion-business-major.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA Sustainable Fashion – Design Major](./mba-sustainable-fashion-design-major.md)** - IFA Paris (EDH Group) | €8650-€9500
+- **[MBA in Arts & Cultural Management](./mba-in-arts-cultural-management.md)** - IESA (Galileo Group) | €19990
+- **[MBA in Contemporary Art: Sales, Display and Collecting](./mba-in-contemporary-art-sales-display-and-collecting.md)** - IESA (Galileo Group) | €16850
+- **[MBA in Performing arts management & Entertainment](./mba-in-performing-arts-management-entertainment.md)** - IESA (Galileo Group) | €16850
+- **[MSc Direction Artistique & Design Graphique ](./msc-direction-artistique-design-graphique.md)** - Sup de Création (OMNES Group) | €9800-€10450
+- **[MSc Recherche & Innovation Créative](./msc-recherche-innovation-créative.md)** - Sup de Création (OMNES Group) | €8150
+- **[MSc Strategy & Design for the anthropocene ](./msc-strategy-design-for-the-anthropocene.md)** - STRATE (Galileo Group) | €12950
+- **[MSc Team Créatif](./msc-team-créatif.md)** - Sup de Création (OMNES Group) | €7800-€8150
+- **[MSc in Hospitality Management](./msc-in-hospitality-management.md)** - FERRANDI Paris | €13900-€20000
+- **[Master Art Direction](./master-art-direction.md)** - LISAA (Galileo Group) | €13440
+- **[Master In Transportation Design](./master-in-transportation-design.md)** - STRATE (Galileo Group) | €12850
+- **[Master in Art Direction for Fashion](./master-in-art-direction-for-fashion.md)** - École de Condé (Groupe AD Éducation) | €10000
+- **[Master in Design Transition](./master-in-design-transition.md)** - STRATE (Galileo Group) | €12850
+- **[Master in Interior Architect & Global Design ](./master-in-interior-architect-global-design.md)** - LISAA (Galileo Group) | €13440
+- **[Master in Sustainable Innovation](./master-in-sustainable-innovation.md)** - BESIGN School  | €11000
+- **[Master in interior architecture and scenography of luxury ](./master-in-interior-architecture-and-scenography-of-luxury.md)** - École de Condé (Groupe AD Éducation) | €10000
+- **[Mastère Achat et sourcing des produits de la mode](./mastère-achat-et-sourcing-des-produits-de-la-mode.md)** - École de Condé (Groupe AD Éducation) | €9500
+- **[Mastère Animation 2D/3D](./mastère-animation-2d3d.md)** - LISAA (Galileo Group) | €12890
+- **[Mastère Architecture d'Intérieur](./mastère-architecture-dintérieur.md)** - BELLECOUR (Galileo Group) | Price not available
+- **[Mastère Architecture d’intérieur et scénographie](./mastère-architecture-dintérieur-et-scénographie.md)** - École de Condé (Groupe AD Éducation) | €9500
+- **[Mastère Art ancien et moderne](./mastère-art-ancien-et-moderne.md)** - IESA (Galileo Group) | €9650-€10150
+- **[Mastère Art contemporain](./mastère-art-contemporain.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Mastère Communication](./mastère-communication.md)** - PENNINGHEN (Galileo Group) | €15990
+- **[Mastère Communication & Image de Mode](./mastère-communication-image-de-mode.md)** - LISAA (Galileo Group) | €10900
+- **[Mastère Communication Digitale 4.0](./mastère-communication-digitale-40.md)** - LISAA (Galileo Group) | €12890
+- **[Mastère Conservation-restauration du Patrimoine](./mastère-conservation-restauration-du-patrimoine.md)** - École de Condé (Groupe AD Éducation) | €4200-€8750
+- **[Mastère Créateur de Mode](./mastère-créateur-de-mode.md)** - Atelier Chardon Savard (Galileo Group) | €12850-€13320
+- **[Mastère Data marketing  ](./mastère-data-marketing.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €10000
+- **[Mastère Design Produit ](./mastère-design-produit.md)** - RUBIKA | Price not available
+- **[Mastère Design Transport ](./mastère-design-transport.md)** - RUBIKA | Price not available
+- **[Mastère Design de Mode & Création de Marque](./mastère-design-de-mode-création-de-marque.md)** - LISAA (Galileo Group) | €10500-€10900
+- **[Mastère Design en Recherche, innovation et développement](./mastère-design-en-recherche-innovation-et-développement.md)** - École de Condé (Groupe AD Éducation) | €9500
+- **[Mastère Design produit, mobilier & services](./mastère-design-produit-mobilier-services.md)** - École de Condé (Groupe AD Éducation) | €9500
+- **[Mastère Digital Design & Creative Technologies](./mastère-digital-design-creative-technologies.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €10000
+- **[Mastère Direction Artistique](./mastère-direction-artistique.md)** - CIFACOM (Galileo Group) | Price not available
+- **[Mastère Direction Artistique & Réalisation Audiovisuelle](./mastère-direction-artistique-réalisation-audiovisuelle.md)** - Sup de Création (OMNES Group) | €9800-€10450
+- **[Mastère Direction Artistique & Ux/Ui Lead Design](./mastère-direction-artistique-uxui-lead-design.md)** - Sup de Création (OMNES Group) | €9800-€10450
+- **[Mastère Direction Artistique et Design Digital](./mastère-direction-artistique-et-design-digital.md)** - BELLECOUR (Galileo Group) | Price not available
+- **[Mastère Direction artistique de la mode](./mastère-direction-artistique-de-la-mode.md)** - École de Condé (Groupe AD Éducation) | €9500
+- **[Mastère Direction artistique en design graphique](./mastère-direction-artistique-en-design-graphique.md)** - École de Condé (Groupe AD Éducation) | €9500
+- **[Mastère Expert de l’animation 2D/3D](./mastère-expert-de-lanimation-2d3d.md)** - École de Condé (Groupe AD Éducation) | €8350
+- **[Mastère Fashion & Luxury Brand Management](./mastère-fashion-luxury-brand-management.md)** - ISTITUTO MARANGONI (Galileo Group) | €32450-€33000
+- **[Mastère Fashion Buying & Merchandising](./mastère-fashion-buying-merchandising.md)** - ISTITUTO MARANGONI (Galileo Group) | €33000
+- **[Mastère Fashion Design](./mastère-fashion-design.md)** - ISTITUTO MARANGONI (Galileo Group) | €32450-€33000
+- **[Mastère Fashion Design & Innovation](./mastère-fashion-design-innovation.md)** - LISAA (Galileo Group) | €12890
+- **[Mastère Fashion Styling, Creative Direction & Digital Content](./mastère-fashion-styling-creative-direction-digital-content.md)** - ISTITUTO MARANGONI (Galileo Group) | €33000
+- **[Mastère Illustration – bande dessinée](./mastère-illustration-bande-dessinée.md)** - École de Condé (Groupe AD Éducation) | €8350-€9300
+- **[Mastère Innovation x Design ](./mastère-innovation-x-design.md)** - STRATE (Galileo Group) | €12900
+- **[Mastère Jeu Vidéo](./mastère-jeu-vidéo.md)** - LISAA (Galileo Group) | €12890
+- **[Mastère Jewellery and Product Management](./mastère-jewellery-and-product-management.md)** - ISTITUTO MARANGONI (Galileo Group) | €32100
+- **[Mastère Luxury Accessories Design](./mastère-luxury-accessories-design.md)** - ISTITUTO MARANGONI (Galileo Group) | €33000
+- **[Mastère Luxury Hospitality & Customer Experience Management](./mastère-luxury-hospitality-customer-experience-management.md)** - ISTITUTO MARANGONI (Galileo Group) | €32100
+- **[Mastère Management de la musique](./mastère-management-de-la-musique.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Mastère Manager en Communication de Mode](./mastère-manager-en-communication-de-mode.md)** - Atelier Chardon Savard (Galileo Group) | €11000-€11520
+- **[Mastère Production et distribution cinéma & audiovisuel](./mastère-production-et-distribution-cinéma-audiovisuel.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Mastère Stratégies e-business](./mastère-stratégies-e-business.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €10000
+- **[Mastère User Experience & Interface ](./mastère-user-experience-interface.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €10000
+- **[Mastère Vidéo & digital contents  ](./mastère-vidéo-digital-contents.md)** - ESD École Supérieure du Digital (Groupe AD Éducation) | €10000
+- **[Mastère administration de structures culturelles](./mastère-administration-de-structures-culturelles.md)** - EAC (Groupe AD Éducation) | €9200
+- **[Mastère commissariat d’exposition](./mastère-commissariat-dexposition.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Mastère communication et marketing des industries culturelles](./mastère-communication-et-marketing-des-industries-culturelles.md)** - EAC (Groupe AD Éducation) | €9200
+- **[Mastère marché de l'art](./mastère-marché-de-lart.md)** - EAC (Groupe AD Éducation) | €9200
+- **[Mastère marketing du luxe](./mastère-marketing-du-luxe.md)** - EAC (Groupe AD Éducation) | €9200
+- **[Mastère politiques de médiation culturelle](./mastère-politiques-de-médiation-culturelle.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Mastère production et diffusion de spectacle vivant](./mastère-production-et-diffusion-de-spectacle-vivant.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Mastère stratégie de communication culturelle](./mastère-stratégie-de-communication-culturelle.md)** - IESA (Galileo Group) | €9650-€10140
+- **[Prépa Animation](./prépa-animation.md)** - Atelier De Sèvres (Galileo Group) | €11190
+- **[Prépa Animation Internationale ](./prépa-animation-internationale.md)** - Atelier De Sèvres (Galileo Group) | €12190
+- **[Prépa Art](./prépa-art.md)** - Atelier De Sèvres (Galileo Group) | €11190
+- **[Prépa Art Internationalele ](./prépa-art-internationalele.md)** - Atelier De Sèvres (Galileo Group) | €12190
+
+### Business School (883 programs)
+
+- **[  Bachelor Responsable d'Activité ](./bachelor-responsable-dactivité.md)** - IFAG (FIGS Group) | €9230-€10230
+- **[ BTS Collaborateur Juriste Notarial](./bts-collaborateur-juriste-notarial.md)** - ESARC (Galileo Group) | €5700
+- **[ BTS Tourisme ](./bts-tourisme.md)** - IEFT (FIGS Group) | €12460
+- **[ Bachelor Chargé des Ressources Humaines ](./bachelor-chargé-des-ressources-humaines.md)** - IFAG (FIGS Group) | €8900
+- **[ Bachelor Commerce Marketing Option Entrepreneuriat](./bachelor-commerce-marketing-option-entrepreneuriat.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[ Bachelor Communication Vins & Spiritueux](./bachelor-communication-vins-spiritueux.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[ Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[ Bachelor Responsable Développement Touristique Territorial](./bachelor-responsable-développement-touristique-territorial.md)** - IEFT (FIGS Group) | €9100
+- **[ Bachelor Responsable d’Etablissement Touristique ](./bachelor-responsable-detablissement-touristique.md)** - IEFT (FIGS Group) | €15000
+- **[ MBA Manager de la Stratégie Touristique et Commerciale ](./mba-manager-de-la-stratégie-touristique-et-commerciale.md)** - IEFT (FIGS Group) | €11375
+- **[ MIB Master International Business](./mib-master-international-business.md)** - European Business School (GA ÉDUCATION) | €12500
+- **[ MSc Circular Economy and Sustainable Innovation](./msc-circular-economy-and-sustainable-innovation.md)** - ESDES Business School | €13000
+- **[ MSc Gestion de Patrimoine et Banque Privée](./msc-gestion-de-patrimoine-et-banque-privée.md)** - ESSCA Business School  | €18400
+- **[ MSc International Business](./msc-international-business.md)** - Montpellier Business School | €13400-€16900
+- **[ MSc International sustainable development ](./msc-international-sustainable-development.md)** - 3A (FIGS Group) | €9950-€10200
+- **[ MSc Management et Expertise Agricole et Agroalimentaire ](./msc-management-et-expertise-agricole-et-agroalimentaire.md)** - IHEDREA (FIGS Group)  | €10600
+- **[ MSc Management et Expertise Agricole et Agroalimentaire (Crédit Agricole)](./msc-management-et-expertise-agricole-et-agroalimentaire-crédit-agricole.md)** - IHEDREA (FIGS Group)  | €11000
+- **[ MSc Wine Management ](./msc-wine-management.md)** - Burgundy School of Business | €18000
+- **[ MSc in Finance](./msc-in-finance.md)** - International University of Monaco (OMNES Group) | €28970
+- **[ MSc in International Business Development](./msc-in-international-business-development.md)** - ESCE International Business School (OMNES Group) | €10490-€10962
+- **[ Master in AI & Data Analytics for Business](./master-in-ai-data-analytics-for-business.md)** - IÉSEG School of Management | €11350-€19700
+- **[ Master in Management for Sustainability](./master-in-management-for-sustainability.md)** - IÉSEG School of Management | €10600-€18200
+- **[ Mastère Professionnel Marketing d’Influence ](./mastère-professionnel-marketing-dinfluence.md)** - FFOLLOZZ (IGENSIA Group) | Price not available
+- **[ Mastère Spécialisés® (MS) Manager en Gestion de Patrimoine Financier ](./mastère-spécialisés-ms-manager-en-gestion-de-patrimoine-financier.md)** - SKEMA Business School  | €18000
+- **[ Mastère Spécialisé® (MS) Gestion Patrimoniale et Financière](./mastère-spécialisé-ms-gestion-patrimoniale-et-financière.md)** - Brest Business School | €12500
+- **[Année Passerelle Communication](./année-passerelle-communication.md)** - Narratiiv (Galileo Group) | €8800
+- **[Année Passerelle Création et Design Graphique](./année-passerelle-création-et-design-graphique.md)** - Narratiiv (Galileo Group) | €8800
+- **[Année Passerelle Journalisme](./année-passerelle-journalisme.md)** - Narratiiv (Galileo Group) | €8800
+- **[Année Passerelle Ressources Humaines](./année-passerelle-ressources-humaines.md)** - ESG RH (GALILEO Group) | €8900
+- **[Année Préparatoire pour un MSc en alternance](./année-préparatoire-pour-un-msc-en-alternance.md)** - NEOMA Business School | €10500
+- **[Année passerelle Marketing & Communication](./année-passerelle-marketing-communication.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €7750-€8100
+- **[BBA Agri et Agro Manager](./bba-agri-et-agro-manager.md)** - IHEDREA (FIGS Group)  | €8600-€9975
+- **[BBA Bachelor in Business Administration](./bba-bachelor-in-business-administration.md)** - EM Normandie Business School | €10000
+- **[BBA Big Data & Management](./bba-big-data-management.md)** - Audencia  | €16000
+- **[BBA Digital Operations Management](./bba-digital-operations-management.md)** - ISC Paris Grande École de Commerce | €11500-€12000
+- **[BBA International](./bba-international.md)** - EXCELIA Business School | €12400-€124000
+- **[BBA International Business Management](./bba-international-business-management.md)** - INSEEC (OMNES Group) | €13073-€13493
+- **[BBA Responsable Développement RH](./bba-responsable-développement-rh.md)** - IGS-RH (IGENSIA Group) | €10080
+- **[BBA Sustainability & Innovation Management](./bba-sustainability-innovation-management.md)** - ISC Paris Grande École de Commerce | €11500-€12000
+- **[BTS Agricole Gestion et Protection de la Nature (GPN) i](./bts-agricole-gestion-et-protection-de-la-nature-gpn-i.md)** - IET (FIGS Group)  | €3400
+- **[BTS CG Comptabilité Gestion](./bts-cg-comptabilité-gestion.md)** - ESARC (Galileo Group) | €5700
+- **[BTS Commerce International](./bts-commerce-international.md)** - IPAG Business School | €5950
+- **[BTS Communication](./bts-communication.md)** - Narratiiv (Galileo Group) | €6700
+- **[BTS Communication](./bts-communication.md)** - ESARC (Galileo Group) | €5700
+- **[BTS Communication](./bts-communication.md)** - IPAG Business School | €5950
+- **[BTS Communication](./bts-communication.md)** - Sup de Com (FIGS Group) | €6820
+- **[BTS Comptabilité Gestion (CG)](./bts-comptabilité-gestion-cg.md)** - ESG FINANCE (GALILEO Group) | €5900-€6200
+- **[BTS Conseil et Commercialisation de Solutions Techniques (CCST)](./bts-conseil-et-commercialisation-de-solutions-techniques-ccst.md)** - IFAG (FIGS Group) | €9250
+- **[BTS GPME Gestion de la PME](./bts-gpme-gestion-de-la-pme.md)** - ESARC (Galileo Group) | €5700
+- **[BTS Gestion de la  PME (GPME)](./bts-gestion-de-la-pme-gpme.md)** - IFAG (FIGS Group) | €14500
+- **[BTS Gestion des PME-PMI](./bts-gestion-des-pme-pmi.md)** - IPAG Business School | €5950
+- **[BTS MCO Management Commercial Opérationnel](./bts-mco-management-commercial-opérationnel.md)** - ESARC (Galileo Group) | €5700
+- **[BTS Management Commercial Opérationnel (MCO)](./bts-management-commercial-opérationnel-mco.md)** - IFAG (FIGS Group) | €15000
+- **[BTS Management Commercial Opérationnel (MCO) ](./bts-management-commercial-opérationnel-mco.md)** - IDRAC (FIGS Group) | €6650
+- **[BTS Management commercial opérationnel ](./bts-management-commercial-opérationnel.md)** - IPAG Business School | €5950
+- **[BTS NDRC Négociation et Digitalisation de la Relation Client](./bts-ndrc-négociation-et-digitalisation-de-la-relation-client.md)** - ESARC (Galileo Group) | €5700
+- **[BTS Négociation et Digitalisation de la Relation Client (NDRC) ](./bts-négociation-et-digitalisation-de-la-relation-client-ndrc.md)** - IDRAC (FIGS Group) | €6225
+- **[BTS PI Professions Immobilières](./bts-pi-professions-immobilières.md)** - ESARC (Galileo Group) | €5700
+- **[BTS Professions Immobilières](./bts-professions-immobilières.md)** - IPAG Business School | €5950
+- **[BTS Professions Immobilières (PI) ](./bts-professions-immobilières-pi.md)** - IMSI (IGENSIA Group) | €8450
+- **[BTS Professions Immobilières (PI) ](./bts-professions-immobilières-pi.md)** - IDRAC (FIGS Group) | €6225
+- **[BTS Support à l'Action Managériale (SAM) ](./bts-support-à-laction-managériale-sam.md)** - IDRAC (FIGS Group) | €6225
+- **[BTS Tourisme](./bts-tourisme.md)** - ESARC (Galileo Group) | €5700
+- **[BTS banque conseiller de clientèle](./bts-banque-conseiller-de-clientèle.md)** - ESARC (Galileo Group) | €5700
+- **[BTSA Analyse, Conduite et Stratégie de l’Entreprise agricole (ACSE)](./btsa-analyse-conduite-et-stratégie-de-lentreprise-agricole-acse.md)** - IHEDREA (FIGS Group)  | €8400
+- **[Bachelor 3 Animateur Qualité Sécurité Environnement (QSE)](./bachelor-3-animateur-qualité-sécurité-environnement-qse.md)** - IET (FIGS Group)  | €9870
+- **[Bachelor 3 Chargé de Projet Transition Écologique](./bachelor-3-chargé-de-projet-transition-écologique.md)** - IET (FIGS Group)  | €9870
+- **[Bachelor Affaires & Relations Internationales](./bachelor-affaires-relations-internationales.md)** - EMLV Business School (Léonard de Vinci) | €8100
+- **[Bachelor Banque Assurance](./bachelor-banque-assurance.md)** - INSEEC (OMNES Group) | €9912-€11225
+- **[Bachelor Business & Marketing](./bachelor-business-marketing.md)** - ICD (IGENSIA Group) | €8650
+- **[Bachelor Business Developer](./bachelor-business-developer.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Business Développement & Start-up](./bachelor-business-développement-start-up.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Chargé des Ressources Humaines](./bachelor-chargé-des-ressources-humaines.md)** - IGS-RH (IGENSIA Group) | €10080
+- **[Bachelor Commerce International](./bachelor-commerce-international.md)** - IPAG Business School | €8100-€8300
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Rouen (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Lyon (Galileo Group) | €8100
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESGCI (GALILEO Group) | €8500-€9200
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Tours (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing ](./bachelor-commerce-marketing.md)** - ESG Strasbourg (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing ](./bachelor-commerce-marketing.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing ](./bachelor-commerce-marketing.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing - Entrepreneuriat ](./bachelor-commerce-marketing-entrepreneuriat.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing spécialisation Entrepreneuriat](./bachelor-commerce-marketing-spécialisation-entrepreneuriat.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce Marketing – Entrepreneuriat ](./bachelor-commerce-marketing-entrepreneuriat.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce et Marketing Digital](./bachelor-commerce-et-marketing-digital.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce et Marketing Digital](./bachelor-commerce-et-marketing-digital.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce et Marketing Digital](./bachelor-commerce-et-marketing-digital.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Commerce à l'international ](./bachelor-commerce-à-linternational.md)** - INSEEC (OMNES Group) | €8075-€11393
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Communication](./bachelor-communication.md)** - Narratiiv (Galileo Group) | €8300-€8800
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Nantes (Galileo Group) | €8100
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Strasbourg (Galileo Group) | €7900-€8100
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Rouen (Galileo Group) | €7900-€8100
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Tours (Galileo Group) | €7900-€8100
+- **[Bachelor Communication ](./bachelor-communication.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Communication & Création ](./bachelor-communication-création.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Création d'entreprise ](./bachelor-communication-création-dentreprise.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Culture Food](./bachelor-communication-culture-food.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Digital ](./bachelor-communication-digital.md)** - Sup de Com (FIGS Group) | €8120-€8338
+- **[Bachelor Communication & Engagement citoyen](./bachelor-communication-engagement-citoyen.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Gaming](./bachelor-communication-gaming.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Musique](./bachelor-communication-musique.md)** - Sup de Com (FIGS Group) | €8120-€8338
+- **[Bachelor Communication & Média audio](./bachelor-communication-média-audio.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Métiers de l’influence](./bachelor-communication-métiers-de-linfluence.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Publicité](./bachelor-communication-publicité.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €7750-€8300
+- **[Bachelor Communication & Sport](./bachelor-communication-sport.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication & Événementiel](./bachelor-communication-événementiel.md)** - Sup de Com (FIGS Group) | €3900-€8338
+- **[Bachelor Communication Image & Co](./bachelor-communication-image-co.md)** - ISCPA (IGENSIA Group) | €8450
+- **[Bachelor Communication Impact](./bachelor-communication-impact.md)** - ISCPA (IGENSIA Group) | €8450
+- **[Bachelor Communication du sport](./bachelor-communication-du-sport.md)** - ESG SPORT (GALILEO Group) | €6900-€9900
+- **[Bachelor Communication et Création Visuelle](./bachelor-communication-et-création-visuelle.md)** - Sup de Pub (OMNES Group) | €8978-€10385
+- **[Bachelor Communication et Digital](./bachelor-communication-et-digital.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor Communication et Digital](./bachelor-communication-et-digital.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Communication et Développement Durable](./bachelor-communication-et-développement-durable.md)** - ESG ACT (GALILEO Group) | €6800-€9000
+- **[Bachelor Communication et Marketing Digital](./bachelor-communication-et-marketing-digital.md)** - Sup de Pub (OMNES Group) | €8978-€10385
+- **[Bachelor Communication et digital](./bachelor-communication-et-digital.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor Communication et Évènementiel](./bachelor-communication-et-évènementiel.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor Communication Événementielle digitale](./bachelor-communication-événementielle-digitale.md)** - ESGCI (GALILEO Group) | €8500-€9200
+- **[Bachelor Communication événementielle](./bachelor-communication-événementielle.md)** - Sup de Pub (OMNES Group) | €9965-€10385
+- **[Bachelor Community Manager](./bachelor-community-manager.md)** - Narratiiv (Galileo Group) | €8300-€8800
+- **[Bachelor Comptabilité - Gestion - Finance](./bachelor-comptabilité-gestion-finance.md)** - IGEFI (FIGS Group) | €9398
+- **[Bachelor Coordinateur de projets alternatifs et solidaires ](./bachelor-coordinateur-de-projets-alternatifs-et-solidaires.md)** - 3A (FIGS Group) | €9000-€9950
+- **[Bachelor Coordination de projets de développement international et sociétal](./bachelor-coordination-de-projets-de-développement-international-et-sociétal.md)** - 3A (FIGS Group) | €9000-€9950
+- **[Bachelor Corporate Finance](./bachelor-corporate-finance.md)** - ESCE International Business School (OMNES Group) | €7812-€10133
+- **[Bachelor Création audiovisuelle](./bachelor-création-audiovisuelle.md)** - Sup de Pub (OMNES Group) | €10175-€10385
+- **[Bachelor Création de contenu et Communication](./bachelor-création-de-contenu-et-communication.md)** - Narratiiv (Galileo Group) | €8900
+- **[Bachelor Création graphique](./bachelor-création-graphique.md)** - Sup de Pub (OMNES Group) | €10175-€10385
+- **[Bachelor Créativité et Design ](./bachelor-créativité-et-design.md)** - KEDGE Business School | €8500
+- **[Bachelor Digital & International Business](./bachelor-digital-international-business.md)** - EMLV Business School (Léonard de Vinci) | €8100
+- **[Bachelor Digital Business Development](./bachelor-digital-business-development.md)** - European Business School (GA ÉDUCATION) | €8000
+- **[Bachelor Digital Business, IA et Data ](./bachelor-digital-business-ia-et-data.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Digital Marketing](./bachelor-digital-marketing.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Digital Web marketing](./bachelor-digital-web-marketing.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Digital, Community & Réseaux Sociaux ](./bachelor-digital-community-réseaux-sociaux.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Droit](./bachelor-droit.md)** - ESAM (IGENSIA Group) | €8450
+- **[Bachelor Droit et Business](./bachelor-droit-et-business.md)** - ELIJE (Galileo Group) | €7500-€7700
+- **[Bachelor Droit et Pratique des affaires](./bachelor-droit-et-pratique-des-affaires.md)** - École HEAD | €7250
+- **[Bachelor Développement International](./bachelor-développement-international.md)** - Merkure Business School (Galileo Group) | €7700-€7900
+- **[Bachelor Développement de clientèle](./bachelor-développement-de-clientèle.md)** - Sup Career (OMNES Group) | Price not available
+- **[Bachelor E-Sport Business - Communication Digitale et Événementielle ](./bachelor-e-sport-business-communication-digitale-et-événementielle.md)** - ESG SPORT (GALILEO Group) | €6900-€8500
+- **[Bachelor Finance](./bachelor-finance.md)** - ESG FINANCE (GALILEO Group) | €8900-€9400
+- **[Bachelor Finance ](./bachelor-finance.md)** - ESAM (IGENSIA Group) | €8450
+- **[Bachelor Finance d’entreprise](./bachelor-finance-dentreprise.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor First Year Program](./bachelor-first-year-program.md)** - EXCELIA Business School | €9800
+- **[Bachelor Game Design](./bachelor-game-design.md)** - Sup de Pub (OMNES Group) | €9545-€10385
+- **[Bachelor Gestion Finance](./bachelor-gestion-finance.md)** - ESG Lyon (Galileo Group) | €8100
+- **[Bachelor Gestion Finance ](./bachelor-gestion-finance.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Gestion de Patrimoine ](./bachelor-gestion-de-patrimoine.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Gestionnaire RH et RSE](./bachelor-gestionnaire-rh-et-rse.md)** - Sup Career (OMNES Group) | Price not available
+- **[Bachelor Gestionnaire financier](./bachelor-gestionnaire-financier.md)** - Sup Career (OMNES Group) | Price not available
+- **[Bachelor Généraliste](./bachelor-généraliste.md)** - ESG Rouen (Galileo Group) | €7900-€8100
+- **[Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Tours (Galileo Group) | €7900-€8100
+- **[Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Strasbourg (Galileo Group) | €7900-€8100
+- **[Bachelor Généraliste Augmenté](./bachelor-généraliste-augmenté.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Généraliste Augmenté](./bachelor-généraliste-augmenté.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Généraliste Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor Hôtellerie](./bachelor-hôtellerie.md)** - ESG TOURISME (GALILEO Group)  | €9300
+- **[Bachelor Immobilier - Responsable Commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Immobilier – Responsable Commercial ](./bachelor-immobilier-responsable-commercial.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor International Business](./bachelor-international-business.md)** - ESCE International Business School (OMNES Group) | €10133
+- **[Bachelor International Marketing and Communication](./bachelor-international-marketing-and-communication.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €8300-€9000
+- **[Bachelor International trade](./bachelor-international-trade.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor International trade](./bachelor-international-trade.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor International trade](./bachelor-international-trade.md)** - ESG Tours (Galileo Group) | €7900-€8100
+- **[Bachelor Journalisme](./bachelor-journalisme.md)** - ISCPA (IGENSIA Group) | €8450
+- **[Bachelor Journalisme](./bachelor-journalisme.md)** - Narratiiv (Galileo Group) | €8100-€8800
+- **[Bachelor Luxe - Développement Commercial et Marketing](./bachelor-luxe-développement-commercial-et-marketing.md)** - ESG LUXE (GALILEO Luxe) | €8300-€9300
+- **[Bachelor Luxe - Développement commercial ](./bachelor-luxe-développement-commercial.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor Luxe – Communication et Influence](./bachelor-luxe-communication-et-influence.md)** - ESG LUXE (GALILEO Luxe) | €8300-€9300
+- **[Bachelor Luxe – Responsable Commercial d'Immobilier de Prestige](./bachelor-luxe-responsable-commercial-dimmobilier-de-prestige.md)** - ESG LUXE (GALILEO Luxe) | €8900-€9300
+- **[Bachelor Luxury Business](./bachelor-luxury-business.md)** - Sup de Luxe | €9700-€10900
+- **[Bachelor Management](./bachelor-management.md)** - ESAM (IGENSIA Group) | €8450
+- **[Bachelor Management & Digital Business](./bachelor-management-digital-business.md)** - IMT Business School | €7500
+- **[Bachelor Management & Gestion](./bachelor-management-gestion.md)** - INSEEC (OMNES Group) | €9912-€11225
+- **[Bachelor Management International](./bachelor-management-international.md)** - EM Normandie Business School | €8500-€9000
+- **[Bachelor Management de projet en Design et Communication ](./bachelor-management-de-projet-en-design-et-communication.md)** - Audencia  | €8500
+- **[Bachelor Management des organisations](./bachelor-management-des-organisations.md)** - ESCE International Business School (OMNES Group) | €7812-€10133
+- **[Bachelor Management du Luxe](./bachelor-management-du-luxe.md)** - IPAG Business School | €8100-€8300
+- **[Bachelor Management et Développement Durable](./bachelor-management-et-développement-durable.md)** - ESG ACT (GALILEO Group) | €6800-€9000
+- **[Bachelor Marketing](./bachelor-marketing.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor Marketing & Développement de Produits](./bachelor-marketing-développement-de-produits.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Marketing digital](./bachelor-marketing-digital.md)** - ESGCI (GALILEO Group) | €8900
+- **[Bachelor Marketing d’influence](./bachelor-marketing-dinfluence.md)** - FFOLLOZZ (IGENSIA Group) | €7950
+- **[Bachelor Marketing et Commerce](./bachelor-marketing-et-commerce.md)** - ESG Nantes (Galileo Group) | €8100
+- **[Bachelor Marketing et Développement Durable](./bachelor-marketing-et-développement-durable.md)** - ESG ACT (GALILEO Group) | €6800-€9000
+- **[Bachelor Marketing et communication digitale](./bachelor-marketing-et-communication-digitale.md)** - IPAG Business School | €8100-€8300
+- **[Bachelor Marketing, Communication & Événementiel](./bachelor-marketing-communication-événementiel.md)** - INSEEC (OMNES Group) | €8073-€11225
+- **[Bachelor Motion design / Expériences immersives](./bachelor-motion-design-expériences-immersives.md)** - Sup de Pub (OMNES Group) | €10175-€10385
+- **[Bachelor Paie et Audit Social ](./bachelor-paie-et-audit-social.md)** - IGEFI (FIGS Group) | €7699
+- **[Bachelor Production Image & Co](./bachelor-production-image-co.md)** - ISCPA (IGENSIA Group) | €8450
+- **[Bachelor RH et Transformation digitale](./bachelor-rh-et-transformation-digitale.md)** - IGS-RH (IGENSIA Group) | €1800-€10080
+- **[Bachelor RH – Chargé de Gestion Sociale et RSE](./bachelor-rh-chargé-de-gestion-sociale-et-rse.md)** - INSEEC (OMNES Group) | €11225
+- **[Bachelor Relations Internationales & Sciences Politiques](./bachelor-relations-internationales-sciences-politiques.md)** - HEIP (OMNES Group) | €9545-€10133
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Strasbourg (Galileo Group) | €7900-€8100
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Rouen (Galileo Group) | €7900-€8100
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Nantes (Galileo Group) | €8100
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Tours (Galileo Group) | €7900-€8100
+- **[Bachelor Responsable d'Agence et de Commerce](./bachelor-responsable-dagence-et-de-commerce.md)** - IFAG (FIGS Group) | €8900
+- **[Bachelor Responsable des Ressources Humaines](./bachelor-responsable-des-ressources-humaines.md)** - ESG Lyon (Galileo Group) | €8100
+- **[Bachelor Responsable des Ressources Humaines ](./bachelor-responsable-des-ressources-humaines.md)** - ESG Toulouse (Galileo Group) | €7900-€8100
+- **[Bachelor Responsable d’une salle de sport](./bachelor-responsable-dune-salle-de-sport.md)** - ESG SPORT (GALILEO Group) | €6900-€9900
+- **[Bachelor Ressources Humaines](./bachelor-ressources-humaines.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor Ressources Humaines](./bachelor-ressources-humaines.md)** - ESG Montpellier (Galileo Group) | €7900-€8100
+- **[Bachelor Ressources Humaines ](./bachelor-ressources-humaines.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Ressources humaine](./bachelor-ressources-humaine.md)** - ESG RH (GALILEO Group) | €8700-€8900
+- **[Bachelor Restauration - Développement Commercial](./bachelor-restauration-développement-commercial.md)** - ESG TOURISME (GALILEO Group)  | €9300
+- **[Bachelor Sport Business](./bachelor-sport-business.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Stratégie Digitale](./bachelor-stratégie-digitale.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €7750-€9000
+- **[Bachelor Stratégie de Communication & Marketing](./bachelor-stratégie-de-communication-marketing.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €7750-€9000
+- **[Bachelor Stratégie de communication](./bachelor-stratégie-de-communication.md)** - Sup de Pub (OMNES Group) | €9965-€10385
+- **[Bachelor Technologie & Management](./bachelor-technologie-management.md)** - EMLV Business School (Léonard de Vinci) | €7300
+- **[Bachelor Tourisme et Développement Commercial ](./bachelor-tourisme-et-développement-commercial.md)** - ESG TOURISME (GALILEO Group)  | €9300
+- **[Bachelor Tourisme et Hôtellerie - Développement commercial](./bachelor-tourisme-et-hôtellerie-développement-commercial.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor Tourisme et Hôtellerie - Développement commercial ](./bachelor-tourisme-et-hôtellerie-développement-commercial.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor Tourisme et Hôtellerie - Développement commercial ](./bachelor-tourisme-et-hôtellerie-développement-commercial.md)** - ESG Rouen (Galileo Group) | €7900-€8100
+- **[Bachelor Transaction et gestion immobilières](./bachelor-transaction-et-gestion-immobilières.md)** - INSEEC (OMNES Group) | €8075-€11225
+- **[Bachelor Vins & Spiritueux](./bachelor-vins-spiritueux.md)** - INSEEC (OMNES Group) | €9912-€11225
+- **[Bachelor de Sup de Pub ](./bachelor-de-sup-de-pub.md)** - Sup de Pub (OMNES Group) | €7850-€9190
+- **[Bachelor de l’ISC Paris](./bachelor-de-lisc-paris.md)** - ISC Paris Grande École de Commerce | €10400-€10800
+- **[Bachelor droit des entreprises et RH](./bachelor-droit-des-entreprises-et-rh.md)** - ESMD (FIGS Group) | €7300
+- **[Bachelor en Communication](./bachelor-en-communication.md)** - Audencia  | €7900
+- **[Bachelor en Immobilier et Finance](./bachelor-en-immobilier-et-finance.md)** - INSEEC (OMNES Group) | €8900
+- **[Bachelor en Management](./bachelor-en-management.md)** - Brest Business School | €9900
+- **[Bachelor en Management des Services](./bachelor-en-management-des-services.md)** - NEOMA Business School | €7500-€12000
+- **[Bachelor en Management et Sciences de l'Ingénieur](./bachelor-en-management-et-sciences-de-lingénieur.md)** - SKEMA Business School  | €14000
+- **[Bachelor en Management et Sciences de l'Ingénieur](./bachelor-en-management-et-sciences-de-lingénieur.md)** - IET (FIGS Group)  | €14000
+- **[Bachelor en Produits Financiers, Immobilier & Assurance](./bachelor-en-produits-financiers-immobilier-assurance.md)** - INSEEC (OMNES Group) | €8900
+- **[Bachelor en Relations Internationales ](./bachelor-en-relations-internationales.md)** - ILERI (FIGS Group) | €8700-€9300
+- **[Bachelor en Sciences du Management - Business Development](./bachelor-en-sciences-du-management-business-development.md)** - ICD (IGENSIA Group) | €8650
+- **[Bachelor en Sciences du Management - Event Management](./bachelor-en-sciences-du-management-event-management.md)** - ICD (IGENSIA Group) | €8650
+- **[Bachelor généraliste ](./bachelor-généraliste.md)** - ESGCI (GALILEO Group) | €8500-€9200
+- **[Bachelor immobilier – Responsable commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Immobilier (GALILEO Group) | €8100-€9000
+- **[Bachelor immobilier – Responsable commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Tours (Galileo Group) | €7900-€8100
+- **[Bachelor immobilier – Responsable commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Rouen (Galileo Group) | €7900-€8100
+- **[Bachelor in Business](./bachelor-in-business.md)** - EXCELIA Business School | €9600-€9900
+- **[Bachelor in Business](./bachelor-in-business.md)** - ESDES Business School | €8811-€9000
+- **[Bachelor in Business Administration](./bachelor-in-business-administration.md)** - CEFAM (FIGS Group) | €5485-€13560
+- **[Bachelor in Digital Marketing & E-Commerce Management ](./bachelor-in-digital-marketing-e-commerce-management.md)** - Clermont School of Business | €7900
+- **[Bachelor in Fashion & Luxury Retail Management](./bachelor-in-fashion-luxury-retail-management.md)** - The American Business School of Paris (IGENSIA Group) | €11100
+- **[Bachelor in International Business ](./bachelor-in-international-business.md)** - INSEEC (OMNES Group) | €9912-€11393
+- **[Bachelor in International Business (BIB) ](./bachelor-in-international-business-bib.md)** - IÉSEG School of Management | €11850
+- **[Bachelor in International Management](./bachelor-in-international-management.md)** - Clermont School of Business | €7900
+- **[Bachelor in International Management ](./bachelor-in-international-management.md)** - ESSCA Business School  | €10800
+- **[Bachelor in Management](./bachelor-in-management.md)** - ICN Business School | €8750-€9500
+- **[Bachelor in Management](./bachelor-in-management.md)** - ISTEC Business School Paris | €8950-€9950
+- **[Bachelor in Management](./bachelor-in-management.md)** - Burgundy School of Business | €9000-€11000
+- **[Bachelor in Management](./bachelor-in-management.md)** - Rennes School of Business | €11000
+- **[Bachelor in Management](./bachelor-in-management.md)** - Toulouse Business School | €12700
+- **[Bachelor in Management](./bachelor-in-management.md)** - KEDGE Business School | €9200
+- **[Bachelor in Management ](./bachelor-in-management.md)** - Audencia  | €9700
+- **[Bachelor in Management and Tech Design ](./bachelor-in-management-and-tech-design.md)** - IÉSEG School of Management | €10500
+- **[Bachelor in Marketing & Business ](./bachelor-in-marketing-business.md)** - IDRAC (FIGS Group) | €7100-€8990
+- **[Bachelor in Sport Business ](./bachelor-in-sport-business.md)** - ESG SPORT (GALILEO Group) | €6900-€9900
+- **[Bachelor in international trade](./bachelor-in-international-trade.md)** - ESG Aix-en-Provence (Galileo Group) | €7900-€8100
+- **[Bachelor in international trade](./bachelor-in-international-trade.md)** - ESG Rennes (Galileo Group) | €7900-€8100
+- **[Bachelor in international trade ](./bachelor-in-international-trade.md)** - ESG Bordeaux (Galileo Group) | €7900-€8100
+- **[Bachelor luxe et services personnalisés ](./bachelor-luxe-et-services-personnalisés.md)** - INSEEC (OMNES Group) | €9912-€11225
+- **[Bachelor of Arts](./bachelor-of-arts.md)** - École Ferrières | €10000-€11000
+- **[Bachelor of Arts in Humanities](./bachelor-of-arts-in-humanities.md)** - HEIP (OMNES Group) | €10133
+- **[Bachelor of Business Administration](./bachelor-of-business-administration.md)** - International University of Monaco (OMNES Group) | €15162-€16118
+- **[Bachelor of Business Administration (BBA)](./bachelor-of-business-administration-bba.md)** - IPAG Business School | €8900
+- **[Bachelor of Business Administration (BBA)](./bachelor-of-business-administration-bba.md)** - The American Business School of Paris (IGENSIA Group) | €11100
+- **[Bachelor of International Business](./bachelor-of-international-business.md)** - EM Strasbourg Business School | €8500
+- **[Bachelor of International Business Administration](./bachelor-of-international-business-administration.md)** - Montpellier Business School | €9950-€13000
+- **[Bachelor of Science in Data Science for Responsible Business](./bachelor-of-science-in-data-science-for-responsible-business.md)** - emlyon business school  | €14650
+- **[Bachelor of Science in Management](./bachelor-of-science-in-management.md)** - EDC Paris Business School | €8800-€10700
+- **[Bachelor Événementiel](./bachelor-événementiel.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €7750-€9000
+- **[Bachelor Événementiel & Communication](./bachelor-événementiel-communication.md)** - Narratiiv (Galileo Group) | €8300-€8800
+- **[Diplôme Comptabilité et Gestion](./diplôme-comptabilité-et-gestion.md)** - ESG Bordeaux (Galileo Group) | €6600
+- **[Diplôme Supérieur de Comptabilité et de Gestion DSCG](./diplôme-supérieur-de-comptabilité-et-de-gestion-dscg.md)** - IGEFI (FIGS Group) | €7675-€8799
+- **[Diplôme de Comptabilité et de Gestion](./diplôme-de-comptabilité-et-de-gestion.md)** - ESG Toulouse (Galileo Group) | €6600
+- **[Diplôme de Comptabilité et de Gestion](./diplôme-de-comptabilité-et-de-gestion.md)** - ESG Montpellier (Galileo Group) | €6600
+- **[Diplôme de Comptabilité et de Gestion DCG](./diplôme-de-comptabilité-et-de-gestion-dcg.md)** - IGEFI (FIGS Group) | €7443
+- **[Formation Assistant des Ressources Humaines](./formation-assistant-des-ressources-humaines.md)** - IFAG (FIGS Group) | €195-€8195
+- **[Formation Comptable & Financier d'entrepris](./formation-comptable-financier-dentrepris.md)** - IGEFI (FIGS Group) | €8787
+- **[Formation attaché(e) juridique](./formation-attachée-juridique.md)** - ESMD (FIGS Group) | €7300
+- **[Formation journaliste plurimédia](./formation-journaliste-plurimédia.md)** - EFJ École du nouveau journalisme | €8030-€9210
+- **[Formation manager de la communication](./formation-manager-de-la-communication.md)** - EFAP École des nouveau métiers de la communication  | €7770-€14250
+- **[Global BBA](./global-bba.md)** - emlyon business school  | €14300-€15500
+- **[Global BBA](./global-bba.md)** - NEOMA Business School | €14000
+- **[Global BBA](./global-bba.md)** - SKEMA Business School  | €14000
+- **[International BBA](./international-bba.md)** - KEDGE Business School | €11200
+- **[International Bachelor Progrsm](./international-bachelor-progrsm.md)** - ESCE International Business School (OMNES Group) | €7812-€10133
+- **[International Bachelor in Management](./international-bachelor-in-management.md)** - Paris School of Business | €9500-€9690
+- **[International Bachelor of Business Administration](./international-bachelor-of-business-administration.md)** - École Ferrières | €10900-€19500
+- **[LLM in Law and Business (admission: French degree)](./llm-in-law-and-business-admission-french-degree.md)** - École HEAD | €15900
+- **[LLM in Law and Business (admission: international degree)](./llm-in-law-and-business-admission-international-degree.md)** - École HEAD | €15900
+- **[Licence Professionnelle Responsable de Projet Développement Durable & Transitions](./licence-professionnelle-responsable-de-projet-développement-durable-transitions.md)** - HEIP (OMNES Group) | €10710
+- **[MBA Achats & Supply Chain Responsables ](./mba-achats-supply-chain-responsables.md)** - IDRAC (FIGS Group) | €13350
+- **[MBA Audit et contrôle de gestion](./mba-audit-et-contrôle-de-gestion.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Audit et contrôle de gestion](./mba-audit-et-contrôle-de-gestion.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Business Development en Systèmes d'Information](./mba-business-development-en-systèmes-dinformation.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Business Engineer](./mba-business-engineer.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Business Unit manager ](./mba-business-unit-manager.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Corporate Finance](./mba-corporate-finance.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Digital Business et Transformation des Organisations ](./mba-digital-business-et-transformation-des-organisations.md)** - IDRAC (FIGS Group) | €10900
+- **[MBA Digital Marketing and E-commerce](./mba-digital-marketing-and-e-commerce.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Direction Administrative et Financière DAF](./mba-direction-administrative-et-financière-daf.md)** - IGEFI (FIGS Group) | €9999
+- **[MBA Droit des affaires et juriste d'entreprise ](./mba-droit-des-affaires-et-juriste-dentreprise.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Expert en Communication et Événementiel ](./mba-expert-en-communication-et-événementiel.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Expert en Cybersécurité ](./mba-expert-en-cybersécurité.md)** - MBA ESG (Galileo Group) | €11200
+- **[MBA Expert en Stratégie Digitale](./mba-expert-en-stratégie-digitale.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Finance](./mba-finance.md)** - MBA ESG (Galileo Group) | €10200
+- **[MBA Finance et e-Contrôle des risques](./mba-finance-et-e-contrôle-des-risques.md)** - MBA ESG (Galileo Group) | €10900
+- **[MBA Gestion de Patrimoine ](./mba-gestion-de-patrimoine.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[MBA Gestion des Patrimoines](./mba-gestion-des-patrimoines.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Gestion des Ressources Humaines](./mba-gestion-des-ressources-humaines.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Ingénierie Culturelle & Management (Double diplôme par ICART)](./mba-ingénierie-culturelle-management-double-diplôme-par-icart.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Ingénierie d'affaires](./mba-ingénierie-daffaires.md)** - IDRAC (FIGS Group) | €10900
+- **[MBA Innovation Tech](./mba-innovation-tech.md)** - MBA ESG (Galileo Group) | €10200
+- **[MBA International Art Market (Dual degree by ICART)](./mba-international-art-market-dual-degree-by-icart.md)** - EFAP École des nouveau métiers de la communication  | €11680-€11880
+- **[MBA International Business Trade](./mba-international-business-trade.md)** - European Business School (GA ÉDUCATION) | €12000-€12500
+- **[MBA International Strategy](./mba-international-strategy.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[MBA International Tourism Manager](./mba-international-tourism-manager.md)** - IEFT (FIGS Group) | €11375
+- **[MBA International trade](./mba-international-trade.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Luxury Brand Marketing & International Management](./mba-luxury-brand-marketing-international-management.md)** - Sup de Luxe | €16300-€19300
+- **[MBA Luxury Management](./mba-luxury-management.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Management Hôtelier](./mba-management-hôtelier.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Management de Projets, Innovation et Technologie ](./mba-management-de-projets-innovation-et-technologie.md)** - MBA ESG (Galileo Group) | €11200
+- **[MBA Management de la production musicale et développement d'artiste](./mba-management-de-la-production-musicale-et-développement-dartiste.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Management des Achats](./mba-management-des-achats.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Management des achats](./mba-management-des-achats.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[MBA Management du Sport ](./mba-management-du-sport.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Management et Gestion des Entreprises](./mba-management-et-gestion-des-entreprises.md)** - MBA ESG (Galileo Group) | €10200
+- **[MBA Management et Marketing du Luxe](./mba-management-et-marketing-du-luxe.md)** - MBA ESG (Galileo Group) | €11200
+- **[MBA Manager Marketing Stratégique et Opérationnel](./mba-manager-marketing-stratégique-et-opérationnel.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Marketing and Customer Relationship Manager](./mba-marketing-and-customer-relationship-manager.md)** - ICD (IGENSIA Group) | €14000
+- **[MBA Marketing and Customer Relationship Manager  - International Business Development](./mba-marketing-and-customer-relationship-manager-international-business-development.md)** - ICD (IGENSIA Group) | €14000
+- **[MBA Marketing et Communication](./mba-marketing-et-communication.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA Marketing, e-Business & IA](./mba-marketing-e-business-ia.md)** - IDRAC (FIGS Group) | €10900
+- **[MBA Mode et Luxe](./mba-mode-et-luxe.md)** - MBA ESG (Galileo Group) | €10200
+- **[MBA Production Audiovisuelle](./mba-production-audiovisuelle.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA Spécialisé Brand Content, Stratégie Éditoriale & Nouveaux Médias](./mba-spécialisé-brand-content-stratégie-éditoriale-nouveaux-médias.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication & Gastronomie](./mba-spécialisé-communication-gastronomie.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication & Management Événementiel](./mba-spécialisé-communication-management-événementiel.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication & Marketing des Vins et Spiritueux](./mba-spécialisé-communication-marketing-des-vins-et-spiritueux.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication & Production Audiovisuelle](./mba-spécialisé-communication-production-audiovisuelle.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication & Relations Médias](./mba-spécialisé-communication-relations-médias.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication & Santé](./mba-spécialisé-communication-santé.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication Publique & Influence](./mba-spécialisé-communication-publique-influence.md)** - EFAP École des nouveau métiers de la communication  | €11680-€11830
+- **[MBA Spécialisé Communication RSE & Développement Durable](./mba-spécialisé-communication-rse-développement-durable.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Communication in Fashion Industries](./mba-spécialisé-communication-in-fashion-industries.md)** - EFAP École des nouveau métiers de la communication  | €11830
+- **[MBA Spécialisé Création & Stratégies Publicitaires](./mba-spécialisé-création-stratégies-publicitaires.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Digital Marketing & Business](./mba-spécialisé-digital-marketing-business.md)** - EFAP École des nouveau métiers de la communication  | €14250-€15710
+- **[MBA Spécialisé Digital Marketing & Business Beauty & Cosmetics](./mba-spécialisé-digital-marketing-business-beauty-cosmetics.md)** - EFAP École des nouveau métiers de la communication  | Price not available
+- **[MBA Spécialisé Digital Marketing & Business Health ](./mba-spécialisé-digital-marketing-business-health.md)** - EFAP École des nouveau métiers de la communication  | Price not available
+- **[MBA Spécialisé Digital Marketing & Business Luxe ](./mba-spécialisé-digital-marketing-business-luxe.md)** - EFAP École des nouveau métiers de la communication  | Price not available
+- **[MBA Spécialisé Luxury Communication & Strategies](./mba-spécialisé-luxury-communication-strategies.md)** - EFAP École des nouveau métiers de la communication  | €11830
+- **[MBA Spécialisé Music Business (Double diplôme par ICART)](./mba-spécialisé-music-business-double-diplôme-par-icart.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Spécialisé Sport Business & Communication](./mba-spécialisé-sport-business-communication.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Strategic Communication & Marketing](./mba-strategic-communication-marketing.md)** - EFAP École des nouveau métiers de la communication  | €11680
+- **[MBA Supply Chain Management](./mba-supply-chain-management.md)** - MBA ESG (Galileo Group) | €10200-€11200
+- **[MBA en Management de l'Hôtellerie](./mba-en-management-de-lhôtellerie.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA in Entrepreneurship and International Business Development](./mba-in-entrepreneurship-and-international-business-development.md)** - The American Business School of Paris (IGENSIA Group) | €11100
+- **[MBA in International Business Management](./mba-in-international-business-management.md)** - ISTEC Business School Paris | €7490-€8880
+- **[MBA spécialisé International Finance & Business](./mba-spécialisé-international-finance-business.md)** - European Business School (GA ÉDUCATION) | €12000-€12500
+- **[MBA spécialisé Marketing Business & Brand Management](./mba-spécialisé-marketing-business-brand-management.md)** - European Business School (GA ÉDUCATION) | €12000-€12500
+- **[MSC Audit & Pilotage de la Performance](./msc-audit-pilotage-de-la-performance.md)** - KEDGE Business School | €9500-€17500
+- **[MSC Management des Organisations](./msc-management-des-organisations.md)** - ESAM (IGENSIA Group) | €11025
+- **[MSc - ERCI - Diplomatie économique et développement international des entreprises](./msc-erci-diplomatie-économique-et-développement-international-des-entreprises.md)** - HEIP (OMNES Group) | €11225
+- **[MSc - ERCI - Politiques de défense et de sécurité internationale](./msc-erci-politiques-de-défense-et-de-sécurité-internationale.md)** - HEIP (OMNES Group) | €11225
+- **[MSc Achats & Supply Chain Management](./msc-achats-supply-chain-management.md)** - INSEEC (OMNES Group) | €13062-€15068
+- **[MSc Aerospace Management ](./msc-aerospace-management.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Analyse Financière Internationale](./msc-analyse-financière-internationale.md)** - NEOMA Business School | €18500
+- **[MSc ArtificiaI Intelligence for Business](./msc-artificiai-intelligence-for-business.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Artificial Intelligence & Digital Strategy Management](./msc-artificial-intelligence-digital-strategy-management.md)** - Burgundy School of Business | €16000
+- **[MSc Artificial Intelligence for Business Transformation](./msc-artificial-intelligence-for-business-transformation.md)** - SKEMA Business School  | €22000-€25000
+- **[MSc Arts & Creative Industries Management](./msc-arts-creative-industries-management.md)** - KEDGE Business School | €9500-€22500
+- **[MSc Arts & Cultural Management](./msc-arts-cultural-management.md)** - Burgundy School of Business | €16000
+- **[MSc Audit & Contrôle de Gestion](./msc-audit-contrôle-de-gestion.md)** - INSEEC (OMNES Group) | €13692-€14910
+- **[MSc Audit and Compliance](./msc-audit-and-compliance.md)** - ICN Business School | €12000-€14000
+- **[MSc Audit-Conseil et Contrôle](./msc-audit-conseil-et-contrôle.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Auditing, Management Accounting & Information Systems](./msc-auditing-management-accounting-information-systems.md)** - SKEMA Business School  | €19000
+- **[MSc Banking & Finance ](./msc-banking-finance.md)** - KEDGE Business School | €9500-€18500
+- **[MSc Banking and International Finance](./msc-banking-and-international-finance.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Banking, Finance and FinTech](./msc-banking-finance-and-fintech.md)** - EM Normandie Business School | €17000
+- **[MSc Banque d’Affaires & Ingénierie Financière](./msc-banque-daffaires-ingénierie-financière.md)** - INSEEC (OMNES Group) | €11697-€14910
+- **[MSc Banque et Chargé d'Affaires](./msc-banque-et-chargé-daffaires.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Banque et gestion de patrimoine](./msc-banque-et-gestion-de-patrimoine.md)** - ICN Business School | €12000-€14000
+- **[MSc Big Data & Artificial Intelligence for Business](./msc-big-data-artificial-intelligence-for-business.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Business Analytics](./msc-business-analytics.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Business Consulting & Decision Intelligence](./msc-business-consulting-decision-intelligence.md)** - SKEMA Business School  | €19000
+- **[MSc Business Development & Clients Grands Comptes](./msc-business-development-clients-grands-comptes.md)** - NEOMA Business School | €18500
+- **[MSc Business Development & Ingénierie d’affaires](./msc-business-development-ingénierie-daffaires.md)** - INSEEC (OMNES Group) | €13692-€14333
+- **[MSc Business Intelligence & Analytics](./msc-business-intelligence-analytics.md)** - Clermont School of Business | €12950
+- **[MSc Business Transformation for Sustainability](./msc-business-transformation-for-sustainability.md)** - KEDGE Business School | €9500-€17500
+- **[MSc Commercial Engineering & Project Management](./msc-commercial-engineering-project-management.md)** - INSEEC (OMNES Group) | €14532-€15068
+- **[MSc Communication & Brand Content](./msc-communication-brand-content.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Communication Corporate et Relations Publics](./msc-communication-corporate-et-relations-publics.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Communication de la Santé et du Bien Être](./msc-communication-de-la-santé-et-du-bien-être.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Communication des Industries Culturelles et Créatives](./msc-communication-des-industries-culturelles-et-créatives.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Communication d’Entreprise](./msc-communication-dentreprise.md)** - NEOMA Business School | €18500
+- **[MSc Communication et Design graphique](./msc-communication-et-design-graphique.md)** - Sup de Pub (OMNES Group) | €12443-€12653
+- **[MSc Communication et Production visuelle](./msc-communication-et-production-visuelle.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Communication et Stratégie Média](./msc-communication-et-stratégie-média.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Communication, Marketing d'Influence & Relations Presse](./msc-communication-marketing-dinfluence-relations-presse.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc Communication, Publicité & Stratégie Digitale](./msc-communication-publicité-stratégie-digitale.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc Complex Project Management ](./msc-complex-project-management.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Contrôle de Gestion et Business Intelligence](./msc-contrôle-de-gestion-et-business-intelligence.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Coopération internationale et action humanitaire](./msc-coopération-internationale-et-action-humanitaire.md)** - 3A (FIGS Group) | €9950-€10200
+- **[MSc Corporate Finance](./msc-corporate-finance.md)** - ICN Business School | €12000-€14000
+- **[MSc Corporate Finance & Fintech](./msc-corporate-finance-fintech.md)** - Clermont School of Business | €12950
+- **[MSc Corporate Finance & Investment Banking](./msc-corporate-finance-investment-banking.md)** - Burgundy School of Business | €16000
+- **[MSc Corporate Financial Management](./msc-corporate-financial-management.md)** - SKEMA Business School  | €19000
+- **[MSc Creative content et IA](./msc-creative-content-et-ia.md)** - Sup de Pub (OMNES Group) | €12128-€12653
+- **[MSc Creative strategies and strategic planning](./msc-creative-strategies-and-strategic-planning.md)** - Sup de Pub (OMNES Group) | €11645-€12653
+- **[MSc Creativity & Design Management](./msc-creativity-design-management.md)** - KEDGE Business School | €9500-€17500
+- **[MSc Création du contenu et Influence](./msc-création-du-contenu-et-influence.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Création et Réalisation audiovisuelle](./msc-création-et-réalisation-audiovisuelle.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Cultural & Creative Industries](./msc-cultural-creative-industries.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Data Analytics for Business](./msc-data-analytics-for-business.md)** - KEDGE Business School | €9500-€17500
+- **[MSc Data Management](./msc-data-management.md)** - Paris School of Business | Price not available
+- **[MSc Data Marketing et IA](./msc-data-marketing-et-ia.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Data Science & Artificial Intelligence](./msc-data-science-artificial-intelligence.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Data Science & Organisational Behaviour ](./msc-data-science-organisational-behaviour.md)** - Burgundy School of Business | €16000
+- **[MSc Data business & marketing ](./msc-data-business-marketing.md)** - ISC Paris Grande École de Commerce | Price not available
+- **[MSc Digital Business Analytics](./msc-digital-business-analytics.md)** - EMLV Business School (Léonard de Vinci) | €12700
+- **[MSc Digital Marketing](./msc-digital-marketing.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Digital Marketing ](./msc-digital-marketing.md)** - The American Business School of Paris (IGENSIA Group) | €11100-€11150
+- **[MSc Digital Marketing & E-Commerce](./msc-digital-marketing-e-commerce.md)** - INSEEC (OMNES Group) | €12275-€15068
+- **[MSc Digital Marketing & Omnichannel Strategy ](./msc-digital-marketing-omnichannel-strategy.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Digital Marketing & Sales](./msc-digital-marketing-sales.md)** - KEDGE Business School | €20400
+- **[MSc Digital Marketing and Artificial Intelligence](./msc-digital-marketing-and-artificial-intelligence.md)** - SKEMA Business School  | €19000
+- **[MSc Digital Marketing and e-Commerce](./msc-digital-marketing-and-e-commerce.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Digital Transformation & Business Consulting](./msc-digital-transformation-business-consulting.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Digital strategy and social media](./msc-digital-strategy-and-social-media.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Directeur des Établissements de Santé](./msc-directeur-des-établissements-de-santé.md)** - INSEEC (OMNES Group) | €12275-€14333
+- **[MSc Direction Artistique et Design Graphique](./msc-direction-artistique-et-design-graphique.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Défense Cybersécurité et Gestion des Risques](./msc-défense-cybersécurité-et-gestion-des-risques.md)** - ILERI (FIGS Group) | €10050-€10600
+- **[MSc Ecological and impact finance](./msc-ecological-and-impact-finance.md)** - KEDGE Business School | €9500-€20400
+- **[MSc Entrepreneurship](./msc-entrepreneurship.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Entrepreneurship & Innovation​](./msc-entrepreneurship-innovation.md)** - SKEMA Business School  | €19000
+- **[MSc Expert Financier](./msc-expert-financier.md)** - ESAM (IGENSIA Group) | €11025
+- **[MSc Finance](./msc-finance.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Finance & Big Data](./msc-finance-big-data.md)** - NEOMA Business School | €18500
+- **[MSc Finance and Risk Management](./msc-finance-and-risk-management.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Finance d'Entreprise & Ingénierie Financière](./msc-finance-dentreprise-ingénierie-financière.md)** - INSEEC (OMNES Group) | €11697-€14910
+- **[MSc Finance et Gestion des risques](./msc-finance-et-gestion-des-risques.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Financial Data Management](./msc-financial-data-management.md)** - EM Normandie Business School | €14500
+- **[MSc Financial Markets & Investments](./msc-financial-markets-investments.md)** - SKEMA Business School  | €23000-€27000
+- **[MSc Fintech & Digital Sustainability](./msc-fintech-digital-sustainability.md)** - ESAM (IGENSIA Group) | €11025
+- **[MSc Fiscalité, Droit des Affaires, Conseil & Gestion d’Entreprise](./msc-fiscalité-droit-des-affaires-conseil-gestion-dentreprise.md)** - INSEEC (OMNES Group) | €13692-€14910
+- **[MSc Gestion de Patrimoine & Marchés Immobiliers](./msc-gestion-de-patrimoine-marchés-immobiliers.md)** - INSEEC (OMNES Group) | €13692-€14910
+- **[MSc Gestion de patrimoine](./msc-gestion-de-patrimoine.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Gestion des Services Immobiliers](./msc-gestion-des-services-immobiliers.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Global Finance in a Sustainable World](./msc-global-finance-in-a-sustainable-world.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Global Luxury Brand Management](./msc-global-luxury-brand-management.md)** - Sup de Luxe | €14300-€30250
+- **[MSc Global Management](./msc-global-management.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Global Supply Chain Management](./msc-global-supply-chain-management.md)** - KEDGE Business School | €9500-€20400
+- **[MSc Global Supply Chain Management & Procurement](./msc-global-supply-chain-management-procurement.md)** - SKEMA Business School  | €22000-€25000
+- **[MSc Hospitality Management](./msc-hospitality-management.md)** - Paris School of Business | €9145-€14790
+- **[MSc Hospitality Management & Marketing ](./msc-hospitality-management-marketing.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Hospitality Management, Marketing du Tourisme & Expérience Client ](./msc-hospitality-management-marketing-du-tourisme-expérience-client.md)** - INSEEC (OMNES Group) | €13062-€15068
+- **[MSc Impact Finance & Fintech Management](./msc-impact-finance-fintech-management.md)** - ESDES Business School | €13000
+- **[MSc Ingénieur d'Affaires](./msc-ingénieur-daffaires.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc International Business](./msc-international-business.md)** - EMLV Business School (Léonard de Vinci) | €12700
+- **[MSc International Business](./msc-international-business.md)** - IMT Business School | €9000-€12000
+- **[MSc International Business](./msc-international-business.md)** - KEDGE Business School | €9500-€18500
+- **[MSc International Business ](./msc-international-business.md)** - Toulouse Business School | €14250-€19500
+- **[MSc International Business Development](./msc-international-business-development.md)** - ICN Business School | €12000-€14000
+- **[MSc International Business Development](./msc-international-business-development.md)** - NEOMA Business School | €15150-€19300
+- **[MSc International Business Management](./msc-international-business-management.md)** - INSEEC (OMNES Group) | €13062-€15162
+- **[MSc International Commerce & Digital Marketing](./msc-international-commerce-digital-marketing.md)** - Clermont School of Business | €12950
+- **[MSc International Event Marketing and Management](./msc-international-event-marketing-and-management.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc International Events Management](./msc-international-events-management.md)** - EM Normandie Business School | €14500
+- **[MSc International Finance](./msc-international-finance.md)** - NEOMA Business School | €16250-€21500
+- **[MSc International Finance & Investment](./msc-international-finance-investment.md)** - EMLV Business School (Léonard de Vinci) | €12700
+- **[MSc International Financial Analyst](./msc-international-financial-analyst.md)** - INSEEC (OMNES Group) | €13178-€15068
+- **[MSc International Human Resource Management ](./msc-international-human-resource-management.md)** - IGS-RH (IGENSIA Group) | €13125
+- **[MSc International Human Resources & Performance Management](./msc-international-human-resources-performance-management.md)** - SKEMA Business School  | €19000
+- **[MSc International Leadership & Innovation](./msc-international-leadership-innovation.md)** - École Ferrières | €10900
+- **[MSc International Logistics and Port Management](./msc-international-logistics-and-port-management.md)** - EM Normandie Business School | €14500
+- **[MSc International Luxury Industries Management](./msc-international-luxury-industries-management.md)** - Toulouse Business School | €14250-€19500
+- **[MSc International Management](./msc-international-management.md)** - International University of Monaco (OMNES Group) | €16632-€28025
+- **[MSc International Marketing](./msc-international-marketing.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc International Marketing & Business Development](./msc-international-marketing-business-development.md)** - SKEMA Business School  | €19000
+- **[MSc International Marketing and Business Development](./msc-international-marketing-and-business-development.md)** - EM Normandie Business School | €14500
+- **[MSc International Project Development](./msc-international-project-development.md)** - NEOMA Business School | €15150-€19300
+- **[MSc International Purchasing & Innovation Management](./msc-international-purchasing-innovation-management.md)** - KEDGE Business School | €9500-€20400
+- **[MSc International Sport & Event management](./msc-international-sport-event-management.md)** - KEDGE Business School | €9500-€17500
+- **[MSc International Trade & Maritime Logistics](./msc-international-trade-maritime-logistics.md)** - KEDGE Business School | €9500-€17500
+- **[MSc Juriste d'Affaires](./msc-juriste-daffaires.md)** - ESAM (IGENSIA Group) | €11025
+- **[MSc Logistics and Supply Chain Management](./msc-logistics-and-supply-chain-management.md)** - The American Business School of Paris (IGENSIA Group) | €11100
+- **[MSc Luxury & Fashion Management](./msc-luxury-fashion-management.md)** - SKEMA Business School  | €20500-€22000
+- **[MSc Luxury & Innovation Management](./msc-luxury-innovation-management.md)** - EMLV Business School (Léonard de Vinci) | €12700
+- **[MSc Luxury Fashion Management](./msc-luxury-fashion-management.md)** - Sup de Luxe | €14300-€23000
+- **[MSc Luxury Gastronomy & Wine Management](./msc-luxury-gastronomy-wine-management.md)** - Sup de Luxe | €14300-€23000
+- **[MSc Luxury Management ](./msc-luxury-management.md)** - International University of Monaco (OMNES Group) | €17577-€30125
+- **[MSc Luxury Management & Innovation](./msc-luxury-management-innovation.md)** - Burgundy School of Business | €16000
+- **[MSc Luxury Management & Marketing](./msc-luxury-management-marketing.md)** - ISC Paris Grande École de Commerce | €11500-€14650
+- **[MSc Luxury Marketing in a sustainable world](./msc-luxury-marketing-in-a-sustainable-world.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Luxury and Fashion Communication](./msc-luxury-and-fashion-communication.md)** - Sup de Pub (OMNES Group) | €12128-€12653
+- **[MSc Luxury and Fashion Marketing & Customer Experience](./msc-luxury-and-fashion-marketing-customer-experience.md)** - INSEEC (OMNES Group) | €12275-€17483
+- **[MSc Luxury and design management](./msc-luxury-and-design-management.md)** - ICN Business School | €12000-€14000
+- **[MSc Management Immobilier](./msc-management-immobilier.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc Management Intégré des Achats et de la Supply Chain](./msc-management-intégré-des-achats-et-de-la-supply-chain.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Management de Projet](./msc-management-de-projet.md)** - NEOMA Business School | €18500
+- **[MSc Management de Projet & Ingénierie Commerciale](./msc-management-de-projet-ingénierie-commerciale.md)** - INSEEC (OMNES Group) | €11697-€15068
+- **[MSc Management de la Santé – Prévention et Bien-Être ](./msc-management-de-la-santé-prévention-et-bien-être.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Management des Industries de la Santé](./msc-management-des-industries-de-la-santé.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Management des Ressources Humaines et innovations sociales](./msc-management-des-ressources-humaines-et-innovations-sociales.md)** - ICN Business School | €12000-€14000
+- **[MSc Management des ressources humaines et transformation des organisations](./msc-management-des-ressources-humaines-et-transformation-des-organisations.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Management du Tourisme et de l'Événementiel ](./msc-management-du-tourisme-et-de-lévénementiel.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Management d’Affaires Publiques Européennes et Internationales](./msc-management-daffaires-publiques-européennes-et-internationales.md)** - ILERI (FIGS Group) | €10050-€10500
+- **[MSc Management, Conseil & Stratégie](./msc-management-conseil-stratégie.md)** - INSEEC (OMNES Group) | €12275-€14333
+- **[MSc Manager Financier, Banque & Assurance](./msc-manager-financier-banque-assurance.md)** - INSEEC (OMNES Group) | €11697-€14910
+- **[MSc Manager International des Industries et Services - Affaires réglementaires](./msc-manager-international-des-industries-et-services-affaires-réglementaires.md)** - IMIS (IGENSIA Group) | €7090
+- **[MSc Manager International des Industries et Services en Santé - Marketing](./msc-manager-international-des-industries-et-services-en-santé-marketing.md)** - IMIS (IGENSIA Group) | €7090
+- **[MSc Manager de la Qualité Hygiène Sécurité Environnement ](./msc-manager-de-la-qualité-hygiène-sécurité-environnement.md)** - IET (FIGS Group)  | €9950
+- **[MSc Manager de la Stratégie Environnementale et RSE ](./msc-manager-de-la-stratégie-environnementale-et-rse.md)** - IET (FIGS Group)  | €9950
+- **[MSc Manager des Institutions et des Affaires Publiques](./msc-manager-des-institutions-et-des-affaires-publiques.md)** - HEIP (OMNES Group) | €11225
+- **[MSc Manager des Ressources Humaines](./msc-manager-des-ressources-humaines.md)** - INSEEC (OMNES Group) | €11697-€15068
+- **[MSc Manager du Développement Durable & de la Transition Écologique](./msc-manager-du-développement-durable-de-la-transition-écologique.md)** - INSEEC (OMNES Group) | €13692-€14333
+- **[MSc Manager en Data Marketing](./msc-manager-en-data-marketing.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc Marchés Financiers, Trading & Risk Management](./msc-marchés-financiers-trading-risk-management.md)** - INSEEC (OMNES Group) | €13692-€14910
+- **[MSc Marketing](./msc-marketing.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Marketing](./msc-marketing.md)** - KEDGE Business School | €9500-€17500
+- **[MSc Marketing & Brand Management](./msc-marketing-brand-management.md)** - INSEEC (OMNES Group) | €13062-€15068
+- **[MSc Marketing & Digital Communication](./msc-marketing-digital-communication.md)** - EMLV Business School (Léonard de Vinci) | €12700
+- **[MSc Marketing & Management In Sport Organizations](./msc-marketing-management-in-sport-organizations.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Marketing and Digital in Luxury and Lifestyle](./msc-marketing-and-digital-in-luxury-and-lifestyle.md)** - EM Normandie Business School | €14500
+- **[MSc Marketing and product innovation](./msc-marketing-and-product-innovation.md)** - ICN Business School | €12000-€14000
+- **[MSc Marketing digital](./msc-marketing-digital.md)** - ICN Business School | €12000-€14000
+- **[MSc Marketing digital et e-commerce](./msc-marketing-digital-et-e-commerce.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Marketing du Sport & Expérience Client](./msc-marketing-du-sport-expérience-client.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc Marketing du Sport Outdoor & Expérience Client](./msc-marketing-du-sport-outdoor-expérience-client.md)** - INSEEC (OMNES Group) | €12275-€14333
+- **[MSc Marketing et Communication Responsables ](./msc-marketing-et-communication-responsables.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Marketing et Management des Ventes](./msc-marketing-et-management-des-ventes.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Marketing, Communication & Stratégie de Marque](./msc-marketing-communication-stratégie-de-marque.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc Project Management](./msc-project-management.md)** - Clermont School of Business | €12950
+- **[MSc Project Management for Business Development](./msc-project-management-for-business-development.md)** - SKEMA Business School  | €19000
+- **[MSc Purchasing & Supply Chain Management](./msc-purchasing-supply-chain-management.md)** - Clermont School of Business | €12950
+- **[MSc Purchasing and Supply Chain Management](./msc-purchasing-and-supply-chain-management.md)** - Toulouse Business School | €14250-€19500
+- **[MSc Relations Internationales et Cyberespace](./msc-relations-internationales-et-cyberespace.md)** - ILERI (FIGS Group) | €10050-€10600
+- **[MSc Risk Management, Contrôle & Compliance](./msc-risk-management-contrôle-compliance.md)** - INSEEC (OMNES Group) | €13692-€14910
+- **[MSc Sport Business Management](./msc-sport-business-management.md)** - International University of Monaco (OMNES Group) | €16632-€28025
+- **[MSc Sport, Event & Hospitality Management](./msc-sport-event-hospitality-management.md)** - SKEMA Business School  | €19000
+- **[MSc Start-Up & Transformation Digitale](./msc-start-up-transformation-digitale.md)** - INSEEC (OMNES Group) | €13692-€14333
+- **[MSc Strategic Management & Consulting](./msc-strategic-management-consulting.md)** - SKEMA Business School  | €22000-€25000
+- **[MSc Strategic Management & Leadership ](./msc-strategic-management-leadership.md)** - ESAM (IGENSIA Group) | €11025
+- **[MSc Strategy, Organisation & Consulting](./msc-strategy-organisation-consulting.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Stratégie Internationales et Transition Agroalimentaire](./msc-stratégie-internationales-et-transition-agroalimentaire.md)** - ILERI (FIGS Group) | €10050-€10600
+- **[MSc Stratégie d'Influence et Relations Publiques](./msc-stratégie-dinfluence-et-relations-publiques.md)** - Sup de Pub (OMNES Group) | €12443-€12653
+- **[MSc Stratégie et Développement des Ressources Humaines](./msc-stratégie-et-développement-des-ressources-humaines.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Stratégie et Production Evénementielle](./msc-stratégie-et-production-evénementielle.md)** - Sup de Pub (OMNES Group) | €11918-€12653
+- **[MSc Stratégie marketing et développement commercial ](./msc-stratégie-marketing-et-développement-commercial.md)** - ICN Business School | €12000-€14000
+- **[MSc Stratégie Éditoriale et Brand Content](./msc-stratégie-éditoriale-et-brand-content.md)** - Sup de Pub (OMNES Group) | €12443-€12653
+- **[MSc Stratégies du Développement durable et de la RSE](./msc-stratégies-du-développement-durable-et-de-la-rse.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc Supply Chain & Transformation Digitale](./msc-supply-chain-transformation-digitale.md)** - NEOMA Business School | €18500
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - EMLV Business School (Léonard de Vinci) | €12700
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - Montpellier Business School | €13400-€16900
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - ISC Paris Grande École de Commerce | €11500-€14850
+- **[MSc Supply Chain Management:](./msc-supply-chain-management.md)** - EM Normandie Business School | €14500
+- **[MSc Supply chain management and purchasing](./msc-supply-chain-management-and-purchasing.md)** - ICN Business School | €12000-€14000
+- **[MSc Sustainability Transformations](./msc-sustainability-transformations.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Sustainability and Innovation Management](./msc-sustainability-and-innovation-management.md)** - International University of Monaco (OMNES Group) | €27143
+- **[MSc Sustainable Business Strategy](./msc-sustainable-business-strategy.md)** - EM Normandie Business School | €14500
+- **[MSc Sustainable Finance & Fintech](./msc-sustainable-finance-fintech.md)** - SKEMA Business School  | €19000
+- **[MSc Sustainable Tourism and Event Management](./msc-sustainable-tourism-and-event-management.md)** - ESDES Business School | €13900
+- **[MSc Trade Marketing, Distribution & Développement Commercial](./msc-trade-marketing-distribution-développement-commercial.md)** - INSEEC (OMNES Group) | €11697-€14333
+- **[MSc UX/UI Lead Design](./msc-uxui-lead-design.md)** - Sup de Pub (OMNES Group) | €12653
+- **[MSc Wine & Gastronomy](./msc-wine-gastronomy.md)** - NEOMA Business School | €15150-€19300
+- **[MSc Wine and Spirits Marketing & Customer Experience](./msc-wine-and-spirits-marketing-customer-experience.md)** - INSEEC (OMNES Group) | €11697-€17483
+- **[MSc en Audit & Contrôle de gestion](./msc-en-audit-contrôle-de-gestion.md)** - EDC Paris Business School | €13400-€16400
+- **[MSc en Finance d'entreprise](./msc-en-finance-dentreprise.md)** - EDC Paris Business School | €13400-€13800
+- **[MSc en Innovation & Entrepreneuriat](./msc-en-innovation-entrepreneuriat.md)** - EDC Paris Business School | €13400-€16400
+- **[MSc en Marketing Digital](./msc-en-marketing-digital.md)** - EDC Paris Business School | €13400-€16400
+- **[MSc in Arts & Cultural Management](./msc-in-arts-cultural-management.md)** - Paris School of Business | €11390-€19280
+- **[MSc in Brand Management](./msc-in-brand-management.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc in Brand Strategy & Product Management](./msc-in-brand-strategy-product-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Business Consulting](./msc-in-business-consulting.md)** - EDC Paris Business School | €14300
+- **[MSc in Business Development & Growth Hacking ](./msc-in-business-development-growth-hacking.md)** - Audencia  | €13900-€19400
+- **[MSc in Business Development & Management Commercial](./msc-in-business-development-management-commercial.md)** - EDC Paris Business School | €13400-€16400
+- **[MSc in Business Project Management](./msc-in-business-project-management.md)** - EDC Paris Business School | €13400-€16400
+- **[MSc in Business Strategy & Consulting](./msc-in-business-strategy-consulting.md)** - Audencia  | €13900-€19400
+- **[MSc in Corporate Finance and Investment Banking ](./msc-in-corporate-finance-and-investment-banking.md)** - Audencia  | €13900-€19400
+- **[MSc in Cultural & Arts Management](./msc-in-cultural-arts-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Data Management in Corporate Finance](./msc-in-data-management-in-corporate-finance.md)** - Audencia  | €13900-€19400
+- **[MSc in Data Science & Artificial Intelligence Strategy](./msc-in-data-science-artificial-intelligence-strategy.md)** - emlyon business school  | €27900
+- **[MSc in Data Science & Business Analysis](./msc-in-data-science-business-analysis.md)** - EDC Paris Business School | €13900-€17500
+- **[MSc in Data Science for Marketing](./msc-in-data-science-for-marketing.md)** - Audencia  | €13900-€19400
+- **[MSc in Data and Business Analytics](./msc-in-data-and-business-analytics.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in Digital Business & Data Management](./msc-in-digital-business-data-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Digital Marketing](./msc-in-digital-marketing.md)** - Audencia  | €13900-€19400
+- **[MSc in Digital Marketing Management](./msc-in-digital-marketing-management.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in E-Business & Transformation Digitale](./msc-in-e-business-transformation-digitale.md)** - EDC Paris Business School | €14300
+- **[MSc in Entrepreneurship & Innovation for Impact](./msc-in-entrepreneurship-innovation-for-impact.md)** - Audencia  | €13900-€19400
+- **[MSc in Finance](./msc-in-finance.md)** - emlyon business school  | €19995-€28750
+- **[MSc in Finance and Data Analytics](./msc-in-finance-and-data-analytics.md)** - ESSCA Business School  | €18400
+- **[MSc in Financial & Business Performance](./msc-in-financial-business-performance.md)** - emlyon business school  | €19250
+- **[MSc in Financial Analysis and Investment Management ](./msc-in-financial-analysis-and-investment-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Financial Data Intelligence](./msc-in-financial-data-intelligence.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in Financial Markets and Sustainable Investments](./msc-in-financial-markets-and-sustainable-investments.md)** - Audencia  | €13900-€19400
+- **[MSc in Food & Agribusiness Management](./msc-in-food-agribusiness-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Geopolitics & Business](./msc-in-geopolitics-business.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in Global Business Management](./msc-in-global-business-management.md)** - ESSCA Business School  | €18400
+- **[MSc in Global Innovation & Entrepreneurship](./msc-in-global-innovation-entrepreneurship.md)** - emlyon business school  | €25900
+- **[MSc in Global Sales Excellence](./msc-in-global-sales-excellence.md)** - emlyon business school  | €28750
+- **[MSc in Healthcare Innovation & Data Science](./msc-in-healthcare-innovation-data-science.md)** - emlyon business school  | €19250
+- **[MSc in Immersive Design Management](./msc-in-immersive-design-management.md)** - Rennes School of Business | Price not available
+- **[MSc in Innovation & Entrepreneurship](./msc-in-innovation-entrepreneurship.md)** - EDC Paris Business School | €13900-€17500
+- **[MSc in International Accounting, Management Control and Auditing](./msc-in-international-accounting-management-control-and-auditing.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in International Business](./msc-in-international-business.md)** - SKEMA Business School  | €19000
+- **[MSc in International Business](./msc-in-international-business.md)** - EDC Paris Business School | €13900-€17500
+- **[MSc in International Business](./msc-in-international-business.md)** - Brest Business School | €13900
+- **[MSc in International Business Management](./msc-in-international-business-management.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc in International Corporate Finance](./msc-in-international-corporate-finance.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc in International Corporate Finance ](./msc-in-international-corporate-finance.md)** - ESCE International Business School (OMNES Group) | €10490-€10962
+- **[MSc in International Finance](./msc-in-international-finance.md)** - Paris School of Business | €9145-€14790
+- **[MSc in International Finance](./msc-in-international-finance.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in International Hospitality Management](./msc-in-international-hospitality-management.md)** - emlyon business school  | €28750
+- **[MSc in International Luxury Management](./msc-in-international-luxury-management.md)** - ESSCA Business School  | €18400
+- **[MSc in International Management & Business](./msc-in-international-management-business.md)** - Audencia  | €13900-€19400
+- **[MSc in International Management & Global Leadership](./msc-in-international-management-global-leadership.md)** - Paris School of Business | €9145-€14790
+- **[MSc in International Marketing](./msc-in-international-marketing.md)** - ESCE International Business School (OMNES Group) | €10490-€10962
+- **[MSc in International Marketing & Business Development](./msc-in-international-marketing-business-development.md)** - emlyon business school  | €28750
+- **[MSc in International Negotiation and Business Development](./msc-in-international-negotiation-and-business-development.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in Leading Sustainable Transformations](./msc-in-leading-sustainable-transformations.md)** - emlyon business school  | €28750
+- **[MSc in Logistics, Supply Chain & Purchasing](./msc-in-logistics-supply-chain-purchasing.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in Luxury & Fashion Management](./msc-in-luxury-fashion-management.md)** - Paris School of Business | €11800-€20100
+- **[MSc in Luxury Brand Management](./msc-in-luxury-brand-management.md)** - The American Business School of Paris (IGENSIA Group) | €11100
+- **[MSc in Luxury Management & Marketing](./msc-in-luxury-management-marketing.md)** - emlyon business school  | €19250
+- **[MSc in Luxury Marketing & Brand Management](./msc-in-luxury-marketing-brand-management.md)** - Rennes School of Business | €14000-€18000
+- **[MSc in Management Control & Sustainability Performance](./msc-in-management-control-sustainability-performance.md)** - Audencia  | €13900-€19400
+- **[MSc in Management de l’Innovation Sociale](./msc-in-management-de-linnovation-sociale.md)** - 3A (FIGS Group) | €9950-€10950
+- **[MSc in Management for Sustainable Business](./msc-in-management-for-sustainable-business.md)** - Audencia  | €13900-€19400
+- **[MSc in Management of Artificial Intelligence](./msc-in-management-of-artificial-intelligence.md)** - ESSCA Business School  | €18400
+- **[MSc in Management of Energy Transitions](./msc-in-management-of-energy-transitions.md)** - emlyon business school  | €17450
+- **[MSc in Marketing Analytics & Data Intelligence](./msc-in-marketing-analytics-data-intelligence.md)** - Paris School of Business | €9145-€14790
+- **[MSc in Public Policy and International Cooperation](./msc-in-public-policy-and-international-cooperation.md)** - Audencia  | €13900-€19400
+- **[MSc in Purchasing & Supply Chain Management](./msc-in-purchasing-supply-chain-management.md)** - Paris School of Business | €9145-€14790
+- **[MSc in Responsible Procurement and Supply Chain Management ](./msc-in-responsible-procurement-and-supply-chain-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Sports, Entertainment & Lifestyle](./msc-in-sports-entertainment-lifestyle.md)** - emlyon business school  | €17450
+- **[MSc in Strategic Supply Chain Management and Sustainability](./msc-in-strategic-supply-chain-management-and-sustainability.md)** - EDC Paris Business School | €13900-€17500
+- **[MSc in Supply Chain & Operations Management](./msc-in-supply-chain-operations-management.md)** - emlyon business school  | €19250
+- **[MSc in Supply Chain Management & Purchasing](./msc-in-supply-chain-management-purchasing.md)** - ESCE International Business School (OMNES Group) | €10490-€11183
+- **[MSc in Sustainability & Business Development](./msc-in-sustainability-business-development.md)** - Paris School of Business | €9145-€14790
+- **[MSc in Sustainable Finance](./msc-in-sustainable-finance.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc in Sustainable Global Supply Chain Management](./msc-in-sustainable-global-supply-chain-management.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc in Sustainable Luxury & Creative Industries](./msc-in-sustainable-luxury-creative-industries.md)** - EXCELIA Business School | €12900-€15000
+- **[MSc in Sustainable Luxury Management](./msc-in-sustainable-luxury-management.md)** - Audencia  | €13900-€19400
+- **[MSc in Sustainable Management & Social Impact](./msc-in-sustainable-management-social-impact.md)** - ESSCA Business School  | €18400
+- **[MSs in Finance](./mss-in-finance.md)** - EDC Paris Business School | €13900-€17500
+- **[Master 2 Droit du Patrimoine - Expertise Foncière](./master-2-droit-du-patrimoine-expertise-foncière.md)** - IHEDREA (FIGS Group)  | €11250
+- **[Master Manager de l’Innovation et de la RSE](./master-manager-de-linnovation-et-de-la-rse.md)** - HEIP (OMNES Group) | €12285
+- **[Master in Business Analysis and Consulting](./master-in-business-analysis-and-consulting.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in Cybersecurity Management ](./master-in-cybersecurity-management.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in Data Science & Artificial Intelligence Strategy](./master-in-data-science-artificial-intelligence-strategy.md)** - emlyon business school  | €19250-€28750
+- **[Master in Digital Marketing & Customer Experience Management](./master-in-digital-marketing-customer-experience-management.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in Digital Marketing & Data Analytics](./master-in-digital-marketing-data-analytics.md)** - emlyon business school  | €19250-€28750
+- **[Master in Fashion Management](./master-in-fashion-management.md)** - IÉSEG School of Management | €11350-€19700
+- **[Master in Finance ](./master-in-finance.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in Impact Entrepreneurship](./master-in-impact-entrepreneurship.md)** - IÉSEG School of Management | €11350
+- **[Master in International Accounting, Audit & Control](./master-in-international-accounting-audit-control.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in International Business (MIB)](./master-in-international-business-mib.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in International Sales Management Negotiation](./master-in-international-sales-management-negotiation.md)** - IÉSEG School of Management | €10600-€18200
+- **[Master in Management (Grande École Program) ](./master-in-management-grande-école-program.md)** - ICD (IGENSIA Group) | €12600
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Rennes School of Business | €15900-€16400
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - ESCE International Business School (OMNES Group) | €13283
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - EXCELIA Business School | €14000-€15100
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - IPAG Business School | €10900
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Clermont School of Business | €11900
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - SKEMA Business School  | €18500
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Toulouse Business School | €16000
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Audencia  | €17500
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Burgundy School of Business | €13800
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - EMLV Business School (Léonard de Vinci) | €11500
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - European Business School (GA ÉDUCATION) | €11000
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - KEDGE Business School | €16825
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ESDES Business School | €13000
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ESSCA Business School  | €14500
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - Brest Business School | €13500
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ISC Paris Grande École de Commerce | €14300
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - IMT Business School | €15500
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - Paris School of Business | €12200
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - INSEEC (OMNES Group) | €14795
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - IÉSEG School of Management | €12720-€13680
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - NEOMA Business School | €16500-€17500
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - IDRAC (FIGS Group) | €10500-€12200
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ICN Business School | €14000
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - Montpellier Business School | €14500
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - EM Strasbourg Business School | €10500
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - emlyon business school  | €21400
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - EDC Paris Business School | €11500
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - ISTEC Business School Paris | €12500
+- **[Master in Management--Engineering (Master Grande Ecole) ](./master-in-management-engineering-master-grande-ecole.md)** - Audencia  | €22000
+- **[Master in Strategy & Consulting](./master-in-strategy-consulting.md)** - emlyon business school  | €19250-€28750
+- **[Master in Strategy and Digital Transformation ](./master-in-strategy-and-digital-transformation.md)** - IÉSEG School of Management | €10600-€18200
+- **[Mastere Gestion de Patrimoine ](./mastere-gestion-de-patrimoine.md)** - ESG Lyon (Galileo Group) | €8900-€9100
+- **[Mastere Manager Ressources Humaines](./mastere-manager-ressources-humaines.md)** - IFAG (FIGS Group) | €9900
+- **[Mastere Marketing et Commerce ](./mastere-marketing-et-commerce.md)** - ESG Lyon (Galileo Group) | €8900-€9100
+- **[Mastère 1 Droit et pratique des affaires (admission : diplôme français)](./mastère-1-droit-et-pratique-des-affaires-admission-diplôme-français.md)** - École HEAD | €9000
+- **[Mastère 1 Droit et pratique des affaires (admission parallèle : diplôme étranger)](./mastère-1-droit-et-pratique-des-affaires-admission-parallèle-diplôme-étranger.md)** - École HEAD | €9000
+- **[Mastère 2 Droit Fiscal & Gestion du Risque Pénal (admission : diplôme français)](./mastère-2-droit-fiscal-gestion-du-risque-pénal-admission-diplôme-français.md)** - École HEAD | €12900
+- **[Mastère 2 Droit Fiscal & Gestion du Risque Pénal (admission parallèle : diplôme étranger)](./mastère-2-droit-fiscal-gestion-du-risque-pénal-admission-parallèle-diplôme-étranger.md)** - École HEAD | €12900
+- **[Mastère 2 Droit et pratique des affaires (admission : diplôme français)](./mastère-2-droit-et-pratique-des-affaires-admission-diplôme-français.md)** - École HEAD | €12900
+- **[Mastère 2 Droit et pratique des affaires (admission parallèle : diplôme étranger)](./mastère-2-droit-et-pratique-des-affaires-admission-parallèle-diplôme-étranger.md)** - École HEAD | €12900
+- **[Mastère Achats et Développement Durable](./mastère-achats-et-développement-durable.md)** - ESG ACT (GALILEO Group) | €9700
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Rennes (Galileo Group) | €8900-€9100
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Lyon (Galileo Group) | €8900-€9100
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Strasbourg (Galileo Group) | €8900-€9100
+- **[Mastère Audit et Contrôle de gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Banque et Relations Entreprises](./mastère-banque-et-relations-entreprises.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Big Data et Data Science en finance](./mastère-big-data-et-data-science-en-finance.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Business Development ](./mastère-business-development.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Business Development - International ](./mastère-business-development-international.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Tours (Galileo Group) | €8900-€9100
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Rennes (Galileo Group) | €8900-€9100
+- **[Mastère Business Development et Management de BU à l'international ](./mastère-business-development-et-management-de-bu-à-linternational.md)** - ESG Tours (Galileo Group) | €8900-€9100
+- **[Mastère Chef de Projet et Développement Durable](./mastère-chef-de-projet-et-développement-durable.md)** - ESG ACT (GALILEO Group) | €9700
+- **[Mastère Communication - Institutionnelle & Influence Responsable](./mastère-communication-institutionnelle-influence-responsable.md)** - ISCPA (IGENSIA Group) | €8600
+- **[Mastère Communication - Management de la Communication](./mastère-communication-management-de-la-communication.md)** - ISCPA (IGENSIA Group) | €10500
+- **[Mastère Communication - Stratégies digitales & Innovation](./mastère-communication-stratégies-digitales-innovation.md)** - ISCPA (IGENSIA Group) | €10500
+- **[Mastère Communication Digitale & Marketing d'Influence](./mastère-communication-digitale-marketing-dinfluence.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Communication Digitale & Marketing d'Influence](./mastère-communication-digitale-marketing-dinfluence.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Communication Digitale et Marketing d'Influence](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Strasbourg (Galileo Group) | €8900-€9100
+- **[Mastère Communication Digitale et Marketing d'Influence](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère Communication Digitale et Marketing d'Influence ](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Communication Digitale et Marketing d’Influence](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[Mastère Communication corporate & institutionnelle](./mastère-communication-corporate-institutionnelle.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Communication digitale, réseaux sociaux et influence](./mastère-communication-digitale-réseaux-sociaux-et-influence.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Communication et Evénementiel](./mastère-communication-et-evénementiel.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Communication et Événementiel](./mastère-communication-et-événementiel.md)** - ESG Nantes (Galileo Group) | €8900-€9100
+- **[Mastère Communication et événementiel dans l’industrie du Luxe](./mastère-communication-et-événementiel-dans-lindustrie-du-luxe.md)** - ESG LUXE (GALILEO Luxe) | €9700-€10100
+- **[Mastère Communication politique et lobbying](./mastère-communication-politique-et-lobbying.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Conseil RH - Stratégie emploi / compétences](./mastère-conseil-rh-stratégie-emploi-compétences.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère Direction artistique & Digital Design](./mastère-direction-artistique-digital-design.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Entrepreneuriat et Strategie d’Entreprise](./mastère-entrepreneuriat-et-strategie-dentreprise.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[Mastère Entrepreneuriat et Stratégie d'Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère Entrepreneuriat et Stratégie d'Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Entrepreneuriat et Stratégie d’Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Entrepreneuriat et Stratégie d’Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Nantes (Galileo Group) | €8000-€9100
+- **[Mastère Entrepreneuriat et Stratégie d’Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Entrepreneuriat et stratégie d’entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Finance d'Entreprise](./mastère-finance-dentreprise.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Finance de Marché - Trading](./mastère-finance-de-marché-trading.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Finance et développement durable](./mastère-finance-et-développement-durable.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Gestion Finance](./mastère-gestion-finance.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Gestion Finance](./mastère-gestion-finance.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère Gestion RH de la diversité et du handicap](./mastère-gestion-rh-de-la-diversité-et-du-handicap.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère Gestion de Patrimoine](./mastère-gestion-de-patrimoine.md)** - ESG Nantes (Galileo Group) | €8900-€9100
+- **[Mastère Gestion de Patrimoine](./mastère-gestion-de-patrimoine.md)** - ESG Strasbourg (Galileo Group) | €8900-€9100
+- **[Mastère Gestion de Patrimoine](./mastère-gestion-de-patrimoine.md)** - ESG Rennes (Galileo Group) | €8900-€9100
+- **[Mastère Gestion de Patrimoine ](./mastère-gestion-de-patrimoine.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Gestion de Patrimoine ](./mastère-gestion-de-patrimoine.md)** - ESG Tours (Galileo Group) | €8900-€9100
+- **[Mastère Gestion de Patrimoine Immobilier](./mastère-gestion-de-patrimoine-immobilier.md)** - ESG Immobilier (GALILEO Group) | €8900-€9700
+- **[Mastère Gestion de Patrimoine et Gestion Privée](./mastère-gestion-de-patrimoine-et-gestion-privée.md)** - ESG FINANCE (GALILEO Group) | €10400
+- **[Mastère Immobilier - Responsables d'Affaires](./mastère-immobilier-responsables-daffaires.md)** - ESG Immobilier (GALILEO Group) | €9600-€9700
+- **[Mastère Ingénieur commercial IT](./mastère-ingénieur-commercial-it.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère International Business](./mastère-international-business.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère International Business](./mastère-international-business.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère International Business](./mastère-international-business.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère International Business & Diplomacy](./mastère-international-business-diplomacy.md)** - HEIP (OMNES Group) | €11760
+- **[Mastère International Marketing & Communication Strategy](./mastère-international-marketing-communication-strategy.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Journalisme ](./mastère-journalisme.md)** - ISCPA (IGENSIA Group) | €10500
+- **[Mastère Management des Achats](./mastère-management-des-achats.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Management des Achats ](./mastère-management-des-achats.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG Strasbourg (Galileo Group) | €8900-€9100
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère Management des Ressources Humaines ](./mastère-management-des-ressources-humaines.md)** - ESG Nantes (Galileo Group) | €8900-€9100
+- **[Mastère Management des Ressources Humaines ](./mastère-management-des-ressources-humaines.md)** - ESG Lyon (Galileo Group) | €8900-€9100
+- **[Mastère Manager de Business Unit](./mastère-manager-de-business-unit.md)** - IFAG (FIGS Group) | €10655-€11655
+- **[Mastère Manager de la communication](./mastère-manager-de-la-communication.md)** - Sup de Com (FIGS Group) | €10340
+- **[Mastère Manager des RH ](./mastère-manager-des-rh.md)** - IGS-RH (IGENSIA Group) | €12495
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Tours (Galileo Group) | €8900-€9100
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Marketing](./mastère-marketing.md)** - ESG Bordeaux (Galileo Group) | €8900-€9100
+- **[Mastère Marketing](./mastère-marketing.md)** - ESG Rennes (Galileo Group) | €8900-€9100
+- **[Mastère Marketing](./mastère-marketing.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Marketing Commerce](./mastère-marketing-commerce.md)** - ESG Montpellier (Galileo Group) | €8900-€9100
+- **[Mastère Marketing Commerce](./mastère-marketing-commerce.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Marketing Commerce ](./mastère-marketing-commerce.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Marketing de l’entertainment & des industries créatives](./mastère-marketing-de-lentertainment-des-industries-créatives.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Marketing du Luxe - Bijouterie et Joaillerie](./mastère-marketing-du-luxe-bijouterie-et-joaillerie.md)** - ESG LUXE (GALILEO Luxe) | €9700-€10100
+- **[Mastère Marketing du Luxe - Industrie du Luxe](./mastère-marketing-du-luxe-industrie-du-luxe.md)** - ESG LUXE (GALILEO Luxe) | €9100-€10100
+- **[Mastère Marketing du Luxe – Cosmétiques et Parfums](./mastère-marketing-du-luxe-cosmétiques-et-parfums.md)** - ESG LUXE (GALILEO Luxe) | €9700-€10100
+- **[Mastère Marketing du Luxe – Design, Mobilier & Décoration d’intérieur](./mastère-marketing-du-luxe-design-mobilier-décoration-dintérieur.md)** - ESG LUXE (GALILEO Luxe) | €9700-€10100
+- **[Mastère Marketing du Luxe – Mode](./mastère-marketing-du-luxe-mode.md)** - ESG LUXE (GALILEO Luxe) | €9100-€10100
+- **[Mastère Marketing du tourisme événementiel](./mastère-marketing-du-tourisme-événementiel.md)** - ESG TOURISME (GALILEO Group)  | €9900
+- **[Mastère Marketing du tourisme événementiel](./mastère-marketing-du-tourisme-événementiel.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Marketing d’influence & événementiel](./mastère-marketing-dinfluence-événementiel.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Marketing et Commerce](./mastère-marketing-et-commerce.md)** - ESG Aix-en-Provence (Galileo Group) | €8900-€9100
+- **[Mastère Marketing et Commerce ](./mastère-marketing-et-commerce.md)** - ESG Nantes (Galileo Group) | €8900-€9100
+- **[Mastère Marketing et Commerce ](./mastère-marketing-et-commerce.md)** - ESG Strasbourg (Galileo Group) | €8900-€9100
+- **[Mastère Marketing et Commerce - Entrepreneuriat](./mastère-marketing-et-commerce-entrepreneuriat.md)** - ESG Rennes (Galileo Group) | €8900-€9100
+- **[Mastère Marketing et Commerce Spécialisation E-business](./mastère-marketing-et-commerce-spécialisation-e-business.md)** - ESG Tours (Galileo Group) | €8900-€9100
+- **[Mastère Marketing et Commerce Spécialisation Luxe ](./mastère-marketing-et-commerce-spécialisation-luxe.md)** - ESG Tours (Galileo Group) | €8900-€9100
+- **[Mastère Marketing et Communication](./mastère-marketing-et-communication.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Marketing et Développement Durable](./mastère-marketing-et-développement-durable.md)** - ESG ACT (GALILEO Group) | €9700
+- **[Mastère RH Contrôle de Gestion Sociale](./mastère-rh-contrôle-de-gestion-sociale.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère RH en mobilité internationale](./mastère-rh-en-mobilité-internationale.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère RH en rémunération et avantages sociaux](./mastère-rh-en-rémunération-et-avantages-sociaux.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère RH et Intelligence Artificielle](./mastère-rh-et-intelligence-artificielle.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère RH et relations sociales](./mastère-rh-et-relations-sociales.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère Responsable des Ressources Humaines](./mastère-responsable-des-ressources-humaines.md)** - ESG RH (GALILEO Group) | €9900
+- **[Mastère Sport Business - Clubs sportifs, Collectivités et Fédérations](./mastère-sport-business-clubs-sportifs-collectivités-et-fédérations.md)** - ESG SPORT (GALILEO Group) | €9400-€10200
+- **[Mastère Sport Business - Commerce et distribution du sport](./mastère-sport-business-commerce-et-distribution-du-sport.md)** - ESG SPORT (GALILEO Group) | €9400-€10200
+- **[Mastère Sport Business - Entrepreneuriat Startup Sportives](./mastère-sport-business-entrepreneuriat-startup-sportives.md)** - ESG SPORT (GALILEO Group) | €9400-€10200
+- **[Mastère Spécialisé ISLI Global Supply Chain Management](./mastère-spécialisé-isli-global-supply-chain-management.md)** - KEDGE Business School | €17500
+- **[Mastère Spécialisé MAI Management des Achats internationaux et innovation](./mastère-spécialisé-mai-management-des-achats-internationaux-et-innovation.md)** - KEDGE Business School | €17500
+- **[Mastère Spécialisé Management des Entreprises Culturelles et Industries Créatives](./mastère-spécialisé-management-des-entreprises-culturelles-et-industries-créatives.md)** - Burgundy School of Business | €16000
+- **[Mastère Spécialisé en Commerce International des Vins & Spiritueux](./mastère-spécialisé-en-commerce-international-des-vins-spiritueux.md)** - Burgundy School of Business | €15500
+- **[Mastère Spécialisés® (MS) Chef de Projet Intelligence Artificielle](./mastère-spécialisés-ms-chef-de-projet-intelligence-artificielle.md)** - SKEMA Business School  | €18000
+- **[Mastère Spécialisés® (MS) Entrepreneuriat & Management de l’Innovation](./mastère-spécialisés-ms-entrepreneuriat-management-de-linnovation.md)** - emlyon business school  | €21900
+- **[Mastère Spécialisés® (MS) Expert en Contrôle de Gestion, Audit et Système d'Information](./mastère-spécialisés-ms-expert-en-contrôle-de-gestion-audit-et-système-dinformation.md)** - SKEMA Business School  | €18000
+- **[Mastère Spécialisés® (MS) Juriste Manager International ](./mastère-spécialisés-ms-juriste-manager-international.md)** - emlyon business school  | €21900
+- **[Mastère Spécialisés® (MS) Manager Marketing Data et Commerce Électronique](./mastère-spécialisés-ms-manager-marketing-data-et-commerce-électronique.md)** - SKEMA Business School  | €18000
+- **[Mastère Spécialisés® (MS) Manager de la Chaîne Logistique et Achats](./mastère-spécialisés-ms-manager-de-la-chaîne-logistique-et-achats.md)** - SKEMA Business School  | €18000
+- **[Mastère Spécialisés® (MS) Manager des Projets et Programmes​](./mastère-spécialisés-ms-manager-des-projets-et-programmes.md)** - SKEMA Business School  | €18000
+- **[Mastère Spécialisés® (MS) Stratégie & Développement d’Affaires Internationales](./mastère-spécialisés-ms-stratégie-développement-daffaires-internationales.md)** - emlyon business school  | €21900
+- **[Mastère Spécialisés® (MS) Transformation Digitale, Marketing & Stratégie](./mastère-spécialisés-ms-transformation-digitale-marketing-stratégie.md)** - emlyon business school  | €21900
+- **[Mastère Spécialisés® Analyse Financière Internationale Analyse Financière Internationale](./mastère-spécialisés-analyse-financière-internationale-analyse-financière-internationale.md)** - NEOMA Business School | €18500
+- **[Mastère Spécialisés® Analyse Financière Internationale Marketing & Data Analytics](./mastère-spécialisés-analyse-financière-internationale-marketing-data-analytics.md)** - NEOMA Business School | €18500
+- **[Mastère Spécialisés® Analyse Financière Internationale Études & Décision Marketing](./mastère-spécialisés-analyse-financière-internationale-études-décision-marketing.md)** - NEOMA Business School | €18500
+- **[Mastère Spécialisés® Marketing, Communication et Ingénierie des produits Agroalimentaires](./mastère-spécialisés-marketing-communication-et-ingénierie-des-produits-agroalimentaires.md)** - EM Normandie Business School | €12500
+- **[Mastère Spécialisés® Territorial Strategies and Management of Transitions](./mastère-spécialisés-territorial-strategies-and-management-of-transitions.md)** - EM Normandie Business School | €14500
+- **[Mastère Spécialisé® (MS) Contrôle de Gestion et Pilotage de la Performance](./mastère-spécialisé-ms-contrôle-de-gestion-et-pilotage-de-la-performance.md)** - Brest Business School | €12500
+- **[Mastère Spécialisé® (MS) Manager de la Supply Chain](./mastère-spécialisé-ms-manager-de-la-supply-chain.md)** - Brest Business School | €12500
+- **[Mastère Spécialisé® Gestion Patrimoniale et Immobilière](./mastère-spécialisé-gestion-patrimoniale-et-immobilière.md)** - KEDGE Business School | €17500
+- **[Mastère Spécialisé® Innovation et Santé](./mastère-spécialisé-innovation-et-santé.md)** - KEDGE Business School | €16500
+- **[Mastère Spécialisé® Innovation, Transformation, Entrepreneuriat](./mastère-spécialisé-innovation-transformation-entrepreneuriat.md)** - KEDGE Business School | €17500
+- **[Mastère Spécialisé® Management des risques](./mastère-spécialisé-management-des-risques.md)** - KEDGE Business School | €17000
+- **[Mastère Spécialisé® Management par la qualité](./mastère-spécialisé-management-par-la-qualité.md)** - KEDGE Business School | €17500
+- **[Mastère Spécialisé® Marketing Digital & Data](./mastère-spécialisé-marketing-digital-data.md)** - KEDGE Business School | €17500
+- **[Mastère Stratégie Média & Activation Digitale](./mastère-stratégie-média-activation-digitale.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Stratégie de communication](./mastère-stratégie-de-communication.md)** - Narratiiv (Galileo Group) | €9500-€9900
+- **[Mastère Stratégie de marque & Brand Content](./mastère-stratégie-de-marque-brand-content.md)** - ESP École supérieure de Publicité (Groupe AD Éducation) | €10000
+- **[Mastère Stratégie et Marketing](./mastère-stratégie-et-marketing.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Supply Chain Management et e-logistique](./mastère-supply-chain-management-et-e-logistique.md)** - ESG Toulouse (Galileo Group) | €8900-€9100
+- **[Mastère Supply Chain et e-Logistique](./mastère-supply-chain-et-e-logistique.md)** - ESG Rennes (Galileo Group) | €8900-€9100
+- **[Mastère Supply Chain et e-Logistique](./mastère-supply-chain-et-e-logistique.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère Supply Chain et e-Logistique ](./mastère-supply-chain-et-e-logistique.md)** - ESG Rouen (Galileo Group) | €8900-€9100
+- **[Mastère Webmarketing](./mastère-webmarketing.md)** - ESGCI (GALILEO Group) | €9900-€10900
+- **[Mastère en Management Hôtellerie et Restauration ](./mastère-en-management-hôtellerie-et-restauration.md)** - ESG TOURISME (GALILEO Group)  | €9900
+- **[Mastère en Management de sites touristiques ](./mastère-en-management-de-sites-touristiques.md)** - ESG TOURISME (GALILEO Group)  | €9900
+- **[Mastère juriste compliance](./mastère-juriste-compliance.md)** - ESMD (FIGS Group) | €8700
+- **[Mastère juriste compliance du secteur financier](./mastère-juriste-compliance-du-secteur-financier.md)** - ESMD (FIGS Group) | €8700
+- **[Mastère juriste des contrats](./mastère-juriste-des-contrats.md)** - ESMD (FIGS Group) | €8700
+- **[Mastère juriste d’affaires & legaltech](./mastère-juriste-daffaires-legaltech.md)** - ESMD (FIGS Group) | €8700
+- **[Mastère spécialisé® (MS) Acteur Pour la Transition Écologique](./mastère-spécialisé-ms-acteur-pour-la-transition-écologique.md)** - Audencia  | €16900
+- **[Mastère spécialisé® (MS) Expert en Audit Interne et Contrôle de Gestion](./mastère-spécialisé-ms-expert-en-audit-interne-et-contrôle-de-gestion.md)** - Toulouse Business School | €15500
+- **[Mastère spécialisé® (MS) Expert en Banque et Ingénierie Financière](./mastère-spécialisé-ms-expert-en-banque-et-ingénierie-financière.md)** - Toulouse Business School | €14400
+- **[Mastère spécialisé® (MS) Gestion des Ressources Humaines et Innovation Managériale](./mastère-spécialisé-ms-gestion-des-ressources-humaines-et-innovation-managériale.md)** - Clermont School of Business | €12950
+- **[Mastère spécialisé® (MS) Juriste Manager des Affaires](./mastère-spécialisé-ms-juriste-manager-des-affaires.md)** - Toulouse Business School | €14400
+- **[Mastère spécialisé® (MS) Management Global des Achats et de la Supply Chain](./mastère-spécialisé-ms-management-global-des-achats-et-de-la-supply-chain.md)** - Audencia  | €16900
+- **[Mastère spécialisé® (MS) Management responsable des Organisations Sportives](./mastère-spécialisé-ms-management-responsable-des-organisations-sportives.md)** - Audencia  | €16900
+- **[Mastère spécialisé® (MS) Manager Achats et Supply Chain](./mastère-spécialisé-ms-manager-achats-et-supply-chain.md)** - Toulouse Business School | €14400
+- **[Mastère spécialisé® (MS) Manager Marketing et Commercial dans les Industries de Santé](./mastère-spécialisé-ms-manager-marketing-et-commercial-dans-les-industries-de-santé.md)** - Toulouse Business School | €15500
+- **[Mastère spécialisé® (MS) Manager Marketing et Communication](./mastère-spécialisé-ms-manager-marketing-et-communication.md)** - Toulouse Business School | €14400
+- **[Mastère spécialisé® (MS) Manager de Structures Sanitaires et Sociales](./mastère-spécialisé-ms-manager-de-structures-sanitaires-et-sociales.md)** - Toulouse Business School | €15500
+- **[Mastère spécialisé® (MS) Manager de l'Innovation Technologique](./mastère-spécialisé-ms-manager-de-linnovation-technologique.md)** - Toulouse Business School | €14400
+- **[Mastère spécialisé® (MS) Manager des Ressources Humaines](./mastère-spécialisé-ms-manager-des-ressources-humaines.md)** - Toulouse Business School | €14400
+- **[Mastère spécialisé® (MS) Marketing, Design et Création](./mastère-spécialisé-ms-marketing-design-et-création.md)** - Audencia  | €16900
+- **[Mastère spécialisé® (MS) Stratégies Digitales et Data Marketing](./mastère-spécialisé-ms-stratégies-digitales-et-data-marketing.md)** - Audencia  | €16900
+- **[Mastère spécialisé® (MS) Stratégies Financières et Investissements Responsables](./mastère-spécialisé-ms-stratégies-financières-et-investissements-responsables.md)** - Audencia  | €17900
+- **[Programme Grande École](./programme-grande-école.md)** - ESDES Business School | €8811-€13000
+- **[Programme Grande École](./programme-grande-école.md)** - ESCE International Business School (OMNES Group) | €13283-€14585
+- **[Programme Grande École](./programme-grande-école.md)** - ISTEC Business School Paris | €10600-€12500
+- **[Programme Grande École](./programme-grande-école.md)** - ICD (IGENSIA Group) | €12000-€12600
+- **[Programme Grande École](./programme-grande-école.md)** - Paris School of Business | €11200-€12200
+- **[Programme Grande École](./programme-grande-école.md)** - École Ferrières | €10900-€18500
+- **[Programme Grande École](./programme-grande-école.md)** - ESSCA Business School  | €14045-€14500
+- **[Programme Grande École](./programme-grande-école.md)** - EM Normandie Business School | €13000
+- **[Programme Grande École](./programme-grande-école.md)** - IÉSEG School of Management | €12410-€13680
+- **[Programme Grande École](./programme-grande-école.md)** - European Business School (GA ÉDUCATION) | €8000-€11000
+- **[Programme Grande École](./programme-grande-école.md)** - EDC Paris Business School | €8800-€11500
+- **[Programme Ingénieur d'affaires](./programme-ingénieur-daffaires.md)** - KEDGE Business School | €12800
+- **[TEMA Innovation et Digital Management ](./tema-innovation-et-digital-management.md)** - NEOMA Business School | €11200
+
+### DO NOT SEND APPLICATIONS (9 programs)
+
+- **[ Programme Grande École – spécialisation Innovation in Tourism](./programme-grande-école-spécialisation-innovation-in-tourism.md)** - École Supérieure de Tourisme (Yschools) | €10000
+- **[Bachelor Management du Tourisme](./bachelor-management-du-tourisme.md)** - École Supérieure de Tourisme (Yschools) | €8000-€8500
+- **[Formation assistant designer web](./formation-assistant-designer-web.md)** - École Supérieure de Design (Yschools) | €5000
+- **[Formation designer concepteur de projet – design global](./formation-designer-concepteur-de-projet-design-global.md)** - École Supérieure de Design (Yschools) | €7500-€8500
+- **[Formation designer graphique](./formation-designer-graphique.md)** - École Supérieure de Design (Yschools) | €7500
+- **[Global Bachelor in Management](./global-bachelor-in-management.md)** - South Champagne Business School (Yschools) | €7500-€8000
+- **[International Bachelor in Business Administration](./international-bachelor-in-business-administration.md)** - South Champagne Business School (Yschools) | €9000-€9500
+- **[MSc Innovation, Creativity & Entrepreneurship](./msc-innovation-creativity-entrepreneurship.md)** - South Champagne Business School (Yschools) | €11500
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - South Champagne Business School (Yschools) | €10000
+
+### Engineering (245 programs)
+
+- **[ Master in Data for Business](./master-in-data-for-business.md)** - Albert School | €21000
+- **[ Mastère Cybersécurité, Réseaux et Cloud](./mastère-cybersécurité-réseaux-et-cloud.md)** - EFREI  | €10500
+- **[ Mastère Stratégie social média & influence ](./mastère-stratégie-social-média-influence.md)** - IIM La grande école du digital  | €8700
+- **[BTS Communication](./bts-communication.md)** - EFREI  | €6500
+- **[BTS Gestionnaire en maintenance et support informatique ](./bts-gestionnaire-en-maintenance-et-support-informatique.md)** - CESI | Price not available
+- **[BTS NDRC Négociation et Digitalisation de la Relation Client](./bts-ndrc-négociation-et-digitalisation-de-la-relation-client.md)** - Paris School Of Technology & Business (Galileo Group) | Price not available
+- **[BTS Responsable de chantier – bâtiment et travaux publics ](./bts-responsable-de-chantier-bâtiment-et-travaux-publics.md)** - CESI | Price not available
+- **[BTS SIO Services Informatiques aux Organisations](./bts-sio-services-informatiques-aux-organisations.md)** - Paris School Of Technology & Business (Galileo Group) | Price not available
+- **[BTS SIO – Services Informatiques aux Organisations](./bts-sio-services-informatiques-aux-organisations.md)** - EPSI (FIGS Group) | €8950
+- **[BTS Services Informatiques aux Organisations (SIO)](./bts-services-informatiques-aux-organisations-sio.md)** - EFREI  | €6500
+- **[Bachelor - Cycle Intensif ](./bachelor-cycle-intensif.md)** - Digital Campus (Galileo Group) | €6950
+- **[Bachelor - Decouverte du Digital ](./bachelor-decouverte-du-digital.md)** - Digital Campus (Galileo Group) | €7500-€7950
+- **[Bachelor Animation 3D](./bachelor-animation-3d.md)** - IIM La grande école du digital  | €7100-€8300
+- **[Bachelor Architecture & construction](./bachelor-architecture-construction.md)** - ESTP | €7800
+- **[Bachelor Audiovisuel](./bachelor-audiovisuel.md)** - IIM La grande école du digital  | €7100-€8300
+- **[Bachelor Business & nouvelles technologies](./bachelor-business-nouvelles-technologies.md)** - EFREI  | €8500-€9500
+- **[Bachelor Business Développement](./bachelor-business-développement.md)** - Paris School Of Technology & Business (Galileo Group) | €8750-€9450
+- **[Bachelor Chef de Projet Digital ](./bachelor-chef-de-projet-digital.md)** - WIS (FIGS Group) | €9390
+- **[Bachelor Coding & Digital Innovation](./bachelor-coding-digital-innovation.md)** - IIM La grande école du digital  | €7100-€8300
+- **[Bachelor Communication & Marketing Digital](./bachelor-communication-marketing-digital.md)** - Paris School Of Technology & Business (Galileo Group) | €8750
+- **[Bachelor Communication digitale & internationale](./bachelor-communication-digitale-internationale.md)** - EFREI  | €8500-€9500
+- **[Bachelor Communication digitale et e-business](./bachelor-communication-digitale-et-e-business.md)** - IIM La grande école du digital  | €7100-€8300
+- **[Bachelor Création et Design](./bachelor-création-et-design.md)** - IIM La grande école du digital  | €7100-€8300
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - EPITA | €8010
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - École 89 (GA ÉDUCATION) | €8900
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - Paris School Of Technology & Business (Galileo Group) | €8750-€9450
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - ESAIP | €6150
+- **[Bachelor Cybersécurité & Ethical Hacking](./bachelor-cybersécurité-ethical-hacking.md)** - EFREI  | €8500-€9500
+- **[Bachelor Data & IA](./bachelor-data-ia.md)** - HETIC (Galileo Group) | €8900-€9200
+- **[Bachelor Data & Intelligence Artificielle](./bachelor-data-intelligence-artificielle.md)** - Paris School Of Technology & Business (Galileo Group) | €8750-€9450
+- **[Bachelor Data Science ](./bachelor-data-science.md)** - CY Tech | €10000
+- **[Bachelor Développement Web](./bachelor-développement-web.md)** - Paris School Of Technology & Business (Galileo Group) | €8750-€9450
+- **[Bachelor Développement Web](./bachelor-développement-web.md)** - Digital Campus (Galileo Group) | €7950-€8300
+- **[Bachelor Développeur](./bachelor-développeur.md)** - IPI (IGENSIA Group) | €8450
+- **[Bachelor Développeur IA ](./bachelor-développeur-ia.md)** - EPSI (FIGS Group) | €10190
+- **[Bachelor Développeur Web](./bachelor-développeur-web.md)** - HETIC (Galileo Group) | €8900-€9200
+- **[Bachelor Développeur web & application](./bachelor-développeur-web-application.md)** - EFREI  | €8500-€9500
+- **[Bachelor E-Commerce](./bachelor-e-commerce.md)** - Paris School Of Technology & Business (Galileo Group) | €8750-€9450
+- **[Bachelor GéoData et génie civil](./bachelor-géodata-et-génie-civil.md)** - ESTP | €7100
+- **[Bachelor IA Marketing Digital et Communication ](./bachelor-ia-marketing-digital-et-communication.md)** - École 89 (GA ÉDUCATION) | €8900
+- **[Bachelor Informatique](./bachelor-informatique.md)** - ECE (OMNES Group) | €6132-€10175
+- **[Bachelor Informatique & Cybersécurité](./bachelor-informatique-cybersécurité.md)** - ESILV  | €7500
+- **[Bachelor Infrastructure Reseaux Cybersecurité](./bachelor-infrastructure-reseaux-cybersecurité.md)** - IPI (IGENSIA Group) | €8450
+- **[Bachelor Ingénierie & Cybersécurité](./bachelor-ingénierie-cybersécurité.md)** - EFREI  | €8500-€9500
+- **[Bachelor Ingénierie & Numérique](./bachelor-ingénierie-numérique.md)** - EFREI  | €8500-€9500
+- **[Bachelor Ingénierie Marketing Digital](./bachelor-ingénierie-marketing-digital.md)** - EFREI  | €8500-€9500
+- **[Bachelor Intelligence Artificielle](./bachelor-intelligence-artificielle.md)** - ESAIP | €6150
+- **[Bachelor Intelligence Artificielle (IA) dans le domaine de la santé](./bachelor-intelligence-artificielle-ia-dans-le-domaine-de-la-santé.md)** - CESI | €7000-€9000
+- **[Bachelor Jeux Vidéo](./bachelor-jeux-vidéo.md)** - IIM La grande école du digital  | €7100-€8300
+- **[Bachelor Management & Strategie digitale](./bachelor-management-strategie-digitale.md)** - EFREI  | €8500-€9500
+- **[Bachelor Management de l’énergie et des territoires intelligents](./bachelor-management-de-lénergie-et-des-territoires-intelligents.md)** - ESAIP | €6150
+- **[Bachelor Marketing digital & communication](./bachelor-marketing-digital-communication.md)** - EFREI  | €8500-€9500
+- **[Bachelor Sciences et Ingénierie - Manager de la construction](./bachelor-sciences-et-ingénierie-manager-de-la-construction.md)** - ESTP | €7800
+- **[Bachelor Systèmes Réseaux & Cloud](./bachelor-systèmes-réseaux-cloud.md)** - Paris School Of Technology & Business (Galileo Group) | €8750-€9450
+- **[Bachelor Technologie & Management](./bachelor-technologie-management.md)** - ESILV  | €7500
+- **[Bachelor Webmarketing UX](./bachelor-webmarketing-ux.md)** - HETIC (Galileo Group) | €8900-€9200
+- **[Bachelor administrateur·trice systèmes et réseaux (3ème année en alternance)](./bachelor-administrateurtrice-systèmes-et-réseaux-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor chargé·e des ressources humaines (3ème année en alternance)](./bachelor-chargée-des-ressources-humaines-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor chargé·e d’affaires BTP (3ème année en alternance)](./bachelor-chargée-daffaires-btp-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor chargé·e d’affaires industrie (3ème année en alternance)](./bachelor-chargée-daffaires-industrie-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor chef·fe de projet digital (3ème année en alternance)](./bachelor-cheffe-de-projet-digital-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor concepteur·trice développeur·se d’applications (3ème année en alternance)](./bachelor-concepteurtrice-développeurse-dapplications-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor développement informatique](./bachelor-développement-informatique.md)** - CESI | €7000-€9000
+- **[Bachelor développeur d'applications web](./bachelor-développeur-dapplications-web.md)** - 3W Academy (EDH Group) | €7380-€7430
+- **[Bachelor en Biotechnologies](./bachelor-en-biotechnologies.md)** - SupBiotech | €8776
+- **[Bachelor en Programmation Informatique](./bachelor-en-programmation-informatique.md)** - École 89 (GA ÉDUCATION) | €8900
+- **[Bachelor in Business & Data ](./bachelor-in-business-data.md)** - Albert School | €15900
+- **[Bachelor in Computer Science](./bachelor-in-computer-science.md)** - EPITA | €9900-€10400
+- **[Bachelor informatique IT](./bachelor-informatique-it.md)** - EPSI (FIGS Group) | €10190
+- **[Bachelor informatique et projets numériques](./bachelor-informatique-et-projets-numériques.md)** - ISEP | €7956
+- **[Bachelor informatique et santé](./bachelor-informatique-et-santé.md)** - ISEP | €7956
+- **[Bachelor management des systèmes QSE](./bachelor-management-des-systèmes-qse.md)** - CESI | €7000-€9000
+- **[Bachelor of Science IA appliquée](./bachelor-of-science-ia-appliquée.md)** - AIVANCITY | €9500
+- **[Bachelor passerelle ingénieur·e – transition numérique](./bachelor-passerelle-ingénieure-transition-numérique.md)** - CESI | €7000-€9000
+- **[Bachelor responsable performance industrielle (3ème année en alternance)](./bachelor-responsable-performance-industrielle-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor responsable qualité sécurité environnement )3ème année en alternance)](./bachelor-responsable-qualité-sécurité-environnement-3ème-année-en-alternance.md)** - CESI | Price not available
+- **[Bachelor ressources humaines](./bachelor-ressources-humaines.md)** - CESI | €7000-€9000
+- **[Bachelor systèmes, réseaux et cybersécurité](./bachelor-systèmes-réseaux-et-cybersécurité.md)** - CESI | €7000-€9000
+- **[Bachelor technologique - Conducteur de travaux](./bachelor-technologique-conducteur-de-travaux.md)** - ESTP | €7100
+- **[Cycle Ingénieur](./cycle-ingénieur.md)** - JUNIA ISEN | €9500
+- **[Cycle Ingénieur](./cycle-ingénieur.md)** - JUNIA ISA | €9500
+- **[Cycle Ingénieur](./cycle-ingénieur.md)** - JUNIA HEI  | €9500
+- **[Cycle Ingénieur Grande École](./cycle-ingénieur-grande-école.md)** - CY Tech | €6000
+- **[Cycle Mastère développeur d'applications web](./cycle-mastère-développeur-dapplications-web.md)** - 3W Academy (EDH Group) | €7430
+- **[Cycle pré-ingénieur intégré](./cycle-pré-ingénieur-intégré.md)** - CY Tech | €6000
+- **[Cycle pré-ingénieur intégré](./cycle-pré-ingénieur-intégré.md)** - ESILV  | €10900
+- **[Cycle prépa Adimaker](./cycle-prépa-adimaker.md)** - JUNIA ISEN | €6500-€7200
+- **[Cycle prépa Adimaker](./cycle-prépa-adimaker.md)** - JUNIA HEI  | €6500-€7200
+- **[Cycle prépa Informatique et Réseaux](./cycle-prépa-informatique-et-réseaux.md)** - JUNIA ISEN | €6500-€7200
+- **[Cycle prépa généraliste ](./cycle-prépa-généraliste.md)** - JUNIA HEI  | €3950
+- **[Cycle prépa généraliste ](./cycle-prépa-généraliste.md)** - JUNIA ISEN | €3910
+- **[Cycle prépa international intégré ](./cycle-prépa-international-intégré.md)** - JUNIA ISEN | €8500
+- **[Cycle prépa intégré](./cycle-prépa-intégré.md)** - JUNIA ISA | €6500-€7200
+- **[Double Diplôme Bachelor Cybersécurité](./double-diplôme-bachelor-cybersécurité.md)** - Paris School Of Technology & Business (Galileo Group) | €8900
+- **[Double Diplôme Concepteur Développeur Global Programming](./double-diplôme-concepteur-développeur-global-programming.md)** - Paris School Of Technology & Business (Galileo Group) | €8900
+- **[Double Diplôme MSc Cybersécurité & IA](./double-diplôme-msc-cybersécurité-ia.md)** - Paris School Of Technology & Business (Galileo Group) | €12500
+- **[Double Diplôme MSc Cybersécurité & Management](./double-diplôme-msc-cybersécurité-management.md)** - Paris School Of Technology & Business (Galileo Group) | €12500
+- **[Double Diplôme MSc Data Management](./double-diplôme-msc-data-management.md)** - Paris School Of Technology & Business (Galileo Group) | €12500
+- **[ECAM Arts et Métiers](./ecam-arts-et-métiers.md)** - ECAM LaSalle | €6150-€8850
+- **[ECAM Engineering](./ecam-engineering.md)** - ECAM LaSalle | €6150-€9500
+- **[ECAM Engineering (Master’s level)](./ecam-engineering-masters-level.md)** - ECAM LaSalle | €8850-€9500
+- **[Engineering Program in Biotechnology](./engineering-program-in-biotechnology.md)** - SupBiotech | €14532-€14552
+- **[Formation Marketing Digital & Management](./formation-marketing-digital-management.md)** - La Web School Factory | €7900-€8500
+- **[Formation Tech & Management](./formation-tech-management.md)** - La Web School Factory | €7900-€8500
+- **[Formation Ux/Ui Design & Management](./formation-uxui-design-management.md)** - La Web School Factory | €7900-€8500
+- **[Formation socle numérique](./formation-socle-numérique.md)** - EPSI (FIGS Group) | €8890
+- **[Formation socle numérique](./formation-socle-numérique.md)** - WIS (FIGS Group) | €8890-€8950
+- **[International BBA](./international-bba.md)** - Albert School | €15900
+- **[International Preparatory Cycle (IPC)](./international-preparatory-cycle-ipc.md)** - JUNIA HEI  | €8500
+- **[Licence Professionnelle Administration & Sécurité des Systèmes et des Réseaux](./licence-professionnelle-administration-sécurité-des-systèmes-et-des-réseaux.md)** - Paris School Of Technology & Business (Galileo Group) | Price not available
+- **[Licence Professionnelle Commerce et Distribution](./licence-professionnelle-commerce-et-distribution.md)** - Paris School Of Technology & Business (Galileo Group) | Price not available
+- **[MBA Enterprise Resource Planning ERP Management](./mba-enterprise-resource-planning-erp-management.md)** - CY Tech | €11500
+- **[MBA in Cybersecurity and Smart Systems](./mba-in-cybersecurity-and-smart-systems.md)** - CY Tech | €11500
+- **[MSc Aeronautical & Aerospatial Engineering](./msc-aeronautical-aerospatial-engineering.md)** - ESILV  | €12900
+- **[MSc Artificial Intelligence](./msc-artificial-intelligence.md)** - ECE (OMNES Group) | €13073
+- **[MSc Artificial Intelligence Systems](./msc-artificial-intelligence-systems.md)** - EPITA | €18000
+- **[MSc Artificial Intelligence for Marketing Strategy](./msc-artificial-intelligence-for-marketing-strategy.md)** - EPITA | €19400
+- **[MSc Artificial intelligence for Business ](./msc-artificial-intelligence-for-business.md)** - AIVANCITY | Price not available
+- **[MSc Big data](./msc-big-data.md)** - JUNIA ISEN | €9500
+- **[MSc Biomedical and Health Informatics](./msc-biomedical-and-health-informatics.md)** - JUNIA ISEN | €9500
+- **[MSc Computer Graphics & Game Engineering](./msc-computer-graphics-game-engineering.md)** - ESILV  | €12900
+- **[MSc Computer Science & Data Science](./msc-computer-science-data-science.md)** - ESILV  | €12900
+- **[MSc Cyber Resilience & Crisis Leadership](./msc-cyber-resilience-crisis-leadership.md)** - ESILV  | €12900
+- **[MSc Cybersecurity Manager](./msc-cybersecurity-manager.md)** - ECE (OMNES Group) | €13073
+- **[MSc Cybersecurity and Data Science](./msc-cybersecurity-and-data-science.md)** - ESAIP | €8650
+- **[MSc Data Engineering & Cloud Computing](./msc-data-engineering-cloud-computing.md)** - AIVANCITY | €12500
+- **[MSc Data Management](./msc-data-management.md)** - AIVANCITY | €12500
+- **[MSc Data Management & AI](./msc-data-management-ai.md)** - ECE (OMNES Group) | €11750-€13073
+- **[MSc Data Manager ](./msc-data-manager.md)** - WIS (FIGS Group) | €9990-€10290
+- **[MSc Data Protection Officer ](./msc-data-protection-officer.md)** - WIS (FIGS Group) | €9990-€10290
+- **[MSc Data for Business](./msc-data-for-business.md)** - Albert School | Price not available
+- **[MSc Data for Finance](./msc-data-for-finance.md)** - Albert School | Price not available
+- **[MSc Data for Marketing](./msc-data-for-marketing.md)** - Albert School | Price not available
+- **[MSc Data for Sustainability](./msc-data-for-sustainability.md)** - Albert School | Price not available
+- **[MSc Digital Transformation](./msc-digital-transformation.md)** - WIS (FIGS Group) | €9990-€10290
+- **[MSc Embedded electronics systems](./msc-embedded-electronics-systems.md)** - JUNIA ISEN | €9500
+- **[MSc Environmental Science and Pollution Management](./msc-environmental-science-and-pollution-management.md)** - JUNIA ISA | €9500
+- **[MSc Expert IT – IA - Big Data](./msc-expert-it-ia-big-data.md)** - École 89 (GA ÉDUCATION) | €9900
+- **[MSc Expert en Cybersécurité ](./msc-expert-en-cybersécurité.md)** - EPSI (FIGS Group) | €10390-€10490
+- **[MSc Expert en IA](./msc-expert-en-ia.md)** - EPSI (FIGS Group) | €10390-€10490
+- **[MSc Expert en informatique et système d'infotmation ](./msc-expert-en-informatique-et-système-dinfotmation.md)** - EPSI (FIGS Group) | €10390-€10490
+- **[MSc Expert en ingénierie des données](./msc-expert-en-ingénierie-des-données.md)** - EPSI (FIGS Group) | €10390-€10490
+- **[MSc Expertise Digitale](./msc-expertise-digitale.md)** - WIS (FIGS Group) | €9990-€10290
+- **[MSc Financial Engineering](./msc-financial-engineering.md)** - ESILV  | €12900
+- **[MSc Fintech & Digital Banking](./msc-fintech-digital-banking.md)** - ESILV  | €12900
+- **[MSc IA Marketing & Business ](./msc-ia-marketing-business.md)** - École 89 (GA ÉDUCATION) | €9900
+- **[MSc IA Marketing & Communication](./msc-ia-marketing-communication.md)** - École 89 (GA ÉDUCATION) | €9900
+- **[MSc Innovation & Creative Technology](./msc-innovation-creative-technology.md)** - ESILV  | €12900
+- **[MSc Innovation and management in the food industry](./msc-innovation-and-management-in-the-food-industry.md)** - JUNIA ISA | €9500
+- **[MSc Microelectronics and Nanotechnologies](./msc-microelectronics-and-nanotechnologies.md)** - JUNIA ISEN | €9500
+- **[MSc Nuclear Engineering / Nuclear Energy Production and Industrial Applications](./msc-nuclear-engineering-nuclear-energy-production-and-industrial-applications.md)** - IMT Atlantique | €9000
+- **[MSc Nuclear engineering / Medical applications](./msc-nuclear-engineering-medical-applications.md)** - IMT Atlantique | €9000
+- **[MSc Nuclear engineering / advanced nuclear waste management](./msc-nuclear-engineering-advanced-nuclear-waste-management.md)** - IMT Atlantique | €9000
+- **[MSc Process and Bioprocess Engineering / Project Management for Environmental and Energy Engineering](./msc-process-and-bioprocess-engineering-project-management-for-environmental-and-energy-engineering.md)** - IMT Atlantique | €9000
+- **[MSc Smart and Resilient Cities](./msc-smart-and-resilient-cities.md)** - JUNIA HEI  | €9500
+- **[MSc Smart farming and sustainable agriculture](./msc-smart-farming-and-sustainable-agriculture.md)** - JUNIA ISA | €9500
+- **[MSc Software engineering and information systems](./msc-software-engineering-and-information-systems.md)** - JUNIA ISEN | €9500
+- **[MSc Sustainable Energy Futures](./msc-sustainable-energy-futures.md)** - ECE (OMNES Group) | €13073
+- **[MSc Technology Management and International Entrepreneurship ](./msc-technology-management-and-international-entrepreneurship.md)** - ECE (OMNES Group) | €13073
+- **[MSc UX/UI Manager](./msc-uxui-manager.md)** - WIS (FIGS Group) | €9990-€10290
+- **[MSc expert IT – cybersécurité](./msc-expert-it-cybersécurité.md)** - École 89 (GA ÉDUCATION) | €9900
+- **[MSc in Biotechnology and Artificial Intelligence](./msc-in-biotechnology-and-artificial-intelligence.md)** - SupBiotech | €13680
+- **[MSc in Management of Supply chain & Transport (MOST)](./msc-in-management-of-supply-chain-transport-most.md)** - IMT Atlantique | €9000
+- **[MSc in Computer Science](./msc-in-computer-science.md)** - EPITA | €14760
+- **[Master Aeronautical Engineering Program](./master-aeronautical-engineering-program.md)** - IPSA | €12000
+- **[Master Data Engineering](./master-data-engineering.md)** - ECE (OMNES Group) | €13073
+- **[Master International communication & technology](./master-international-communication-technology.md)** - EFREI  | €10500
+- **[Master Marketing et technologies digitales](./master-marketing-et-technologies-digitales.md)** - EFREI  | €14500
+- **[Master Sécurité Informatique, Cybersécurité et Cybermenaces](./master-sécurité-informatique-cybersécurité-et-cybermenaces.md)** - ESAIP | Price not available
+- **[Master en Management & Digital Transformation](./master-en-management-digital-transformation.md)** - EFREI  | €14500
+- **[Master en transformation digitale et technologique (Master Grande École) ](./master-en-transformation-digitale-et-technologique-master-grande-école.md)** - HETIC (Galileo Group) | €9800-€10000
+- **[Master in Artificial intelligence and Data science (Master Grande École) ](./master-in-artificial-intelligence-and-data-science-master-grande-école.md)** - AIVANCITY | €14900
+- **[Master in Biotechnology Engineering](./master-in-biotechnology-engineering.md)** - SupBiotech | €13245
+- **[Master in Engineering ](./master-in-engineering.md)** - ISEP | €10200
+- **[Master in Engineering Grande École](./master-in-engineering-grande-école.md)** - ESTP | €9700
+- **[Master in Engineering Grande École](./master-in-engineering-grande-école.md)** - ESILV  | €10900
+- **[Master in Engineering Grande École](./master-in-engineering-grande-école.md)** - ECE (OMNES Group) | €12863
+- **[Master in data mining and optimization architecture (ADEO)](./master-in-data-mining-and-optimization-architecture-adeo.md)** - CY Tech | €6000
+- **[Mastère Blockchain Strategy](./mastère-blockchain-strategy.md)** - Paris School Of Technology & Business (Galileo Group) | €9750
+- **[Mastère Chef de projet Informatique](./mastère-chef-de-projet-informatique.md)** - IPI (IGENSIA Group) | €10500
+- **[Mastère Communication & stratégie digitale](./mastère-communication-stratégie-digitale.md)** - EFREI  | €10500
+- **[Mastère Cybersecurity & Artificial Intelligence](./mastère-cybersecurity-artificial-intelligence.md)** - EFREI  | €10500
+- **[Mastère Cybersécurité & Cloud](./mastère-cybersécurité-cloud.md)** - Paris School Of Technology & Business (Galileo Group) | Price not available
+- **[Mastère Cybersécurité et Management](./mastère-cybersécurité-et-management.md)** - EFREI  | €10500
+- **[Mastère Data & IA ](./mastère-data-ia.md)** - HETIC (Galileo Group) | €9600-€9800
+- **[Mastère Data Engineering & AI](./mastère-data-engineering-ai.md)** - EFREI  | €10500
+- **[Mastère Data Science in Business](./mastère-data-science-in-business.md)** - Paris School Of Technology & Business (Galileo Group) | €9750
+- **[Mastère Dev Manager Full Stack](./mastère-dev-manager-full-stack.md)** - EFREI  | €10500
+- **[Mastère Digital Tech Manager](./mastère-digital-tech-manager.md)** - Paris School Of Technology & Business (Galileo Group) | €9650
+- **[Mastère Direction Artistique](./mastère-direction-artistique.md)** - IIM La grande école du digital  | €8700
+- **[Mastère FinTech](./mastère-fintech.md)** - Paris School Of Technology & Business (Galileo Group) | €9750
+- **[Mastère Game Art](./mastère-game-art.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Game Design](./mastère-game-design.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Game Programming](./mastère-game-programming.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Gestion de production 3D](./mastère-gestion-de-production-3d.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Informatique et Management](./mastère-informatique-et-management.md)** - EPITA | Price not available
+- **[Mastère Ingénierie web et mobile](./mastère-ingénierie-web-et-mobile.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Ingénieur d’Affaires Tech](./mastère-ingénieur-daffaires-tech.md)** - Paris School Of Technology & Business (Galileo Group) | €9650
+- **[Mastère Intelligence Artificielle & BT](./mastère-intelligence-artificielle-bt.md)** - Paris School Of Technology & Business (Galileo Group) | €9750
+- **[Mastère Interactivité et UX Design](./mastère-interactivité-et-ux-design.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Lead Développeur Full Stack](./mastère-lead-développeur-full-stack.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Marketing Analytics](./mastère-marketing-analytics.md)** - Paris School Of Technology & Business (Galileo Group) | €9650
+- **[Mastère Marketing Digital & UX](./mastère-marketing-digital-ux.md)** - HETIC (Galileo Group) | €9600-€9800
+- **[Mastère Marketing digital et management](./mastère-marketing-digital-et-management.md)** - EFREI  | €10500
+- **[Mastère Marketing et Communication Digitale](./mastère-marketing-et-communication-digitale.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Product Design UX-UI](./mastère-product-design-ux-ui.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Product Management & Innovation](./mastère-product-management-innovation.md)** - La Web School Factory | Price not available
+- **[Mastère Product Manager](./mastère-product-manager.md)** - Paris School Of Technology & Business (Galileo Group) | €9650
+- **[Mastère Product Owner & Innovation](./mastère-product-owner-innovation.md)** - La Web School Factory | Price not available
+- **[Mastère Product/Service Design & Innovation](./mastère-productservice-design-innovation.md)** - La Web School Factory | Price not available
+- **[Mastère Production et marketing du jeu vidéo](./mastère-production-et-marketing-du-jeu-vidéo.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Réalisation et animation 3D](./mastère-réalisation-et-animation-3d.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Spécialisé IA Générative Corporate](./mastère-spécialisé-ia-générative-corporate.md)** - ECE (OMNES Group) | €13073
+- **[Mastère Spécialisé® Business Intelligence & Analytics](./mastère-spécialisé-business-intelligence-analytics.md)** - CY Tech | €11500
+- **[Mastère Spécialisé® Cybersécurité et Smart Systems](./mastère-spécialisé-cybersécurité-et-smart-systems.md)** - CY Tech | €11500
+- **[Mastère Spécialisé® Management Entreprise Ressource Planning](./mastère-spécialisé-management-entreprise-ressource-planning.md)** - CY Tech | €11500
+- **[Mastère Spécialisé® Management et protection des données à caractère personnel](./mastère-spécialisé-management-et-protection-des-données-à-caractère-personnel.md)** - ISEP | €14500
+- **[Mastère Spécialisé® Maîtrise d'ouvrage et gestion immobilière MOGI](./mastère-spécialisé-maîtrise-douvrage-et-gestion-immobilière-mogi.md)** - ESTP | €15750
+- **[Mastère Spécialisé® Maîtrise d'Œuvre en Travaux de Génie Écologique TGE](./mastère-spécialisé-maîtrise-dœuvre-en-travaux-de-génie-écologique-tge.md)** - ESTP | €13500
+- **[Mastère Spécialisé® Responsable Bas Carbone de Projets de Construction RBC](./mastère-spécialisé-responsable-bas-carbone-de-projets-de-construction-rbc.md)** - ESTP | €13500
+- **[Mastère Spécialisé® conception intégrée et cycle de vie du bâtiment et des infrastructures BIM ](./mastère-spécialisé-conception-intégrée-et-cycle-de-vie-du-bâtiment-et-des-infrastructures-bim.md)** - ESTP | €17000
+- **[Mastère Spécialisé® management dans les entreprises de construction AMEC](./mastère-spécialisé-management-dans-les-entreprises-de-construction-amec.md)** - ESTP | €15750
+- **[Mastère Spécialisé® management de l'immobilier et des services MIS](./mastère-spécialisé-management-de-limmobilier-et-des-services-mis.md)** - ESTP | €15750
+- **[Mastère Spécialisé® management et techniques en entreprise générale MTEG](./mastère-spécialisé-management-et-techniques-en-entreprise-générale-mteg.md)** - ESTP | €1300
+- **[Mastère Stratégie e-business](./mastère-stratégie-e-business.md)** - IIM La grande école du digital  | €8700
+- **[Mastère Tech Consulting](./mastère-tech-consulting.md)** - Paris School Of Technology & Business (Galileo Group) | €9650
+- **[Mastère UX Design](./mastère-ux-design.md)** - EFREI  | €10500
+- **[Preparatory cycle for the Engineering Program (CII) ](./preparatory-cycle-for-the-engineering-program-cii.md)** - ISEP | €9280
+- **[Programme Grande École](./programme-grande-école.md)** - HETIC (Galileo Group) | €9100-€10000
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - ECE (OMNES Group) | €7182-€12863
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - CESI | €6500-€10500
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - CY Tech | €6000
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - ESILV  | €10900
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - ESTP | €7100-€9700
+- **[Programme Ingénieur](./programme-ingénieur.md)** - EPITA | €9100-€11600
+- **[Programme Ingénieur](./programme-ingénieur.md)** - JUNIA ISA | €6500-€9500
+- **[Programme Ingénieur](./programme-ingénieur.md)** - JUNIA HEI  | €8500-€9500
+- **[Programme Ingénieur](./programme-ingénieur.md)** - EFREI  | €7000-€11500
+- **[Programme Ingénieur](./programme-ingénieur.md)** - JUNIA ISEN | €8500-€9500
+- **[Programme Ingénieur](./programme-ingénieur.md)** - ISEP | €9280-€10200
+- **[Programme Ingénieur du Numérique](./programme-ingénieur-du-numérique.md)** - ESAIP | €6250-€8450
+- **[Programme Ingénieur en Santé, Sécurité, et Environnement](./programme-ingénieur-en-santé-sécurité-et-environnement.md)** - ESAIP | €6250-€8450
+- **[Programme Intelligence Artificielle et Science des données Grande École](./programme-intelligence-artificielle-et-science-des-données-grande-école.md)** - AIVANCITY | €10500-€14900
+- **[Prépa Mastère Digital](./prépa-mastère-digital.md)** - HETIC (Galileo Group) | €9600
+- **[Prépa Mastère Digital](./prépa-mastère-digital.md)** - Digital Campus (Galileo Group) | €6950
+
+## 📚 Programs by Type
+
+### Unknown Type (1330 programs)
+
+- **[  Bachelor Responsable d'Activité ](./bachelor-responsable-dactivité.md)** - IFAG (FIGS Group)
+- **[ BTS Audiovisuel ](./bts-audiovisuel.md)** - CIFACOM (Galileo Group)
+- **[ BTS Collaborateur Juriste Notarial](./bts-collaborateur-juriste-notarial.md)** - ESARC (Galileo Group)
+- **[ BTS Tourisme ](./bts-tourisme.md)** - IEFT (FIGS Group)
+- **[ Bachelor Chargé des Ressources Humaines ](./bachelor-chargé-des-ressources-humaines.md)** - IFAG (FIGS Group)
+- **[ Bachelor Chocolaterie/Confiserie & Entrepreneuriat ](./bachelor-chocolaterieconfiserie-entrepreneuriat.md)** - Institut Culinaire de France (Galileo Group)
+- **[ Bachelor Commerce Marketing Option Entrepreneuriat](./bachelor-commerce-marketing-option-entrepreneuriat.md)** - ESG Montpellier (Galileo Group)
+- **[ Bachelor Communication Vins & Spiritueux](./bachelor-communication-vins-spiritueux.md)** - Sup de Com (FIGS Group)
+- **[ Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Montpellier (Galileo Group)
+- **[ Bachelor Marketing digital ](./bachelor-marketing-digital.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[ Bachelor Responsable Développement Touristique Territorial](./bachelor-responsable-développement-touristique-territorial.md)** - IEFT (FIGS Group)
+- **[ Bachelor Responsable d’Etablissement Touristique ](./bachelor-responsable-detablissement-touristique.md)** - IEFT (FIGS Group)
+- **[ MBA Manager de la Stratégie Touristique et Commerciale ](./mba-manager-de-la-stratégie-touristique-et-commerciale.md)** - IEFT (FIGS Group)
+- **[ MIB Master International Business](./mib-master-international-business.md)** - European Business School (GA ÉDUCATION)
+- **[ MSc Circular Economy and Sustainable Innovation](./msc-circular-economy-and-sustainable-innovation.md)** - ESDES Business School
+- **[ MSc Gestion de Patrimoine et Banque Privée](./msc-gestion-de-patrimoine-et-banque-privée.md)** - ESSCA Business School 
+- **[ MSc International Business](./msc-international-business.md)** - Montpellier Business School
+- **[ MSc International sustainable development ](./msc-international-sustainable-development.md)** - 3A (FIGS Group)
+- **[ MSc Management et Expertise Agricole et Agroalimentaire ](./msc-management-et-expertise-agricole-et-agroalimentaire.md)** - IHEDREA (FIGS Group) 
+- **[ MSc Management et Expertise Agricole et Agroalimentaire (Crédit Agricole)](./msc-management-et-expertise-agricole-et-agroalimentaire-crédit-agricole.md)** - IHEDREA (FIGS Group) 
+- **[ MSc Wine Management ](./msc-wine-management.md)** - Burgundy School of Business
+- **[ MSc in Finance](./msc-in-finance.md)** - International University of Monaco (OMNES Group)
+- **[ MSc in International Business Development](./msc-in-international-business-development.md)** - ESCE International Business School (OMNES Group)
+- **[ Master in AI & Data Analytics for Business](./master-in-ai-data-analytics-for-business.md)** - IÉSEG School of Management
+- **[ Master in Data for Business](./master-in-data-for-business.md)** - Albert School
+- **[ Master in Management for Sustainability](./master-in-management-for-sustainability.md)** - IÉSEG School of Management
+- **[ Mastère Cybersécurité, Réseaux et Cloud](./mastère-cybersécurité-réseaux-et-cloud.md)** - EFREI 
+- **[ Mastère Professionnel Marketing d’Influence ](./mastère-professionnel-marketing-dinfluence.md)** - FFOLLOZZ (IGENSIA Group)
+- **[ Mastère Spécialisés® (MS) Manager en Gestion de Patrimoine Financier ](./mastère-spécialisés-ms-manager-en-gestion-de-patrimoine-financier.md)** - SKEMA Business School 
+- **[ Mastère Spécialisé® (MS) Gestion Patrimoniale et Financière](./mastère-spécialisé-ms-gestion-patrimoniale-et-financière.md)** - Brest Business School
+- **[ Mastère Stratégie social média & influence ](./mastère-stratégie-social-média-influence.md)** - IIM La grande école du digital 
+- **[ Programme Grande École – spécialisation Innovation in Tourism](./programme-grande-école-spécialisation-innovation-in-tourism.md)** - École Supérieure de Tourisme (Yschools)
+- **[Acting in English](./acting-in-english.md)** - Cours Florent (Galileo Group)
+- **[Année Passerelle Communication](./année-passerelle-communication.md)** - Narratiiv (Galileo Group)
+- **[Année Passerelle Création et Design Graphique](./année-passerelle-création-et-design-graphique.md)** - Narratiiv (Galileo Group)
+- **[Année Passerelle Journalisme](./année-passerelle-journalisme.md)** - Narratiiv (Galileo Group)
+- **[Année Passerelle Ressources Humaines](./année-passerelle-ressources-humaines.md)** - ESG RH (GALILEO Group)
+- **[Année Préparatoire pour un MSc en alternance](./année-préparatoire-pour-un-msc-en-alternance.md)** - NEOMA Business School
+- **[Année passerelle Marketing & Communication](./année-passerelle-marketing-communication.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Année passerelle chef de projet digital ](./année-passerelle-chef-de-projet-digital.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[BBA Agri et Agro Manager](./bba-agri-et-agro-manager.md)** - IHEDREA (FIGS Group) 
+- **[BBA Bachelor in Business Administration](./bba-bachelor-in-business-administration.md)** - EM Normandie Business School
+- **[BBA Big Data & Management](./bba-big-data-management.md)** - Audencia 
+- **[BBA Digital Operations Management](./bba-digital-operations-management.md)** - ISC Paris Grande École de Commerce
+- **[BBA International](./bba-international.md)** - EXCELIA Business School
+- **[BBA International Business Management](./bba-international-business-management.md)** - INSEEC (OMNES Group)
+- **[BBA Responsable Développement RH](./bba-responsable-développement-rh.md)** - IGS-RH (IGENSIA Group)
+- **[BBA Sustainability & Innovation Management](./bba-sustainability-innovation-management.md)** - ISC Paris Grande École de Commerce
+- **[BTS Agricole Gestion et Protection de la Nature (GPN) i](./bts-agricole-gestion-et-protection-de-la-nature-gpn-i.md)** - IET (FIGS Group) 
+- **[BTS CG Comptabilité Gestion](./bts-cg-comptabilité-gestion.md)** - ESARC (Galileo Group)
+- **[BTS Commerce International](./bts-commerce-international.md)** - IPAG Business School
+- **[BTS Communication](./bts-communication.md)** - EFREI 
+- **[BTS Communication](./bts-communication.md)** - Narratiiv (Galileo Group)
+- **[BTS Communication](./bts-communication.md)** - ESARC (Galileo Group)
+- **[BTS Communication](./bts-communication.md)** - IPAG Business School
+- **[BTS Communication](./bts-communication.md)** - Sup de Com (FIGS Group)
+- **[BTS Comptabilité Gestion (CG)](./bts-comptabilité-gestion-cg.md)** - ESG FINANCE (GALILEO Group)
+- **[BTS Conseil et Commercialisation de Solutions Techniques (CCST)](./bts-conseil-et-commercialisation-de-solutions-techniques-ccst.md)** - IFAG (FIGS Group)
+- **[BTS GPME Gestion de la PME](./bts-gpme-gestion-de-la-pme.md)** - ESARC (Galileo Group)
+- **[BTS Gestion de la  PME (GPME)](./bts-gestion-de-la-pme-gpme.md)** - IFAG (FIGS Group)
+- **[BTS Gestion des PME-PMI](./bts-gestion-des-pme-pmi.md)** - IPAG Business School
+- **[BTS Gestionnaire en maintenance et support informatique ](./bts-gestionnaire-en-maintenance-et-support-informatique.md)** - CESI
+- **[BTS MCO Management Commercial Opérationnel](./bts-mco-management-commercial-opérationnel.md)** - ESARC (Galileo Group)
+- **[BTS Management Commercial Opérationnel (MCO)](./bts-management-commercial-opérationnel-mco.md)** - IFAG (FIGS Group)
+- **[BTS Management Commercial Opérationnel (MCO) ](./bts-management-commercial-opérationnel-mco.md)** - IDRAC (FIGS Group)
+- **[BTS Management commercial opérationnel ](./bts-management-commercial-opérationnel.md)** - IPAG Business School
+- **[BTS Montage Vidéo Postproduction](./bts-montage-vidéo-postproduction.md)** - BRASSART École des Métiers de la Création
+- **[BTS NDRC Négociation et Digitalisation de la Relation Client](./bts-ndrc-négociation-et-digitalisation-de-la-relation-client.md)** - ESARC (Galileo Group)
+- **[BTS NDRC Négociation et Digitalisation de la Relation Client](./bts-ndrc-négociation-et-digitalisation-de-la-relation-client.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[BTS Négociation et Digitalisation de la Relation Client (NDRC) ](./bts-négociation-et-digitalisation-de-la-relation-client-ndrc.md)** - IDRAC (FIGS Group)
+- **[BTS PI Professions Immobilières](./bts-pi-professions-immobilières.md)** - ESARC (Galileo Group)
+- **[BTS Professions Immobilières](./bts-professions-immobilières.md)** - IPAG Business School
+- **[BTS Professions Immobilières (PI) ](./bts-professions-immobilières-pi.md)** - IMSI (IGENSIA Group)
+- **[BTS Professions Immobilières (PI) ](./bts-professions-immobilières-pi.md)** - IDRAC (FIGS Group)
+- **[BTS Responsable de chantier – bâtiment et travaux publics ](./bts-responsable-de-chantier-bâtiment-et-travaux-publics.md)** - CESI
+- **[BTS SIO Services Informatiques aux Organisations](./bts-sio-services-informatiques-aux-organisations.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[BTS SIO – Services Informatiques aux Organisations](./bts-sio-services-informatiques-aux-organisations.md)** - EPSI (FIGS Group)
+- **[BTS Services Informatiques aux Organisations (SIO)](./bts-services-informatiques-aux-organisations-sio.md)** - EFREI 
+- **[BTS Support à l'Action Managériale (SAM) ](./bts-support-à-laction-managériale-sam.md)** - IDRAC (FIGS Group)
+- **[BTS Tourisme](./bts-tourisme.md)** - ESARC (Galileo Group)
+- **[BTS banque conseiller de clientèle](./bts-banque-conseiller-de-clientèle.md)** - ESARC (Galileo Group)
+- **[BTSA Analyse, Conduite et Stratégie de l’Entreprise agricole (ACSE)](./btsa-analyse-conduite-et-stratégie-de-lentreprise-agricole-acse.md)** - IHEDREA (FIGS Group) 
+- **[Bachelor - Cycle Intensif ](./bachelor-cycle-intensif.md)** - Digital Campus (Galileo Group)
+- **[Bachelor - Decouverte du Digital ](./bachelor-decouverte-du-digital.md)** - Digital Campus (Galileo Group)
+- **[Bachelor 3 Animateur Qualité Sécurité Environnement (QSE)](./bachelor-3-animateur-qualité-sécurité-environnement-qse.md)** - IET (FIGS Group) 
+- **[Bachelor 3 Chargé de Projet Transition Écologique](./bachelor-3-chargé-de-projet-transition-écologique.md)** - IET (FIGS Group) 
+- **[Bachelor Affaires & Relations Internationales](./bachelor-affaires-relations-internationales.md)** - EMLV Business School (Léonard de Vinci)
+- **[Bachelor Animateur 2D/3D ](./bachelor-animateur-2d3d.md)** - Atelier De Sèvres (Galileo Group)
+- **[Bachelor Animation](./bachelor-animation.md)** - LISAA (Galileo Group)
+- **[Bachelor Animation 2D](./bachelor-animation-2d.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Animation 3D](./bachelor-animation-3d.md)** - IIM La grande école du digital 
+- **[Bachelor Animation 3D](./bachelor-animation-3d.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Architecture & construction](./bachelor-architecture-construction.md)** - ESTP
+- **[Bachelor Arts culinaires sucrés & Entrepreneuriat ](./bachelor-arts-culinaires-sucrés-entrepreneuriat.md)** - Institut Culinaire de France (Galileo Group)
+- **[Bachelor Assistant Designer in Sustainable Innovation](./bachelor-assistant-designer-in-sustainable-innovation.md)** - BESIGN School 
+- **[Bachelor Audiovisuel](./bachelor-audiovisuel.md)** - IIM La grande école du digital 
+- **[Bachelor Banque Assurance](./bachelor-banque-assurance.md)** - INSEEC (OMNES Group)
+- **[Bachelor Business & Marketing](./bachelor-business-marketing.md)** - ICD (IGENSIA Group)
+- **[Bachelor Business & nouvelles technologies](./bachelor-business-nouvelles-technologies.md)** - EFREI 
+- **[Bachelor Business Developer](./bachelor-business-developer.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Business Développement](./bachelor-business-développement.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor Business Développement & Start-up](./bachelor-business-développement-start-up.md)** - INSEEC (OMNES Group)
+- **[Bachelor Chargé des Ressources Humaines](./bachelor-chargé-des-ressources-humaines.md)** - IGS-RH (IGENSIA Group)
+- **[Bachelor Chef de Projet Digital ](./bachelor-chef-de-projet-digital.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Bachelor Chef de Projet Digital ](./bachelor-chef-de-projet-digital.md)** - WIS (FIGS Group)
+- **[Bachelor Coding & Digital Innovation](./bachelor-coding-digital-innovation.md)** - IIM La grande école du digital 
+- **[Bachelor Commerce International](./bachelor-commerce-international.md)** - IPAG Business School
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Rouen (Galileo Group)
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Lyon (Galileo Group)
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESGCI (GALILEO Group)
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Tours (Galileo Group)
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor Commerce Marketing](./bachelor-commerce-marketing.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Commerce Marketing ](./bachelor-commerce-marketing.md)** - ESG Strasbourg (Galileo Group)
+- **[Bachelor Commerce Marketing ](./bachelor-commerce-marketing.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Commerce Marketing ](./bachelor-commerce-marketing.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Commerce Marketing - Entrepreneuriat ](./bachelor-commerce-marketing-entrepreneuriat.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor Commerce Marketing spécialisation Entrepreneuriat](./bachelor-commerce-marketing-spécialisation-entrepreneuriat.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Commerce Marketing – Entrepreneuriat ](./bachelor-commerce-marketing-entrepreneuriat.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Commerce et Marketing Digital](./bachelor-commerce-et-marketing-digital.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Commerce et Marketing Digital](./bachelor-commerce-et-marketing-digital.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor Commerce et Marketing Digital](./bachelor-commerce-et-marketing-digital.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Commerce à l'international ](./bachelor-commerce-à-linternational.md)** - INSEEC (OMNES Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - Narratiiv (Galileo Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Nantes (Galileo Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Strasbourg (Galileo Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Rouen (Galileo Group)
+- **[Bachelor Communication](./bachelor-communication.md)** - ESG Tours (Galileo Group)
+- **[Bachelor Communication ](./bachelor-communication.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Communication & Création ](./bachelor-communication-création.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Création d'entreprise ](./bachelor-communication-création-dentreprise.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Culture Food](./bachelor-communication-culture-food.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Digital ](./bachelor-communication-digital.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Engagement citoyen](./bachelor-communication-engagement-citoyen.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Gaming](./bachelor-communication-gaming.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Marketing Digital](./bachelor-communication-marketing-digital.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor Communication & Musique](./bachelor-communication-musique.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Média audio](./bachelor-communication-média-audio.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Métiers de l’influence](./bachelor-communication-métiers-de-linfluence.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Publicité](./bachelor-communication-publicité.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Bachelor Communication & Sport](./bachelor-communication-sport.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication & Événementiel](./bachelor-communication-événementiel.md)** - Sup de Com (FIGS Group)
+- **[Bachelor Communication Culturelle](./bachelor-communication-culturelle.md)** - IESA (Galileo Group)
+- **[Bachelor Communication Image & Co](./bachelor-communication-image-co.md)** - ISCPA (IGENSIA Group)
+- **[Bachelor Communication Impact](./bachelor-communication-impact.md)** - ISCPA (IGENSIA Group)
+- **[Bachelor Communication digitale & internationale](./bachelor-communication-digitale-internationale.md)** - EFREI 
+- **[Bachelor Communication digitale et e-business](./bachelor-communication-digitale-et-e-business.md)** - IIM La grande école du digital 
+- **[Bachelor Communication du sport](./bachelor-communication-du-sport.md)** - ESG SPORT (GALILEO Group)
+- **[Bachelor Communication et Création Visuelle](./bachelor-communication-et-création-visuelle.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Communication et Digital](./bachelor-communication-et-digital.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor Communication et Digital](./bachelor-communication-et-digital.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Communication et Développement Durable](./bachelor-communication-et-développement-durable.md)** - ESG ACT (GALILEO Group)
+- **[Bachelor Communication et Marketing Digital](./bachelor-communication-et-marketing-digital.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Communication et digital](./bachelor-communication-et-digital.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor Communication et Évènementiel](./bachelor-communication-et-évènementiel.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor Communication Événementielle digitale](./bachelor-communication-événementielle-digitale.md)** - ESGCI (GALILEO Group)
+- **[Bachelor Communication événementielle](./bachelor-communication-événementielle.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Community Manager](./bachelor-community-manager.md)** - Narratiiv (Galileo Group)
+- **[Bachelor Comptabilité - Gestion - Finance](./bachelor-comptabilité-gestion-finance.md)** - IGEFI (FIGS Group)
+- **[Bachelor Concept Art](./bachelor-concept-art.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Concepteur d'images 2D/3D](./bachelor-concepteur-dimages-2d3d.md)** - LISAA (Galileo Group)
+- **[Bachelor Concepteur en Cinéma d'Animation](./bachelor-concepteur-en-cinéma-danimation.md)** - Atelier De Sèvres (Galileo Group)
+- **[Bachelor Coordinateur de projets alternatifs et solidaires ](./bachelor-coordinateur-de-projets-alternatifs-et-solidaires.md)** - 3A (FIGS Group)
+- **[Bachelor Coordination de projets de développement international et sociétal](./bachelor-coordination-de-projets-de-développement-international-et-sociétal.md)** - 3A (FIGS Group)
+- **[Bachelor Corporate Finance](./bachelor-corporate-finance.md)** - ESCE International Business School (OMNES Group)
+- **[Bachelor Cosmétiques & Luxe - Développement Commercial et Marketing](./bachelor-cosmétiques-luxe-développement-commercial-et-marketing.md)** - ITM Paris (Galileo Group)
+- **[Bachelor Création audiovisuelle](./bachelor-création-audiovisuelle.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Création de contenu et Communication](./bachelor-création-de-contenu-et-communication.md)** - Narratiiv (Galileo Group)
+- **[Bachelor Création digitale](./bachelor-création-digitale.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Bachelor Création et Design](./bachelor-création-et-design.md)** - IIM La grande école du digital 
+- **[Bachelor Création graphique](./bachelor-création-graphique.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Créativité et Design ](./bachelor-créativité-et-design.md)** - KEDGE Business School
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - EPITA
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - École 89 (GA ÉDUCATION)
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor Cybersécurité](./bachelor-cybersécurité.md)** - ESAIP
+- **[Bachelor Cybersécurité & Ethical Hacking](./bachelor-cybersécurité-ethical-hacking.md)** - EFREI 
+- **[Bachelor Data & IA](./bachelor-data-ia.md)** - HETIC (Galileo Group)
+- **[Bachelor Data & Intelligence Artificielle](./bachelor-data-intelligence-artificielle.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor Data Science ](./bachelor-data-science.md)** - CY Tech
+- **[Bachelor Design Graphique](./bachelor-design-graphique.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Design Graphique](./bachelor-design-graphique.md)** - CIFACOM (Galileo Group)
+- **[Bachelor Design d'Espace](./bachelor-design-despace.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Design de Mode](./bachelor-design-de-mode.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Design de Mode](./bachelor-design-de-mode.md)** - LISAA (Galileo Group)
+- **[Bachelor Design de mode](./bachelor-design-de-mode.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Design d’espace](./bachelor-design-despace.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Design graphique](./bachelor-design-graphique.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Design produit](./bachelor-design-produit.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Designer de Mode](./bachelor-designer-de-mode.md)** - Atelier Chardon Savard (Galileo Group)
+- **[Bachelor Digital & International Business](./bachelor-digital-international-business.md)** - EMLV Business School (Léonard de Vinci)
+- **[Bachelor Digital Business Development](./bachelor-digital-business-development.md)** - European Business School (GA ÉDUCATION)
+- **[Bachelor Digital Business, IA et Data ](./bachelor-digital-business-ia-et-data.md)** - INSEEC (OMNES Group)
+- **[Bachelor Digital Marketing](./bachelor-digital-marketing.md)** - INSEEC (OMNES Group)
+- **[Bachelor Digital Web marketing](./bachelor-digital-web-marketing.md)** - INSEEC (OMNES Group)
+- **[Bachelor Digital, Community & Réseaux Sociaux ](./bachelor-digital-community-réseaux-sociaux.md)** - INSEEC (OMNES Group)
+- **[Bachelor Directeur de Production ](./bachelor-directeur-de-production.md)** - CIFACOM (Galileo Group)
+- **[Bachelor Droit](./bachelor-droit.md)** - ESAM (IGENSIA Group)
+- **[Bachelor Droit et Business](./bachelor-droit-et-business.md)** - ELIJE (Galileo Group)
+- **[Bachelor Droit et Pratique des affaires](./bachelor-droit-et-pratique-des-affaires.md)** - École HEAD
+- **[Bachelor Développement International](./bachelor-développement-international.md)** - Merkure Business School (Galileo Group)
+- **[Bachelor Développement Web](./bachelor-développement-web.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor Développement Web](./bachelor-développement-web.md)** - Digital Campus (Galileo Group)
+- **[Bachelor Développement de clientèle](./bachelor-développement-de-clientèle.md)** - Sup Career (OMNES Group)
+- **[Bachelor Développeur](./bachelor-développeur.md)** - IPI (IGENSIA Group)
+- **[Bachelor Développeur IA ](./bachelor-développeur-ia.md)** - EPSI (FIGS Group)
+- **[Bachelor Développeur Web](./bachelor-développeur-web.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Bachelor Développeur Web](./bachelor-développeur-web.md)** - HETIC (Galileo Group)
+- **[Bachelor Développeur web & application](./bachelor-développeur-web-application.md)** - EFREI 
+- **[Bachelor E-Commerce](./bachelor-e-commerce.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor E-Sport Business - Communication Digitale et Événementielle ](./bachelor-e-sport-business-communication-digitale-et-événementielle.md)** - ESG SPORT (GALILEO Group)
+- **[Bachelor Fashion Business](./bachelor-fashion-business.md)** - LISAA (Galileo Group)
+- **[Bachelor Fashion Business](./bachelor-fashion-business.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Bachelor Fashion Business & Marketing](./bachelor-fashion-business-marketing.md)** - IFA Paris (EDH Group)
+- **[Bachelor Fashion Design](./bachelor-fashion-design.md)** - IFA Paris (EDH Group)
+- **[Bachelor Fashion Design](./bachelor-fashion-design.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Bachelor Fashion Designer ](./bachelor-fashion-designer.md)** - Atelier Chardon Savard (Galileo Group)
+- **[Bachelor Fashion Styling & Creative Direction](./bachelor-fashion-styling-creative-direction.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Bachelor Finance](./bachelor-finance.md)** - ESG FINANCE (GALILEO Group)
+- **[Bachelor Finance ](./bachelor-finance.md)** - ESAM (IGENSIA Group)
+- **[Bachelor Finance d’entreprise](./bachelor-finance-dentreprise.md)** - INSEEC (OMNES Group)
+- **[Bachelor First Year Program](./bachelor-first-year-program.md)** - EXCELIA Business School
+- **[Bachelor Game Design](./bachelor-game-design.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Game Design](./bachelor-game-design.md)** - Sup de Création (OMNES Group)
+- **[Bachelor Game Design](./bachelor-game-design.md)** - BELLECOUR (Galileo Group)
+- **[Bachelor Gemmologue Expert](./bachelor-gemmologue-expert.md)** - Institut National de Gemmologie (Groupe AD Éducation)
+- **[Bachelor Gestion Finance](./bachelor-gestion-finance.md)** - ESG Lyon (Galileo Group)
+- **[Bachelor Gestion Finance ](./bachelor-gestion-finance.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Gestion de Patrimoine ](./bachelor-gestion-de-patrimoine.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Gestionnaire RH et RSE](./bachelor-gestionnaire-rh-et-rse.md)** - Sup Career (OMNES Group)
+- **[Bachelor Gestionnaire financier](./bachelor-gestionnaire-financier.md)** - Sup Career (OMNES Group)
+- **[Bachelor Graphic Design](./bachelor-graphic-design.md)** - LISAA (Galileo Group)
+- **[Bachelor Généraliste](./bachelor-généraliste.md)** - ESG Rouen (Galileo Group)
+- **[Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Tours (Galileo Group)
+- **[Bachelor Généraliste - Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Strasbourg (Galileo Group)
+- **[Bachelor Généraliste Augmenté](./bachelor-généraliste-augmenté.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Généraliste Augmenté](./bachelor-généraliste-augmenté.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Généraliste Spécialisation Progressive](./bachelor-généraliste-spécialisation-progressive.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor GéoData et génie civil](./bachelor-géodata-et-génie-civil.md)** - ESTP
+- **[Bachelor Hôtellerie](./bachelor-hôtellerie.md)** - ESG TOURISME (GALILEO Group) 
+- **[Bachelor IA Marketing Digital et Communication ](./bachelor-ia-marketing-digital-et-communication.md)** - École 89 (GA ÉDUCATION)
+- **[Bachelor ICC - Industries Culturelles et Créatives](./bachelor-icc-industries-culturelles-et-créatives.md)** - IESA (Galileo Group)
+- **[Bachelor Illustration & bande dessinée](./bachelor-illustration-bande-dessinée.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Immobilier - Responsable Commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Immobilier – Responsable Commercial ](./bachelor-immobilier-responsable-commercial.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Informatique](./bachelor-informatique.md)** - ECE (OMNES Group)
+- **[Bachelor Informatique & Cybersécurité](./bachelor-informatique-cybersécurité.md)** - ESILV 
+- **[Bachelor Infrastructure Reseaux Cybersecurité](./bachelor-infrastructure-reseaux-cybersecurité.md)** - IPI (IGENSIA Group)
+- **[Bachelor Ingénierie & Cybersécurité](./bachelor-ingénierie-cybersécurité.md)** - EFREI 
+- **[Bachelor Ingénierie & Numérique](./bachelor-ingénierie-numérique.md)** - EFREI 
+- **[Bachelor Ingénierie Marketing Digital](./bachelor-ingénierie-marketing-digital.md)** - EFREI 
+- **[Bachelor Intelligence Artificielle](./bachelor-intelligence-artificielle.md)** - ESAIP
+- **[Bachelor Intelligence Artificielle (IA) dans le domaine de la santé](./bachelor-intelligence-artificielle-ia-dans-le-domaine-de-la-santé.md)** - CESI
+- **[Bachelor International Business](./bachelor-international-business.md)** - ESCE International Business School (OMNES Group)
+- **[Bachelor International Marketing and Communication](./bachelor-international-marketing-and-communication.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Bachelor International trade](./bachelor-international-trade.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor International trade](./bachelor-international-trade.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor International trade](./bachelor-international-trade.md)** - ESG Tours (Galileo Group)
+- **[Bachelor Jeu vidéo](./bachelor-jeu-vidéo.md)** - LISAA (Galileo Group)
+- **[Bachelor Jeux Vidéo](./bachelor-jeux-vidéo.md)** - IIM La grande école du digital 
+- **[Bachelor Journalisme](./bachelor-journalisme.md)** - ISCPA (IGENSIA Group)
+- **[Bachelor Journalisme](./bachelor-journalisme.md)** - Narratiiv (Galileo Group)
+- **[Bachelor Luxe - Développement Commercial et Marketing](./bachelor-luxe-développement-commercial-et-marketing.md)** - ESG LUXE (GALILEO Luxe)
+- **[Bachelor Luxe - Développement commercial ](./bachelor-luxe-développement-commercial.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor Luxe – Communication et Influence](./bachelor-luxe-communication-et-influence.md)** - ESG LUXE (GALILEO Luxe)
+- **[Bachelor Luxe – Responsable Commercial d'Immobilier de Prestige](./bachelor-luxe-responsable-commercial-dimmobilier-de-prestige.md)** - ESG LUXE (GALILEO Luxe)
+- **[Bachelor Luxury Business](./bachelor-luxury-business.md)** - Sup de Luxe
+- **[Bachelor Management](./bachelor-management.md)** - ESAM (IGENSIA Group)
+- **[Bachelor Management & Digital Business](./bachelor-management-digital-business.md)** - IMT Business School
+- **[Bachelor Management & Gestion](./bachelor-management-gestion.md)** - INSEEC (OMNES Group)
+- **[Bachelor Management & Strategie digitale](./bachelor-management-strategie-digitale.md)** - EFREI 
+- **[Bachelor Management International](./bachelor-management-international.md)** - EM Normandie Business School
+- **[Bachelor Management de l’énergie et des territoires intelligents](./bachelor-management-de-lénergie-et-des-territoires-intelligents.md)** - ESAIP
+- **[Bachelor Management de projet en Design et Communication ](./bachelor-management-de-projet-en-design-et-communication.md)** - Audencia 
+- **[Bachelor Management des organisations](./bachelor-management-des-organisations.md)** - ESCE International Business School (OMNES Group)
+- **[Bachelor Management du Luxe](./bachelor-management-du-luxe.md)** - IPAG Business School
+- **[Bachelor Management du Tourisme](./bachelor-management-du-tourisme.md)** - École Supérieure de Tourisme (Yschools)
+- **[Bachelor Management et Développement Durable](./bachelor-management-et-développement-durable.md)** - ESG ACT (GALILEO Group)
+- **[Bachelor Maquillage & Coiffure](./bachelor-maquillage-coiffure.md)** - ITM Paris (Galileo Group)
+- **[Bachelor Maquilleur Mode & Beauté ](./bachelor-maquilleur-mode-beauté.md)** - ITM Paris (Galileo Group)
+- **[Bachelor Maquilleur cinéma & effets spéciaux](./bachelor-maquilleur-cinéma-effets-spéciaux.md)** - ITM Paris (Galileo Group)
+- **[Bachelor Marché de l'art](./bachelor-marché-de-lart.md)** - IESA (Galileo Group)
+- **[Bachelor Marketing](./bachelor-marketing.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor Marketing & Développement de Produits](./bachelor-marketing-développement-de-produits.md)** - INSEEC (OMNES Group)
+- **[Bachelor Marketing digital](./bachelor-marketing-digital.md)** - ESGCI (GALILEO Group)
+- **[Bachelor Marketing digital & communication](./bachelor-marketing-digital-communication.md)** - EFREI 
+- **[Bachelor Marketing d’influence](./bachelor-marketing-dinfluence.md)** - FFOLLOZZ (IGENSIA Group)
+- **[Bachelor Marketing et Commerce](./bachelor-marketing-et-commerce.md)** - ESG Nantes (Galileo Group)
+- **[Bachelor Marketing et Développement Durable](./bachelor-marketing-et-développement-durable.md)** - ESG ACT (GALILEO Group)
+- **[Bachelor Marketing et communication digitale](./bachelor-marketing-et-communication-digitale.md)** - IPAG Business School
+- **[Bachelor Marketing, Communication & Événementiel](./bachelor-marketing-communication-événementiel.md)** - INSEEC (OMNES Group)
+- **[Bachelor Monteur Réalisateur](./bachelor-monteur-réalisateur.md)** - CIFACOM (Galileo Group)
+- **[Bachelor Monteur-Truquiste](./bachelor-monteur-truquiste.md)** - CIFACOM (Galileo Group)
+- **[Bachelor Motion & Animation](./bachelor-motion-animation.md)** - Sup de Création (OMNES Group)
+- **[Bachelor Motion Design](./bachelor-motion-design.md)** - CIFACOM (Galileo Group)
+- **[Bachelor Motion design / Expériences immersives](./bachelor-motion-design-expériences-immersives.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Paie et Audit Social ](./bachelor-paie-et-audit-social.md)** - IGEFI (FIGS Group)
+- **[Bachelor Photographie & Images animées](./bachelor-photographie-images-animées.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Production Culturelle](./bachelor-production-culturelle.md)** - IESA (Galileo Group)
+- **[Bachelor Production Image & Co](./bachelor-production-image-co.md)** - ISCPA (IGENSIA Group)
+- **[Bachelor Préservation du patrimoine](./bachelor-préservation-du-patrimoine.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Pâtisserie & Entrepreneuriat ](./bachelor-pâtisserie-entrepreneuriat.md)** - Institut Culinaire de France (Galileo Group)
+- **[Bachelor RH et Transformation digitale](./bachelor-rh-et-transformation-digitale.md)** - IGS-RH (IGENSIA Group)
+- **[Bachelor RH – Chargé de Gestion Sociale et RSE](./bachelor-rh-chargé-de-gestion-sociale-et-rse.md)** - INSEEC (OMNES Group)
+- **[Bachelor Relations Internationales & Sciences Politiques](./bachelor-relations-internationales-sciences-politiques.md)** - HEIP (OMNES Group)
+- **[Bachelor Responsable Communication de Mode](./bachelor-responsable-communication-de-mode.md)** - Atelier Chardon Savard (Galileo Group)
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Strasbourg (Galileo Group)
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Rouen (Galileo Group)
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Nantes (Galileo Group)
+- **[Bachelor Responsable Ressources Humaines](./bachelor-responsable-ressources-humaines.md)** - ESG Tours (Galileo Group)
+- **[Bachelor Responsable d'Agence et de Commerce](./bachelor-responsable-dagence-et-de-commerce.md)** - IFAG (FIGS Group)
+- **[Bachelor Responsable des Ressources Humaines](./bachelor-responsable-des-ressources-humaines.md)** - ESG Lyon (Galileo Group)
+- **[Bachelor Responsable des Ressources Humaines ](./bachelor-responsable-des-ressources-humaines.md)** - ESG Toulouse (Galileo Group)
+- **[Bachelor Responsable d’une salle de sport](./bachelor-responsable-dune-salle-de-sport.md)** - ESG SPORT (GALILEO Group)
+- **[Bachelor Ressources Humaines](./bachelor-ressources-humaines.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor Ressources Humaines](./bachelor-ressources-humaines.md)** - ESG Montpellier (Galileo Group)
+- **[Bachelor Ressources Humaines ](./bachelor-ressources-humaines.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Ressources humaine](./bachelor-ressources-humaine.md)** - ESG RH (GALILEO Group)
+- **[Bachelor Restauration - Développement Commercial](./bachelor-restauration-développement-commercial.md)** - ESG TOURISME (GALILEO Group) 
+- **[Bachelor Sciences et Ingénierie - Manager de la construction](./bachelor-sciences-et-ingénierie-manager-de-la-construction.md)** - ESTP
+- **[Bachelor Sport Business](./bachelor-sport-business.md)** - INSEEC (OMNES Group)
+- **[Bachelor Stratégie Digitale](./bachelor-stratégie-digitale.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Bachelor Stratégie de Communication & Marketing](./bachelor-stratégie-de-communication-marketing.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Bachelor Stratégie de communication](./bachelor-stratégie-de-communication.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor Systèmes Réseaux & Cloud](./bachelor-systèmes-réseaux-cloud.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Bachelor Techniques de l’animation 3D](./bachelor-techniques-de-lanimation-3d.md)** - École de Condé (Groupe AD Éducation)
+- **[Bachelor Technologie & Management](./bachelor-technologie-management.md)** - ESILV 
+- **[Bachelor Technologie & Management](./bachelor-technologie-management.md)** - EMLV Business School (Léonard de Vinci)
+- **[Bachelor Tourisme et Développement Commercial ](./bachelor-tourisme-et-développement-commercial.md)** - ESG TOURISME (GALILEO Group) 
+- **[Bachelor Tourisme et Hôtellerie - Développement commercial](./bachelor-tourisme-et-hôtellerie-développement-commercial.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor Tourisme et Hôtellerie - Développement commercial ](./bachelor-tourisme-et-hôtellerie-développement-commercial.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor Tourisme et Hôtellerie - Développement commercial ](./bachelor-tourisme-et-hôtellerie-développement-commercial.md)** - ESG Rouen (Galileo Group)
+- **[Bachelor Transaction et gestion immobilières](./bachelor-transaction-et-gestion-immobilières.md)** - INSEEC (OMNES Group)
+- **[Bachelor Vins & Spiritueux](./bachelor-vins-spiritueux.md)** - INSEEC (OMNES Group)
+- **[Bachelor Webmarketing UX](./bachelor-webmarketing-ux.md)** - HETIC (Galileo Group)
+- **[Bachelor administrateur·trice systèmes et réseaux (3ème année en alternance)](./bachelor-administrateurtrice-systèmes-et-réseaux-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor chargé·e des ressources humaines (3ème année en alternance)](./bachelor-chargée-des-ressources-humaines-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor chargé·e d’affaires BTP (3ème année en alternance)](./bachelor-chargée-daffaires-btp-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor chargé·e d’affaires industrie (3ème année en alternance)](./bachelor-chargée-daffaires-industrie-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor chef de projet culturel](./bachelor-chef-de-projet-culturel.md)** - EAC (Groupe AD Éducation)
+- **[Bachelor chef·fe de projet digital (3ème année en alternance)](./bachelor-cheffe-de-projet-digital-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor concepteur·trice développeur·se d’applications (3ème année en alternance)](./bachelor-concepteurtrice-développeurse-dapplications-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor création et réalisation audiovisuelle](./bachelor-création-et-réalisation-audiovisuelle.md)** - Sup de Création (OMNES Group)
+- **[Bachelor de Sup de Pub ](./bachelor-de-sup-de-pub.md)** - Sup de Pub (OMNES Group)
+- **[Bachelor de l’ISC Paris](./bachelor-de-lisc-paris.md)** - ISC Paris Grande École de Commerce
+- **[Bachelor design visuel et création graphique](./bachelor-design-visuel-et-création-graphique.md)** - Sup de Création (OMNES Group)
+- **[Bachelor droit des entreprises et RH](./bachelor-droit-des-entreprises-et-rh.md)** - ESMD (FIGS Group)
+- **[Bachelor développement informatique](./bachelor-développement-informatique.md)** - CESI
+- **[Bachelor développeur d'applications web](./bachelor-développeur-dapplications-web.md)** - 3W Academy (EDH Group)
+- **[Bachelor en Biotechnologies](./bachelor-en-biotechnologies.md)** - SupBiotech
+- **[Bachelor en Communication](./bachelor-en-communication.md)** - Audencia 
+- **[Bachelor en Immobilier et Finance](./bachelor-en-immobilier-et-finance.md)** - INSEEC (OMNES Group)
+- **[Bachelor en Management](./bachelor-en-management.md)** - Brest Business School
+- **[Bachelor en Management des Services](./bachelor-en-management-des-services.md)** - NEOMA Business School
+- **[Bachelor en Management et Sciences de l'Ingénieur](./bachelor-en-management-et-sciences-de-lingénieur.md)** - SKEMA Business School 
+- **[Bachelor en Management et Sciences de l'Ingénieur](./bachelor-en-management-et-sciences-de-lingénieur.md)** - IET (FIGS Group) 
+- **[Bachelor en Produits Financiers, Immobilier & Assurance](./bachelor-en-produits-financiers-immobilier-assurance.md)** - INSEEC (OMNES Group)
+- **[Bachelor en Programmation Informatique](./bachelor-en-programmation-informatique.md)** - École 89 (GA ÉDUCATION)
+- **[Bachelor en Relations Internationales ](./bachelor-en-relations-internationales.md)** - ILERI (FIGS Group)
+- **[Bachelor en Sciences du Management - Business Development](./bachelor-en-sciences-du-management-business-development.md)** - ICD (IGENSIA Group)
+- **[Bachelor en Sciences du Management - Event Management](./bachelor-en-sciences-du-management-event-management.md)** - ICD (IGENSIA Group)
+- **[Bachelor généraliste ](./bachelor-généraliste.md)** - ESGCI (GALILEO Group)
+- **[Bachelor immobilier – Responsable commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Immobilier (GALILEO Group)
+- **[Bachelor immobilier – Responsable commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Tours (Galileo Group)
+- **[Bachelor immobilier – Responsable commercial](./bachelor-immobilier-responsable-commercial.md)** - ESG Rouen (Galileo Group)
+- **[Bachelor in Arts Management](./bachelor-in-arts-management.md)** - IESA (Galileo Group)
+- **[Bachelor in Business](./bachelor-in-business.md)** - EXCELIA Business School
+- **[Bachelor in Business](./bachelor-in-business.md)** - ESDES Business School
+- **[Bachelor in Business & Data ](./bachelor-in-business-data.md)** - Albert School
+- **[Bachelor in Business Administration](./bachelor-in-business-administration.md)** - CEFAM (FIGS Group)
+- **[Bachelor in Computer Science](./bachelor-in-computer-science.md)** - EPITA
+- **[Bachelor in Culinary Arts and Entrepreneurship](./bachelor-in-culinary-arts-and-entrepreneurship.md)** - FERRANDI Paris
+- **[Bachelor in Digital Marketing & E-Commerce Management ](./bachelor-in-digital-marketing-e-commerce-management.md)** - Clermont School of Business
+- **[Bachelor in F&B and Hospitality Management](./bachelor-in-fb-and-hospitality-management.md)** - FERRANDI Paris
+- **[Bachelor in Fashion & Luxury Retail Management](./bachelor-in-fashion-luxury-retail-management.md)** - The American Business School of Paris (IGENSIA Group)
+- **[Bachelor in International Business ](./bachelor-in-international-business.md)** - INSEEC (OMNES Group)
+- **[Bachelor in International Business (BIB) ](./bachelor-in-international-business-bib.md)** - IÉSEG School of Management
+- **[Bachelor in International Management](./bachelor-in-international-management.md)** - Clermont School of Business
+- **[Bachelor in International Management ](./bachelor-in-international-management.md)** - ESSCA Business School 
+- **[Bachelor in Management](./bachelor-in-management.md)** - ICN Business School
+- **[Bachelor in Management](./bachelor-in-management.md)** - ISTEC Business School Paris
+- **[Bachelor in Management](./bachelor-in-management.md)** - Burgundy School of Business
+- **[Bachelor in Management](./bachelor-in-management.md)** - Rennes School of Business
+- **[Bachelor in Management](./bachelor-in-management.md)** - Toulouse Business School
+- **[Bachelor in Management](./bachelor-in-management.md)** - KEDGE Business School
+- **[Bachelor in Management ](./bachelor-in-management.md)** - Audencia 
+- **[Bachelor in Management and Tech Design ](./bachelor-in-management-and-tech-design.md)** - IÉSEG School of Management
+- **[Bachelor in Management et Tech Design](./bachelor-in-management-et-tech-design.md)** - RUBIKA
+- **[Bachelor in Marketing & Business ](./bachelor-in-marketing-business.md)** - IDRAC (FIGS Group)
+- **[Bachelor in Sport Business ](./bachelor-in-sport-business.md)** - ESG SPORT (GALILEO Group)
+- **[Bachelor in international trade](./bachelor-in-international-trade.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Bachelor in international trade](./bachelor-in-international-trade.md)** - ESG Rennes (Galileo Group)
+- **[Bachelor in international trade ](./bachelor-in-international-trade.md)** - ESG Bordeaux (Galileo Group)
+- **[Bachelor informatique IT](./bachelor-informatique-it.md)** - EPSI (FIGS Group)
+- **[Bachelor informatique et projets numériques](./bachelor-informatique-et-projets-numériques.md)** - ISEP
+- **[Bachelor informatique et santé](./bachelor-informatique-et-santé.md)** - ISEP
+- **[Bachelor luxe et services personnalisés ](./bachelor-luxe-et-services-personnalisés.md)** - INSEEC (OMNES Group)
+- **[Bachelor management des systèmes QSE](./bachelor-management-des-systèmes-qse.md)** - CESI
+- **[Bachelor marché de l’art](./bachelor-marché-de-lart.md)** - EAC (Groupe AD Éducation)
+- **[Bachelor marketing du luxe](./bachelor-marketing-du-luxe.md)** - EAC (Groupe AD Éducation)
+- **[Bachelor of Arts](./bachelor-of-arts.md)** - École Ferrières
+- **[Bachelor of Arts in Humanities](./bachelor-of-arts-in-humanities.md)** - HEIP (OMNES Group)
+- **[Bachelor of Business Administration](./bachelor-of-business-administration.md)** - International University of Monaco (OMNES Group)
+- **[Bachelor of Business Administration (BBA)](./bachelor-of-business-administration-bba.md)** - IPAG Business School
+- **[Bachelor of Business Administration (BBA)](./bachelor-of-business-administration-bba.md)** - The American Business School of Paris (IGENSIA Group)
+- **[Bachelor of International Business](./bachelor-of-international-business.md)** - EM Strasbourg Business School
+- **[Bachelor of International Business Administration](./bachelor-of-international-business-administration.md)** - Montpellier Business School
+- **[Bachelor of Science IA appliquée](./bachelor-of-science-ia-appliquée.md)** - AIVANCITY
+- **[Bachelor of Science in Data Science for Responsible Business](./bachelor-of-science-in-data-science-for-responsible-business.md)** - emlyon business school 
+- **[Bachelor of Science in Management](./bachelor-of-science-in-management.md)** - EDC Paris Business School
+- **[Bachelor passerelle ingénieur·e – transition numérique](./bachelor-passerelle-ingénieure-transition-numérique.md)** - CESI
+- **[Bachelor responsable performance industrielle (3ème année en alternance)](./bachelor-responsable-performance-industrielle-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor responsable qualité sécurité environnement )3ème année en alternance)](./bachelor-responsable-qualité-sécurité-environnement-3ème-année-en-alternance.md)** - CESI
+- **[Bachelor ressources humaines](./bachelor-ressources-humaines.md)** - CESI
+- **[Bachelor systèmes, réseaux et cybersécurité](./bachelor-systèmes-réseaux-et-cybersécurité.md)** - CESI
+- **[Bachelor technologique - Conducteur de travaux](./bachelor-technologique-conducteur-de-travaux.md)** - ESTP
+- **[Bachelor Événementiel](./bachelor-événementiel.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Bachelor Événementiel & Communication](./bachelor-événementiel-communication.md)** - Narratiiv (Galileo Group)
+- **[Cycle Bachelor](./cycle-bachelor.md)** -  ICART École du management de la culture et du marché de l’art
+- **[Cycle Expert](./cycle-expert.md)** -  ICART École du management de la culture et du marché de l’art
+- **[Cycle Ingénieur](./cycle-ingénieur.md)** - JUNIA ISEN
+- **[Cycle Ingénieur](./cycle-ingénieur.md)** - JUNIA ISA
+- **[Cycle Ingénieur](./cycle-ingénieur.md)** - JUNIA HEI 
+- **[Cycle Ingénieur Grande École](./cycle-ingénieur-grande-école.md)** - CY Tech
+- **[Cycle Mastère développeur d'applications web](./cycle-mastère-développeur-dapplications-web.md)** - 3W Academy (EDH Group)
+- **[Cycle pré-ingénieur intégré](./cycle-pré-ingénieur-intégré.md)** - CY Tech
+- **[Cycle pré-ingénieur intégré](./cycle-pré-ingénieur-intégré.md)** - ESILV 
+- **[Cycle prépa Adimaker](./cycle-prépa-adimaker.md)** - JUNIA ISEN
+- **[Cycle prépa Adimaker](./cycle-prépa-adimaker.md)** - JUNIA HEI 
+- **[Cycle prépa Informatique et Réseaux](./cycle-prépa-informatique-et-réseaux.md)** - JUNIA ISEN
+- **[Cycle prépa généraliste ](./cycle-prépa-généraliste.md)** - JUNIA HEI 
+- **[Cycle prépa généraliste ](./cycle-prépa-généraliste.md)** - JUNIA ISEN
+- **[Cycle prépa international intégré ](./cycle-prépa-international-intégré.md)** - JUNIA ISEN
+- **[Cycle prépa intégré](./cycle-prépa-intégré.md)** - JUNIA ISA
+- **[Diplôme Comptabilité et Gestion](./diplôme-comptabilité-et-gestion.md)** - ESG Bordeaux (Galileo Group)
+- **[Diplôme Supérieur de Comptabilité et de Gestion DSCG](./diplôme-supérieur-de-comptabilité-et-de-gestion-dscg.md)** - IGEFI (FIGS Group)
+- **[Diplôme de Comptabilité et de Gestion](./diplôme-de-comptabilité-et-de-gestion.md)** - ESG Toulouse (Galileo Group)
+- **[Diplôme de Comptabilité et de Gestion](./diplôme-de-comptabilité-et-de-gestion.md)** - ESG Montpellier (Galileo Group)
+- **[Diplôme de Comptabilité et de Gestion DCG](./diplôme-de-comptabilité-et-de-gestion-dcg.md)** - IGEFI (FIGS Group)
+- **[Double Diplôme Bachelor Cybersécurité](./double-diplôme-bachelor-cybersécurité.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Double Diplôme Concepteur Développeur Global Programming](./double-diplôme-concepteur-développeur-global-programming.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Double Diplôme MSc Cybersécurité & IA](./double-diplôme-msc-cybersécurité-ia.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Double Diplôme MSc Cybersécurité & Management](./double-diplôme-msc-cybersécurité-management.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Double Diplôme MSc Data Management](./double-diplôme-msc-data-management.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[ECAM Arts et Métiers](./ecam-arts-et-métiers.md)** - ECAM LaSalle
+- **[ECAM Engineering](./ecam-engineering.md)** - ECAM LaSalle
+- **[ECAM Engineering (Master’s level)](./ecam-engineering-masters-level.md)** - ECAM LaSalle
+- **[Engineering Program in Biotechnology](./engineering-program-in-biotechnology.md)** - SupBiotech
+- **[Formation Animation 2D](./formation-animation-2d.md)** - RUBIKA
+- **[Formation Animation 3D](./formation-animation-3d.md)** - RUBIKA
+- **[Formation Animation 3D & Immersion](./formation-animation-3d-immersion.md)** - BRASSART École des Métiers de la Création
+- **[Formation Architecte d’intérieur](./formation-architecte-dintérieur.md)** - CREAD École d'Architecte d'Intérieur
+- **[Formation Arts Graphiques & Illustration](./formation-arts-graphiques-illustration.md)** - BRASSART École des Métiers de la Création
+- **[Formation Assistant Réalisateur](./formation-assistant-réalisateur.md)** - CLCF (Galileo Group)
+- **[Formation Assistant des Ressources Humaines](./formation-assistant-des-ressources-humaines.md)** - IFAG (FIGS Group)
+- **[Formation Cinéma](./formation-cinéma.md)** - CLCF (Galileo Group)
+- **[Formation Communication](./formation-communication.md)** - PENNINGHEN (Galileo Group)
+- **[Formation Comptable & Financier d'entrepris](./formation-comptable-financier-dentrepris.md)** - IGEFI (FIGS Group)
+- **[Formation Création & Management pour l’industrie du Parfum](./formation-création-management-pour-lindustrie-du-parfum.md)** - École Supérieure du Parfum & de la Cosmétique (Groupe AD Éducation)
+- **[Formation Design Global](./formation-design-global.md)** - École Bleue (EDH Group)
+- **[Formation Design Produit](./formation-design-produit.md)** - RUBIKA
+- **[Formation Design Territoire(s) & Maîtrise d'usage(s)](./formation-design-territoires-maîtrise-dusages.md)** - STRATE (Galileo Group)
+- **[Formation Design Transport](./formation-design-transport.md)** - RUBIKA
+- **[Formation Designer 3D](./formation-designer-3d.md)** - RUBIKA
+- **[Formation Direction Artistique](./formation-direction-artistique.md)** - BRASSART École des Métiers de la Création
+- **[Formation Film Stop Motion](./formation-film-stop-motion.md)** - MoPA École Internationale du Cinéma d'Animation
+- **[Formation Film d'Animation 3D](./formation-film-danimation-3d.md)** - MoPA École Internationale du Cinéma d'Animation
+- **[Formation Formulation & Management pour l’industrie cosmétique](./formation-formulation-management-pour-lindustrie-cosmétique.md)** - École Supérieure du Parfum & de la Cosmétique (Groupe AD Éducation)
+- **[Formation Game Art](./formation-game-art.md)** - RUBIKA
+- **[Formation Game Design](./formation-game-design.md)** - RUBIKA
+- **[Formation Game Design & Jeux Vidéo](./formation-game-design-jeux-vidéo.md)** - BRASSART École des Métiers de la Création
+- **[Formation Game Programming](./formation-game-programming.md)** - RUBIKA
+- **[Formation Infographie Éco-conception](./formation-infographie-éco-conception.md)** - BRASSART École des Métiers de la Création
+- **[Formation Make-up Artist](./formation-make-up-artist.md)** - ITM Paris (Galileo Group)
+- **[Formation Marketing Digital & Management](./formation-marketing-digital-management.md)** - La Web School Factory
+- **[Formation Monteur](./formation-monteur.md)** - CLCF (Galileo Group)
+- **[Formation Scripte](./formation-scripte.md)** - CLCF (Galileo Group)
+- **[Formation Scénariste](./formation-scénariste.md)** - CLCF (Galileo Group)
+- **[Formation Scénographie](./formation-scénographie.md)** - École Bleue (EDH Group)
+- **[Formation Tech & Management](./formation-tech-management.md)** - La Web School Factory
+- **[Formation UX Design](./formation-ux-design.md)** - RUBIKA
+- **[Formation Ux/Ui Design & Management](./formation-uxui-design-management.md)** - La Web School Factory
+- **[Formation architecte d’intérieur](./formation-architecte-dintérieur.md)** - ESAIL (FIGS Group)
+- **[Formation assistant designer web](./formation-assistant-designer-web.md)** - École Supérieure de Design (Yschools)
+- **[Formation attaché(e) juridique](./formation-attachée-juridique.md)** - ESMD (FIGS Group)
+- **[Formation cinéma et audiovisuel](./formation-cinéma-et-audiovisuel.md)** - ÉSEC École de Cinéma & Audiovisuel
+- **[Formation design UX & interaction(s)](./formation-design-ux-interactions.md)** - STRATE (Galileo Group)
+- **[Formation design d'Identité(s)](./formation-design-didentités.md)** - STRATE (Galileo Group)
+- **[Formation design d’espace(s)](./formation-design-despaces.md)** - STRATE (Galileo Group)
+- **[Formation design industriel & ingénierie](./formation-design-industriel-ingénierie.md)** - STRATE (Galileo Group)
+- **[Formation design mobilité(s) durable(s)](./formation-design-mobilités-durables.md)** - STRATE (Galileo Group)
+- **[Formation design produit(s)](./formation-design-produits.md)** - STRATE (Galileo Group)
+- **[Formation design prototypage](./formation-design-prototypage.md)** - STRATE (Galileo Group)
+- **[Formation design transport & mobilité(s)](./formation-design-transport-mobilités.md)** - STRATE (Galileo Group)
+- **[Formation designer concepteur de projet – design global](./formation-designer-concepteur-de-projet-design-global.md)** - École Supérieure de Design (Yschools)
+- **[Formation designer d’intérieur](./formation-designer-dintérieur.md)** - ESAIL (FIGS Group)
+- **[Formation designer graphique](./formation-designer-graphique.md)** - École Supérieure de Design (Yschools)
+- **[Formation directeur de production](./formation-directeur-de-production.md)** - CLCF (Galileo Group)
+- **[Formation en Architecture Intérieure](./formation-en-architecture-intérieure.md)** - PENNINGHEN (Galileo Group)
+- **[Formation en Direction Artistique](./formation-en-direction-artistique.md)** - PENNINGHEN (Galileo Group)
+- **[Formation journaliste plurimédia](./formation-journaliste-plurimédia.md)** - EFJ École du nouveau journalisme
+- **[Formation manager de la communication](./formation-manager-de-la-communication.md)** - EFAP École des nouveau métiers de la communication 
+- **[Formation socle numérique](./formation-socle-numérique.md)** - EPSI (FIGS Group)
+- **[Formation socle numérique](./formation-socle-numérique.md)** - WIS (FIGS Group)
+- **[Global BBA](./global-bba.md)** - emlyon business school 
+- **[Global BBA](./global-bba.md)** - NEOMA Business School
+- **[Global BBA](./global-bba.md)** - SKEMA Business School 
+- **[Global Bachelor in Management](./global-bachelor-in-management.md)** - South Champagne Business School (Yschools)
+- **[Interior Architect & Design Program](./interior-architect-design-program.md)** - LISAA (Galileo Group)
+- **[International BBA](./international-bba.md)** - KEDGE Business School
+- **[International BBA](./international-bba.md)** - Albert School
+- **[International Bachelor Progrsm](./international-bachelor-progrsm.md)** - ESCE International Business School (OMNES Group)
+- **[International Bachelor in Business Administration](./international-bachelor-in-business-administration.md)** - South Champagne Business School (Yschools)
+- **[International Bachelor in Management](./international-bachelor-in-management.md)** - Paris School of Business
+- **[International Bachelor of Business Administration](./international-bachelor-of-business-administration.md)** - École Ferrières
+- **[International Preparatory Cycle (IPC)](./international-preparatory-cycle-ipc.md)** - JUNIA HEI 
+- **[LLM in Law and Business (admission: French degree)](./llm-in-law-and-business-admission-french-degree.md)** - École HEAD
+- **[LLM in Law and Business (admission: international degree)](./llm-in-law-and-business-admission-international-degree.md)** - École HEAD
+- **[Licence Professionnelle Administration & Sécurité des Systèmes et des Réseaux](./licence-professionnelle-administration-sécurité-des-systèmes-et-des-réseaux.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Licence Professionnelle Commerce et Distribution](./licence-professionnelle-commerce-et-distribution.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Licence Professionnelle Responsable de Projet Développement Durable & Transitions](./licence-professionnelle-responsable-de-projet-développement-durable-transitions.md)** - HEIP (OMNES Group)
+- **[MBA Achats & Supply Chain Responsables ](./mba-achats-supply-chain-responsables.md)** - IDRAC (FIGS Group)
+- **[MBA Audit et contrôle de gestion](./mba-audit-et-contrôle-de-gestion.md)** - MBA ESG (Galileo Group)
+- **[MBA Audit et contrôle de gestion](./mba-audit-et-contrôle-de-gestion.md)** - ISTEC Business School Paris
+- **[MBA Business Development en Systèmes d'Information](./mba-business-development-en-systèmes-dinformation.md)** - ISTEC Business School Paris
+- **[MBA Business Engineer](./mba-business-engineer.md)** - ISTEC Business School Paris
+- **[MBA Business Unit manager ](./mba-business-unit-manager.md)** - MBA ESG (Galileo Group)
+- **[MBA Corporate Finance](./mba-corporate-finance.md)** - ISTEC Business School Paris
+- **[MBA Digital Business et Transformation des Organisations ](./mba-digital-business-et-transformation-des-organisations.md)** - IDRAC (FIGS Group)
+- **[MBA Digital Marketing and E-commerce](./mba-digital-marketing-and-e-commerce.md)** - ISTEC Business School Paris
+- **[MBA Direction Administrative et Financière DAF](./mba-direction-administrative-et-financière-daf.md)** - IGEFI (FIGS Group)
+- **[MBA Droit des affaires et juriste d'entreprise ](./mba-droit-des-affaires-et-juriste-dentreprise.md)** - MBA ESG (Galileo Group)
+- **[MBA Enterprise Resource Planning ERP Management](./mba-enterprise-resource-planning-erp-management.md)** - CY Tech
+- **[MBA Expert en Communication et Événementiel ](./mba-expert-en-communication-et-événementiel.md)** - MBA ESG (Galileo Group)
+- **[MBA Expert en Cybersécurité ](./mba-expert-en-cybersécurité.md)** - MBA ESG (Galileo Group)
+- **[MBA Expert en Stratégie Digitale](./mba-expert-en-stratégie-digitale.md)** - MBA ESG (Galileo Group)
+- **[MBA Fashion Entrepreneurship – Design Major](./mba-fashion-entrepreneurship-design-major.md)** - IFA Paris (EDH Group)
+- **[MBA Fashion Entrepreneurship – Tech Major](./mba-fashion-entrepreneurship-tech-major.md)** - IFA Paris (EDH Group)
+- **[MBA Fashion House Creative Direction](./mba-fashion-house-creative-direction.md)** - IFA Paris (EDH Group)
+- **[MBA Fashion Image & Media Production](./mba-fashion-image-media-production.md)** - IFA Paris (EDH Group)
+- **[MBA Fashion and Luxury Marketing](./mba-fashion-and-luxury-marketing.md)** - IFA Paris (EDH Group)
+- **[MBA Finance](./mba-finance.md)** - MBA ESG (Galileo Group)
+- **[MBA Finance et e-Contrôle des risques](./mba-finance-et-e-contrôle-des-risques.md)** - MBA ESG (Galileo Group)
+- **[MBA Gestion de Patrimoine ](./mba-gestion-de-patrimoine.md)** - ESG Bordeaux (Galileo Group)
+- **[MBA Gestion des Patrimoines](./mba-gestion-des-patrimoines.md)** - MBA ESG (Galileo Group)
+- **[MBA Gestion des Ressources Humaines](./mba-gestion-des-ressources-humaines.md)** - MBA ESG (Galileo Group)
+- **[MBA Ingénierie Culturelle & Management (Double diplôme par ICART)](./mba-ingénierie-culturelle-management-double-diplôme-par-icart.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Ingénierie d'affaires](./mba-ingénierie-daffaires.md)** - IDRAC (FIGS Group)
+- **[MBA Innovation Tech](./mba-innovation-tech.md)** - MBA ESG (Galileo Group)
+- **[MBA International Art Market](./mba-international-art-market.md)** -  ICART École du management de la culture et du marché de l’art
+- **[MBA International Art Market (Dual degree by ICART)](./mba-international-art-market-dual-degree-by-icart.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA International Business Trade](./mba-international-business-trade.md)** - European Business School (GA ÉDUCATION)
+- **[MBA International Strategy](./mba-international-strategy.md)** - ESG Bordeaux (Galileo Group)
+- **[MBA International Tourism Manager](./mba-international-tourism-manager.md)** - IEFT (FIGS Group)
+- **[MBA International trade](./mba-international-trade.md)** - MBA ESG (Galileo Group)
+- **[MBA Luxury Brand Marketing & International Management](./mba-luxury-brand-marketing-international-management.md)** - Sup de Luxe
+- **[MBA Luxury Management](./mba-luxury-management.md)** - ISTEC Business School Paris
+- **[MBA Management Hôtelier](./mba-management-hôtelier.md)** - MBA ESG (Galileo Group)
+- **[MBA Management de Projets, Innovation et Technologie ](./mba-management-de-projets-innovation-et-technologie.md)** - MBA ESG (Galileo Group)
+- **[MBA Management de la production musicale et développement d'artiste](./mba-management-de-la-production-musicale-et-développement-dartiste.md)** - MBA ESG (Galileo Group)
+- **[MBA Management des Achats](./mba-management-des-achats.md)** - MBA ESG (Galileo Group)
+- **[MBA Management des achats](./mba-management-des-achats.md)** - ESG Bordeaux (Galileo Group)
+- **[MBA Management du Sport ](./mba-management-du-sport.md)** - MBA ESG (Galileo Group)
+- **[MBA Management et Gestion des Entreprises](./mba-management-et-gestion-des-entreprises.md)** - MBA ESG (Galileo Group)
+- **[MBA Management et Marketing du Luxe](./mba-management-et-marketing-du-luxe.md)** - MBA ESG (Galileo Group)
+- **[MBA Manager Marketing Stratégique et Opérationnel](./mba-manager-marketing-stratégique-et-opérationnel.md)** - MBA ESG (Galileo Group)
+- **[MBA Marketing and Customer Relationship Manager](./mba-marketing-and-customer-relationship-manager.md)** - ICD (IGENSIA Group)
+- **[MBA Marketing and Customer Relationship Manager  - International Business Development](./mba-marketing-and-customer-relationship-manager-international-business-development.md)** - ICD (IGENSIA Group)
+- **[MBA Marketing et Communication](./mba-marketing-et-communication.md)** - ISTEC Business School Paris
+- **[MBA Marketing, e-Business & IA](./mba-marketing-e-business-ia.md)** - IDRAC (FIGS Group)
+- **[MBA Mode et Luxe](./mba-mode-et-luxe.md)** - MBA ESG (Galileo Group)
+- **[MBA Production Audiovisuelle](./mba-production-audiovisuelle.md)** - MBA ESG (Galileo Group)
+- **[MBA Spécialisé Brand Content, Stratégie Éditoriale & Nouveaux Médias](./mba-spécialisé-brand-content-stratégie-éditoriale-nouveaux-médias.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication & Gastronomie](./mba-spécialisé-communication-gastronomie.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication & Management Événementiel](./mba-spécialisé-communication-management-événementiel.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication & Marketing des Vins et Spiritueux](./mba-spécialisé-communication-marketing-des-vins-et-spiritueux.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication & Production Audiovisuelle](./mba-spécialisé-communication-production-audiovisuelle.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication & Relations Médias](./mba-spécialisé-communication-relations-médias.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication & Santé](./mba-spécialisé-communication-santé.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication Publique & Influence](./mba-spécialisé-communication-publique-influence.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication RSE & Développement Durable](./mba-spécialisé-communication-rse-développement-durable.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Communication in Fashion Industries](./mba-spécialisé-communication-in-fashion-industries.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Création & Stratégies Publicitaires](./mba-spécialisé-création-stratégies-publicitaires.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Digital Marketing & Business](./mba-spécialisé-digital-marketing-business.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Digital Marketing & Business Beauty & Cosmetics](./mba-spécialisé-digital-marketing-business-beauty-cosmetics.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Digital Marketing & Business Health ](./mba-spécialisé-digital-marketing-business-health.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Digital Marketing & Business Luxe ](./mba-spécialisé-digital-marketing-business-luxe.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Ingénierie Culturelle & Management](./mba-spécialisé-ingénierie-culturelle-management.md)** -  ICART École du management de la culture et du marché de l’art
+- **[MBA Spécialisé Luxury Communication & Strategies](./mba-spécialisé-luxury-communication-strategies.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Music Business (Double diplôme par ICART)](./mba-spécialisé-music-business-double-diplôme-par-icart.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Spécialisé Music Business Management ](./mba-spécialisé-music-business-management.md)** -  ICART École du management de la culture et du marché de l’art
+- **[MBA Spécialisé Sport Business & Communication](./mba-spécialisé-sport-business-communication.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Strategic Communication & Marketing](./mba-strategic-communication-marketing.md)** - EFAP École des nouveau métiers de la communication 
+- **[MBA Supply Chain Management](./mba-supply-chain-management.md)** - MBA ESG (Galileo Group)
+- **[MBA Sustainable Fashion – Business Major](./mba-sustainable-fashion-business-major.md)** - IFA Paris (EDH Group)
+- **[MBA Sustainable Fashion – Design Major](./mba-sustainable-fashion-design-major.md)** - IFA Paris (EDH Group)
+- **[MBA en Management de l'Hôtellerie](./mba-en-management-de-lhôtellerie.md)** - ISTEC Business School Paris
+- **[MBA in Arts & Cultural Management](./mba-in-arts-cultural-management.md)** - IESA (Galileo Group)
+- **[MBA in Contemporary Art: Sales, Display and Collecting](./mba-in-contemporary-art-sales-display-and-collecting.md)** - IESA (Galileo Group)
+- **[MBA in Cybersecurity and Smart Systems](./mba-in-cybersecurity-and-smart-systems.md)** - CY Tech
+- **[MBA in Entrepreneurship and International Business Development](./mba-in-entrepreneurship-and-international-business-development.md)** - The American Business School of Paris (IGENSIA Group)
+- **[MBA in International Business Management](./mba-in-international-business-management.md)** - ISTEC Business School Paris
+- **[MBA in Performing arts management & Entertainment](./mba-in-performing-arts-management-entertainment.md)** - IESA (Galileo Group)
+- **[MBA spécialisé International Finance & Business](./mba-spécialisé-international-finance-business.md)** - European Business School (GA ÉDUCATION)
+- **[MBA spécialisé Marketing Business & Brand Management](./mba-spécialisé-marketing-business-brand-management.md)** - European Business School (GA ÉDUCATION)
+- **[MSC Audit & Pilotage de la Performance](./msc-audit-pilotage-de-la-performance.md)** - KEDGE Business School
+- **[MSC Management des Organisations](./msc-management-des-organisations.md)** - ESAM (IGENSIA Group)
+- **[MSc - ERCI - Diplomatie économique et développement international des entreprises](./msc-erci-diplomatie-économique-et-développement-international-des-entreprises.md)** - HEIP (OMNES Group)
+- **[MSc - ERCI - Politiques de défense et de sécurité internationale](./msc-erci-politiques-de-défense-et-de-sécurité-internationale.md)** - HEIP (OMNES Group)
+- **[MSc Achats & Supply Chain Management](./msc-achats-supply-chain-management.md)** - INSEEC (OMNES Group)
+- **[MSc Aeronautical & Aerospatial Engineering](./msc-aeronautical-aerospatial-engineering.md)** - ESILV 
+- **[MSc Aerospace Management ](./msc-aerospace-management.md)** - Toulouse Business School
+- **[MSc Analyse Financière Internationale](./msc-analyse-financière-internationale.md)** - NEOMA Business School
+- **[MSc ArtificiaI Intelligence for Business](./msc-artificiai-intelligence-for-business.md)** - NEOMA Business School
+- **[MSc Artificial Intelligence](./msc-artificial-intelligence.md)** - ECE (OMNES Group)
+- **[MSc Artificial Intelligence & Digital Strategy Management](./msc-artificial-intelligence-digital-strategy-management.md)** - Burgundy School of Business
+- **[MSc Artificial Intelligence Systems](./msc-artificial-intelligence-systems.md)** - EPITA
+- **[MSc Artificial Intelligence for Business Transformation](./msc-artificial-intelligence-for-business-transformation.md)** - SKEMA Business School 
+- **[MSc Artificial Intelligence for Marketing Strategy](./msc-artificial-intelligence-for-marketing-strategy.md)** - EPITA
+- **[MSc Artificial intelligence for Business ](./msc-artificial-intelligence-for-business.md)** - AIVANCITY
+- **[MSc Arts & Creative Industries Management](./msc-arts-creative-industries-management.md)** - KEDGE Business School
+- **[MSc Arts & Cultural Management](./msc-arts-cultural-management.md)** - Burgundy School of Business
+- **[MSc Audit & Contrôle de Gestion](./msc-audit-contrôle-de-gestion.md)** - INSEEC (OMNES Group)
+- **[MSc Audit and Compliance](./msc-audit-and-compliance.md)** - ICN Business School
+- **[MSc Audit-Conseil et Contrôle](./msc-audit-conseil-et-contrôle.md)** - EXCELIA Business School
+- **[MSc Auditing, Management Accounting & Information Systems](./msc-auditing-management-accounting-information-systems.md)** - SKEMA Business School 
+- **[MSc Banking & Finance ](./msc-banking-finance.md)** - KEDGE Business School
+- **[MSc Banking and International Finance](./msc-banking-and-international-finance.md)** - Toulouse Business School
+- **[MSc Banking, Finance and FinTech](./msc-banking-finance-and-fintech.md)** - EM Normandie Business School
+- **[MSc Banque d’Affaires & Ingénierie Financière](./msc-banque-daffaires-ingénierie-financière.md)** - INSEEC (OMNES Group)
+- **[MSc Banque et Chargé d'Affaires](./msc-banque-et-chargé-daffaires.md)** - EXCELIA Business School
+- **[MSc Banque et gestion de patrimoine](./msc-banque-et-gestion-de-patrimoine.md)** - ICN Business School
+- **[MSc Big Data & Artificial Intelligence for Business](./msc-big-data-artificial-intelligence-for-business.md)** - Montpellier Business School
+- **[MSc Big data](./msc-big-data.md)** - JUNIA ISEN
+- **[MSc Biomedical and Health Informatics](./msc-biomedical-and-health-informatics.md)** - JUNIA ISEN
+- **[MSc Business Analytics](./msc-business-analytics.md)** - NEOMA Business School
+- **[MSc Business Consulting & Decision Intelligence](./msc-business-consulting-decision-intelligence.md)** - SKEMA Business School 
+- **[MSc Business Development & Clients Grands Comptes](./msc-business-development-clients-grands-comptes.md)** - NEOMA Business School
+- **[MSc Business Development & Ingénierie d’affaires](./msc-business-development-ingénierie-daffaires.md)** - INSEEC (OMNES Group)
+- **[MSc Business Intelligence & Analytics](./msc-business-intelligence-analytics.md)** - Clermont School of Business
+- **[MSc Business Transformation for Sustainability](./msc-business-transformation-for-sustainability.md)** - KEDGE Business School
+- **[MSc Commercial Engineering & Project Management](./msc-commercial-engineering-project-management.md)** - INSEEC (OMNES Group)
+- **[MSc Communication & Brand Content](./msc-communication-brand-content.md)** - Toulouse Business School
+- **[MSc Communication Corporate et Relations Publics](./msc-communication-corporate-et-relations-publics.md)** - Sup de Pub (OMNES Group)
+- **[MSc Communication de la Santé et du Bien Être](./msc-communication-de-la-santé-et-du-bien-être.md)** - Sup de Pub (OMNES Group)
+- **[MSc Communication des Industries Culturelles et Créatives](./msc-communication-des-industries-culturelles-et-créatives.md)** - Sup de Pub (OMNES Group)
+- **[MSc Communication d’Entreprise](./msc-communication-dentreprise.md)** - NEOMA Business School
+- **[MSc Communication et Design graphique](./msc-communication-et-design-graphique.md)** - Sup de Pub (OMNES Group)
+- **[MSc Communication et Production visuelle](./msc-communication-et-production-visuelle.md)** - Sup de Pub (OMNES Group)
+- **[MSc Communication et Stratégie Média](./msc-communication-et-stratégie-média.md)** - Sup de Pub (OMNES Group)
+- **[MSc Communication, Marketing d'Influence & Relations Presse](./msc-communication-marketing-dinfluence-relations-presse.md)** - INSEEC (OMNES Group)
+- **[MSc Communication, Publicité & Stratégie Digitale](./msc-communication-publicité-stratégie-digitale.md)** - INSEEC (OMNES Group)
+- **[MSc Complex Project Management ](./msc-complex-project-management.md)** - Montpellier Business School
+- **[MSc Computer Graphics & Game Engineering](./msc-computer-graphics-game-engineering.md)** - ESILV 
+- **[MSc Computer Science & Data Science](./msc-computer-science-data-science.md)** - ESILV 
+- **[MSc Contrôle de Gestion et Business Intelligence](./msc-contrôle-de-gestion-et-business-intelligence.md)** - EXCELIA Business School
+- **[MSc Coopération internationale et action humanitaire](./msc-coopération-internationale-et-action-humanitaire.md)** - 3A (FIGS Group)
+- **[MSc Corporate Finance](./msc-corporate-finance.md)** - ICN Business School
+- **[MSc Corporate Finance & Fintech](./msc-corporate-finance-fintech.md)** - Clermont School of Business
+- **[MSc Corporate Finance & Investment Banking](./msc-corporate-finance-investment-banking.md)** - Burgundy School of Business
+- **[MSc Corporate Financial Management](./msc-corporate-financial-management.md)** - SKEMA Business School 
+- **[MSc Creative content et IA](./msc-creative-content-et-ia.md)** - Sup de Pub (OMNES Group)
+- **[MSc Creative strategies and strategic planning](./msc-creative-strategies-and-strategic-planning.md)** - Sup de Pub (OMNES Group)
+- **[MSc Creativity & Design Management](./msc-creativity-design-management.md)** - KEDGE Business School
+- **[MSc Création du contenu et Influence](./msc-création-du-contenu-et-influence.md)** - Sup de Pub (OMNES Group)
+- **[MSc Création et Réalisation audiovisuelle](./msc-création-et-réalisation-audiovisuelle.md)** - Sup de Pub (OMNES Group)
+- **[MSc Cultural & Creative Industries](./msc-cultural-creative-industries.md)** - NEOMA Business School
+- **[MSc Cyber Resilience & Crisis Leadership](./msc-cyber-resilience-crisis-leadership.md)** - ESILV 
+- **[MSc Cybersecurity Manager](./msc-cybersecurity-manager.md)** - ECE (OMNES Group)
+- **[MSc Cybersecurity and Data Science](./msc-cybersecurity-and-data-science.md)** - ESAIP
+- **[MSc Data Analytics for Business](./msc-data-analytics-for-business.md)** - KEDGE Business School
+- **[MSc Data Engineering & Cloud Computing](./msc-data-engineering-cloud-computing.md)** - AIVANCITY
+- **[MSc Data Management](./msc-data-management.md)** - AIVANCITY
+- **[MSc Data Management](./msc-data-management.md)** - Paris School of Business
+- **[MSc Data Management & AI](./msc-data-management-ai.md)** - ECE (OMNES Group)
+- **[MSc Data Manager ](./msc-data-manager.md)** - WIS (FIGS Group)
+- **[MSc Data Marketing et IA](./msc-data-marketing-et-ia.md)** - Sup de Pub (OMNES Group)
+- **[MSc Data Protection Officer ](./msc-data-protection-officer.md)** - WIS (FIGS Group)
+- **[MSc Data Science & Artificial Intelligence](./msc-data-science-artificial-intelligence.md)** - Toulouse Business School
+- **[MSc Data Science & Organisational Behaviour ](./msc-data-science-organisational-behaviour.md)** - Burgundy School of Business
+- **[MSc Data business & marketing ](./msc-data-business-marketing.md)** - ISC Paris Grande École de Commerce
+- **[MSc Data for Business](./msc-data-for-business.md)** - Albert School
+- **[MSc Data for Finance](./msc-data-for-finance.md)** - Albert School
+- **[MSc Data for Marketing](./msc-data-for-marketing.md)** - Albert School
+- **[MSc Data for Sustainability](./msc-data-for-sustainability.md)** - Albert School
+- **[MSc Digital Business Analytics](./msc-digital-business-analytics.md)** - EMLV Business School (Léonard de Vinci)
+- **[MSc Digital Marketing](./msc-digital-marketing.md)** - EXCELIA Business School
+- **[MSc Digital Marketing ](./msc-digital-marketing.md)** - The American Business School of Paris (IGENSIA Group)
+- **[MSc Digital Marketing & E-Commerce](./msc-digital-marketing-e-commerce.md)** - INSEEC (OMNES Group)
+- **[MSc Digital Marketing & Omnichannel Strategy ](./msc-digital-marketing-omnichannel-strategy.md)** - Montpellier Business School
+- **[MSc Digital Marketing & Sales](./msc-digital-marketing-sales.md)** - KEDGE Business School
+- **[MSc Digital Marketing and Artificial Intelligence](./msc-digital-marketing-and-artificial-intelligence.md)** - SKEMA Business School 
+- **[MSc Digital Marketing and e-Commerce](./msc-digital-marketing-and-e-commerce.md)** - Toulouse Business School
+- **[MSc Digital Transformation](./msc-digital-transformation.md)** - WIS (FIGS Group)
+- **[MSc Digital Transformation & Business Consulting](./msc-digital-transformation-business-consulting.md)** - Montpellier Business School
+- **[MSc Digital strategy and social media](./msc-digital-strategy-and-social-media.md)** - Sup de Pub (OMNES Group)
+- **[MSc Directeur des Établissements de Santé](./msc-directeur-des-établissements-de-santé.md)** - INSEEC (OMNES Group)
+- **[MSc Direction Artistique & Design Graphique ](./msc-direction-artistique-design-graphique.md)** - Sup de Création (OMNES Group)
+- **[MSc Direction Artistique et Design Graphique](./msc-direction-artistique-et-design-graphique.md)** - Sup de Pub (OMNES Group)
+- **[MSc Défense Cybersécurité et Gestion des Risques](./msc-défense-cybersécurité-et-gestion-des-risques.md)** - ILERI (FIGS Group)
+- **[MSc Ecological and impact finance](./msc-ecological-and-impact-finance.md)** - KEDGE Business School
+- **[MSc Embedded electronics systems](./msc-embedded-electronics-systems.md)** - JUNIA ISEN
+- **[MSc Entrepreneurship](./msc-entrepreneurship.md)** - Toulouse Business School
+- **[MSc Entrepreneurship & Innovation​](./msc-entrepreneurship-innovation.md)** - SKEMA Business School 
+- **[MSc Environmental Science and Pollution Management](./msc-environmental-science-and-pollution-management.md)** - JUNIA ISA
+- **[MSc Expert Financier](./msc-expert-financier.md)** - ESAM (IGENSIA Group)
+- **[MSc Expert IT – IA - Big Data](./msc-expert-it-ia-big-data.md)** - École 89 (GA ÉDUCATION)
+- **[MSc Expert en Cybersécurité ](./msc-expert-en-cybersécurité.md)** - EPSI (FIGS Group)
+- **[MSc Expert en IA](./msc-expert-en-ia.md)** - EPSI (FIGS Group)
+- **[MSc Expert en informatique et système d'infotmation ](./msc-expert-en-informatique-et-système-dinfotmation.md)** - EPSI (FIGS Group)
+- **[MSc Expert en ingénierie des données](./msc-expert-en-ingénierie-des-données.md)** - EPSI (FIGS Group)
+- **[MSc Expertise Digitale](./msc-expertise-digitale.md)** - WIS (FIGS Group)
+- **[MSc Finance](./msc-finance.md)** - Toulouse Business School
+- **[MSc Finance & Big Data](./msc-finance-big-data.md)** - NEOMA Business School
+- **[MSc Finance and Risk Management](./msc-finance-and-risk-management.md)** - ISC Paris Grande École de Commerce
+- **[MSc Finance d'Entreprise & Ingénierie Financière](./msc-finance-dentreprise-ingénierie-financière.md)** - INSEEC (OMNES Group)
+- **[MSc Finance et Gestion des risques](./msc-finance-et-gestion-des-risques.md)** - ISC Paris Grande École de Commerce
+- **[MSc Financial Data Management](./msc-financial-data-management.md)** - EM Normandie Business School
+- **[MSc Financial Engineering](./msc-financial-engineering.md)** - ESILV 
+- **[MSc Financial Markets & Investments](./msc-financial-markets-investments.md)** - SKEMA Business School 
+- **[MSc Fintech & Digital Banking](./msc-fintech-digital-banking.md)** - ESILV 
+- **[MSc Fintech & Digital Sustainability](./msc-fintech-digital-sustainability.md)** - ESAM (IGENSIA Group)
+- **[MSc Fiscalité, Droit des Affaires, Conseil & Gestion d’Entreprise](./msc-fiscalité-droit-des-affaires-conseil-gestion-dentreprise.md)** - INSEEC (OMNES Group)
+- **[MSc Gestion de Patrimoine & Marchés Immobiliers](./msc-gestion-de-patrimoine-marchés-immobiliers.md)** - INSEEC (OMNES Group)
+- **[MSc Gestion de patrimoine](./msc-gestion-de-patrimoine.md)** - EXCELIA Business School
+- **[MSc Gestion des Services Immobiliers](./msc-gestion-des-services-immobiliers.md)** - EXCELIA Business School
+- **[MSc Global Finance in a Sustainable World](./msc-global-finance-in-a-sustainable-world.md)** - Montpellier Business School
+- **[MSc Global Luxury Brand Management](./msc-global-luxury-brand-management.md)** - Sup de Luxe
+- **[MSc Global Management](./msc-global-management.md)** - NEOMA Business School
+- **[MSc Global Supply Chain Management](./msc-global-supply-chain-management.md)** - KEDGE Business School
+- **[MSc Global Supply Chain Management & Procurement](./msc-global-supply-chain-management-procurement.md)** - SKEMA Business School 
+- **[MSc Hospitality Management](./msc-hospitality-management.md)** - Paris School of Business
+- **[MSc Hospitality Management & Marketing ](./msc-hospitality-management-marketing.md)** - ISC Paris Grande École de Commerce
+- **[MSc Hospitality Management, Marketing du Tourisme & Expérience Client ](./msc-hospitality-management-marketing-du-tourisme-expérience-client.md)** - INSEEC (OMNES Group)
+- **[MSc IA Marketing & Business ](./msc-ia-marketing-business.md)** - École 89 (GA ÉDUCATION)
+- **[MSc IA Marketing & Communication](./msc-ia-marketing-communication.md)** - École 89 (GA ÉDUCATION)
+- **[MSc Impact Finance & Fintech Management](./msc-impact-finance-fintech-management.md)** - ESDES Business School
+- **[MSc Ingénieur d'Affaires](./msc-ingénieur-daffaires.md)** - EXCELIA Business School
+- **[MSc Innovation & Creative Technology](./msc-innovation-creative-technology.md)** - ESILV 
+- **[MSc Innovation and management in the food industry](./msc-innovation-and-management-in-the-food-industry.md)** - JUNIA ISA
+- **[MSc Innovation, Creativity & Entrepreneurship](./msc-innovation-creativity-entrepreneurship.md)** - South Champagne Business School (Yschools)
+- **[MSc International Business](./msc-international-business.md)** - EMLV Business School (Léonard de Vinci)
+- **[MSc International Business](./msc-international-business.md)** - IMT Business School
+- **[MSc International Business](./msc-international-business.md)** - KEDGE Business School
+- **[MSc International Business ](./msc-international-business.md)** - Toulouse Business School
+- **[MSc International Business Development](./msc-international-business-development.md)** - ICN Business School
+- **[MSc International Business Development](./msc-international-business-development.md)** - NEOMA Business School
+- **[MSc International Business Management](./msc-international-business-management.md)** - INSEEC (OMNES Group)
+- **[MSc International Commerce & Digital Marketing](./msc-international-commerce-digital-marketing.md)** - Clermont School of Business
+- **[MSc International Event Marketing and Management](./msc-international-event-marketing-and-management.md)** - EXCELIA Business School
+- **[MSc International Events Management](./msc-international-events-management.md)** - EM Normandie Business School
+- **[MSc International Finance](./msc-international-finance.md)** - NEOMA Business School
+- **[MSc International Finance & Investment](./msc-international-finance-investment.md)** - EMLV Business School (Léonard de Vinci)
+- **[MSc International Financial Analyst](./msc-international-financial-analyst.md)** - INSEEC (OMNES Group)
+- **[MSc International Human Resource Management ](./msc-international-human-resource-management.md)** - IGS-RH (IGENSIA Group)
+- **[MSc International Human Resources & Performance Management](./msc-international-human-resources-performance-management.md)** - SKEMA Business School 
+- **[MSc International Leadership & Innovation](./msc-international-leadership-innovation.md)** - École Ferrières
+- **[MSc International Logistics and Port Management](./msc-international-logistics-and-port-management.md)** - EM Normandie Business School
+- **[MSc International Luxury Industries Management](./msc-international-luxury-industries-management.md)** - Toulouse Business School
+- **[MSc International Management](./msc-international-management.md)** - International University of Monaco (OMNES Group)
+- **[MSc International Marketing](./msc-international-marketing.md)** - ISC Paris Grande École de Commerce
+- **[MSc International Marketing & Business Development](./msc-international-marketing-business-development.md)** - SKEMA Business School 
+- **[MSc International Marketing and Business Development](./msc-international-marketing-and-business-development.md)** - EM Normandie Business School
+- **[MSc International Project Development](./msc-international-project-development.md)** - NEOMA Business School
+- **[MSc International Purchasing & Innovation Management](./msc-international-purchasing-innovation-management.md)** - KEDGE Business School
+- **[MSc International Sport & Event management](./msc-international-sport-event-management.md)** - KEDGE Business School
+- **[MSc International Trade & Maritime Logistics](./msc-international-trade-maritime-logistics.md)** - KEDGE Business School
+- **[MSc Juriste d'Affaires](./msc-juriste-daffaires.md)** - ESAM (IGENSIA Group)
+- **[MSc Logistics and Supply Chain Management](./msc-logistics-and-supply-chain-management.md)** - The American Business School of Paris (IGENSIA Group)
+- **[MSc Luxury & Fashion Management](./msc-luxury-fashion-management.md)** - SKEMA Business School 
+- **[MSc Luxury & Innovation Management](./msc-luxury-innovation-management.md)** - EMLV Business School (Léonard de Vinci)
+- **[MSc Luxury Fashion Management](./msc-luxury-fashion-management.md)** - Sup de Luxe
+- **[MSc Luxury Gastronomy & Wine Management](./msc-luxury-gastronomy-wine-management.md)** - Sup de Luxe
+- **[MSc Luxury Management ](./msc-luxury-management.md)** - International University of Monaco (OMNES Group)
+- **[MSc Luxury Management & Innovation](./msc-luxury-management-innovation.md)** - Burgundy School of Business
+- **[MSc Luxury Management & Marketing](./msc-luxury-management-marketing.md)** - ISC Paris Grande École de Commerce
+- **[MSc Luxury Marketing in a sustainable world](./msc-luxury-marketing-in-a-sustainable-world.md)** - Montpellier Business School
+- **[MSc Luxury and Fashion Communication](./msc-luxury-and-fashion-communication.md)** - Sup de Pub (OMNES Group)
+- **[MSc Luxury and Fashion Marketing & Customer Experience](./msc-luxury-and-fashion-marketing-customer-experience.md)** - INSEEC (OMNES Group)
+- **[MSc Luxury and design management](./msc-luxury-and-design-management.md)** - ICN Business School
+- **[MSc Management Immobilier](./msc-management-immobilier.md)** - INSEEC (OMNES Group)
+- **[MSc Management Intégré des Achats et de la Supply Chain](./msc-management-intégré-des-achats-et-de-la-supply-chain.md)** - EXCELIA Business School
+- **[MSc Management de Projet](./msc-management-de-projet.md)** - NEOMA Business School
+- **[MSc Management de Projet & Ingénierie Commerciale](./msc-management-de-projet-ingénierie-commerciale.md)** - INSEEC (OMNES Group)
+- **[MSc Management de la Santé – Prévention et Bien-Être ](./msc-management-de-la-santé-prévention-et-bien-être.md)** - EXCELIA Business School
+- **[MSc Management des Industries de la Santé](./msc-management-des-industries-de-la-santé.md)** - ISC Paris Grande École de Commerce
+- **[MSc Management des Ressources Humaines et innovations sociales](./msc-management-des-ressources-humaines-et-innovations-sociales.md)** - ICN Business School
+- **[MSc Management des ressources humaines et transformation des organisations](./msc-management-des-ressources-humaines-et-transformation-des-organisations.md)** - ISC Paris Grande École de Commerce
+- **[MSc Management du Tourisme et de l'Événementiel ](./msc-management-du-tourisme-et-de-lévénementiel.md)** - EXCELIA Business School
+- **[MSc Management d’Affaires Publiques Européennes et Internationales](./msc-management-daffaires-publiques-européennes-et-internationales.md)** - ILERI (FIGS Group)
+- **[MSc Management, Conseil & Stratégie](./msc-management-conseil-stratégie.md)** - INSEEC (OMNES Group)
+- **[MSc Manager Financier, Banque & Assurance](./msc-manager-financier-banque-assurance.md)** - INSEEC (OMNES Group)
+- **[MSc Manager International des Industries et Services - Affaires réglementaires](./msc-manager-international-des-industries-et-services-affaires-réglementaires.md)** - IMIS (IGENSIA Group)
+- **[MSc Manager International des Industries et Services en Santé - Marketing](./msc-manager-international-des-industries-et-services-en-santé-marketing.md)** - IMIS (IGENSIA Group)
+- **[MSc Manager de la Qualité Hygiène Sécurité Environnement ](./msc-manager-de-la-qualité-hygiène-sécurité-environnement.md)** - IET (FIGS Group) 
+- **[MSc Manager de la Stratégie Environnementale et RSE ](./msc-manager-de-la-stratégie-environnementale-et-rse.md)** - IET (FIGS Group) 
+- **[MSc Manager des Institutions et des Affaires Publiques](./msc-manager-des-institutions-et-des-affaires-publiques.md)** - HEIP (OMNES Group)
+- **[MSc Manager des Ressources Humaines](./msc-manager-des-ressources-humaines.md)** - INSEEC (OMNES Group)
+- **[MSc Manager du Développement Durable & de la Transition Écologique](./msc-manager-du-développement-durable-de-la-transition-écologique.md)** - INSEEC (OMNES Group)
+- **[MSc Manager en Data Marketing](./msc-manager-en-data-marketing.md)** - INSEEC (OMNES Group)
+- **[MSc Marchés Financiers, Trading & Risk Management](./msc-marchés-financiers-trading-risk-management.md)** - INSEEC (OMNES Group)
+- **[MSc Marketing](./msc-marketing.md)** - NEOMA Business School
+- **[MSc Marketing](./msc-marketing.md)** - KEDGE Business School
+- **[MSc Marketing & Brand Management](./msc-marketing-brand-management.md)** - INSEEC (OMNES Group)
+- **[MSc Marketing & Digital Communication](./msc-marketing-digital-communication.md)** - EMLV Business School (Léonard de Vinci)
+- **[MSc Marketing & Management In Sport Organizations](./msc-marketing-management-in-sport-organizations.md)** - Toulouse Business School
+- **[MSc Marketing and Digital in Luxury and Lifestyle](./msc-marketing-and-digital-in-luxury-and-lifestyle.md)** - EM Normandie Business School
+- **[MSc Marketing and product innovation](./msc-marketing-and-product-innovation.md)** - ICN Business School
+- **[MSc Marketing digital](./msc-marketing-digital.md)** - ICN Business School
+- **[MSc Marketing digital et e-commerce](./msc-marketing-digital-et-e-commerce.md)** - Sup de Pub (OMNES Group)
+- **[MSc Marketing du Sport & Expérience Client](./msc-marketing-du-sport-expérience-client.md)** - INSEEC (OMNES Group)
+- **[MSc Marketing du Sport Outdoor & Expérience Client](./msc-marketing-du-sport-outdoor-expérience-client.md)** - INSEEC (OMNES Group)
+- **[MSc Marketing et Communication Responsables ](./msc-marketing-et-communication-responsables.md)** - ISC Paris Grande École de Commerce
+- **[MSc Marketing et Management des Ventes](./msc-marketing-et-management-des-ventes.md)** - EXCELIA Business School
+- **[MSc Marketing, Communication & Stratégie de Marque](./msc-marketing-communication-stratégie-de-marque.md)** - INSEEC (OMNES Group)
+- **[MSc Microelectronics and Nanotechnologies](./msc-microelectronics-and-nanotechnologies.md)** - JUNIA ISEN
+- **[MSc Nuclear Engineering / Nuclear Energy Production and Industrial Applications](./msc-nuclear-engineering-nuclear-energy-production-and-industrial-applications.md)** - IMT Atlantique
+- **[MSc Nuclear engineering / Medical applications](./msc-nuclear-engineering-medical-applications.md)** - IMT Atlantique
+- **[MSc Nuclear engineering / advanced nuclear waste management](./msc-nuclear-engineering-advanced-nuclear-waste-management.md)** - IMT Atlantique
+- **[MSc Process and Bioprocess Engineering / Project Management for Environmental and Energy Engineering](./msc-process-and-bioprocess-engineering-project-management-for-environmental-and-energy-engineering.md)** - IMT Atlantique
+- **[MSc Project Management](./msc-project-management.md)** - Clermont School of Business
+- **[MSc Project Management for Business Development](./msc-project-management-for-business-development.md)** - SKEMA Business School 
+- **[MSc Purchasing & Supply Chain Management](./msc-purchasing-supply-chain-management.md)** - Clermont School of Business
+- **[MSc Purchasing and Supply Chain Management](./msc-purchasing-and-supply-chain-management.md)** - Toulouse Business School
+- **[MSc Recherche & Innovation Créative](./msc-recherche-innovation-créative.md)** - Sup de Création (OMNES Group)
+- **[MSc Relations Internationales et Cyberespace](./msc-relations-internationales-et-cyberespace.md)** - ILERI (FIGS Group)
+- **[MSc Risk Management, Contrôle & Compliance](./msc-risk-management-contrôle-compliance.md)** - INSEEC (OMNES Group)
+- **[MSc Smart and Resilient Cities](./msc-smart-and-resilient-cities.md)** - JUNIA HEI 
+- **[MSc Smart farming and sustainable agriculture](./msc-smart-farming-and-sustainable-agriculture.md)** - JUNIA ISA
+- **[MSc Software engineering and information systems](./msc-software-engineering-and-information-systems.md)** - JUNIA ISEN
+- **[MSc Sport Business Management](./msc-sport-business-management.md)** - International University of Monaco (OMNES Group)
+- **[MSc Sport, Event & Hospitality Management](./msc-sport-event-hospitality-management.md)** - SKEMA Business School 
+- **[MSc Start-Up & Transformation Digitale](./msc-start-up-transformation-digitale.md)** - INSEEC (OMNES Group)
+- **[MSc Strategic Management & Consulting](./msc-strategic-management-consulting.md)** - SKEMA Business School 
+- **[MSc Strategic Management & Leadership ](./msc-strategic-management-leadership.md)** - ESAM (IGENSIA Group)
+- **[MSc Strategy & Design for the anthropocene ](./msc-strategy-design-for-the-anthropocene.md)** - STRATE (Galileo Group)
+- **[MSc Strategy, Organisation & Consulting](./msc-strategy-organisation-consulting.md)** - NEOMA Business School
+- **[MSc Stratégie Internationales et Transition Agroalimentaire](./msc-stratégie-internationales-et-transition-agroalimentaire.md)** - ILERI (FIGS Group)
+- **[MSc Stratégie d'Influence et Relations Publiques](./msc-stratégie-dinfluence-et-relations-publiques.md)** - Sup de Pub (OMNES Group)
+- **[MSc Stratégie et Développement des Ressources Humaines](./msc-stratégie-et-développement-des-ressources-humaines.md)** - EXCELIA Business School
+- **[MSc Stratégie et Production Evénementielle](./msc-stratégie-et-production-evénementielle.md)** - Sup de Pub (OMNES Group)
+- **[MSc Stratégie marketing et développement commercial ](./msc-stratégie-marketing-et-développement-commercial.md)** - ICN Business School
+- **[MSc Stratégie Éditoriale et Brand Content](./msc-stratégie-éditoriale-et-brand-content.md)** - Sup de Pub (OMNES Group)
+- **[MSc Stratégies du Développement durable et de la RSE](./msc-stratégies-du-développement-durable-et-de-la-rse.md)** - EXCELIA Business School
+- **[MSc Supply Chain & Transformation Digitale](./msc-supply-chain-transformation-digitale.md)** - NEOMA Business School
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - EMLV Business School (Léonard de Vinci)
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - Montpellier Business School
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - NEOMA Business School
+- **[MSc Supply Chain Management](./msc-supply-chain-management.md)** - ISC Paris Grande École de Commerce
+- **[MSc Supply Chain Management:](./msc-supply-chain-management.md)** - EM Normandie Business School
+- **[MSc Supply chain management and purchasing](./msc-supply-chain-management-and-purchasing.md)** - ICN Business School
+- **[MSc Sustainability Transformations](./msc-sustainability-transformations.md)** - NEOMA Business School
+- **[MSc Sustainability and Innovation Management](./msc-sustainability-and-innovation-management.md)** - International University of Monaco (OMNES Group)
+- **[MSc Sustainable Business Strategy](./msc-sustainable-business-strategy.md)** - EM Normandie Business School
+- **[MSc Sustainable Energy Futures](./msc-sustainable-energy-futures.md)** - ECE (OMNES Group)
+- **[MSc Sustainable Finance & Fintech](./msc-sustainable-finance-fintech.md)** - SKEMA Business School 
+- **[MSc Sustainable Tourism and Event Management](./msc-sustainable-tourism-and-event-management.md)** - ESDES Business School
+- **[MSc Team Créatif](./msc-team-créatif.md)** - Sup de Création (OMNES Group)
+- **[MSc Technology Management and International Entrepreneurship ](./msc-technology-management-and-international-entrepreneurship.md)** - ECE (OMNES Group)
+- **[MSc Trade Marketing, Distribution & Développement Commercial](./msc-trade-marketing-distribution-développement-commercial.md)** - INSEEC (OMNES Group)
+- **[MSc UX/UI Lead Design](./msc-uxui-lead-design.md)** - Sup de Pub (OMNES Group)
+- **[MSc UX/UI Manager](./msc-uxui-manager.md)** - WIS (FIGS Group)
+- **[MSc Wine & Gastronomy](./msc-wine-gastronomy.md)** - NEOMA Business School
+- **[MSc Wine and Spirits Marketing & Customer Experience](./msc-wine-and-spirits-marketing-customer-experience.md)** - INSEEC (OMNES Group)
+- **[MSc en Audit & Contrôle de gestion](./msc-en-audit-contrôle-de-gestion.md)** - EDC Paris Business School
+- **[MSc en Finance d'entreprise](./msc-en-finance-dentreprise.md)** - EDC Paris Business School
+- **[MSc en Innovation & Entrepreneuriat](./msc-en-innovation-entrepreneuriat.md)** - EDC Paris Business School
+- **[MSc en Marketing Digital](./msc-en-marketing-digital.md)** - EDC Paris Business School
+- **[MSc expert IT – cybersécurité](./msc-expert-it-cybersécurité.md)** - École 89 (GA ÉDUCATION)
+- **[MSc in Arts & Cultural Management](./msc-in-arts-cultural-management.md)** - Paris School of Business
+- **[MSc in Biotechnology and Artificial Intelligence](./msc-in-biotechnology-and-artificial-intelligence.md)** - SupBiotech
+- **[MSc in Brand Management](./msc-in-brand-management.md)** - EXCELIA Business School
+- **[MSc in Brand Strategy & Product Management](./msc-in-brand-strategy-product-management.md)** - Audencia 
+- **[MSc in Business Consulting](./msc-in-business-consulting.md)** - EDC Paris Business School
+- **[MSc in Business Development & Growth Hacking ](./msc-in-business-development-growth-hacking.md)** - Audencia 
+- **[MSc in Business Development & Management Commercial](./msc-in-business-development-management-commercial.md)** - EDC Paris Business School
+- **[MSc in Business Project Management](./msc-in-business-project-management.md)** - EDC Paris Business School
+- **[MSc in Business Strategy & Consulting](./msc-in-business-strategy-consulting.md)** - Audencia 
+- **[MSc in Corporate Finance and Investment Banking ](./msc-in-corporate-finance-and-investment-banking.md)** - Audencia 
+- **[MSc in Cultural & Arts Management](./msc-in-cultural-arts-management.md)** - Audencia 
+- **[MSc in Data Management in Corporate Finance](./msc-in-data-management-in-corporate-finance.md)** - Audencia 
+- **[MSc in Data Science & Artificial Intelligence Strategy](./msc-in-data-science-artificial-intelligence-strategy.md)** - emlyon business school 
+- **[MSc in Data Science & Business Analysis](./msc-in-data-science-business-analysis.md)** - EDC Paris Business School
+- **[MSc in Data Science for Marketing](./msc-in-data-science-for-marketing.md)** - Audencia 
+- **[MSc in Data and Business Analytics](./msc-in-data-and-business-analytics.md)** - Rennes School of Business
+- **[MSc in Digital Business & Data Management](./msc-in-digital-business-data-management.md)** - Audencia 
+- **[MSc in Digital Marketing](./msc-in-digital-marketing.md)** - Audencia 
+- **[MSc in Digital Marketing Management](./msc-in-digital-marketing-management.md)** - Rennes School of Business
+- **[MSc in E-Business & Transformation Digitale](./msc-in-e-business-transformation-digitale.md)** - EDC Paris Business School
+- **[MSc in Entrepreneurship & Innovation for Impact](./msc-in-entrepreneurship-innovation-for-impact.md)** - Audencia 
+- **[MSc in Finance](./msc-in-finance.md)** - emlyon business school 
+- **[MSc in Finance and Data Analytics](./msc-in-finance-and-data-analytics.md)** - ESSCA Business School 
+- **[MSc in Financial & Business Performance](./msc-in-financial-business-performance.md)** - emlyon business school 
+- **[MSc in Financial Analysis and Investment Management ](./msc-in-financial-analysis-and-investment-management.md)** - Audencia 
+- **[MSc in Financial Data Intelligence](./msc-in-financial-data-intelligence.md)** - Rennes School of Business
+- **[MSc in Financial Markets and Sustainable Investments](./msc-in-financial-markets-and-sustainable-investments.md)** - Audencia 
+- **[MSc in Food & Agribusiness Management](./msc-in-food-agribusiness-management.md)** - Audencia 
+- **[MSc in Geopolitics & Business](./msc-in-geopolitics-business.md)** - Rennes School of Business
+- **[MSc in Global Business Management](./msc-in-global-business-management.md)** - ESSCA Business School 
+- **[MSc in Global Innovation & Entrepreneurship](./msc-in-global-innovation-entrepreneurship.md)** - emlyon business school 
+- **[MSc in Global Sales Excellence](./msc-in-global-sales-excellence.md)** - emlyon business school 
+- **[MSc in Healthcare Innovation & Data Science](./msc-in-healthcare-innovation-data-science.md)** - emlyon business school 
+- **[MSc in Hospitality Management](./msc-in-hospitality-management.md)** - FERRANDI Paris
+- **[MSc in Immersive Design Management](./msc-in-immersive-design-management.md)** - Rennes School of Business
+- **[MSc in Innovation & Entrepreneurship](./msc-in-innovation-entrepreneurship.md)** - EDC Paris Business School
+- **[MSc in International Accounting, Management Control and Auditing](./msc-in-international-accounting-management-control-and-auditing.md)** - Rennes School of Business
+- **[MSc in International Business](./msc-in-international-business.md)** - SKEMA Business School 
+- **[MSc in International Business](./msc-in-international-business.md)** - EDC Paris Business School
+- **[MSc in International Business](./msc-in-international-business.md)** - Brest Business School
+- **[MSc in International Business Management](./msc-in-international-business-management.md)** - EXCELIA Business School
+- **[MSc in International Corporate Finance](./msc-in-international-corporate-finance.md)** - EXCELIA Business School
+- **[MSc in International Corporate Finance ](./msc-in-international-corporate-finance.md)** - ESCE International Business School (OMNES Group)
+- **[MSc in International Finance](./msc-in-international-finance.md)** - Paris School of Business
+- **[MSc in International Finance](./msc-in-international-finance.md)** - Rennes School of Business
+- **[MSc in International Hospitality Management](./msc-in-international-hospitality-management.md)** - emlyon business school 
+- **[MSc in International Luxury Management](./msc-in-international-luxury-management.md)** - ESSCA Business School 
+- **[MSc in International Management & Business](./msc-in-international-management-business.md)** - Audencia 
+- **[MSc in International Management & Global Leadership](./msc-in-international-management-global-leadership.md)** - Paris School of Business
+- **[MSc in International Marketing](./msc-in-international-marketing.md)** - ESCE International Business School (OMNES Group)
+- **[MSc in International Marketing & Business Development](./msc-in-international-marketing-business-development.md)** - emlyon business school 
+- **[MSc in International Negotiation and Business Development](./msc-in-international-negotiation-and-business-development.md)** - Rennes School of Business
+- **[MSc in Leading Sustainable Transformations](./msc-in-leading-sustainable-transformations.md)** - emlyon business school 
+- **[MSc in Logistics, Supply Chain & Purchasing](./msc-in-logistics-supply-chain-purchasing.md)** - Rennes School of Business
+- **[MSc in Luxury & Fashion Management](./msc-in-luxury-fashion-management.md)** - Paris School of Business
+- **[MSc in Luxury Brand Management](./msc-in-luxury-brand-management.md)** - The American Business School of Paris (IGENSIA Group)
+- **[MSc in Luxury Management & Marketing](./msc-in-luxury-management-marketing.md)** - emlyon business school 
+- **[MSc in Luxury Marketing & Brand Management](./msc-in-luxury-marketing-brand-management.md)** - Rennes School of Business
+- **[MSc in Management Control & Sustainability Performance](./msc-in-management-control-sustainability-performance.md)** - Audencia 
+- **[MSc in Management de l’Innovation Sociale](./msc-in-management-de-linnovation-sociale.md)** - 3A (FIGS Group)
+- **[MSc in Management for Sustainable Business](./msc-in-management-for-sustainable-business.md)** - Audencia 
+- **[MSc in Management of Artificial Intelligence](./msc-in-management-of-artificial-intelligence.md)** - ESSCA Business School 
+- **[MSc in Management of Energy Transitions](./msc-in-management-of-energy-transitions.md)** - emlyon business school 
+- **[MSc in Management of Supply chain & Transport (MOST)](./msc-in-management-of-supply-chain-transport-most.md)** - IMT Atlantique
+- **[MSc in Marketing Analytics & Data Intelligence](./msc-in-marketing-analytics-data-intelligence.md)** - Paris School of Business
+- **[MSc in Public Policy and International Cooperation](./msc-in-public-policy-and-international-cooperation.md)** - Audencia 
+- **[MSc in Purchasing & Supply Chain Management](./msc-in-purchasing-supply-chain-management.md)** - Paris School of Business
+- **[MSc in Responsible Procurement and Supply Chain Management ](./msc-in-responsible-procurement-and-supply-chain-management.md)** - Audencia 
+- **[MSc in Sports, Entertainment & Lifestyle](./msc-in-sports-entertainment-lifestyle.md)** - emlyon business school 
+- **[MSc in Strategic Supply Chain Management and Sustainability](./msc-in-strategic-supply-chain-management-and-sustainability.md)** - EDC Paris Business School
+- **[MSc in Supply Chain & Operations Management](./msc-in-supply-chain-operations-management.md)** - emlyon business school 
+- **[MSc in Supply Chain Management & Purchasing](./msc-in-supply-chain-management-purchasing.md)** - ESCE International Business School (OMNES Group)
+- **[MSc in Sustainability & Business Development](./msc-in-sustainability-business-development.md)** - Paris School of Business
+- **[MSc in Sustainable Finance](./msc-in-sustainable-finance.md)** - EXCELIA Business School
+- **[MSc in Sustainable Global Supply Chain Management](./msc-in-sustainable-global-supply-chain-management.md)** - EXCELIA Business School
+- **[MSc in Sustainable Luxury & Creative Industries](./msc-in-sustainable-luxury-creative-industries.md)** - EXCELIA Business School
+- **[MSc in Sustainable Luxury Management](./msc-in-sustainable-luxury-management.md)** - Audencia 
+- **[MSc in Sustainable Management & Social Impact](./msc-in-sustainable-management-social-impact.md)** - ESSCA Business School 
+- **[MSc in Computer Science](./msc-in-computer-science.md)** - EPITA
+- **[MSs in Finance](./mss-in-finance.md)** - EDC Paris Business School
+- **[Master 2 Droit du Patrimoine - Expertise Foncière](./master-2-droit-du-patrimoine-expertise-foncière.md)** - IHEDREA (FIGS Group) 
+- **[Master Aeronautical Engineering Program](./master-aeronautical-engineering-program.md)** - IPSA
+- **[Master Art Direction](./master-art-direction.md)** - LISAA (Galileo Group)
+- **[Master Data Engineering](./master-data-engineering.md)** - ECE (OMNES Group)
+- **[Master In Transportation Design](./master-in-transportation-design.md)** - STRATE (Galileo Group)
+- **[Master International communication & technology](./master-international-communication-technology.md)** - EFREI 
+- **[Master Manager de l’Innovation et de la RSE](./master-manager-de-linnovation-et-de-la-rse.md)** - HEIP (OMNES Group)
+- **[Master Marketing et technologies digitales](./master-marketing-et-technologies-digitales.md)** - EFREI 
+- **[Master Sécurité Informatique, Cybersécurité et Cybermenaces](./master-sécurité-informatique-cybersécurité-et-cybermenaces.md)** - ESAIP
+- **[Master en Management & Digital Transformation](./master-en-management-digital-transformation.md)** - EFREI 
+- **[Master en transformation digitale et technologique (Master Grande École) ](./master-en-transformation-digitale-et-technologique-master-grande-école.md)** - HETIC (Galileo Group)
+- **[Master in Art Direction for Fashion](./master-in-art-direction-for-fashion.md)** - École de Condé (Groupe AD Éducation)
+- **[Master in Artificial intelligence and Data science (Master Grande École) ](./master-in-artificial-intelligence-and-data-science-master-grande-école.md)** - AIVANCITY
+- **[Master in Biotechnology Engineering](./master-in-biotechnology-engineering.md)** - SupBiotech
+- **[Master in Business Analysis and Consulting](./master-in-business-analysis-and-consulting.md)** - IÉSEG School of Management
+- **[Master in Cybersecurity Management ](./master-in-cybersecurity-management.md)** - IÉSEG School of Management
+- **[Master in Data Science & Artificial Intelligence Strategy](./master-in-data-science-artificial-intelligence-strategy.md)** - emlyon business school 
+- **[Master in Design Transition](./master-in-design-transition.md)** - STRATE (Galileo Group)
+- **[Master in Digital Marketing & Customer Experience Management](./master-in-digital-marketing-customer-experience-management.md)** - IÉSEG School of Management
+- **[Master in Digital Marketing & Data Analytics](./master-in-digital-marketing-data-analytics.md)** - emlyon business school 
+- **[Master in Engineering ](./master-in-engineering.md)** - ISEP
+- **[Master in Engineering Grande École](./master-in-engineering-grande-école.md)** - ESTP
+- **[Master in Engineering Grande École](./master-in-engineering-grande-école.md)** - ESILV 
+- **[Master in Engineering Grande École](./master-in-engineering-grande-école.md)** - ECE (OMNES Group)
+- **[Master in Fashion Management](./master-in-fashion-management.md)** - IÉSEG School of Management
+- **[Master in Finance ](./master-in-finance.md)** - IÉSEG School of Management
+- **[Master in Impact Entrepreneurship](./master-in-impact-entrepreneurship.md)** - IÉSEG School of Management
+- **[Master in Interior Architect & Global Design ](./master-in-interior-architect-global-design.md)** - LISAA (Galileo Group)
+- **[Master in International Accounting, Audit & Control](./master-in-international-accounting-audit-control.md)** - IÉSEG School of Management
+- **[Master in International Business (MIB)](./master-in-international-business-mib.md)** - IÉSEG School of Management
+- **[Master in International Sales Management Negotiation](./master-in-international-sales-management-negotiation.md)** - IÉSEG School of Management
+- **[Master in Management (Grande École Program) ](./master-in-management-grande-école-program.md)** - ICD (IGENSIA Group)
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Rennes School of Business
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - ESCE International Business School (OMNES Group)
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - EXCELIA Business School
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - IPAG Business School
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Clermont School of Business
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - SKEMA Business School 
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Toulouse Business School
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Audencia 
+- **[Master in Management (Master Grande Ecole) ](./master-in-management-master-grande-ecole.md)** - Burgundy School of Business
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - EMLV Business School (Léonard de Vinci)
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - European Business School (GA ÉDUCATION)
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - KEDGE Business School
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ESDES Business School
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ESSCA Business School 
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - Brest Business School
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ISC Paris Grande École de Commerce
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - IMT Business School
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - Paris School of Business
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - INSEEC (OMNES Group)
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - IÉSEG School of Management
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - NEOMA Business School
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - IDRAC (FIGS Group)
+- **[Master in Management (Master Grande École)](./master-in-management-master-grande-école.md)** - ICN Business School
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - South Champagne Business School (Yschools)
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - Montpellier Business School
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - EM Strasbourg Business School
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - emlyon business school 
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - EDC Paris Business School
+- **[Master in Management (Master Grande École) ](./master-in-management-master-grande-école.md)** - ISTEC Business School Paris
+- **[Master in Management--Engineering (Master Grande Ecole) ](./master-in-management-engineering-master-grande-ecole.md)** - Audencia 
+- **[Master in Strategy & Consulting](./master-in-strategy-consulting.md)** - emlyon business school 
+- **[Master in Strategy and Digital Transformation ](./master-in-strategy-and-digital-transformation.md)** - IÉSEG School of Management
+- **[Master in Sustainable Innovation](./master-in-sustainable-innovation.md)** - BESIGN School 
+- **[Master in data mining and optimization architecture (ADEO)](./master-in-data-mining-and-optimization-architecture-adeo.md)** - CY Tech
+- **[Master in interior architecture and scenography of luxury ](./master-in-interior-architecture-and-scenography-of-luxury.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastere Gestion de Patrimoine ](./mastere-gestion-de-patrimoine.md)** - ESG Lyon (Galileo Group)
+- **[Mastere Manager Ressources Humaines](./mastere-manager-ressources-humaines.md)** - IFAG (FIGS Group)
+- **[Mastere Marketing et Commerce ](./mastere-marketing-et-commerce.md)** - ESG Lyon (Galileo Group)
+- **[Mastère 1 Droit et pratique des affaires (admission : diplôme français)](./mastère-1-droit-et-pratique-des-affaires-admission-diplôme-français.md)** - École HEAD
+- **[Mastère 1 Droit et pratique des affaires (admission parallèle : diplôme étranger)](./mastère-1-droit-et-pratique-des-affaires-admission-parallèle-diplôme-étranger.md)** - École HEAD
+- **[Mastère 2 Droit Fiscal & Gestion du Risque Pénal (admission : diplôme français)](./mastère-2-droit-fiscal-gestion-du-risque-pénal-admission-diplôme-français.md)** - École HEAD
+- **[Mastère 2 Droit Fiscal & Gestion du Risque Pénal (admission parallèle : diplôme étranger)](./mastère-2-droit-fiscal-gestion-du-risque-pénal-admission-parallèle-diplôme-étranger.md)** - École HEAD
+- **[Mastère 2 Droit et pratique des affaires (admission : diplôme français)](./mastère-2-droit-et-pratique-des-affaires-admission-diplôme-français.md)** - École HEAD
+- **[Mastère 2 Droit et pratique des affaires (admission parallèle : diplôme étranger)](./mastère-2-droit-et-pratique-des-affaires-admission-parallèle-diplôme-étranger.md)** - École HEAD
+- **[Mastère Achat et sourcing des produits de la mode](./mastère-achat-et-sourcing-des-produits-de-la-mode.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Achats et Développement Durable](./mastère-achats-et-développement-durable.md)** - ESG ACT (GALILEO Group)
+- **[Mastère Animation 2D/3D](./mastère-animation-2d3d.md)** - LISAA (Galileo Group)
+- **[Mastère Architecture d'Intérieur](./mastère-architecture-dintérieur.md)** - BELLECOUR (Galileo Group)
+- **[Mastère Architecture d’intérieur et scénographie](./mastère-architecture-dintérieur-et-scénographie.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Art ancien et moderne](./mastère-art-ancien-et-moderne.md)** - IESA (Galileo Group)
+- **[Mastère Art contemporain](./mastère-art-contemporain.md)** - IESA (Galileo Group)
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Rennes (Galileo Group)
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Lyon (Galileo Group)
+- **[Mastère Audit et Contrôle de Gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Strasbourg (Galileo Group)
+- **[Mastère Audit et Contrôle de gestion](./mastère-audit-et-contrôle-de-gestion.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Banque et Relations Entreprises](./mastère-banque-et-relations-entreprises.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Big Data et Data Science en finance](./mastère-big-data-et-data-science-en-finance.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Blockchain Strategy](./mastère-blockchain-strategy.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Business Development ](./mastère-business-development.md)** - ESGCI (GALILEO Group)
+- **[Mastère Business Development - International ](./mastère-business-development-international.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Bordeaux (Galileo Group)
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Tours (Galileo Group)
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère Business Development et Management de BU](./mastère-business-development-et-management-de-bu.md)** - ESG Rennes (Galileo Group)
+- **[Mastère Business Development et Management de BU à l'international ](./mastère-business-development-et-management-de-bu-à-linternational.md)** - ESG Tours (Galileo Group)
+- **[Mastère Chef de Projet et Développement Durable](./mastère-chef-de-projet-et-développement-durable.md)** - ESG ACT (GALILEO Group)
+- **[Mastère Chef de projet Informatique](./mastère-chef-de-projet-informatique.md)** - IPI (IGENSIA Group)
+- **[Mastère Communication](./mastère-communication.md)** - PENNINGHEN (Galileo Group)
+- **[Mastère Communication & Image de Mode](./mastère-communication-image-de-mode.md)** - LISAA (Galileo Group)
+- **[Mastère Communication & stratégie digitale](./mastère-communication-stratégie-digitale.md)** - EFREI 
+- **[Mastère Communication - Institutionnelle & Influence Responsable](./mastère-communication-institutionnelle-influence-responsable.md)** - ISCPA (IGENSIA Group)
+- **[Mastère Communication - Management de la Communication](./mastère-communication-management-de-la-communication.md)** - ISCPA (IGENSIA Group)
+- **[Mastère Communication - Stratégies digitales & Innovation](./mastère-communication-stratégies-digitales-innovation.md)** - ISCPA (IGENSIA Group)
+- **[Mastère Communication Digitale & Marketing d'Influence](./mastère-communication-digitale-marketing-dinfluence.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Communication Digitale & Marketing d'Influence](./mastère-communication-digitale-marketing-dinfluence.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Communication Digitale 4.0](./mastère-communication-digitale-40.md)** - LISAA (Galileo Group)
+- **[Mastère Communication Digitale et Marketing d'Influence](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Strasbourg (Galileo Group)
+- **[Mastère Communication Digitale et Marketing d'Influence](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère Communication Digitale et Marketing d'Influence ](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Communication Digitale et Marketing d’Influence](./mastère-communication-digitale-et-marketing-dinfluence.md)** - ESG Bordeaux (Galileo Group)
+- **[Mastère Communication corporate & institutionnelle](./mastère-communication-corporate-institutionnelle.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Communication digitale, réseaux sociaux et influence](./mastère-communication-digitale-réseaux-sociaux-et-influence.md)** - ESGCI (GALILEO Group)
+- **[Mastère Communication et Evénementiel](./mastère-communication-et-evénementiel.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Communication et Événementiel](./mastère-communication-et-événementiel.md)** - ESG Nantes (Galileo Group)
+- **[Mastère Communication et événementiel dans l’industrie du Luxe](./mastère-communication-et-événementiel-dans-lindustrie-du-luxe.md)** - ESG LUXE (GALILEO Luxe)
+- **[Mastère Communication politique et lobbying](./mastère-communication-politique-et-lobbying.md)** - ESGCI (GALILEO Group)
+- **[Mastère Conseil RH - Stratégie emploi / compétences](./mastère-conseil-rh-stratégie-emploi-compétences.md)** - ESG RH (GALILEO Group)
+- **[Mastère Conservation-restauration du Patrimoine](./mastère-conservation-restauration-du-patrimoine.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Créateur de Mode](./mastère-créateur-de-mode.md)** - Atelier Chardon Savard (Galileo Group)
+- **[Mastère Cybersecurity & Artificial Intelligence](./mastère-cybersecurity-artificial-intelligence.md)** - EFREI 
+- **[Mastère Cybersécurité & Cloud](./mastère-cybersécurité-cloud.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Cybersécurité et Management](./mastère-cybersécurité-et-management.md)** - EFREI 
+- **[Mastère Data & IA ](./mastère-data-ia.md)** - HETIC (Galileo Group)
+- **[Mastère Data Engineering & AI](./mastère-data-engineering-ai.md)** - EFREI 
+- **[Mastère Data Science in Business](./mastère-data-science-in-business.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Data marketing  ](./mastère-data-marketing.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Mastère Design Produit ](./mastère-design-produit.md)** - RUBIKA
+- **[Mastère Design Transport ](./mastère-design-transport.md)** - RUBIKA
+- **[Mastère Design de Mode & Création de Marque](./mastère-design-de-mode-création-de-marque.md)** - LISAA (Galileo Group)
+- **[Mastère Design en Recherche, innovation et développement](./mastère-design-en-recherche-innovation-et-développement.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Design produit, mobilier & services](./mastère-design-produit-mobilier-services.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Dev Manager Full Stack](./mastère-dev-manager-full-stack.md)** - EFREI 
+- **[Mastère Digital Design & Creative Technologies](./mastère-digital-design-creative-technologies.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Mastère Digital Tech Manager](./mastère-digital-tech-manager.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Direction Artistique](./mastère-direction-artistique.md)** - CIFACOM (Galileo Group)
+- **[Mastère Direction Artistique](./mastère-direction-artistique.md)** - IIM La grande école du digital 
+- **[Mastère Direction Artistique & Réalisation Audiovisuelle](./mastère-direction-artistique-réalisation-audiovisuelle.md)** - Sup de Création (OMNES Group)
+- **[Mastère Direction Artistique & Ux/Ui Lead Design](./mastère-direction-artistique-uxui-lead-design.md)** - Sup de Création (OMNES Group)
+- **[Mastère Direction Artistique et Design Digital](./mastère-direction-artistique-et-design-digital.md)** - BELLECOUR (Galileo Group)
+- **[Mastère Direction artistique & Digital Design](./mastère-direction-artistique-digital-design.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Direction artistique de la mode](./mastère-direction-artistique-de-la-mode.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Direction artistique en design graphique](./mastère-direction-artistique-en-design-graphique.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Entrepreneuriat et Strategie d’Entreprise](./mastère-entrepreneuriat-et-strategie-dentreprise.md)** - ESG Bordeaux (Galileo Group)
+- **[Mastère Entrepreneuriat et Stratégie d'Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère Entrepreneuriat et Stratégie d'Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Entrepreneuriat et Stratégie d’Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Entrepreneuriat et Stratégie d’Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Nantes (Galileo Group)
+- **[Mastère Entrepreneuriat et Stratégie d’Entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Entrepreneuriat et stratégie d’entreprise](./mastère-entrepreneuriat-et-stratégie-dentreprise.md)** - ESGCI (GALILEO Group)
+- **[Mastère Expert de l’animation 2D/3D](./mastère-expert-de-lanimation-2d3d.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Fashion & Luxury Brand Management](./mastère-fashion-luxury-brand-management.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère Fashion Buying & Merchandising](./mastère-fashion-buying-merchandising.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère Fashion Design](./mastère-fashion-design.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère Fashion Design & Innovation](./mastère-fashion-design-innovation.md)** - LISAA (Galileo Group)
+- **[Mastère Fashion Styling, Creative Direction & Digital Content](./mastère-fashion-styling-creative-direction-digital-content.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère FinTech](./mastère-fintech.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Finance d'Entreprise](./mastère-finance-dentreprise.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Finance de Marché - Trading](./mastère-finance-de-marché-trading.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Finance et développement durable](./mastère-finance-et-développement-durable.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Game Art](./mastère-game-art.md)** - IIM La grande école du digital 
+- **[Mastère Game Design](./mastère-game-design.md)** - IIM La grande école du digital 
+- **[Mastère Game Programming](./mastère-game-programming.md)** - IIM La grande école du digital 
+- **[Mastère Gestion Finance](./mastère-gestion-finance.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Gestion Finance](./mastère-gestion-finance.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère Gestion RH de la diversité et du handicap](./mastère-gestion-rh-de-la-diversité-et-du-handicap.md)** - ESG RH (GALILEO Group)
+- **[Mastère Gestion de Patrimoine](./mastère-gestion-de-patrimoine.md)** - ESG Nantes (Galileo Group)
+- **[Mastère Gestion de Patrimoine](./mastère-gestion-de-patrimoine.md)** - ESG Strasbourg (Galileo Group)
+- **[Mastère Gestion de Patrimoine](./mastère-gestion-de-patrimoine.md)** - ESG Rennes (Galileo Group)
+- **[Mastère Gestion de Patrimoine ](./mastère-gestion-de-patrimoine.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Gestion de Patrimoine ](./mastère-gestion-de-patrimoine.md)** - ESG Tours (Galileo Group)
+- **[Mastère Gestion de Patrimoine Immobilier](./mastère-gestion-de-patrimoine-immobilier.md)** - ESG Immobilier (GALILEO Group)
+- **[Mastère Gestion de Patrimoine et Gestion Privée](./mastère-gestion-de-patrimoine-et-gestion-privée.md)** - ESG FINANCE (GALILEO Group)
+- **[Mastère Gestion de production 3D](./mastère-gestion-de-production-3d.md)** - IIM La grande école du digital 
+- **[Mastère Illustration – bande dessinée](./mastère-illustration-bande-dessinée.md)** - École de Condé (Groupe AD Éducation)
+- **[Mastère Immobilier - Responsables d'Affaires](./mastère-immobilier-responsables-daffaires.md)** - ESG Immobilier (GALILEO Group)
+- **[Mastère Informatique et Management](./mastère-informatique-et-management.md)** - EPITA
+- **[Mastère Ingénierie web et mobile](./mastère-ingénierie-web-et-mobile.md)** - IIM La grande école du digital 
+- **[Mastère Ingénieur commercial IT](./mastère-ingénieur-commercial-it.md)** - ESGCI (GALILEO Group)
+- **[Mastère Ingénieur d’Affaires Tech](./mastère-ingénieur-daffaires-tech.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Innovation x Design ](./mastère-innovation-x-design.md)** - STRATE (Galileo Group)
+- **[Mastère Intelligence Artificielle & BT](./mastère-intelligence-artificielle-bt.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Interactivité et UX Design](./mastère-interactivité-et-ux-design.md)** - IIM La grande école du digital 
+- **[Mastère International Business](./mastère-international-business.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère International Business](./mastère-international-business.md)** - ESGCI (GALILEO Group)
+- **[Mastère International Business](./mastère-international-business.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère International Business & Diplomacy](./mastère-international-business-diplomacy.md)** - HEIP (OMNES Group)
+- **[Mastère International Marketing & Communication Strategy](./mastère-international-marketing-communication-strategy.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Jeu Vidéo](./mastère-jeu-vidéo.md)** - LISAA (Galileo Group)
+- **[Mastère Jewellery and Product Management](./mastère-jewellery-and-product-management.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère Journalisme ](./mastère-journalisme.md)** - ISCPA (IGENSIA Group)
+- **[Mastère Lead Développeur Full Stack](./mastère-lead-développeur-full-stack.md)** - IIM La grande école du digital 
+- **[Mastère Luxury Accessories Design](./mastère-luxury-accessories-design.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère Luxury Hospitality & Customer Experience Management](./mastère-luxury-hospitality-customer-experience-management.md)** - ISTITUTO MARANGONI (Galileo Group)
+- **[Mastère Management de la musique](./mastère-management-de-la-musique.md)** - IESA (Galileo Group)
+- **[Mastère Management des Achats](./mastère-management-des-achats.md)** - ESGCI (GALILEO Group)
+- **[Mastère Management des Achats ](./mastère-management-des-achats.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG Bordeaux (Galileo Group)
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG Strasbourg (Galileo Group)
+- **[Mastère Management des Ressources Humaines](./mastère-management-des-ressources-humaines.md)** - ESG RH (GALILEO Group)
+- **[Mastère Management des Ressources Humaines ](./mastère-management-des-ressources-humaines.md)** - ESG Nantes (Galileo Group)
+- **[Mastère Management des Ressources Humaines ](./mastère-management-des-ressources-humaines.md)** - ESG Lyon (Galileo Group)
+- **[Mastère Manager de Business Unit](./mastère-manager-de-business-unit.md)** - IFAG (FIGS Group)
+- **[Mastère Manager de la communication](./mastère-manager-de-la-communication.md)** - Sup de Com (FIGS Group)
+- **[Mastère Manager des RH ](./mastère-manager-des-rh.md)** - IGS-RH (IGENSIA Group)
+- **[Mastère Manager en Communication de Mode](./mastère-manager-en-communication-de-mode.md)** - Atelier Chardon Savard (Galileo Group)
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Tours (Galileo Group)
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère Manager en Ressources Humaines](./mastère-manager-en-ressources-humaines.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Marketing](./mastère-marketing.md)** - ESG Bordeaux (Galileo Group)
+- **[Mastère Marketing](./mastère-marketing.md)** - ESG Rennes (Galileo Group)
+- **[Mastère Marketing](./mastère-marketing.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Marketing Analytics](./mastère-marketing-analytics.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Marketing Commerce](./mastère-marketing-commerce.md)** - ESG Montpellier (Galileo Group)
+- **[Mastère Marketing Commerce](./mastère-marketing-commerce.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Marketing Commerce ](./mastère-marketing-commerce.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Marketing Digital & UX](./mastère-marketing-digital-ux.md)** - HETIC (Galileo Group)
+- **[Mastère Marketing de l’entertainment & des industries créatives](./mastère-marketing-de-lentertainment-des-industries-créatives.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Marketing digital et management](./mastère-marketing-digital-et-management.md)** - EFREI 
+- **[Mastère Marketing du Luxe - Bijouterie et Joaillerie](./mastère-marketing-du-luxe-bijouterie-et-joaillerie.md)** - ESG LUXE (GALILEO Luxe)
+- **[Mastère Marketing du Luxe - Industrie du Luxe](./mastère-marketing-du-luxe-industrie-du-luxe.md)** - ESG LUXE (GALILEO Luxe)
+- **[Mastère Marketing du Luxe – Cosmétiques et Parfums](./mastère-marketing-du-luxe-cosmétiques-et-parfums.md)** - ESG LUXE (GALILEO Luxe)
+- **[Mastère Marketing du Luxe – Design, Mobilier & Décoration d’intérieur](./mastère-marketing-du-luxe-design-mobilier-décoration-dintérieur.md)** - ESG LUXE (GALILEO Luxe)
+- **[Mastère Marketing du Luxe – Mode](./mastère-marketing-du-luxe-mode.md)** - ESG LUXE (GALILEO Luxe)
+- **[Mastère Marketing du tourisme événementiel](./mastère-marketing-du-tourisme-événementiel.md)** - ESG TOURISME (GALILEO Group) 
+- **[Mastère Marketing du tourisme événementiel](./mastère-marketing-du-tourisme-événementiel.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Marketing d’influence & événementiel](./mastère-marketing-dinfluence-événementiel.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Marketing et Commerce](./mastère-marketing-et-commerce.md)** - ESG Aix-en-Provence (Galileo Group)
+- **[Mastère Marketing et Commerce ](./mastère-marketing-et-commerce.md)** - ESG Nantes (Galileo Group)
+- **[Mastère Marketing et Commerce ](./mastère-marketing-et-commerce.md)** - ESG Strasbourg (Galileo Group)
+- **[Mastère Marketing et Commerce - Entrepreneuriat](./mastère-marketing-et-commerce-entrepreneuriat.md)** - ESG Rennes (Galileo Group)
+- **[Mastère Marketing et Commerce Spécialisation E-business](./mastère-marketing-et-commerce-spécialisation-e-business.md)** - ESG Tours (Galileo Group)
+- **[Mastère Marketing et Commerce Spécialisation Luxe ](./mastère-marketing-et-commerce-spécialisation-luxe.md)** - ESG Tours (Galileo Group)
+- **[Mastère Marketing et Communication](./mastère-marketing-et-communication.md)** - ESGCI (GALILEO Group)
+- **[Mastère Marketing et Communication Digitale](./mastère-marketing-et-communication-digitale.md)** - IIM La grande école du digital 
+- **[Mastère Marketing et Développement Durable](./mastère-marketing-et-développement-durable.md)** - ESG ACT (GALILEO Group)
+- **[Mastère Product Design UX-UI](./mastère-product-design-ux-ui.md)** - IIM La grande école du digital 
+- **[Mastère Product Management & Innovation](./mastère-product-management-innovation.md)** - La Web School Factory
+- **[Mastère Product Manager](./mastère-product-manager.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère Product Owner & Innovation](./mastère-product-owner-innovation.md)** - La Web School Factory
+- **[Mastère Product/Service Design & Innovation](./mastère-productservice-design-innovation.md)** - La Web School Factory
+- **[Mastère Production et distribution cinéma & audiovisuel](./mastère-production-et-distribution-cinéma-audiovisuel.md)** - IESA (Galileo Group)
+- **[Mastère Production et marketing du jeu vidéo](./mastère-production-et-marketing-du-jeu-vidéo.md)** - IIM La grande école du digital 
+- **[Mastère RH Contrôle de Gestion Sociale](./mastère-rh-contrôle-de-gestion-sociale.md)** - ESG RH (GALILEO Group)
+- **[Mastère RH en mobilité internationale](./mastère-rh-en-mobilité-internationale.md)** - ESG RH (GALILEO Group)
+- **[Mastère RH en rémunération et avantages sociaux](./mastère-rh-en-rémunération-et-avantages-sociaux.md)** - ESG RH (GALILEO Group)
+- **[Mastère RH et Intelligence Artificielle](./mastère-rh-et-intelligence-artificielle.md)** - ESG RH (GALILEO Group)
+- **[Mastère RH et relations sociales](./mastère-rh-et-relations-sociales.md)** - ESG RH (GALILEO Group)
+- **[Mastère Responsable des Ressources Humaines](./mastère-responsable-des-ressources-humaines.md)** - ESG RH (GALILEO Group)
+- **[Mastère Réalisation et animation 3D](./mastère-réalisation-et-animation-3d.md)** - IIM La grande école du digital 
+- **[Mastère Sport Business - Clubs sportifs, Collectivités et Fédérations](./mastère-sport-business-clubs-sportifs-collectivités-et-fédérations.md)** - ESG SPORT (GALILEO Group)
+- **[Mastère Sport Business - Commerce et distribution du sport](./mastère-sport-business-commerce-et-distribution-du-sport.md)** - ESG SPORT (GALILEO Group)
+- **[Mastère Sport Business - Entrepreneuriat Startup Sportives](./mastère-sport-business-entrepreneuriat-startup-sportives.md)** - ESG SPORT (GALILEO Group)
+- **[Mastère Spécialisé IA Générative Corporate](./mastère-spécialisé-ia-générative-corporate.md)** - ECE (OMNES Group)
+- **[Mastère Spécialisé ISLI Global Supply Chain Management](./mastère-spécialisé-isli-global-supply-chain-management.md)** - KEDGE Business School
+- **[Mastère Spécialisé MAI Management des Achats internationaux et innovation](./mastère-spécialisé-mai-management-des-achats-internationaux-et-innovation.md)** - KEDGE Business School
+- **[Mastère Spécialisé Management des Entreprises Culturelles et Industries Créatives](./mastère-spécialisé-management-des-entreprises-culturelles-et-industries-créatives.md)** - Burgundy School of Business
+- **[Mastère Spécialisé en Commerce International des Vins & Spiritueux](./mastère-spécialisé-en-commerce-international-des-vins-spiritueux.md)** - Burgundy School of Business
+- **[Mastère Spécialisés® (MS) Chef de Projet Intelligence Artificielle](./mastère-spécialisés-ms-chef-de-projet-intelligence-artificielle.md)** - SKEMA Business School 
+- **[Mastère Spécialisés® (MS) Entrepreneuriat & Management de l’Innovation](./mastère-spécialisés-ms-entrepreneuriat-management-de-linnovation.md)** - emlyon business school 
+- **[Mastère Spécialisés® (MS) Expert en Contrôle de Gestion, Audit et Système d'Information](./mastère-spécialisés-ms-expert-en-contrôle-de-gestion-audit-et-système-dinformation.md)** - SKEMA Business School 
+- **[Mastère Spécialisés® (MS) Juriste Manager International ](./mastère-spécialisés-ms-juriste-manager-international.md)** - emlyon business school 
+- **[Mastère Spécialisés® (MS) Manager Marketing Data et Commerce Électronique](./mastère-spécialisés-ms-manager-marketing-data-et-commerce-électronique.md)** - SKEMA Business School 
+- **[Mastère Spécialisés® (MS) Manager de la Chaîne Logistique et Achats](./mastère-spécialisés-ms-manager-de-la-chaîne-logistique-et-achats.md)** - SKEMA Business School 
+- **[Mastère Spécialisés® (MS) Manager des Projets et Programmes​](./mastère-spécialisés-ms-manager-des-projets-et-programmes.md)** - SKEMA Business School 
+- **[Mastère Spécialisés® (MS) Stratégie & Développement d’Affaires Internationales](./mastère-spécialisés-ms-stratégie-développement-daffaires-internationales.md)** - emlyon business school 
+- **[Mastère Spécialisés® (MS) Transformation Digitale, Marketing & Stratégie](./mastère-spécialisés-ms-transformation-digitale-marketing-stratégie.md)** - emlyon business school 
+- **[Mastère Spécialisés® Analyse Financière Internationale Analyse Financière Internationale](./mastère-spécialisés-analyse-financière-internationale-analyse-financière-internationale.md)** - NEOMA Business School
+- **[Mastère Spécialisés® Analyse Financière Internationale Marketing & Data Analytics](./mastère-spécialisés-analyse-financière-internationale-marketing-data-analytics.md)** - NEOMA Business School
+- **[Mastère Spécialisés® Analyse Financière Internationale Études & Décision Marketing](./mastère-spécialisés-analyse-financière-internationale-études-décision-marketing.md)** - NEOMA Business School
+- **[Mastère Spécialisés® Marketing, Communication et Ingénierie des produits Agroalimentaires](./mastère-spécialisés-marketing-communication-et-ingénierie-des-produits-agroalimentaires.md)** - EM Normandie Business School
+- **[Mastère Spécialisés® Territorial Strategies and Management of Transitions](./mastère-spécialisés-territorial-strategies-and-management-of-transitions.md)** - EM Normandie Business School
+- **[Mastère Spécialisé® (MS) Contrôle de Gestion et Pilotage de la Performance](./mastère-spécialisé-ms-contrôle-de-gestion-et-pilotage-de-la-performance.md)** - Brest Business School
+- **[Mastère Spécialisé® (MS) Manager de la Supply Chain](./mastère-spécialisé-ms-manager-de-la-supply-chain.md)** - Brest Business School
+- **[Mastère Spécialisé® Business Intelligence & Analytics](./mastère-spécialisé-business-intelligence-analytics.md)** - CY Tech
+- **[Mastère Spécialisé® Cybersécurité et Smart Systems](./mastère-spécialisé-cybersécurité-et-smart-systems.md)** - CY Tech
+- **[Mastère Spécialisé® Gestion Patrimoniale et Immobilière](./mastère-spécialisé-gestion-patrimoniale-et-immobilière.md)** - KEDGE Business School
+- **[Mastère Spécialisé® Innovation et Santé](./mastère-spécialisé-innovation-et-santé.md)** - KEDGE Business School
+- **[Mastère Spécialisé® Innovation, Transformation, Entrepreneuriat](./mastère-spécialisé-innovation-transformation-entrepreneuriat.md)** - KEDGE Business School
+- **[Mastère Spécialisé® Management Entreprise Ressource Planning](./mastère-spécialisé-management-entreprise-ressource-planning.md)** - CY Tech
+- **[Mastère Spécialisé® Management des risques](./mastère-spécialisé-management-des-risques.md)** - KEDGE Business School
+- **[Mastère Spécialisé® Management et protection des données à caractère personnel](./mastère-spécialisé-management-et-protection-des-données-à-caractère-personnel.md)** - ISEP
+- **[Mastère Spécialisé® Management par la qualité](./mastère-spécialisé-management-par-la-qualité.md)** - KEDGE Business School
+- **[Mastère Spécialisé® Marketing Digital & Data](./mastère-spécialisé-marketing-digital-data.md)** - KEDGE Business School
+- **[Mastère Spécialisé® Maîtrise d'ouvrage et gestion immobilière MOGI](./mastère-spécialisé-maîtrise-douvrage-et-gestion-immobilière-mogi.md)** - ESTP
+- **[Mastère Spécialisé® Maîtrise d'Œuvre en Travaux de Génie Écologique TGE](./mastère-spécialisé-maîtrise-dœuvre-en-travaux-de-génie-écologique-tge.md)** - ESTP
+- **[Mastère Spécialisé® Responsable Bas Carbone de Projets de Construction RBC](./mastère-spécialisé-responsable-bas-carbone-de-projets-de-construction-rbc.md)** - ESTP
+- **[Mastère Spécialisé® conception intégrée et cycle de vie du bâtiment et des infrastructures BIM ](./mastère-spécialisé-conception-intégrée-et-cycle-de-vie-du-bâtiment-et-des-infrastructures-bim.md)** - ESTP
+- **[Mastère Spécialisé® management dans les entreprises de construction AMEC](./mastère-spécialisé-management-dans-les-entreprises-de-construction-amec.md)** - ESTP
+- **[Mastère Spécialisé® management de l'immobilier et des services MIS](./mastère-spécialisé-management-de-limmobilier-et-des-services-mis.md)** - ESTP
+- **[Mastère Spécialisé® management et techniques en entreprise générale MTEG](./mastère-spécialisé-management-et-techniques-en-entreprise-générale-mteg.md)** - ESTP
+- **[Mastère Stratégie Média & Activation Digitale](./mastère-stratégie-média-activation-digitale.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Stratégie de communication](./mastère-stratégie-de-communication.md)** - Narratiiv (Galileo Group)
+- **[Mastère Stratégie de marque & Brand Content](./mastère-stratégie-de-marque-brand-content.md)** - ESP École supérieure de Publicité (Groupe AD Éducation)
+- **[Mastère Stratégie e-business](./mastère-stratégie-e-business.md)** - IIM La grande école du digital 
+- **[Mastère Stratégie et Marketing](./mastère-stratégie-et-marketing.md)** - ESGCI (GALILEO Group)
+- **[Mastère Stratégies e-business](./mastère-stratégies-e-business.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Mastère Supply Chain Management et e-logistique](./mastère-supply-chain-management-et-e-logistique.md)** - ESG Toulouse (Galileo Group)
+- **[Mastère Supply Chain et e-Logistique](./mastère-supply-chain-et-e-logistique.md)** - ESG Rennes (Galileo Group)
+- **[Mastère Supply Chain et e-Logistique](./mastère-supply-chain-et-e-logistique.md)** - ESGCI (GALILEO Group)
+- **[Mastère Supply Chain et e-Logistique ](./mastère-supply-chain-et-e-logistique.md)** - ESG Rouen (Galileo Group)
+- **[Mastère Tech Consulting](./mastère-tech-consulting.md)** - Paris School Of Technology & Business (Galileo Group)
+- **[Mastère UX Design](./mastère-ux-design.md)** - EFREI 
+- **[Mastère User Experience & Interface ](./mastère-user-experience-interface.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Mastère Vidéo & digital contents  ](./mastère-vidéo-digital-contents.md)** - ESD École Supérieure du Digital (Groupe AD Éducation)
+- **[Mastère Webmarketing](./mastère-webmarketing.md)** - ESGCI (GALILEO Group)
+- **[Mastère administration de structures culturelles](./mastère-administration-de-structures-culturelles.md)** - EAC (Groupe AD Éducation)
+- **[Mastère commissariat d’exposition](./mastère-commissariat-dexposition.md)** - IESA (Galileo Group)
+- **[Mastère communication et marketing des industries culturelles](./mastère-communication-et-marketing-des-industries-culturelles.md)** - EAC (Groupe AD Éducation)
+- **[Mastère en Management Hôtellerie et Restauration ](./mastère-en-management-hôtellerie-et-restauration.md)** - ESG TOURISME (GALILEO Group) 
+- **[Mastère en Management de sites touristiques ](./mastère-en-management-de-sites-touristiques.md)** - ESG TOURISME (GALILEO Group) 
+- **[Mastère juriste compliance](./mastère-juriste-compliance.md)** - ESMD (FIGS Group)
+- **[Mastère juriste compliance du secteur financier](./mastère-juriste-compliance-du-secteur-financier.md)** - ESMD (FIGS Group)
+- **[Mastère juriste des contrats](./mastère-juriste-des-contrats.md)** - ESMD (FIGS Group)
+- **[Mastère juriste d’affaires & legaltech](./mastère-juriste-daffaires-legaltech.md)** - ESMD (FIGS Group)
+- **[Mastère marché de l'art](./mastère-marché-de-lart.md)** - EAC (Groupe AD Éducation)
+- **[Mastère marketing du luxe](./mastère-marketing-du-luxe.md)** - EAC (Groupe AD Éducation)
+- **[Mastère politiques de médiation culturelle](./mastère-politiques-de-médiation-culturelle.md)** - IESA (Galileo Group)
+- **[Mastère production et diffusion de spectacle vivant](./mastère-production-et-diffusion-de-spectacle-vivant.md)** - IESA (Galileo Group)
+- **[Mastère spécialisé® (MS) Acteur Pour la Transition Écologique](./mastère-spécialisé-ms-acteur-pour-la-transition-écologique.md)** - Audencia 
+- **[Mastère spécialisé® (MS) Expert en Audit Interne et Contrôle de Gestion](./mastère-spécialisé-ms-expert-en-audit-interne-et-contrôle-de-gestion.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Expert en Banque et Ingénierie Financière](./mastère-spécialisé-ms-expert-en-banque-et-ingénierie-financière.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Gestion des Ressources Humaines et Innovation Managériale](./mastère-spécialisé-ms-gestion-des-ressources-humaines-et-innovation-managériale.md)** - Clermont School of Business
+- **[Mastère spécialisé® (MS) Juriste Manager des Affaires](./mastère-spécialisé-ms-juriste-manager-des-affaires.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Management Global des Achats et de la Supply Chain](./mastère-spécialisé-ms-management-global-des-achats-et-de-la-supply-chain.md)** - Audencia 
+- **[Mastère spécialisé® (MS) Management responsable des Organisations Sportives](./mastère-spécialisé-ms-management-responsable-des-organisations-sportives.md)** - Audencia 
+- **[Mastère spécialisé® (MS) Manager Achats et Supply Chain](./mastère-spécialisé-ms-manager-achats-et-supply-chain.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Manager Marketing et Commercial dans les Industries de Santé](./mastère-spécialisé-ms-manager-marketing-et-commercial-dans-les-industries-de-santé.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Manager Marketing et Communication](./mastère-spécialisé-ms-manager-marketing-et-communication.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Manager de Structures Sanitaires et Sociales](./mastère-spécialisé-ms-manager-de-structures-sanitaires-et-sociales.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Manager de l'Innovation Technologique](./mastère-spécialisé-ms-manager-de-linnovation-technologique.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Manager des Ressources Humaines](./mastère-spécialisé-ms-manager-des-ressources-humaines.md)** - Toulouse Business School
+- **[Mastère spécialisé® (MS) Marketing, Design et Création](./mastère-spécialisé-ms-marketing-design-et-création.md)** - Audencia 
+- **[Mastère spécialisé® (MS) Stratégies Digitales et Data Marketing](./mastère-spécialisé-ms-stratégies-digitales-et-data-marketing.md)** - Audencia 
+- **[Mastère spécialisé® (MS) Stratégies Financières et Investissements Responsables](./mastère-spécialisé-ms-stratégies-financières-et-investissements-responsables.md)** - Audencia 
+- **[Mastère stratégie de communication culturelle](./mastère-stratégie-de-communication-culturelle.md)** - IESA (Galileo Group)
+- **[Preparatory cycle for the Engineering Program (CII) ](./preparatory-cycle-for-the-engineering-program-cii.md)** - ISEP
+- **[Programme Grande École](./programme-grande-école.md)** - ESDES Business School
+- **[Programme Grande École](./programme-grande-école.md)** - ESCE International Business School (OMNES Group)
+- **[Programme Grande École](./programme-grande-école.md)** - ISTEC Business School Paris
+- **[Programme Grande École](./programme-grande-école.md)** - ICD (IGENSIA Group)
+- **[Programme Grande École](./programme-grande-école.md)** - Paris School of Business
+- **[Programme Grande École](./programme-grande-école.md)** - HETIC (Galileo Group)
+- **[Programme Grande École](./programme-grande-école.md)** - École Ferrières
+- **[Programme Grande École](./programme-grande-école.md)** - ESSCA Business School 
+- **[Programme Grande École](./programme-grande-école.md)** - EM Normandie Business School
+- **[Programme Grande École](./programme-grande-école.md)** - IÉSEG School of Management
+- **[Programme Grande École](./programme-grande-école.md)** - European Business School (GA ÉDUCATION)
+- **[Programme Grande École](./programme-grande-école.md)** - EDC Paris Business School
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - ECE (OMNES Group)
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - CESI
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - CY Tech
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - ESILV 
+- **[Programme Grande École Ingénieur](./programme-grande-école-ingénieur.md)** - ESTP
+- **[Programme Ingénieur](./programme-ingénieur.md)** - EPITA
+- **[Programme Ingénieur](./programme-ingénieur.md)** - JUNIA ISA
+- **[Programme Ingénieur](./programme-ingénieur.md)** - JUNIA HEI 
+- **[Programme Ingénieur](./programme-ingénieur.md)** - EFREI 
+- **[Programme Ingénieur](./programme-ingénieur.md)** - JUNIA ISEN
+- **[Programme Ingénieur](./programme-ingénieur.md)** - ISEP
+- **[Programme Ingénieur d'affaires](./programme-ingénieur-daffaires.md)** - KEDGE Business School
+- **[Programme Ingénieur du Numérique](./programme-ingénieur-du-numérique.md)** - ESAIP
+- **[Programme Ingénieur en Santé, Sécurité, et Environnement](./programme-ingénieur-en-santé-sécurité-et-environnement.md)** - ESAIP
+- **[Programme Intelligence Artificielle et Science des données Grande École](./programme-intelligence-artificielle-et-science-des-données-grande-école.md)** - AIVANCITY
+- **[Prépa Animation](./prépa-animation.md)** - Atelier De Sèvres (Galileo Group)
+- **[Prépa Animation Internationale ](./prépa-animation-internationale.md)** - Atelier De Sèvres (Galileo Group)
+- **[Prépa Art](./prépa-art.md)** - Atelier De Sèvres (Galileo Group)
+- **[Prépa Art Internationalele ](./prépa-art-internationalele.md)** - Atelier De Sèvres (Galileo Group)
+- **[Prépa Mastère Digital](./prépa-mastère-digital.md)** - HETIC (Galileo Group)
+- **[Prépa Mastère Digital](./prépa-mastère-digital.md)** - Digital Campus (Galileo Group)
+- **[TEMA Innovation et Digital Management ](./tema-innovation-et-digital-management.md)** - NEOMA Business School
+

@@ -5,6 +5,7 @@ from app.db.schemas import Message
 from datetime import datetime, timezone
 from app.db.database.base_connection import BaseConnection
 
+
 class MessageRepository(BaseConnection, IBaseRepository):
     """MongoDB implementation of message repository."""
 

@@ -1,12 +1,8 @@
-
 from typing import Dict, List, Optional, Any
 from app.db.repositories.conversation_repository import ConversationRepository
 from app.core.agents.llms import llm_google_flash
 from app.api.services.message_services import MessageService
 from app.core.src.prompts import pull_prompt_from_langsmith
-
-
-
 
 
 class ConversationService:
@@ -18,9 +14,7 @@ class ConversationService:
             conversation_repository or ConversationRepository()
         )
 
-    def create_conversation(
-        self, user_id: str
-    ) -> Dict[str, Any]:
+    def create_conversation(self, user_id: str) -> Dict[str, Any]:
         """
         Create a new conversation.
 
@@ -197,20 +191,20 @@ class ConversationService:
         try:
             message_service = MessageService()
             content = []
-            
+
             # Get messages and handle potential errors
             messages = message_service.get_conversation_messages(conversation_id)
             if not messages:
                 return {
                     "success": True,
                     "title": "New Conversation",
-                    "message": "No messages found"
+                    "message": "No messages found",
                 }
 
             # Extract user messages
             content = [
-                message["content"] 
-                for message in messages 
+                message["content"]
+                for message in messages
                 if message.get("role") == "user"
             ][:4]
 
@@ -218,7 +212,7 @@ class ConversationService:
                 return {
                     "success": True,
                     "title": "New Conversation",
-                    "message": "No user messages found"
+                    "message": "No user messages found",
                 }
 
             try:
@@ -226,34 +220,38 @@ class ConversationService:
                 combined_prompt = prompt.format_messages(conversation_text=content)
                 title = llm_google_flash.invoke(combined_prompt).content
 
-                generated_title = title if title != "No Title Yet" else "New Conversation"
-                
+                generated_title = (
+                    title if title != "No Title Yet" else "New Conversation"
+                )
+
                 # Update the title in the database
-                update_result = self.update_conversation_title(conversation_id, generated_title)
-                
+                update_result = self.update_conversation_title(
+                    conversation_id, generated_title
+                )
+
                 if update_result["success"]:
                     return {
                         "success": True,
                         "title": generated_title,
-                        "message": "Title generated and updated successfully"
+                        "message": "Title generated and updated successfully",
                     }
                 else:
                     return {
                         "success": False,
                         "title": None,
-                        "message": "Failed to update title in database"
+                        "message": "Failed to update title in database",
                     }
 
             except Exception as e:
                 return {
                     "success": False,
                     "title": None,
-                    "message": f"Error generating title: {str(e)}"
+                    "message": f"Error generating title: {str(e)}",
                 }
 
         except Exception as e:
             return {
                 "success": False,
                 "title": None,
-                "message": f"Error processing messages: {str(e)}"
+                "message": f"Error processing messages: {str(e)}",
             }
