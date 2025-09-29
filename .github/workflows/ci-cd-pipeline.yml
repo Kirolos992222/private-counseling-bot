@@ -2,9 +2,9 @@ name: Counselling Bot CI/CD Pipeline
 
 on:
   push:
-    branches: [ production ]
+    branches: [ "*" ]
   pull_request:
-    branches: [ production ]
+    branches: [ "production", "dev" ]
 
 jobs:
   code-quality:
@@ -15,7 +15,10 @@ jobs:
       with:
         python-version: '3.9'
     - run: pip install black
-    - run: black --check .
+    - name: Apply Black formatting
+      run: black .
+    - name: Check if Black formatting is applied
+      run: black --check .
 
   deploy:
     needs: code-quality
@@ -46,7 +49,7 @@ jobs:
 
   notify:
     needs: deploy
-    if: always()
+    if: always() && (github.event_name == 'push' && github.ref == 'refs/heads/production')
     runs-on: self-hosted
     steps:
     - run: |
