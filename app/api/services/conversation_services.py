@@ -1,12 +1,8 @@
-"""
-Conversation Services Module
-
-This module provides service functions to handle operations related to conversations.
-It serves as an intermediary between the controllers and the repositories.
-"""
-
 from typing import Dict, List, Optional, Any
 from app.db.repositories.conversation_repository import ConversationRepository
+from app.core.agents.llms import llm_google_flash
+from app.api.services.message_services import MessageService
+from app.core.src.prompts import pull_prompt_from_langsmith
 
 
 class ConversationService:
@@ -18,9 +14,7 @@ class ConversationService:
             conversation_repository or ConversationRepository()
         )
 
-    def create_conversation(
-        self, user_id: str, title: str = "New Chat"
-    ) -> Dict[str, Any]:
+    def create_conversation(self, user_id: str) -> Dict[str, Any]:
         """
         Create a new conversation.
 
@@ -33,7 +27,7 @@ class ConversationService:
         """
         try:
             # Create conversation data dictionary
-            conversation_data = {"user_id": user_id, "title": title}
+            conversation_data = {"user_id": user_id}
 
             conversation_id = self.conversation_repository.create(conversation_data)
 
@@ -191,3 +185,73 @@ class ConversationService:
             }
         else:
             return {"success": False, "message": "Failed to increment message count"}
+
+    def generate_new_title(self, conversation_id: str) -> Dict[str, Any]:
+        """Generate new title for conversation based on message content."""
+        try:
+            message_service = MessageService()
+            content = []
+
+            # Get messages and handle potential errors
+            messages = message_service.get_conversation_messages(conversation_id)
+            if not messages:
+                return {
+                    "success": True,
+                    "title": "New Conversation",
+                    "message": "No messages found",
+                }
+
+            # Extract user messages
+            content = [
+                message["content"]
+                for message in messages
+                if message.get("role") == "user"
+            ][:4]
+
+            if not content:
+                return {
+                    "success": True,
+                    "title": "New Conversation",
+                    "message": "No user messages found",
+                }
+
+            try:
+                prompt = pull_prompt_from_langsmith("title-update-prompt")
+                combined_prompt = prompt.format_messages(conversation_text=content)
+                title = llm_google_flash.invoke(combined_prompt).content
+
+                generated_title = (
+                    title if title != "No Title Yet" else "New Conversation"
+                )
+
+                # Update the title in the database
+                update_result = self.update_conversation_title(
+                    conversation_id, generated_title
+                )
+
+                if update_result["success"]:
+                    return {
+                        "success": True,
+                        "title": generated_title,
+                        "message": "Title generated and updated successfully",
+                    }
+                else:
+                    return {
+                        "success": False,
+                        "title": None,
+                        "message": "Failed to update title in database",
+                    }
+
+            except Exception as e:
+                return {
+                    "success": False,
+                    "title": None,
+                    "message": f"Error generating title: {str(e)}",
+                }
+
+        except Exception as e:
+            return {
+                "success": False,
+                "title": None,
+                "message": f"Error processing messages: {str(e)}",
+            }

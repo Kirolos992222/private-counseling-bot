@@ -14,7 +14,7 @@ langgraph-prebuilt
 langgraph-sdk
 langsmith
 matplotlib
-milvus-lite
+pymilvus
 mmh3
 motor
 msal
@@ -37,4 +37,4 @@ redis
 uvicorn
 pydantic[email]
 langchain_google_genai
-
+sentence-transformers

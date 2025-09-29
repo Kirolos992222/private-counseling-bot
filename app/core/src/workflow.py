@@ -103,6 +103,7 @@ class WorkFlow:
         """
         Stream user message processing through the compiled graph.
         Only yields string content chunks - metadata is stored in instance attributes.
+        Returns the run_id when streaming is complete.
         """
         try:
 
@@ -184,20 +185,14 @@ class WorkFlow:
             # Store final metadata in instance attributes (don't yield)
             self.stream_completed = content_yielded
 
+            # Return the run_id after streaming is complete
+            yield self.current_run_id
+
         except Exception as e:
             print(f"ERROR in stream_workflow: {str(e)}")
             print(f"user_message: {repr(user_message)}")
             print(f"type: {type(user_message)}")
             raise e
-
-    def get_stream_metadata(self):
-        """Get metadata from the last stream run"""
-        return {
-            "run_id": getattr(self, "current_run_id", None),
-            "rewritten_query": getattr(self, "rewritten_query", None),
-            "excluded_ids": getattr(self, "current_exclude_ids", []),
-            "completed": getattr(self, "stream_completed", False),
-        }
 
 
 bot = WorkFlow()

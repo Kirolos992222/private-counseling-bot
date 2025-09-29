@@ -15,3 +15,8 @@ llm_google_pro = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
     temperature=0.0,
 )
+
+llm_4o_mini = ChatOpenAI(
+    model="gpt-4o-mini",
+    temperature=0.0,
+)

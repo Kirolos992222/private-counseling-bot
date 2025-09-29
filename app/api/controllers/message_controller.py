@@ -54,13 +54,46 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
                 detail="Only user messages can be streamed",
             )
 
-        # Stream response through chat service
-        response_generator = chat_service.stream_chat(
-            user_input=message_data.content, excluded_ids=chat_service.excluded_ids
-        )
+        # Create a wrapper generator to capture run_id
+        async def response_generator_with_run_id():
+            run_id = None
+            try:
+                async for chunk in chat_service.stream_chat(
+                    user_input=message_data.content,
+                    excluded_ids=chat_service.excluded_ids,
+                ):
+                    # Check if this is the completion message with run_id
+                    if chunk.startswith("data: {") and "run_id" in chunk:
+                        try:
+                            import json
 
+                            # Extract the JSON data from the SSE format
+                            json_str = chunk.replace("data: ", "").strip()
+                            data = json.loads(json_str)
+                            if "run_id" in data:
+                                run_id = data["run_id"]
+                        except:
+                            pass  # Continue streaming even if JSON parsing fails
+
+                    yield chunk
+
+                # After streaming is complete, we have the run_id captured
+                # The run_id is already included in the completion message sent to client
+
+            except Exception as e:
+                logger.error("Error during streaming: %s", e)
+                # Send error with run_id if available
+                error_data = {
+                    "error": "Stream interrupted",
+                    "message": str(e),
+                    "run_id": run_id,
+                }
+                yield f"data: {json.dumps(error_data)}\n\n"
+                yield "data: [DONE]\n\n"
+
+        # Stream response through chat service with run_id capture
         return StreamingResponse(
-            response_generator,
+            response_generator_with_run_id(),
             media_type="text/plain",
             headers={
                 "Cache-Control": "no-cache",

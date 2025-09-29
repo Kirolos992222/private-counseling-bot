@@ -1,12 +1,12 @@
-from typing import List, Optional, Dict, Any
-from app.db.database.managers.base_manager import BaseManager
+from typing import Optional, Dict, Any
 from .interfaces.base_repo import IBaseRepository
 from datetime import datetime, timezone
 from bson import ObjectId
 from app.db.schemas import User
+from app.db.database.base_connection import BaseConnection
 
 
-class UserRepository(BaseManager, IBaseRepository):
+class UserRepository(BaseConnection, IBaseRepository):
     """MongoDB implementation of user repository."""
 
     def __init__(self, db=None):
