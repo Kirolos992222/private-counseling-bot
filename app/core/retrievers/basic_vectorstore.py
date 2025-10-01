@@ -2,10 +2,8 @@ from abc import ABC
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import logging
-import os
 import time
 import hashlib
-import json
 from pathlib import Path
 from threading import Lock
 

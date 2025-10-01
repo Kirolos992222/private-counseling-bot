@@ -1,5 +1,8 @@
 from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
+from dotenv import load_dotenv
+
+load_dotenv()
 
 llm_4o = ChatOpenAI(
     model="gpt-4o",

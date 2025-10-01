@@ -3,6 +3,7 @@ from app.db.repositories.conversation_repository import ConversationRepository
 from app.core.agents.llms import llm_google_flash
 from app.api.services.message_services import MessageService
 from app.core.src.prompts import pull_prompt_from_langsmith
+from langsmith.run_helpers import tracing_context
 
 
 class ConversationService:
@@ -216,13 +217,14 @@ class ConversationService:
                 }
 
             try:
-                prompt = pull_prompt_from_langsmith("title-update-prompt")
-                combined_prompt = prompt.format_messages(conversation_text=content)
-                title = llm_google_flash.invoke(combined_prompt).content
+                with tracing_context(enabled=False):
+                    prompt = pull_prompt_from_langsmith("title-update-prompt")
+                    combined_prompt = prompt.format_messages(conversation_text=content)
+                    title = llm_google_flash.invoke(combined_prompt).content
 
-                generated_title = (
-                    title if title != "No Title Yet" else "New Conversation"
-                )
+                    generated_title = (
+                        title if title != "No Title Yet" else "New Conversation"
+                    )
 
                 # Update the title in the database
                 update_result = self.update_conversation_title(

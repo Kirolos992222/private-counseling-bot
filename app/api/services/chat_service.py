@@ -67,22 +67,12 @@ class ChatService:
         run_id = None
 
         try:
-            print(f"DEBUG ChatService received:")
-            print(f"  user_input: '{user_input}'")
-            print(
-                f"  stored conversation_messages count: {len(self.conversation_messages)}"
-            )
-
             # ✅ Use the stored conversation history from DB, not the parameter
             actual_conversation_history = self.conversation_messages
 
             # Convert to LangChain message format
             langchain_messages = self._convert_to_langchain_messages(
                 actual_conversation_history
-            )
-
-            print(
-                f"DEBUG: Using {len(langchain_messages)} messages from conversation history"
             )
 
             # Use stored excluded_ids if not provided

@@ -1,7 +1,5 @@
 from .retriever_interface import *
 from .basic_vectorstore import BasicVectorstore
-from langchain_community.retrievers import BM25Retriever
-from langchain.retrievers import EnsembleRetriever
 import json
 
 
@@ -110,39 +108,6 @@ class FilterRetriever(RetrieverInterface):
     def multiple_invoke(self, config: RetrieverConfig):
         pass
 
-
-class BM25RetrieverWrapper(RetrieverInterface):
-    def __init__(self, documents_list):
-        self.retriever = self._create(documents_list)
-
-    def _create(self, documents_list):
-        return BM25Retriever.from_documents(documents=documents_list)
-
-    def invoke(self, rewritten_query):
-        pass
-
-    def multiple_invoke(
-        self, rewritten_query: str, parent_json_directory: Optional[str]
-    ):
-        pass
-
-
-class EnsembleRetrieverWrapper(RetrieverInterface):
-    def __init__(self, retriever_list: list, weights: list):
-        self.retriever = self._create(retriever_list, weights)
-
-    def _create(self, retriever_list: list, weights: list):
-        self.retriever = EnsembleRetriever(retrievers=retriever_list, weights=weights)
-        return self.retriever
-
-    def invoke(self, rewritten_query: str):
-        results = self.retriever.invoke(rewritten_query)
-        return {"content": results}
-
-    def multiple_invoke(
-        self, rewritten_query: str, parent_json_directory: Optional[str]
-    ):
-        pass
 
 
 class ChildParentRetriever(RetrieverInterface):

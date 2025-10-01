@@ -18,11 +18,6 @@ def _exclude_ids(program_types, exclude, exclude_ids):
 
     # Handle program type filtering
     if program_types:
-        if exclude:
-            # If exclude is True, exclude these program types
-            filter_conditions["program_type"] = {"$nin": program_types}
-        else:
-            # If exclude is False, include only these program types
             filter_conditions["program_type"] = {"$in": program_types}
 
     # If we have multiple conditions, wrap them in $and

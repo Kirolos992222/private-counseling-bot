@@ -4,14 +4,8 @@ import os
 from typing import Optional, Dict, Any
 from datetime import datetime
 
-try:
-    from langsmith import Client
-
-    LANGSMITH_AVAILABLE = True
-except ImportError:
-    LANGSMITH_AVAILABLE = False
-
-from app.config.config import Config
+from langsmith import Client
+from app.config import langsmith_config as config
 
 
 class LangSmithService:
@@ -19,17 +13,17 @@ class LangSmithService:
 
     def __init__(self):
         self.client = None
-        self.project_name = Config.LANGCHAIN_PROJECT
+        self.project_name = config.project
 
-        if LANGSMITH_AVAILABLE and Config.LANGCHAIN_API_KEY:
+        if config.api_key:
             try:
                 # Set environment variables for LangSmith
-                os.environ["LANGCHAIN_API_KEY"] = Config.LANGCHAIN_API_KEY
-                os.environ["LANGCHAIN_PROJECT"] = Config.LANGCHAIN_PROJECT
-                os.environ["LANGCHAIN_TRACING_V2"] = Config.LANGCHAIN_TRACING_V2
+                os.environ["LANGCHAIN_API_KEY"] = config.api_key
+                os.environ["LANGCHAIN_PROJECT"] = config.project
+                os.environ["LANGCHAIN_TRACING_V2"] = config.tracing
 
                 self.client = Client(
-                    api_key=Config.LANGCHAIN_API_KEY,
+                    api_key=config.api_key,
                 )
             except Exception as e:
                 print(f"Failed to initialize LangSmith client: {e}")

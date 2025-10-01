@@ -4,7 +4,7 @@ from typing import Optional
 from pymongo import MongoClient
 from pymongo.database import Database
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
-from app.config.config import Config
+from app.config import db_config as config
 from utils.logging_info import get_logger
 
 logger = get_logger()
@@ -26,16 +26,16 @@ class DatabaseConnectionManager:
         try:
 
             self.client = MongoClient(
-                Config.MONGODB_URL,
+                config.url,
                 serverSelectionTimeoutMS=5000,
                 connectTimeoutMS=5000,
                 socketTimeoutMS=5000,
             )
             # Test connection
             self.client.admin.command("ping")
-            self.database = self.client[Config.DATABASE_NAME]
+            self.database = self.client[config.name]
             self._is_connected = True
-            logger.info(f"Connected to MongoDB: {Config.DATABASE_NAME}")
+            logger.info(f"Connected to MongoDB: {config.name}")
 
         except (ConnectionFailure, ServerSelectionTimeoutError) as e:
             logger.error(f"Failed to connect to MongoDB: {e}")

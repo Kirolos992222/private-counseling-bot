@@ -1,8 +1,7 @@
-from typing import Literal, Annotated, List, Optional, Dict
+from typing import Literal, Annotated, List
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 from langgraph.graph.message import add_messages
-from langchain_core.documents import Document
 
 
 class State(TypedDict):
@@ -86,3 +85,9 @@ class KValueOutput(BaseModel):
         description="Number of documents to retrieve (between 1 and 50)",
     )
     reasoning: str = Field(..., description="Brief explanation for the chosen k value")
+
+
+class RetrieverIntentOutput(BaseModel):
+    retriever_intent: Literal["REPEAT", "NEW"] = Field(
+        ..., description="Intent for the retriever: REPEAT or NEW"
+    )

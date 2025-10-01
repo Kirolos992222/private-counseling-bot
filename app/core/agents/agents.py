@@ -5,10 +5,9 @@ from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
 import asyncio
 from utils.logging_info import get_logger
-import os
 from .llms import llm_4o, llm_google_flash, llm_google_pro
+from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
-
 logger = get_logger(__name__)
 load_dotenv()
 
@@ -98,15 +97,8 @@ async def rewrite_query_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        full_response = ""
-
-        # Use astream instead of invoke for streaming support
-        async for chunk in llm_google_flash.astream(messages):
-            if hasattr(chunk, "content") and chunk.content:
-                full_response += chunk.content
-
-        rewritten_query = full_response.strip()
-        return {"rewritten_query": rewritten_query}
+        rewritten_query = await llm_google_flash.ainvoke(messages)
+        return {"rewritten_query": rewritten_query.content}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")
         return None
@@ -238,22 +230,22 @@ async def child_parent_retriever_agent(state: State) -> dict:
     """
     try:
         # Environment variable validation with fallbacks
-        json_dir = os.getenv("json_dir")
+        json_dir = config.json_dir
         if not json_dir:
             logger.error("json_dir environment variable not set")
             return {"content": []}
 
-        embeddings_name = os.getenv("embeddings_name")
+        embeddings_name = config.embeddings_name
         if not embeddings_name:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
-        full_vectorstore = os.getenv("full_vectorstore")
+        full_vectorstore = config.full_vectorstore
         if not full_vectorstore:
             logger.error("full_vectorstore environment variable not set")
             return {"content": []}
 
-        specialization_vectorstore = os.getenv("specialization_vectorstore")
+        specialization_vectorstore = config.specialization_vectorstore
         # This one can be optional, so no error if not set
 
         # Extract state values with proper defaults
@@ -287,7 +279,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
             exclude,
             exclude_ids
         )
-
+        print(f"Search params: {search_params}")
         # Perform retrieval
         results = retriever.multiple_invoke(
             RetrieverConfig(
@@ -354,17 +346,11 @@ async def retriever_selection_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        full_response = ""
-        # Use astream instead of invoke for streaming support
-        async for chunk in llm_google_flash.astream(messages):
-            if hasattr(chunk, "content") and chunk.content:
-                full_response += chunk.content
-
-        intent = full_response.strip().upper()
-
-        # Validate response and default to NEW if invalid
-        if intent not in ["REPEAT", "NEW"]:
-            intent = "NEW"
+        retriever_structured_llm = llm_google_flash.with_structured_output(
+            RetrieverIntentOutput
+        )
+        response = await retriever_structured_llm.ainvoke(messages)
+        intent = response.retriever_intent
 
         return {"retriever_intent": intent}
 
@@ -460,8 +446,6 @@ async def follow_up_agent(state: State) -> dict:
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
     formatted_hist = format_history_with_summary(chat_history)
-    print(formatted_hist)
-    print(chat_history)
     prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formatted_hist)
     messages = [HumanMessage(content=combined_prompt)]
