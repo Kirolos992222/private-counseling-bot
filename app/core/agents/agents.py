@@ -240,12 +240,19 @@ async def child_parent_retriever_agent(state: State) -> dict:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
-        full_vectorstore = config.full_vectorstore
-        if not full_vectorstore:
-            logger.error("full_vectorstore environment variable not set")
-            return {"content": []}
+        full_collection_name = os.getenv("full_collection_name")
+        if not full_collection_name:
+            full_collection_name = "program_selection"
+            logger.warning(
+                "full_collection_name not set, defaulting to 'program_selection'"
+            )
 
-        specialization_vectorstore = config.specialization_vectorstore
+        specialization_collection_name = os.getenv("specialization_collection_name")
+        if not specialization_collection_name:
+            specialization_collection_name = "specialization"
+            logger.warning(
+                "specialization_collection_name not set, defaulting to 'specialization'"
+            )
         # This one can be optional, so no error if not set
 
         # Extract state values with proper defaults
@@ -265,26 +272,26 @@ async def child_parent_retriever_agent(state: State) -> dict:
 
         logger.info(
             f"🔍 ChildParentRetriever using json_dir: {json_dir}, "
-            f"k: {k}, exclude: {exclude}, program_type: {program_type}"
+            f"k: {k}, exclude: {exclude}, program_type: {program_type}, "
+            f"full_collection: {full_collection_name}, specialization_collection: {specialization_collection_name}"
         )
 
         # Initialize retriever
         retriever = ChildParentRetriever(
-            full_vectorstore, embeddings_name, json_dir, specialization_vectorstore
+            full_collection_name,
+            embeddings_name,
+            json_dir,
+            specialization_collection_name,
         )
 
         search_params = child_parent_retriever_search_params(
-            program_type,
-            k,
-            exclude,
-            exclude_ids
+            program_type, k, exclude, exclude_ids
         )
         print(f"Search params: {search_params}")
         # Perform retrieval
         results = retriever.multiple_invoke(
             RetrieverConfig(
-                rewritten_query=rewritten_query,
-                search_params=search_params
+                rewritten_query=rewritten_query, search_params=search_params
             )
         )
 

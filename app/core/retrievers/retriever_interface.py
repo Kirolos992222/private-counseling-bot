@@ -25,10 +25,12 @@ class RetrieverConfig:
     The logic of the retrievers is to only apply the search parameters, not creating or altering them
     """
 
+
 class RetrieverInterface(ABC):
     """
     an interface for different types of retrievers, each applying its own logic in retrieving documents.
     """
+
     @abstractmethod
     def invoke(self, config: RetrieverConfig):
         pass
@@ -36,5 +38,3 @@ class RetrieverInterface(ABC):
     @abstractmethod
     def multiple_invoke(self, config: RetrieverConfig):
         pass
-
-

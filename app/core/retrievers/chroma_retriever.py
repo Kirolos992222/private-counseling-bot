@@ -2,10 +2,13 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from app.core.src.models import RetrieverConfig, State
 from functools import lru_cache
+import chromadb
+from app.config.vectorstore_config import VectorStoreConfig
 
 # Caches for embeddings models and vectorstores
 _EMBEDDINGS_CACHE = {}
 _VECTORSTORE_CACHE = {}
+_CHROMA_CLIENT = None
 
 
 @lru_cache(maxsize=5)  # Cache the last 5 embedding model configurations
@@ -17,13 +20,42 @@ def get_embeddings(model_name: str):
     return _EMBEDDINGS_CACHE[model_name]
 
 
-def get_vectorstore(persist_directory: str, embedding_function):
+def get_chroma_client():
+    """Get Chroma client, using cache if available."""
+    global _CHROMA_CLIENT
+    if _CHROMA_CLIENT is None:
+        try:
+            _CHROMA_CLIENT = chromadb.HttpClient(
+                host=VectorStoreConfig.CHROMA_HOST, port=VectorStoreConfig.CHROMA_PORT
+            )
+            # Test connection
+            _CHROMA_CLIENT.heartbeat()
+        except Exception as e:
+            raise ConnectionError(
+                f"Failed to connect to Chroma server at {VectorStoreConfig.CHROMA_HOST}:{VectorStoreConfig.CHROMA_PORT}: {e}"
+            )
+    return _CHROMA_CLIENT
+
+
+def get_vectorstore(collection_name: str, embedding_function):
     """Get vectorstore, using cache if available."""
-    cache_key = f"{persist_directory}_{id(embedding_function)}"
+    cache_key = f"{collection_name}_{id(embedding_function)}"
     if cache_key not in _VECTORSTORE_CACHE:
-        print(f"Loading vectorstore from: {persist_directory}")
+        print(f"Connecting to Chroma collection: {collection_name}")
+        client = get_chroma_client()
+
+        try:
+            # Verify collection exists
+            client.get_collection(name=collection_name)
+        except Exception:
+            raise ValueError(
+                f"Collection '{collection_name}' does not exist on Chroma server"
+            )
+
         _VECTORSTORE_CACHE[cache_key] = Chroma(
-            persist_directory=persist_directory, embedding_function=embedding_function
+            client=client,
+            collection_name=collection_name,
+            embedding_function=embedding_function,
         )
     return _VECTORSTORE_CACHE[cache_key]
 
@@ -48,7 +80,7 @@ def create_retriever(state: State):
 
     # Use cached embeddings and vectorstore instead of creating new instances
     embeddings = get_embeddings(config.embeddings_name)
-    vectorstore = get_vectorstore(config.persist_directory, embeddings)
+    vectorstore = get_vectorstore(config.collection_name, embeddings)
     if config.apply_filter:
         # Case 1: Use filter_keyword if provided
         if filter_keyword:

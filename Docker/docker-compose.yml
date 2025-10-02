@@ -1,4 +1,17 @@
 services:
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: chromadb
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data/vector_store/combined_db:/data
+    environment:
+      - IS_PERSISTENT=TRUE
+    networks:
+      - backend
+    restart: always
+
   mongodb:
     image: mongo:7-jammy
     container_name: mongodb
@@ -21,8 +34,12 @@ services:
       - "8001:8001"
     depends_on:
       - mongodb
+      - chromadb
     env_file:
       - ../.env
+    environment:
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
     volumes:
       - hf-models:/app/models
     networks:
