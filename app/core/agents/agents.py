@@ -8,6 +8,7 @@ from utils.logging_info import get_logger
 from .llms import llm_4o, llm_google_flash, llm_google_pro
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
+
 logger = get_logger(__name__)
 load_dotenv()
 
@@ -240,14 +241,14 @@ async def child_parent_retriever_agent(state: State) -> dict:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
-        # full_collection_name = os.getenv("full_collection_name")
+        full_collection_name = os.getenv("full_collection_name")
         # if not full_collection_name:
         #     full_collection_name = "program_selection"
         #     logger.warning(
         #         "full_collection_name not set, defaulting to 'program_selection'"
         #     )
 
-        # specialization_collection_name = os.getenv("specialization_collection_name")
+        specialization_collection_name = os.getenv("specialization_collection_name")
         # if not specialization_collection_name:
         #     specialization_collection_name = "specialization"
         #     logger.warning(
@@ -287,28 +288,28 @@ async def child_parent_retriever_agent(state: State) -> dict:
 
         # Initialize retriever
         retriever = ChildParentRetriever(
-            os.getenv("persist_directory"),
+            os.getenv("program_selection"),
+            os.getenv("specialization"),
             embeddings_name,
             json_dir,
-            os.getenv("specialization_vectorstore")
         )
 
         search_params = child_parent_retriever_search_params(
             program_type, k, exclude_ids
         )
         print(f"Search params: {search_params}")
-        
+
         # Perform retrieval
         print(f"🔍 DEBUG: About to call retriever.multiple_invoke with:")
         print(f"  rewritten_query: '{rewritten_query}'")
         print(f"  search_params: {search_params}")
-        
+
         results = retriever.multiple_invoke(
             RetrieverConfig(
                 rewritten_query=rewritten_query, search_params=search_params
             )
         )
-        
+
         print(f"🔍 DEBUG: Retriever returned:")
         print(f"  results type: {type(results)}")
         print(f"  results: {results}")
@@ -320,7 +321,9 @@ async def child_parent_retriever_agent(state: State) -> dict:
 
         if not isinstance(results, dict):
             logger.warning(f"Retriever returned unexpected type: {type(results)}")
-            print(f"🔍 DEBUG: Unexpected results type: {type(results)}, value: {results}")
+            print(
+                f"🔍 DEBUG: Unexpected results type: {type(results)}, value: {results}"
+            )
             return {"content": []}
 
         content = results.get("content", [])
@@ -328,7 +331,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         print(f"  content type: {type(content)}")
         print(f"  content length: {len(content) if content else 'None/Empty'}")
         print(f"  content preview: {content[:2] if content else 'Empty'}")
-        
+
         if not content:
             logger.info("No retrieval results found")
             print(f"🔍 DEBUG: Content is empty, returning empty content")

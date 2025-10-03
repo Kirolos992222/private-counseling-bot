@@ -3,59 +3,23 @@ from .basic_vectorstore import BasicVectorstore
 import json
 
 
-class BasicRetriever(RetrieverInterface):
-    def __init__(self, directory: str, embedding_name: str):
-        """
-        a basic vector store wrapper with no custom logic.
-
-        Args:
-             - director, str: vector store directory
-             - embedding_name, str: name of embedding model
-        """
-        self.directory = directory
-        self.embedding_name = embedding_name
-        # ✅ Get the actual Chroma vectorstore, not the wrapper
-        vectorstore_wrapper = BasicVectorstore(self.directory, self.embedding_name)
-        self.vectorstore = vectorstore_wrapper.get_vectorstore()
-
-    def invoke(self, config: RetrieverConfig):
-        """
-        retrieve documents from the retriever
-
-        Args:
-            - config, RetrieverConfig: holds the args for the retriever
-
-        Returns:
-            - {'content': result}, result is the output of the retriever
-        """
-        search_params = config.search_params
-        rewritten_query = config.rewritten_query
-
-        retriever = self.vectorstore.as_retriever(**search_params)
-        results = retriever.invoke(rewritten_query)
-        return {"content": results}
-
-    def multiple_invoke(self, config: RetrieverConfig):
-        pass
-
-
 class FilterRetriever(RetrieverInterface):
     def __init__(
         self,
-        directory: str,
+        collection_name: str,
         embedding_name: str,
     ):
         """
         a vector store wrapper.
 
         Args:
-             - director, str: vector store directory
+             - collection_name, str: name of the collection in vector store
              - embedding_name, str: name of embedding model
         """
-        self.directory = directory
+        self.collection_name = collection_name
         self.embedding_name = embedding_name
         try:
-            self.vectorstore_wrapper = BasicVectorstore(directory, embedding_name)
+            self.vectorstore_wrapper = BasicVectorstore(collection_name, embedding_name)
             self.vectorstore = (
                 self.vectorstore_wrapper.get_vectorstore()
             )  # ✅ Get the actual Chroma vectorstore
@@ -87,8 +51,10 @@ class FilterRetriever(RetrieverInterface):
             # Fallback to basic retriever without filters
             try:
                 retriever = self.vectorstore.as_retriever(
-                    search_kwargs={"k": config.search_params.get("search_kwargs", {}).get("k", "")
-                                        or 10}
+                    search_kwargs={
+                        "k": config.search_params.get("search_kwargs", {}).get("k", "")
+                        or 10
+                    }
                 )
             except Exception as e2:
                 print(f"⚠️ Warning: Failed to create basic retriever: {e2}")
@@ -109,31 +75,33 @@ class FilterRetriever(RetrieverInterface):
         pass
 
 
-
 class ChildParentRetriever(RetrieverInterface):
     def __init__(
         self,
-        child_directory,
+        program_selection,
+        specialization,
         embedding_name,
         parent_json_dir,
-        specialization_directory: Optional[str] = None,
     ):
         """
         Vector store wrapper with custom logic
 
         Args:
-            - child_directory, str: directory of the vector store
+            - program_selection, str: name of the main program collection
+            - specialization, str: name of the specialization collection
             - embedding_name, str: name of the embedding model
             - parent_json_dir, str: directory of the parent json file
-            - specialization_directory, str: directory of the specialization directory
+            - specialization_collection, str: name of the specialization collection (optional)
         """
-        self.child_directory = child_directory
+        self.program_selection = program_selection
+        self.specialization = specialization
         self.embedding_name = embedding_name
-        self.specialization_directory = specialization_directory
-        self.full_retriever = FilterRetriever(self.child_directory,
-                                              self.embedding_name)
-        self.specialization_retriever = FilterRetriever(self.specialization_directory,
-                                                        self.embedding_name)
+        self.full_retriever = FilterRetriever(
+            self.program_selection, self.embedding_name
+        )
+        self.specialization_retriever = FilterRetriever(
+            self.specialization, self.embedding_name
+        )
         self.parent_json_directory = parent_json_dir
 
     def invoke(self, config: RetrieverConfig):
@@ -150,8 +118,8 @@ class ChildParentRetriever(RetrieverInterface):
         try:
             children_result = self.full_retriever.invoke(
                 RetrieverConfig(
-                    rewritten_query=rewritten_query,
-                    search_params=search_params)
+                    rewritten_query=rewritten_query, search_params=search_params
+                )
             )
 
             # Extract content from the result
@@ -161,8 +129,8 @@ class ChildParentRetriever(RetrieverInterface):
 
             with open(self.parent_json_directory, "r") as f:
                 parent_data = json.load(f)
-            
-            ids = [doc.metadata['id'] for doc in children_docs]
+
+            ids = [doc.metadata["id"] for doc in children_docs]
 
             results = []
             for doc_id, document in parent_data.items():
@@ -189,14 +157,14 @@ class ChildParentRetriever(RetrieverInterface):
         try:
             children_result = self.full_retriever.invoke(
                 RetrieverConfig(
-                    rewritten_query=rewritten_query,
-                    search_params=search_params)
+                    rewritten_query=rewritten_query, search_params=search_params
+                )
             )
 
             specialization_result = self.specialization_retriever.invoke(
                 RetrieverConfig(
-                    rewritten_query=rewritten_query,
-                    search_params=search_params)
+                    rewritten_query=rewritten_query, search_params=search_params
+                )
             )
 
             # Extract content from the results
@@ -212,7 +180,7 @@ class ChildParentRetriever(RetrieverInterface):
             with open(self.parent_json_directory, "r") as f:
                 parent_docs = json.load(f)
 
-            ids = [doc.metadata['id'] for doc in children_docs]
+            ids = [doc.metadata["id"] for doc in children_docs]
 
             results = []
             for doc_id, document in parent_docs.items():

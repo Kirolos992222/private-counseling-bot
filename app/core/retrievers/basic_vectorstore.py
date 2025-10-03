@@ -1,9 +1,12 @@
 from abc import ABC
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
+from app.config.vectorstore_config import VectorStoreConfig
+import chromadb
 import logging
 import time
 import hashlib
+import os
 from pathlib import Path
 from threading import Lock
 
@@ -18,18 +21,18 @@ class BasicVectorstore(ABC):
     MAX_CACHE_SIZE = 5  # Maximum number of vectorstores to keep in memory
     CACHE_TTL = 3600  # 1 hour TTL for memory cache
 
-    def __init__(self, directory: str, embedding_name: str):
+    def __init__(self, collection_name: str, embedding_name: str):
         self.cache_hits = 0
         self.cache_misses = 0
-        self.directory = directory
+        self.collection_name = collection_name
         self.embedding_name = embedding_name
         self.cache_key = self._generate_cache_key()
         self.embedding_function = self._get_embeddings()
         self.vectorstore = self._get_vectorstore()
 
     def _generate_cache_key(self) -> str:
-        """Generate a unique cache key based on directory and embedding model"""
-        key_string = f"{self.directory}_{self.embedding_name}"
+        """Generate a unique cache key based on collection name and embedding model"""
+        key_string = f"{self.collection_name}_{self.embedding_name}"
         return hashlib.md5(key_string.encode()).hexdigest()
 
     def _get_embeddings(self):
@@ -41,25 +44,29 @@ class BasicVectorstore(ABC):
             )
         return self._embedding_cache[self.embedding_name]
 
-    def _get_directory_hash(self) -> str:
-        """Get hash of vectorstore directory contents for cache validation"""
+    def _get_chroma_client(self):
+        """Get Chroma client connected to server"""
         try:
-            db_path = Path(self.directory)
-            if not db_path.exists():
-                return "empty"
+            # Use environment variables directly or defaults
+            chroma_host = os.getenv("CHROMA_HOST", "localhost")
+            chroma_port = int(os.getenv("CHROMA_PORT", "8000"))
 
-            # Get modification times of all files in the directory
-            file_times = []
-            for file_path in db_path.rglob("*"):
-                if file_path.is_file():
-                    file_times.append(str(file_path.stat().st_mtime))
-
-            # Create hash from all file modification times
-            content = "_".join(sorted(file_times))
-            return hashlib.md5(content.encode()).hexdigest()
+            client = chromadb.HttpClient(host=chroma_host, port=chroma_port)
+            # Test connection
+            client.heartbeat()
+            return client
         except Exception as e:
-            logging.warning(f"Could not get directory hash: {e}")
-            return str(time.time())
+            chroma_host = os.getenv("CHROMA_HOST", "localhost")
+            chroma_port = int(os.getenv("CHROMA_PORT", "8000"))
+            logging.error(
+                f"Failed to connect to Chroma server at {chroma_host}:{chroma_port}: {e}"
+            )
+            raise ConnectionError(f"Chroma server connection failed: {e}")
+
+    def _get_collection_hash(self) -> str:
+        """Get hash based on collection name for cache validation"""
+        # In client-server mode, use collection name as hash
+        return hashlib.md5(self.collection_name.encode()).hexdigest()
 
     def _is_cache_valid(self) -> bool:
         """Check if cached vectorstore is still valid"""
@@ -75,10 +82,10 @@ class BasicVectorstore(ABC):
                 logging.info(f"Cache expired for {self.cache_key}")
                 return False
 
-            # Check if directory contents changed
-            current_hash = self._get_directory_hash()
-            if current_hash != metadata["directory_hash"]:
-                logging.info(f"Directory changed for {self.cache_key}")
+            # Check if collection hash changed
+            current_hash = self._get_collection_hash()
+            if current_hash != metadata["collection_hash"]:
+                logging.info(f"Collection changed for {self.cache_key}")
                 return False
 
             return True
@@ -109,17 +116,20 @@ class BasicVectorstore(ABC):
             )
             return self._vectorstore_cache[self.cache_key]
 
-        # Cache miss - load from disk
+        # Cache miss - load from server
         self.cache_misses += 1
-        logging.info(f"Loading vectorstore from disk: {self.directory}")
+        logging.info(f"Loading vectorstore from server: {self.collection_name}")
 
         try:
             # Clean up old cache entries if needed
             self._cleanup_old_cache()
 
+            # Get Chroma client and verify collection exists
+            client = self._get_chroma_client()
             # Create vectorstore
             vectorstore = Chroma(
-                persist_directory=self.directory,
+                client=client,
+                collection_name=self.collection_name,
                 embedding_function=self.embedding_function,
             )
 
@@ -128,8 +138,8 @@ class BasicVectorstore(ABC):
                 self._vectorstore_cache[self.cache_key] = vectorstore
                 self._cache_metadata[self.cache_key] = {
                     "timestamp": time.time(),
-                    "directory_hash": self._get_directory_hash(),
-                    "directory": self.directory,
+                    "collection_hash": self._get_collection_hash(),
+                    "collection_name": self.collection_name,
                     "embedding_name": self.embedding_name,
                 }
 
@@ -139,7 +149,9 @@ class BasicVectorstore(ABC):
             return vectorstore
 
         except Exception as e:
-            logging.error(f"Error loading vectorstore from {self.directory}: {e}")
+            logging.error(
+                f"Error loading vectorstore for collection {self.collection_name}: {e}"
+            )
             raise e
 
     def get_vectorstore(self):
