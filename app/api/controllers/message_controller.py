@@ -4,6 +4,7 @@ from app.api.schemas.schema import StandardResponse, MessageCreate
 from utils.logging_info import get_logger
 from app.api.services.message_services import MessageService
 from app.api.services.chat_service import ChatService
+import json
 
 logger = get_logger()
 router = APIRouter()
@@ -60,13 +61,11 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
             try:
                 async for chunk in chat_service.stream_chat(
                     user_input=message_data.content,
-                    excluded_ids=chat_service.excluded_ids,
+                    excluded_ids=chat_service.get_excluded_ids(),
                 ):
                     # Check if this is the completion message with run_id
                     if chunk.startswith("data: {") and "run_id" in chunk:
                         try:
-                            import json
-
                             # Extract the JSON data from the SSE format
                             json_str = chunk.replace("data: ", "").strip()
                             data = json.loads(json_str)

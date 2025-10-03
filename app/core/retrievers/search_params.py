@@ -1,34 +1,30 @@
-def _exclude_ids(program_types, exclude, exclude_ids):
+def create_filter_conditions(program_types, exclude_ids_list):
     """
     Returns filtering conditions based on 'program_types', "exclude", "exclude_ids"
 
     Args:
         - program_types, List[str]: program types to filter on
-        - exclude, bool: whether to exclude the ids in 'exclude_ids'
-        - exclude_ids, List[str]: the ids of the documents to exclude
+        - exclude_ids_list, List[str]: the ids of the documents to exclude
 
     Returns:
         - filter_conditions, dict
     """
-    filter_conditions = {}
-
-    # Handle exclusion of IDs
-    if exclude_ids:
-        filter_conditions["id"] = {"$nin": exclude_ids}
-
-    # Handle program type filtering
-    if program_types:
-        filter_conditions["program_type"] = {"$in": program_types}
-
-
-    # If we have multiple conditions, wrap them in $and
-    if len(filter_conditions) > 1:
-        return {"$and": [{key: value} for key, value in filter_conditions.items()]}
-
-    return filter_conditions
+    conditions = []
+    
+    # Always add program type filter
+    conditions.append({"program_type": {"$in": program_types}})
+    
+    # Only add exclude filter if there are IDs to exclude
+    if exclude_ids_list and len(exclude_ids_list) > 0:
+        conditions.append({"id": {"$nin": exclude_ids_list}})
+    # If only one condition, return it directly; if multiple, use $and
+    if len(conditions) == 1:
+        return conditions[0]
+    else:
+        return {"$and": conditions}
 
 
-def child_parent_retriever_search_params(program_types, k, exclude, exclude_ids):
+def child_parent_retriever_search_params(program_types, k, exclude_ids):
     """
     returns a dict with keyword arguments for the retriever, mainly 'search_type' and 'search_kwargs'
 
@@ -38,20 +34,18 @@ def child_parent_retriever_search_params(program_types, k, exclude, exclude_ids)
     Args:
         - program_types, List[str]: list of program types
         - k, int: number of docs that retriever will return
-        - exclude, bool: whether to exclude the documents with ids in 'exclude_ids'
         - exclude_ids, list[str]: the ids of the documents that will be excluded
 
     Returns:
         search_params, Dict
     """
     search_params = {}
-    filters = {}
 
     # if program types is not empty
     if program_types:
         search_params["search_type"] = "mmr"
 
-        conditions = _exclude_ids(program_types, exclude, exclude_ids)
+        conditions = create_filter_conditions(program_types, exclude_ids)
 
         search_params["search_kwargs"] = {
             "k": k,
@@ -60,22 +54,20 @@ def child_parent_retriever_search_params(program_types, k, exclude, exclude_ids)
         }
 
     else:
-        filters["program_type"] = {
-            "$in": [
-                "less selective master",
-                "Mastère Spécialisé®",
-                "MSc",
-                "BBA",
-                "Other",
-                "Bachelor",
-                "MBA",
-                "Cycle Préparatoire",
-                "BTS",
-            ]
-        }
+        conditions = create_filter_conditions([
+            "less selective master",
+            "Mastère Spécialisé®",
+            "MSc",
+            "BBA",
+            "Other",
+            "Bachelor",
+            "MBA",
+            "Cycle Préparatoire",
+            "BTS",
+        ], exclude_ids)
 
-        search_params["search_kwargs"] = {"k": k, "filter": filters}
-
+        search_params["search_kwargs"] = {"k": k, "filter": conditions}
+    print("Search params:", search_params)
     return search_params
 
 

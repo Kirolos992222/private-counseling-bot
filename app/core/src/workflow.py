@@ -148,10 +148,16 @@ class WorkFlow:
                 print(f"ERROR creating HumanMessage with content: '{query_text}'")
                 raise e
 
+            print(f"Initial excluded_ids: {excluded_ids}")
+            print(f"DEBUG workflow initial state:")
+            print(f"  excluded_ids parameter: {excluded_ids}")
+            print(f"  type: {type(excluded_ids)}")
+            print(f"  len: {len(excluded_ids) if excluded_ids else 'None'}")
+            
             initial_state = State(
                 query=query_text,
                 messages=all_messages,
-                exclude_ids=excluded_ids or [],
+                excluded_ids=excluded_ids or [],
             )
 
             # Track state changes in instance attributes
@@ -177,8 +183,8 @@ class WorkFlow:
                 ):
                     node_data = event["data"].get("output", {})
                     if isinstance(node_data, dict):
-                        if "exclude_ids" in node_data:
-                            self.current_exclude_ids = node_data["exclude_ids"]
+                        if "excluded_ids" in node_data:
+                            self.current_exclude_ids = node_data["excluded_ids"]
                         if "rewritten_query" in node_data:
                             self.rewritten_query = node_data["rewritten_query"]
 
@@ -193,6 +199,19 @@ class WorkFlow:
             print(f"user_message: {repr(user_message)}")
             print(f"type: {type(user_message)}")
             raise e
-
+    def get_stream_metadata(self):
+        metadata = {
+            "completed": getattr(self, "stream_completed", False),
+            "run_id": self.current_run_id,
+            "rewritten_query": self.rewritten_query,
+            "excluded_ids": self.current_exclude_ids,
+        }
+        
+        print(f"DEBUG get_stream_metadata returning:")
+        print(f"  completed: {metadata['completed']}")
+        print(f"  excluded_ids: {metadata['excluded_ids']}")
+        print(f"  rewritten_query: {metadata['rewritten_query']}")
+        
+        return metadata
 
 bot = WorkFlow()

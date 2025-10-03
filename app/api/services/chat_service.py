@@ -1,3 +1,4 @@
+from unittest import result
 from app.core.src.workflow import bot
 from app.core.agents.agents import format_history_with_summary
 from app.api.helpers.chat_helpers import get_summarized_chat_history, summarize_response
@@ -14,24 +15,29 @@ class ChatService:
         self.conversation_id = conversation_id
         self.conversation_service = ConversationService()
         self.message_service = MessageService()
-
-        # ✅ Get the existing conversation history from DB
         self.conversation_messages = get_summarized_chat_history(self.conversation_id)
-        self.excluded_ids = self.conversation_service.get_conversation(
-            self.conversation_id
-        ).get("excluded_ids", [])
 
     def _format_history(self, conversation_messages):
         return format_history_with_summary(conversation_messages)
 
     def _save_excluded_ids(self, current_exclude_ids, excluded_ids):
         try:
+            print(f"DEBUG _save_excluded_ids called:")
+            print(f"  current_exclude_ids: {current_exclude_ids}")
+            print(f"  excluded_ids (to save): {excluded_ids}")
+            print(f"  are they different? {current_exclude_ids != excluded_ids}")
+            
             if current_exclude_ids != excluded_ids:
-                self.conversation_service.update_excluded_ids(
-                    self.conversation_id, current_exclude_ids
+                print(f"DEBUG: Updating conversation {self.conversation_id} with excluded_ids: {excluded_ids}")
+                result = self.conversation_service.update_excluded_ids(
+                    self.conversation_id, 
+                    excluded_ids
                 )
+                print(f"DEBUG: Update result: {result}")
+            else:
+                print(f"DEBUG: Not updating - excluded_ids are the same")
         except Exception as e:
-            pass  # Error saving exclude_ids
+            print(f"Error saving excluded_ids: {e}")  # Better logging
 
     def _send_message(
         self,
@@ -61,12 +67,22 @@ class ChatService:
                 langchain_messages.append(SystemMessage(content=msg["content"]))
 
         return langchain_messages
+    
+    def get_excluded_ids(self):
+        result = self.conversation_service.get_conversation(self.conversation_id)
+        if result.get("success"):
+            return result["conversation"].get("excluded_ids", [])
+        return []
 
-    async def stream_chat(self, user_input: str, excluded_ids: list = None):
+    async def stream_chat(self, user_input: str, excluded_ids: list):
         full_response = ""
-        run_id = None
 
         try:
+            print(f"DEBUG ChatService received:")
+            print(f"  user_input: '{user_input}'")
+            print(f"  stored conversation_messages count: {len(self.conversation_messages)}")
+            print(f"  passed excluded_ids: {excluded_ids}")
+
             # ✅ Use the stored conversation history from DB, not the parameter
             actual_conversation_history = self.conversation_messages
 
@@ -75,36 +91,47 @@ class ChatService:
                 actual_conversation_history
             )
 
-            # Use stored excluded_ids if not provided
-            actual_excluded_ids = excluded_ids or self.excluded_ids
+            print(
+                f"DEBUG: Using {len(langchain_messages)} messages from conversation history"
+            )
 
-            # Stream only string content from workflow
+            actual_excluded_ids = excluded_ids or self.get_excluded_ids()
+            print(f"DEBUG: Using excluded_ids: {actual_excluded_ids}")
+            print(f"DEBUG ChatService excluded_ids details:")
+            print(f"  excluded_ids parameter: {excluded_ids}")
+            print(f"  self.get_excluded_ids(): {self.get_excluded_ids()}")
+            print(f"  final actual_excluded_ids: {actual_excluded_ids}")
+            print(f"  type: {type(actual_excluded_ids)}")
+            print(f"  len: {len(actual_excluded_ids) if actual_excluded_ids else 'None'}")
+
             # Stream only string content from workflow
             async for chunk in bot.stream_workflow(
                 user_input, actual_excluded_ids, langchain_messages
             ):
-                if isinstance(chunk, str) and chunk:
+                if chunk and isinstance(chunk, str):
                     full_response += chunk
                     # Send properly formatted SSE with JSON encoding
-                    if len(chunk) == 36 and chunk.count("-") == 4:
-                        continue
                     escaped_chunk = json.dumps(chunk, ensure_ascii=False)
                     yield f"data: {escaped_chunk}\n\n"
 
-            # After streaming is complete, get the run_id from the workflow instance
-            run_id = getattr(bot, "current_run_id", None)
+            # After streaming is complete, get metadata and save to database
+            metadata = bot.get_stream_metadata()    
 
-            # After streaming is complete, get metadata from workflow instance attributes
-            stream_completed = getattr(bot, "stream_completed", False)
-            rewritten_query = getattr(bot, "rewritten_query", None)
-            current_excluded_ids = getattr(
-                bot, "current_exclude_ids", actual_excluded_ids
-            )
+            if metadata.get("completed"):
+                rewritten_query = metadata.get("rewritten_query")
+                current_excluded_ids = metadata.get("excluded_ids", [])
 
-            if stream_completed:
                 # Save excluded IDs
+                print(f"DEBUG: Saving excluded_ids:")
+                print(f"  actual_excluded_ids (old): {actual_excluded_ids}")
+                print(f"  current_excluded_ids (new): {current_excluded_ids}")
+                print(f"  are they different? {current_excluded_ids != actual_excluded_ids}")
+                
                 if current_excluded_ids != actual_excluded_ids:
-                    self._save_excluded_ids(current_excluded_ids, self.excluded_ids)
+                    print(f"DEBUG: Calling _save_excluded_ids({actual_excluded_ids}, {current_excluded_ids})")
+                    self._save_excluded_ids(actual_excluded_ids, current_excluded_ids)
+                else:
+                    print(f"DEBUG: Not saving excluded_ids - they are the same")
 
                 # ✅ Save user message FIRST
                 self._send_message(
@@ -128,9 +155,7 @@ class ChatService:
                     )
                     print(f"✅ Saved assistant message to DB")
 
-            # Send completion signal with run_id
-            completion_data = {"status": "completed", "run_id": run_id}
-            yield f"data: {json.dumps(completion_data)}\n\n"
+            # Send completion signal
             yield "data: [DONE]\n\n"
 
         except Exception as e:
@@ -141,10 +166,6 @@ class ChatService:
             print(f"Full traceback: {traceback.format_exc()}")
 
             # Send error message in proper format
-            error_data = {
-                "error": "Stream interrupted",
-                "message": str(e),
-                "run_id": run_id,
-            }
+            error_data = {"error": "Stream interrupted", "message": str(e)}
             yield f"data: {json.dumps(error_data)}\n\n"
             yield "data: [DONE]\n\n"

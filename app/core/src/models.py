@@ -12,7 +12,7 @@ class State(TypedDict):
     response: str | None
     rewritten_query: str | None
     program_type: List | None
-    exclude_ids: List[str]
+    excluded_ids: List[str]
     question_category: str | None
     dynamic_k: int | None
     retriever_intent: str | None

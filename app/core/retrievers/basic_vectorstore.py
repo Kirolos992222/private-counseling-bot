@@ -5,10 +5,7 @@ import logging
 import time
 import hashlib
 from pathlib import Path
-
 from threading import Lock
-import chromadb
-from app.config.vectorstore_config import VectorStoreConfig
 
 
 class BasicVectorstore(ABC):
@@ -21,18 +18,18 @@ class BasicVectorstore(ABC):
     MAX_CACHE_SIZE = 5  # Maximum number of vectorstores to keep in memory
     CACHE_TTL = 3600  # 1 hour TTL for memory cache
 
-    def __init__(self, collection_name: str, embedding_name: str):
+    def __init__(self, directory: str, embedding_name: str):
         self.cache_hits = 0
         self.cache_misses = 0
-        self.collection_name = collection_name
+        self.directory = directory
         self.embedding_name = embedding_name
         self.cache_key = self._generate_cache_key()
         self.embedding_function = self._get_embeddings()
         self.vectorstore = self._get_vectorstore()
 
     def _generate_cache_key(self) -> str:
-        """Generate a unique cache key based on collection name and embedding model"""
-        key_string = f"{self.collection_name}_{self.embedding_name}"
+        """Generate a unique cache key based on directory and embedding model"""
+        key_string = f"{self.directory}_{self.embedding_name}"
         return hashlib.md5(key_string.encode()).hexdigest()
 
     def _get_embeddings(self):
@@ -44,34 +41,24 @@ class BasicVectorstore(ABC):
             )
         return self._embedding_cache[self.embedding_name]
 
-    def _get_chroma_client(self):
-        """Get Chroma client connected to server"""
+    def _get_directory_hash(self) -> str:
+        """Get hash of vectorstore directory contents for cache validation"""
         try:
-            client = chromadb.HttpClient(
-                host=VectorStoreConfig.CHROMA_HOST, port=VectorStoreConfig.CHROMA_PORT
-            )
-            # Test connection
-            client.heartbeat()
-            return client
-        except Exception as e:
-            logging.error(
-                f"Failed to connect to Chroma server at {VectorStoreConfig.CHROMA_HOST}:{VectorStoreConfig.CHROMA_PORT}: {e}"
-            )
-            raise ConnectionError(f"Chroma server connection failed: {e}")
+            db_path = Path(self.directory)
+            if not db_path.exists():
+                return "empty"
 
-    def _get_collection_metadata(self):
-        """Get collection metadata for cache validation"""
-        try:
-            client = self._get_chroma_client()
-            collection = client.get_collection(name=self.collection_name)
-            count = collection.count()
-            metadata = collection.metadata or {}
+            # Get modification times of all files in the directory
+            file_times = []
+            for file_path in db_path.rglob("*"):
+                if file_path.is_file():
+                    file_times.append(str(file_path.stat().st_mtime))
 
-            # Create a hash from count and metadata for change detection
-            content = f"{count}_{str(sorted(metadata.items()))}"
+            # Create hash from all file modification times
+            content = "_".join(sorted(file_times))
             return hashlib.md5(content.encode()).hexdigest()
         except Exception as e:
-            logging.warning(f"Could not get collection metadata: {e}")
+            logging.warning(f"Could not get directory hash: {e}")
             return str(time.time())
 
     def _is_cache_valid(self) -> bool:
@@ -88,10 +75,10 @@ class BasicVectorstore(ABC):
                 logging.info(f"Cache expired for {self.cache_key}")
                 return False
 
-            # Check if collection changed
-            current_hash = self._get_collection_metadata()
-            if current_hash != metadata["collection_hash"]:
-                logging.info(f"Collection changed for {self.cache_key}")
+            # Check if directory contents changed
+            current_hash = self._get_directory_hash()
+            if current_hash != metadata["directory_hash"]:
+                logging.info(f"Directory changed for {self.cache_key}")
                 return False
 
             return True
@@ -122,49 +109,37 @@ class BasicVectorstore(ABC):
             )
             return self._vectorstore_cache[self.cache_key]
 
-        # Cache miss - connect to server
+        # Cache miss - load from disk
         self.cache_misses += 1
-        logging.info(f"Connecting to Chroma collection: {self.collection_name}")
+        logging.info(f"Loading vectorstore from disk: {self.directory}")
 
         try:
             # Clean up old cache entries if needed
             self._cleanup_old_cache()
 
-            # Get Chroma client and verify collection exists
-            client = self._get_chroma_client()
-
-            try:
-                collection = client.get_collection(name=self.collection_name)
-            except Exception:
-                raise ValueError(
-                    f"Collection '{self.collection_name}' does not exist on Chroma server"
-                )
-
-            # Create vectorstore connected to server collection
+            # Create vectorstore
             vectorstore = Chroma(
-                client=client,
-                collection_name=self.collection_name,
+                persist_directory=self.directory,
                 embedding_function=self.embedding_function,
             )
-            logging.info(f"Connected to collection: {self.collection_name}")
 
             # Cache the vectorstore
             with self._cache_lock:
                 self._vectorstore_cache[self.cache_key] = vectorstore
                 self._cache_metadata[self.cache_key] = {
                     "timestamp": time.time(),
-                    "collection_hash": self._get_collection_metadata(),
-                    "collection_name": self.collection_name,
+                    "directory_hash": self._get_directory_hash(),
+                    "directory": self.directory,
                     "embedding_name": self.embedding_name,
                 }
 
             load_time = time.time() - start_time
-            logging.info(f"Vectorstore connected and cached in {load_time:.3f}s")
+            logging.info(f"Vectorstore loaded and cached in {load_time:.3f}s")
 
             return vectorstore
 
         except Exception as e:
-            logging.error(f"Error connecting to collection {self.collection_name}: {e}")
+            logging.error(f"Error loading vectorstore from {self.directory}: {e}")
             raise e
 
     def get_vectorstore(self):

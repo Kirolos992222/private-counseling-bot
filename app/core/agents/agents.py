@@ -240,27 +240,36 @@ async def child_parent_retriever_agent(state: State) -> dict:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
-        full_collection_name = os.getenv("full_collection_name")
-        if not full_collection_name:
-            full_collection_name = "program_selection"
-            logger.warning(
-                "full_collection_name not set, defaulting to 'program_selection'"
-            )
+        # full_collection_name = os.getenv("full_collection_name")
+        # if not full_collection_name:
+        #     full_collection_name = "program_selection"
+        #     logger.warning(
+        #         "full_collection_name not set, defaulting to 'program_selection'"
+        #     )
 
-        specialization_collection_name = os.getenv("specialization_collection_name")
-        if not specialization_collection_name:
-            specialization_collection_name = "specialization"
-            logger.warning(
-                "specialization_collection_name not set, defaulting to 'specialization'"
-            )
+        # specialization_collection_name = os.getenv("specialization_collection_name")
+        # if not specialization_collection_name:
+        #     specialization_collection_name = "specialization"
+        #     logger.warning(
+        #         "specialization_collection_name not set, defaulting to 'specialization'"
+        #     )
         # This one can be optional, so no error if not set
 
         # Extract state values with proper defaults
         rewritten_query = state.get("rewritten_query", "")
         program_type = state.get("program_type", [])
-        exclude_ids = state.get("exclude_ids", [])
+        exclude_ids = state.get("excluded_ids", [])
         k = state.get("dynamic_k", 10)
         retriever_intent = state.get("retriever_intent", "NEW")
+
+        # Debug logging
+        print(f"🔍 DEBUG child_parent_retriever_agent:")
+        print(f"  exclude_ids from state: {exclude_ids}")
+        print(f"  type: {type(exclude_ids)}")
+        print(f"  len: {len(exclude_ids) if exclude_ids else 'None'}")
+        print(f"  program_type: {program_type}")
+        print(f"  k: {k}")
+        print(f"  retriever_intent: {retriever_intent}")
 
         # Validate required values
         if not rewritten_query.strip():
@@ -270,30 +279,39 @@ async def child_parent_retriever_agent(state: State) -> dict:
         # Determine exclude flag based on intent
         exclude = True if retriever_intent == "NEW" else False
 
-        logger.info(
-            f"🔍 ChildParentRetriever using json_dir: {json_dir}, "
-            f"k: {k}, exclude: {exclude}, program_type: {program_type}, "
-            f"full_collection: {full_collection_name}, specialization_collection: {specialization_collection_name}"
-        )
+        # logger.info(
+        #     f"🔍 ChildParentRetriever using json_dir: {json_dir}, "
+        #     f"k: {k}, exclude: {exclude}, program_type: {program_type}, "
+        #     f"full_collection: {full_collection_name}, specialization_collection: {specialization_collection_name}"
+        # )
 
         # Initialize retriever
         retriever = ChildParentRetriever(
-            full_collection_name,
+            os.getenv("persist_directory"),
             embeddings_name,
             json_dir,
-            specialization_collection_name,
+            os.getenv("specialization_vectorstore")
         )
 
         search_params = child_parent_retriever_search_params(
-            program_type, k, exclude, exclude_ids
+            program_type, k, exclude_ids
         )
         print(f"Search params: {search_params}")
+        
         # Perform retrieval
+        print(f"🔍 DEBUG: About to call retriever.multiple_invoke with:")
+        print(f"  rewritten_query: '{rewritten_query}'")
+        print(f"  search_params: {search_params}")
+        
         results = retriever.multiple_invoke(
             RetrieverConfig(
                 rewritten_query=rewritten_query, search_params=search_params
             )
         )
+        
+        print(f"🔍 DEBUG: Retriever returned:")
+        print(f"  results type: {type(results)}")
+        print(f"  results: {results}")
 
         # Validate and process results
         if not results:
@@ -302,31 +320,31 @@ async def child_parent_retriever_agent(state: State) -> dict:
 
         if not isinstance(results, dict):
             logger.warning(f"Retriever returned unexpected type: {type(results)}")
+            print(f"🔍 DEBUG: Unexpected results type: {type(results)}, value: {results}")
             return {"content": []}
 
         content = results.get("content", [])
+        print(f"🔍 DEBUG: Extracted content:")
+        print(f"  content type: {type(content)}")
+        print(f"  content length: {len(content) if content else 'None/Empty'}")
+        print(f"  content preview: {content[:2] if content else 'Empty'}")
+        
         if not content:
             logger.info("No retrieval results found")
+            print(f"🔍 DEBUG: Content is empty, returning empty content")
             return {"content": []}
-
-        # Extract document IDs for exclude_ids tracking
-        new_exclude_ids = []
-        for doc in content:
-            if isinstance(doc, dict):
-                # For parent documents (dict format)
-                doc_id = doc.get("id")
-                if doc_id:
-                    new_exclude_ids.append(doc_id)
-            elif hasattr(doc, "metadata"):
-                # For Document objects
-                doc_id = doc.metadata.get("id")
-                if doc_id:
-                    new_exclude_ids.append(doc_id)
+        ids = results.get("ids", [])
+        state["excluded_ids"].extend(ids)
 
         # Update exclude_ids list
-        updated_exclude_ids = list(set(exclude_ids + new_exclude_ids))
+        updated_exclude_ids = list(set(exclude_ids + ids))
 
-        return {"content": content, "exclude_ids": updated_exclude_ids}
+        print(f"🔍 DEBUG: ID extraction summary:")
+        print(f"  Original exclude_ids: {exclude_ids}")
+        print(f"  New extracted IDs: {ids}")
+        print(f"  Updated exclude_ids: {updated_exclude_ids}")
+
+        return {"content": content, "excluded_ids": updated_exclude_ids}
 
     except FileNotFoundError as e:
         logger.error(f"File not found in child_parent_retriever_agent: {e}")
