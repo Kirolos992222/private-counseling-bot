@@ -1,11 +1,12 @@
 from pydantic_settings import BaseSettings
+from typing import Optional
 
 
 class LangSmithConfig(BaseSettings):
-    tracing: bool
-    endpoint: str
-    api_key: str
-    project: str
+    tracing_v2: Optional[bool] = False
+    endpoint: Optional[str] = "https://api.smith.langchain.com"
+    api_key: Optional[str] = None
+    project: Optional[str] = None
 
     class Config:
         env_file = ".env"
