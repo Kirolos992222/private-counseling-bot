@@ -214,7 +214,7 @@ async def sg_bot_agent(state: State) -> dict:
     )
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        response = llm_google_pro.invoke(messages)
+        response = llm_google_flash.invoke(messages)
         return {"response": response.content.strip()}
 
     except Exception as e:
