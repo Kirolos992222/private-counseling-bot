@@ -43,7 +43,7 @@ jobs:
     - name: Build & Run
       run: |
         cd Docker
-        docker compose up -d
+        docker compose up app -d
         sleep 10
         docker compose ps
 
