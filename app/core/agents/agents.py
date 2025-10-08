@@ -5,56 +5,13 @@ from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
 import asyncio
 from utils.logging_info import get_logger
+from utils.formatting_utils import chat_formatter, streaming_helper
 from .llms import llm_4o, llm_google_flash, llm_google_pro
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
 
 logger = get_logger(__name__)
 load_dotenv()
-
-
-def format_content(content):
-    """
-    Format the content for better readability.
-    """
-    if isinstance(content, list):
-        return "\n".join([f"{item}" for item in content])
-    elif isinstance(content, str):
-        return content
-    else:
-        return str(content)
-
-
-def format_history_with_summary(history):
-    """
-    Format the conversation history including user inputs and summarized AI responses.
-    """
-    formatted_messages = []
-
-    for msg in history:
-        if isinstance(msg, HumanMessage):
-            formatted_messages.append(
-                f"Human: {msg.rewritten_query if hasattr(msg, 'rewritten_query') else msg.content}"
-            )
-        elif hasattr(msg, "role"):
-            # Handle dictionary format with role key
-            if msg.get("role") == "user":
-                formatted_messages.append(f"Human: {msg.get('rewritten_query', '')}")
-            elif msg.get("role") == "assistant":
-                # Use summary if available, otherwise use content
-                summary = msg.get("summary", "")
-                content = msg.get("content", "")
-                text_to_use = summary if summary.strip() else content
-                formatted_messages.append(f"AI: {text_to_use}")
-                formatted_messages.append(f"\n {'='*100} \n")
-        else:
-            # For AI messages, use summary if available, otherwise use content
-            summary = getattr(msg, "summary", "") if hasattr(msg, "summary") else ""
-            content = msg.content if hasattr(msg, "content") else str(msg)
-            text_to_use = summary if summary.strip() else content
-            formatted_messages.append(f"AI: {text_to_use}")
-            formatted_messages.append(f"\n {'='*100} \n")
-    return "\n".join(formatted_messages)
 
 
 async def primo_arrivant_agent(state: State) -> str:
@@ -64,21 +21,15 @@ async def primo_arrivant_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = format_history_with_summary(chat_history)
+    formated_hist = chat_formatter.format_history_with_summary(chat_history)
     print(formated_hist)
     # Todo: If the following line returned 'None', This would raise an 'AttributeError' error
     prompt = pull_prompt_from_langsmith("primo_arrivant_prompt")
     combined_prompt = prompt.format(question=user_input, chat_history=formated_hist)
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = ""
-
-        # Use astream instead of invoke for streaming support
-        async for chunk in llm_4o.astream(messages):
-            if hasattr(chunk, "content") and chunk.content:
-                full_response += chunk.content
-
-        return {"response": full_response.strip()}
+        full_response = await streaming_helper.stream_llm_response(llm_4o, messages)
+        return {"response": full_response}
     except Exception as e:
         print(f"Error in primo_arrivant_agent: {e}")
         return None
@@ -91,7 +42,7 @@ async def rewrite_query_agent(state: State) -> dict:
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = format_history_with_summary(chat_history)
+    formated_hist = chat_formatter.format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formated_hist)
@@ -112,7 +63,7 @@ async def five_way_question_classifier_agent(state: State) -> dict:
     rewritten_query = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formatted_hist = format_history_with_summary(chat_history)
+    formatted_hist = chat_formatter.format_history_with_summary(chat_history)
 
     # Use structured output for more reliable classification
     classifier_llm = llm_4o.with_structured_output(FiveWayQueryClassifier)
@@ -176,20 +127,14 @@ async def general_question_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formated_hist = format_history_with_summary(chat_history)
+    formated_hist = chat_formatter.format_history_with_summary(chat_history)
     print(formated_hist)
     prompt = pull_prompt_from_langsmith("general-question-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formated_hist)
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = ""
-
-        # Use astream instead of invoke for streaming support
-        async for chunk in llm_4o.astream(messages):
-            if hasattr(chunk, "content") and chunk.content:
-                full_response += chunk.content
-
-        return {"response": full_response.strip()}
+        full_response = await streaming_helper.stream_llm_response(llm_4o, messages)
+        return {"response": full_response}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
         return None
@@ -204,8 +149,8 @@ async def sg_bot_agent(state: State) -> dict:
     chat_history = state.get("messages")
     content = state.get("content")
 
-    formatted_hist = format_history_with_summary(chat_history)
-    formatted_content = format_content(content)
+    formatted_hist = chat_formatter.format_history_with_summary(chat_history)
+    formatted_content = chat_formatter.format_content(content)
 
     prompt = pull_prompt_from_langsmith("system-prompt")
 
@@ -214,8 +159,10 @@ async def sg_bot_agent(state: State) -> dict:
     )
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        response = llm_google_flash.invoke(messages)
-        return {"response": response.content.strip()}
+        full_response = await streaming_helper.stream_llm_response(
+            llm_google_flash, messages
+        )
+        return {"response": full_response}
 
     except Exception as e:
         print(f"❌ Error in sg_bot_agent: {e}")
@@ -368,7 +315,7 @@ async def retriever_selection_agent(state: State) -> dict:
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
-    formated_hist = format_history_with_summary(chat_history)
+    formated_hist = chat_formatter.format_history_with_summary(chat_history)
     prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formated_hist)
     messages = [HumanMessage(content=combined_prompt)]
@@ -393,7 +340,7 @@ async def k_value_generator_agent(state: State) -> dict:
     """
     user_input = state.get("rewritten_query", state.get("query", ""))
     chat_history = state.get("messages", [])
-    formatted_hist = format_history_with_summary(chat_history)
+    formatted_hist = chat_formatter.format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formatted_hist)
@@ -418,21 +365,15 @@ async def rules_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    formatted_hist = format_history_with_summary(chat_history)
+    formatted_hist = chat_formatter.format_history_with_summary(chat_history)
 
     prompt = pull_prompt_from_langsmith("rules-agent-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formatted_hist)
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        full_response = ""
-
-        # Use astream instead of invoke for streaming support
-        async for chunk in llm_4o.astream(messages):
-            if hasattr(chunk, "content") and chunk.content:
-                full_response += chunk.content
-
-        return {"response": full_response.strip()}
+        full_response = await streaming_helper.stream_llm_response(llm_4o, messages)
+        return {"response": full_response}
     except Exception as e:
         logger.error(f"Error in rules_agent: {e}")
         return None
@@ -473,19 +414,15 @@ async def follow_up_agent(state: State) -> dict:
     """
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
-    formatted_hist = format_history_with_summary(chat_history)
+    formatted_hist = chat_formatter.format_history_with_summary(chat_history)
     prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
     combined_prompt = prompt.format(user_input=user_input, chat_history=formatted_hist)
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = ""
-
-        # Use astream instead of invoke for streaming support
-        async for chunk in llm_google_pro.astream(messages):
-            if hasattr(chunk, "content") and chunk.content:
-                full_response += chunk.content
-
-        return {"response": full_response.strip()}
+        full_response = await streaming_helper.stream_llm_response(
+            llm_google_pro, messages
+        )
+        return {"response": full_response}
     except Exception as e:
         print(f"Error in follow_up_agent: {e}")
         return None

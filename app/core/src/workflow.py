@@ -5,6 +5,7 @@ from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List
+from utils.formatting_utils import chat_formatter
 
 
 def concatenate_strings(outputs: list):
@@ -20,7 +21,7 @@ def concatenate_strings(outputs: list):
         if isinstance(output, str):
             result.append(output)
         elif isinstance(output, dict):
-            # Skip the completion marker
+            # Skip the completion marker completely
             if "__stream_complete__" not in output:
                 result.append(str(output))
         else:
@@ -123,10 +124,9 @@ class WorkFlow:
             # Handle conversation messages safely
             all_messages = []
             if conversation_messages and isinstance(conversation_messages, list):
-                # Only add valid message objects
-                for msg in conversation_messages:
-                    if hasattr(msg, "content") and hasattr(msg, "__class__"):
-                        all_messages.append(msg)
+                # Convert database format to LangChain messages
+                converted_messages = chat_formatter.convert_db_messages_to_langchain(conversation_messages)
+                all_messages.extend(converted_messages)
 
             # Extract query text - this is the critical part
             query_text = ""
@@ -148,6 +148,9 @@ class WorkFlow:
                 print(f"ERROR creating HumanMessage with content: '{query_text}'")
                 raise e
 
+            # Make defensive copy to prevent input mutation
+            safe_excluded_ids = (excluded_ids or []).copy()
+            
             print(f"Initial excluded_ids: {excluded_ids}")
             print(f"DEBUG workflow initial state:")
             print(f"  excluded_ids parameter: {excluded_ids}")
@@ -157,12 +160,12 @@ class WorkFlow:
             initial_state = State(
                 query=query_text,
                 messages=all_messages,
-                excluded_ids=excluded_ids or [],
+                excluded_ids=safe_excluded_ids,
             )
 
             # Track state changes in instance attributes
             self.rewritten_query = None
-            self.current_exclude_ids = excluded_ids or []
+            self.current_exclude_ids = safe_excluded_ids.copy()
             content_yielded = False
 
             # Stream events from whichever node executes based on routing
@@ -191,8 +194,9 @@ class WorkFlow:
             # Store final metadata in instance attributes (don't yield)
             self.stream_completed = content_yielded
 
-            # Return the run_id after streaming is complete
-            yield self.current_run_id
+            # Yield completion marker instead of run_id string
+            if content_yielded:
+                yield {"__stream_complete__": True}
 
         except Exception as e:
             print(f"ERROR in stream_workflow: {str(e)}")
@@ -204,7 +208,7 @@ class WorkFlow:
             "completed": getattr(self, "stream_completed", False),
             "run_id": self.current_run_id,
             "rewritten_query": self.rewritten_query,
-            "excluded_ids": self.current_exclude_ids,
+            "excluded_ids": self.current_exclude_ids.copy() if self.current_exclude_ids else [],
         }
         
         print(f"DEBUG get_stream_metadata returning:")
