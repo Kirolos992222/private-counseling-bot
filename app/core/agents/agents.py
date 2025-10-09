@@ -5,8 +5,8 @@ from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
 import asyncio
 from utils.logging_info import get_logger
+from .llms import *
 from utils.formatting_utils import chat_formatter, streaming_helper
-from .llms import llm_4o, llm_google_flash, llm_google_pro
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
 
@@ -49,7 +49,7 @@ async def rewrite_query_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        rewritten_query = await llm_google_flash.ainvoke(messages)
+        rewritten_query = await llm_4_1_mini.ainvoke(messages)
         return {"rewritten_query": rewritten_query.content}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")

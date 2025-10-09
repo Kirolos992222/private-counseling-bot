@@ -23,3 +23,8 @@ llm_4o_mini = ChatOpenAI(
     model="gpt-4o-mini",
     temperature=0.0,
 )
+
+llm_4_1_mini = ChatOpenAI(
+    model="gpt-4.1-mini",
+    temperature=0.0,
+)
