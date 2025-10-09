@@ -108,10 +108,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Data Pipeline Bot"
-          
-          # Fetch latest changes from production
-          git fetch origin production
-          
+                    
           # Add all generated files
           git add data/vector_store/
           git add pipeline_result.json
@@ -121,11 +118,7 @@ jobs:
             echo "ℹ No changes to commit"
           else
             git commit -m "${{ steps.commit_message.outputs.message }}"
-            
-            # Rebase on top of production to ensure clean merge
-            git rebase origin/production
-            
-            git push origin HEAD:production
+            git push origin HEAD:production --force # Force push to avoid conflicts
             echo "Changes committed and pushed"
           fi
       
