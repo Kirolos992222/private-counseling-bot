@@ -117,7 +117,7 @@ jobs:
             echo "ℹ No changes to commit"
           else
             git commit -m "${{ steps.commit_message.outputs.message }}"
-            git push origin github-actions-data-pipeline
+            git push origin production
             echo "Changes committed and pushed"
           fi
       
