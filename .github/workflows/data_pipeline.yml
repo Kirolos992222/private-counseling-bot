@@ -3,6 +3,7 @@ name: Data Pipeline Scheduler
 permissions:
   contents: write        # Allow pushing commits
   actions: read         # Allow reading workflow information
+  issues: write         # Allow creating issues for failure notifications
 on:
   schedule:
     #twice daily at 6 AM and 6 PM UTC
@@ -117,7 +118,7 @@ jobs:
             echo "ℹ No changes to commit"
           else
             git commit -m "${{ steps.commit_message.outputs.message }}"
-            git push origin production
+            git push origin HEAD:production
             echo "Changes committed and pushed"
           fi
       
