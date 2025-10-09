@@ -9,7 +9,6 @@ from .llms import *
 from utils.formatting_utils import chat_formatter, streaming_helper
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
-
 logger = get_logger(__name__)
 load_dotenv()
 
@@ -56,7 +55,7 @@ async def rewrite_query_agent(state: State) -> dict:
         return None
 
 
-async def five_way_question_classifier_agent(state: State) -> dict:
+async def query_classification_agent(state: State) -> dict:
     """
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
     """
@@ -81,44 +80,6 @@ async def five_way_question_classifier_agent(state: State) -> dict:
     except Exception as e:
         print(f"Error in four_way_question_classifier_agent: {e}")
         return {"question_category": "general"}  # Default to general
-
-
-async def extract_program_type_agent(state: State) -> ProgramExtractionOutput:
-    """
-    # Extract the program type from the user's query."""
-    user_input = state.get("rewritten_query", "")
-
-    prompt = pull_prompt_from_langsmith("program-extraction-prompt")
-    combined_prompt = prompt.format(user_input=user_input)
-    messages = [HumanMessage(content=combined_prompt)]
-
-    try:
-        program_type_llm = llm_google_flash.with_structured_output(
-            ProgramExtractionOutput
-        )
-
-        response = await program_type_llm.ainvoke(messages)
-        program_type = response.program_type
-        return {"program_type": program_type}
-    except Exception as e:
-        print(f"Error in extract_program_type: {e}")
-        # Return default program types on error
-        return {
-            "program_type": [
-                "less selective master",
-                "Mastère Spécialisé®",
-                "MSc",
-                "BBA",
-                "Other",
-                "Bachelor",
-                "Master",
-                "MBA",
-                "Cycle Préparatoire",
-                "BTS",
-                "Cycle Ingénieur",
-            ]
-        }
-
 
 async def general_question_agent(state: State) -> str:
     """
@@ -221,55 +182,6 @@ async def child_parent_retriever_agent(state: State) -> dict:
         print(f"Error in child_parent_retriever_agent: {e}")
         return {"content": []}
 
-async def retriever_selection_agent(state: State) -> dict:
-    """
-    Classify user intent to determine if they want to revisit previous results or explore new topics.
-    """
-    user_input = state.get("rewritten_query", "")
-    chat_history = state.get("messages", [])
-    formated_hist = chat_formatter.format_history_with_summary(chat_history)
-    prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=formated_hist)
-    messages = [HumanMessage(content=combined_prompt)]
-
-    try:
-        retriever_structured_llm = llm_google_flash.with_structured_output(
-            RetrieverIntentOutput
-        )
-        response = await retriever_structured_llm.ainvoke(messages)
-        intent = response.retriever_intent
-
-        return {"retriever_intent": intent}
-
-    except Exception as e:
-        print(f"Error in retriever_selection_agent: {e}")
-        return {"retriever_intent": "NEW"}  # Default to NEW on error
-
-
-async def k_value_generator_agent(state: State) -> dict:
-    """
-    Generate optimal k value based on user query analysis.
-    """
-    user_input = state.get("rewritten_query", state.get("query", ""))
-    chat_history = state.get("messages", [])
-    formatted_hist = chat_formatter.format_history_with_summary(chat_history)
-
-    prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=formatted_hist)
-    messages = [HumanMessage(content=combined_prompt)]
-    try:
-        # Use structured output to ensure we get valid k value
-        structured_llm = llm_google_flash.with_structured_output(KValueOutput)
-        response = await structured_llm.ainvoke(messages)
-
-        return {"dynamic_k": response.k_value}
-
-    except Exception as e:
-        print(f"Error in k_value_generator_agent: {e}")
-        # Fallback to default k value
-        return {"dynamic_k": 12}
-
-
 async def rules_agent(state: State) -> str:
     """
     Handle rules and system explanation questions.
@@ -290,35 +202,51 @@ async def rules_agent(state: State) -> str:
         logger.error(f"Error in rules_agent: {e}")
         return None
 
-
-async def async_parallel_program_extractor_k_value_agent_retriever_selection(
+async def filter_parameters_extraction_agent(
     state: State,
 ) -> dict:
     """
     Async version: Run program extractor and k-value generator agents in parallel.
     Better for I/O-bound operations like API calls to LLMs.
     """
+    user_input = state.get("rewritten_query", "")
+    chat_history = state.get("messages", [])
+    formatted_hist = format_history_with_summary(chat_history)
+    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
+    k_value_prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
+    retriever_selection_prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
+    program_extraction_combined_prompt = program_extraction_prompt.format(
+        user_input=user_input
+    )
+    k_value_combined_prompt = k_value_prompt.format(
+        user_input=user_input, chat_history=formatted_hist
+    )
+    retriever_selection_combined_prompt = retriever_selection_prompt.format(
+        user_input=user_input, chat_history=formatted_hist
+    )
+    program_extraction_task = llm_google_flash.with_structured_output(
+        ProgramExtractionOutput
+    ).ainvoke([HumanMessage(content=program_extraction_combined_prompt)])
+    k_value_task = llm_google_flash.with_structured_output(
+        KValueOutput
+    ).ainvoke([HumanMessage(content=k_value_combined_prompt)])
+    retriever_selection_task = llm_google_flash.with_structured_output(
+        RetrieverIntentOutput
+    ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
     program_result, k_value_result, retriever_result = await asyncio.gather(
-        extract_program_type_agent(state),
-        k_value_generator_agent(state),
-        retriever_selection_agent(state),
+        program_extraction_task,
+        k_value_task,
+        retriever_selection_task,
         return_exceptions=True,
     )
-
     combined_result = {}
     for name, result in {
         "program_type": program_result,
         "dynamic_k": k_value_result,
         "retriever_intent": retriever_result,
     }.items():
-        if isinstance(result, Exception):
-            logger.error(f"{name} failed: {result}")
-        elif result:
             combined_result.update(result)
-            print(f"dict {combined_result}")
-
     return combined_result
-
 
 async def follow_up_agent(state: State) -> dict:
     """

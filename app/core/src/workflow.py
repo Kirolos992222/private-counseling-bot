@@ -38,10 +38,8 @@ class WorkFlow:
         self.sg_bot_agent = sg_bot_agent
         self.rules_agent = rules_agent
         self.follow_up_agent = follow_up_agent
-        self.five_way_question_classifier_agent = five_way_question_classifier_agent
-        self.async_parallel_program_extractor_k_value_agent_retriever_selection = (
-            async_parallel_program_extractor_k_value_agent_retriever_selection
-        )
+        self.query_classification_agent = query_classification_agent
+        self.filter_parameters_extraction_agent = filter_parameters_extraction_agent
         self.primo_arrivant_agent = primo_arrivant_agent
         self.child_parent_retriever_agent = child_parent_retriever_agent
         self.graph = self._build_graph()
@@ -55,25 +53,22 @@ class WorkFlow:
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("follow_up", self.follow_up_agent)
-        graph.add_node("five_way_classifier", self.five_way_question_classifier_agent)
+        graph.add_node("query_classification", self.query_classification_agent)
         graph.add_node("child_parent_retriever", self.child_parent_retriever_agent)
-        graph.add_node(
-            "async_parallel_program_extractor_k_value",
-            self.async_parallel_program_extractor_k_value_agent_retriever_selection,
-        )
+        graph.add_node("filter_parameters_extraction", self.filter_parameters_extraction_agent)
         graph.add_node("sg_bot", self.sg_bot_agent)
         graph.add_node("primo_arrivant_agent", self.primo_arrivant_agent)
 
         # Connect nodes
         graph.add_edge(START, "rewrite_query")
-        graph.add_edge("rewrite_query", "five_way_classifier")
+        graph.add_edge("rewrite_query", "query_classification")
 
         # Five-way conditional routing
         graph.add_conditional_edges(
-            "five_way_classifier",
+            "query_classification",
             lambda state: state.get("question_category", "general"),
             {
-                "program_selection": "async_parallel_program_extractor_k_value",
+                "program_selection": "filter_parameters_extraction",
                 "rules": "rules",
                 "follow_up": "follow_up",
                 "general": "general_question",
@@ -87,7 +82,7 @@ class WorkFlow:
         graph.add_edge("follow_up", END)
 
         graph.add_edge(
-            "async_parallel_program_extractor_k_value", "child_parent_retriever"
+            "filter_parameters_extraction", "child_parent_retriever"
         )
         graph.add_edge("child_parent_retriever", "sg_bot")
         graph.add_edge("sg_bot", END)
