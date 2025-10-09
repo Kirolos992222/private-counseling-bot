@@ -48,7 +48,7 @@ async def rewrite_query_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        rewritten_query = await llm_4_1_mini.ainvoke(messages)
+        rewritten_query = await deep_seek_chat.ainvoke(messages)
         return {"rewritten_query": rewritten_query.content}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")
@@ -121,7 +121,7 @@ async def sg_bot_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
     try:
         full_response = await streaming_helper.stream_llm_response(
-            llm_google_flash, messages
+            deep_seek_chat, messages
         )
         return {"response": full_response}
 
