@@ -1,5 +1,8 @@
 name: Data Pipeline Scheduler
 
+permissions:
+  contents: write        # Allow pushing commits
+  actions: read         # Allow reading workflow information
 on:
   schedule:
     #twice daily at 6 AM and 6 PM UTC
