@@ -199,7 +199,7 @@ class MessageService:
         """
         return self.message_repository.count_messages(conversation_id)
 
-    def send_message(
+    def save_message(
         self,
         conversation_id: str,
         role: str,

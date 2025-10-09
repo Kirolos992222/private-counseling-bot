@@ -48,20 +48,12 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
                 detail="Message content required",
             )
 
-        # Only support user messages for streaming
-        if message_data.role != "user":
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Only user messages can be streamed",
-            )
-
         # Create a wrapper generator to capture run_id
         async def response_generator_with_run_id():
             run_id = None
             try:
                 async for chunk in chat_service.stream_chat(
                     user_input=message_data.content,
-                    excluded_ids=chat_service.get_excluded_ids(),
                 ):
                     # Check if this is the completion message with run_id
                     if chunk.startswith("data: {") and "run_id" in chunk:
