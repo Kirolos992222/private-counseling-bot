@@ -177,7 +177,6 @@ async def child_parent_retriever_agent(state: State) -> dict:
     Retrieve documents based on the user's query and program type using child-parent splitting.
     """
     try:
-        # Environment variable validation with fallbacks
         json_dir = config.json_dir
         if not json_dir:
             logger.error("json_dir environment variable not set")
@@ -188,52 +187,15 @@ async def child_parent_retriever_agent(state: State) -> dict:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
-        full_collection_name = os.getenv("full_collection_name")
-        # if not full_collection_name:
-        #     full_collection_name = "program_selection"
-        #     logger.warning(
-        #         "full_collection_name not set, defaulting to 'program_selection'"
-        #     )
 
-        specialization_collection_name = os.getenv("specialization_collection_name")
-        # if not specialization_collection_name:
-        #     specialization_collection_name = "specialization"
-        #     logger.warning(
-        #         "specialization_collection_name not set, defaulting to 'specialization'"
-        #     )
-        # This one can be optional, so no error if not set
-
-        # Extract state values with proper defaults
         rewritten_query = state.get("rewritten_query", "")
         program_type = state.get("program_type", [])
         exclude_ids = state.get("excluded_ids", [])
         k = state.get("dynamic_k", 10)
         retriever_intent = state.get("retriever_intent", "NEW")
 
-        # Debug logging
-        print(f"🔍 DEBUG child_parent_retriever_agent:")
-        print(f"  exclude_ids from state: {exclude_ids}")
-        print(f"  type: {type(exclude_ids)}")
-        print(f"  len: {len(exclude_ids) if exclude_ids else 'None'}")
-        print(f"  program_type: {program_type}")
-        print(f"  k: {k}")
-        print(f"  retriever_intent: {retriever_intent}")
-
-        # Validate required values
-        if not rewritten_query.strip():
-            logger.warning("Empty rewritten_query, returning empty results")
-            return {"content": []}
-
-        # Determine exclude flag based on intent
         exclude = True if retriever_intent == "NEW" else False
 
-        # logger.info(
-        #     f"🔍 ChildParentRetriever using json_dir: {json_dir}, "
-        #     f"k: {k}, exclude: {exclude}, program_type: {program_type}, "
-        #     f"full_collection: {full_collection_name}, specialization_collection: {specialization_collection_name}"
-        # )
-
-        # Initialize retriever
         retriever = ChildParentRetriever(
             os.getenv("program_selection"),
             os.getenv("specialization"),
@@ -244,70 +206,20 @@ async def child_parent_retriever_agent(state: State) -> dict:
         search_params = child_parent_retriever_search_params(
             program_type, k, exclude_ids
         )
-        print(f"Search params: {search_params}")
-
-        # Perform retrieval
-        print(f"🔍 DEBUG: About to call retriever.multiple_invoke with:")
-        print(f"  rewritten_query: '{rewritten_query}'")
-        print(f"  search_params: {search_params}")
 
         results = retriever.multiple_invoke(
             RetrieverConfig(
                 rewritten_query=rewritten_query, search_params=search_params
             )
         )
-
-        print(f"🔍 DEBUG: Retriever returned:")
-        print(f"  results type: {type(results)}")
-        print(f"  results: {results}")
-
-        # Validate and process results
-        if not results:
-            logger.warning("Retriever returned None results")
-            return {"content": []}
-
-        if not isinstance(results, dict):
-            logger.warning(f"Retriever returned unexpected type: {type(results)}")
-            print(
-                f"🔍 DEBUG: Unexpected results type: {type(results)}, value: {results}"
-            )
-            return {"content": []}
+        if exclude:
+            ids = [doc.metadata['id'] for doc in results]
 
         content = results.get("content", [])
-        print(f"🔍 DEBUG: Extracted content:")
-        print(f"  content type: {type(content)}")
-        print(f"  content length: {len(content) if content else 'None/Empty'}")
-        print(f"  content preview: {content[:2] if content else 'Empty'}")
-
-        if not content:
-            logger.info("No retrieval results found")
-            print(f"🔍 DEBUG: Content is empty, returning empty content")
-            return {"content": []}
-        ids = results.get("ids", [])
-        state["excluded_ids"].extend(ids)
-
-        # Update exclude_ids list
-        updated_exclude_ids = list(set(exclude_ids + ids))
-
-        print(f"🔍 DEBUG: ID extraction summary:")
-        print(f"  Original exclude_ids: {exclude_ids}")
-        print(f"  New extracted IDs: {ids}")
-        print(f"  Updated exclude_ids: {updated_exclude_ids}")
-
-        return {"content": content, "excluded_ids": updated_exclude_ids}
-
-    except FileNotFoundError as e:
-        logger.error(f"File not found in child_parent_retriever_agent: {e}")
-        return {"content": []}
-
-    except json.JSONDecodeError as e:
-        logger.error(f"JSON decode error in child_parent_retriever_agent: {e}")
-        return {"content": []}
-
+        return {"content": content, "excluded_ids": ids}
     except Exception as e:
-        logger.error(f"❌ Unexpected error in child_parent_retriever_agent: {e}")
+        print(f"Error in child_parent_retriever_agent: {e}")
         return {"content": []}
-
 
 async def retriever_selection_agent(state: State) -> dict:
     """
