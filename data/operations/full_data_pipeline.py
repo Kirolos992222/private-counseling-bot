@@ -1,11 +1,5 @@
-import json
-import jwt
-import requests
 import pandas as pd
-from sqlalchemy import table
-import tables
 from helper_functions import *
-from datetime import datetime, timedelta, timezone
 
 
 class DataProcessor:
@@ -15,66 +9,7 @@ class DataProcessor:
         self.tables = self._load_tables()
         self.mappings = self._create_mappings()
         self.data = self._create_data()
-        self.SECRET = "-_v7QkojB2-N-2u-w4OeXjBJLASKD1Sc6wQR8EHp0_9JIV6MmN6UJft20G9XUx4XuZz5eLda7xqbzja-CW09dA"
-        self.BASE_URL = "http://34.171.20.219:8000/instance2"
         self.filtered_data = self._fetch_and_save_filtered_data()
-
-    def generate_token(self):
-        payload = {
-            "service": "ai-agent",
-            "exp": datetime.now(timezone.utc) + timedelta(minutes=120),
-        }
-        return jwt.encode(payload, self.SECRET, algorithm="HS256")
-
-    def call_endpoint(self, endpoint: str):
-        token = self.generate_token()
-        headers = {"Authorization": f"Bearer {token}"}
-        url = f"{self.BASE_URL}{endpoint}"
-
-        response = requests.get(url, headers=headers)
-
-        if response.status_code == 200:
-            print(f"✅ Data from {endpoint}:")
-            return response.json()
-        else:
-            print(f"❌ Failed {response.status_code}: {response.text}")
-            return None
-
-    def _fetch_and_save_filtered_data(self, output_path="data/raw/new_tables.json"):
-        """
-        Fetch data from API endpoints, filter out test data, and save to JSON file.
-        """
-
-        print("Fetching data from API endpoints...")
-        schools = self.call_endpoint("/agent/all-schools")
-        programs = self.call_endpoint("/agent/all-programs")
-        years = self.call_endpoint("/agent/all-years")
-        intake = self.call_endpoint("/agent/all-program-intakes")
-        spe = self.call_endpoint("/agent/all-program-specializations")
-
-        filtered_schools = [
-            school
-            for school in schools["data"]
-            if school["school_name"] != "test school"
-        ]
-        filtered_programs = [
-            program
-            for program in programs["data"]
-            if program["program_name"].lower() != "test"
-        ]
-
-        data_lst = [
-            filtered_schools,
-            filtered_programs,
-            years["data"],
-            intake["data"],
-            spe["data"],
-        ]
-
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(data_lst, f, indent=4, ensure_ascii=False)
-
-        print(f"✅ Data saved to {output_path}")
 
     def _load_tables(self):
         raw_data = read_json_file(self.json_file_path)
