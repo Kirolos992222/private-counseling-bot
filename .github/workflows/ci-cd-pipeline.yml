@@ -50,10 +50,11 @@ jobs:
     - name: Copy env file
       run: cp /home/omar_magdy/counselling-bot/.env .env
   
-    - name: Clean up old containers/images
+    - name: Stop and remove only the app container
       run: |
-        docker ps -q --filter "name=counselling-bot" | xargs -r docker stop
-        docker ps -aq --filter "name=counselling-bot" | xargs -r docker rm
+        cd Docker
+        docker compose stop app || true
+        docker compose rm -f app || true
         docker images "counselling-bot" -q | xargs -r docker rmi -f || true
   
     - name: Build & Run

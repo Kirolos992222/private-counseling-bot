@@ -91,7 +91,7 @@
         "school_type": "Ecole Spécialisée  ",
         "field": "Arts Schools "
     },
-    "European Business School (GA ÉDUCATION)": {
+    "EBS European Business School (GA ÉDUCATION)": {
         "school_type": "Grande Ecole ",
         "field": "Business School  "
     },
@@ -283,9 +283,13 @@
         "school_type": "Ecole Spécialisée  ",
         "field": "Business School  "
     },
-    "ESILV": {
+    "ESILV (Léonard de Vinci)": {
         "school_type": "Grande Ecole ",
         "field": "Engineering "
+    },
+    "ESLSCA": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
     },
     "ESMD (FIGS Group)": {
         "school_type": "Ecole Spécialisée  ",
@@ -522,6 +526,10 @@
     "South Champagne Business School (Yschools)": {
         "school_type": "nan",
         "field": "DO NOT SEND APPLICATIONS"
+    },
+    "Sports Management School (SMS)": {
+        "school_type": "Ecole Spécialisée  ",
+        "field": "Business School  "
     },
     "STRATE (Galileo Group)": {
         "school_type": "Ecole Spécialisée  ",
