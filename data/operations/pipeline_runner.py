@@ -212,11 +212,8 @@ def main():
     runner = SmartPipelineRunner(force_run=args.force)
     result = runner.run()
 
-    # Exit with appropriate code for CI/CD
-    if result["status"] == "failed":
-        sys.exit(1)
-    else:
-        sys.exit(0)
+    # Exit with 0 only on success, 1 otherwise
+    sys.exit(result["status"] != "completed")
 
 
 if __name__ == "__main__":
