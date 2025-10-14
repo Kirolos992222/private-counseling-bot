@@ -1,10 +1,8 @@
 {
-  "status": "completed",
+  "status": "skipped",
+  "reason": "no_changes",
+  "timestamp": "2025-10-14T18:03:03.295220",
   "stats": {
-    "programs_processed": 1380,
-    "child_documents": 1380,
-    "specialization_documents": 1500
-  },
-  "timestamp": "2025-10-14T17:09:07.350806",
-  "force_run": false
+    "programs_processed": 1380
+  }
 }
