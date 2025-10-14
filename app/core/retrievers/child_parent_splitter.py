@@ -93,8 +93,12 @@ class ChildParentSplitter:
         model_kwargs = {"device": "cpu"}
         encode_kwargs = {"normalize_embeddings": False}
 
-        # Fix: corrected path typo
-        with open("data/chroma_documents/specialization_chroma_documents.json", "r", encoding="utf-8") as f:
+        # Use absolute path for specialization documents
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        project_root = os.path.dirname(os.path.dirname(os.path.dirname(script_dir)))
+        spec_doc_path = os.path.join(project_root, "data", "chroma_documents", "specialization_chroma_documents.json")
+        
+        with open(spec_doc_path, "r", encoding="utf-8") as f:
             specializations_raw = json.load(f)
         
         # Convert specializations to Document objects
