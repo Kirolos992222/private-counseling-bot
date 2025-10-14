@@ -1,7 +1,7 @@
 import json
 from collections import defaultdict
 from langchain_core.documents import Document
-from app.core.src.models import RetrieverConfig
+# from app.core.src.models import RetrieverConfig
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import os
@@ -21,7 +21,7 @@ class ChildParentSplitter:
         self.chroma_documents = self._load_chroma_documents()
         self.full_content, self.children_content = self._split_markdown_at_heading()
         self.children_documents = list()
-        self.config = RetrieverConfig()
+        # self.config = RetrieverConfig()
 
     def _load_chroma_documents(self):
         """
@@ -68,18 +68,23 @@ class ChildParentSplitter:
                 )
             )
 
-    def save_parent_documents(self, output_path: str):
-        """
-        Save the parent documents to the specified output path.
-        """
-        with open(output_path, "w") as f:
-            json.dump(self.full_content, f, indent=4, ensure_ascii=False)
+    # def save_parent_documents(self, output_path: str):
+    #     """
+    #     Save the parent documents to the specified output path.
+    #     """
+    #     with open(output_path, "w") as f:
+    #         json.dump(self.full_content, f, indent=4, ensure_ascii=False)
 
     def create_vectorstore(self, persist_directory):
-        model_name = self.config.embeddings_name
+        model_name = "intfloat/e5-large"
+        # model_name = self.config.embeddings_name
         model_kwargs = {"device": "cpu"}
         encode_kwargs = {"normalize_embeddings": False}
 
+        with open("data/chroma_document/pecialization_chroma_documents.json", "r", encoding="utf-8") as f:
+            specializations_documents = json.load(f)
+        
+        
         embeddings = HuggingFaceEmbeddings(
             model_name=model_name,
             model_kwargs=model_kwargs,
@@ -87,41 +92,44 @@ class ChildParentSplitter:
         )
         print(f"embeddings loaded: {embeddings}")
 
-        if (
-            os.path.exists(persist_directory)
-            and os.path.isdir(persist_directory)
-            and len(os.listdir(persist_directory)) > 0
-        ):
-            print(f"loading existing vector store from {persist_directory}")
-            vector_store = Chroma(
-                embedding_function=embeddings,
-                persist_directory=persist_directory,
-            )
-            print(f"vector store loaded: {vector_store}")
-        else:
-            print(f"creating new vector store at {persist_directory}")
-            vector_store = Chroma(
-                embedding_function=embeddings,
-                persist_directory=persist_directory,
-            )
-            print(f"vector store created: {vector_store}")
-            print(
-                f"adding {len(self.children_documents)} child documents to vector store"
-            )
-            vector_store.add_documents(documents=self.children_documents)
-            print(f"child documents added to vector store")
+        programs_collection = Chroma(
+            collection_name="programs",
+            embedding_function=embeddings,
+            persist_directory=persist_directory,
+        )
+        
+        specializations_collection = Chroma(
+            collection_name="specializations",
+            embedding_function=embeddings,
+            persist_directory=persist_directory,
+        )
 
-        return vector_store
+        #if collections are empty, add documents
+        if len(programs_collection.get()["ids"]) == 0:
+            print(f"adding {len(self.children_documents)} child documents to programs collection")
+            programs_collection.add_documents(documents=self.children_documents)
+            print(f"child documents added to programs collection")
+
+        if specializations_documents and len(specializations_collection.get()["ids"]) == 0:
+            print(f"adding {len(specializations_documents)} specialization documents to specializations collection")
+            specializations_collection.add_documents(documents=specializations_documents)
+            print(f"specialization documents added to specializations collection")
+
+        return programs_collection, specializations_collection
 
 
 if __name__ == "__main__":
     # Example usage
     splitter = ChildParentSplitter(
-        "data/processed/chroma_documents.json", "## 📅 Detailed Program Information"
+        "data/chroma_documents/chroma_documents.json", "## 📅 Detailed Program Information"
     )
     splitter.create_child_documents()
-    splitter.save_parent_documents("data/processed/chroma_parent_documents.json")
+    # splitter.save_parent_documents("data/processed/chroma_parent_documents.json")
+    # splitter.save_parent_documents("D:\counselling-bot\data\parents\parents_docs.json")
     vector_store = splitter.create_vectorstore(
-        persist_directory="data/vector_store/secondcup_intfloat_e5_large"
+        persist_directory="data/vector_store/combined_collections"
     )
+    # vector_store = splitter.create_vectorstore(
+    #     persist_directory="data/vector_store/secondcup_intfloat_e5_large"
+    # )
     print("Vector store created with child documents.")

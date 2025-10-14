@@ -1,350 +1,63 @@
-import pandas as pd
-from helper_functions import *
+from get_tables import fetch_and_save_filtered_data
+from data_loaders import load_tables
+from create_mappings import create_mappings
+from data_transformers import create_program_data
+from data_enrichers import (
+    add_specializations_and_prices,
+    school_field_type_matcher,
+    school_type_field_adder,
+    program_mapper
+)
 
 
-class DataProcessor:
-
-    def __init__(self, json_file_path):
-        self.json_file_path = json_file_path
-        self.tables = self._load_tables()
-        self.mappings = self._create_mappings()
-        self.data = self._create_data()
-        self.filtered_data = self._fetch_and_save_filtered_data()
-
-    def _load_tables(self):
-        raw_data = read_json_file(self.json_file_path)
-        print(f"Loaded raw data from {self.json_file_path}")
-
-        tables = dict()
-        tables["schools"] = raw_data[0]
-        tables["programs"] = raw_data[1]
-        tables["program_year"] = raw_data[2]
-        tables["program_intakes"] = raw_data[3]
-        tables["program_specializations"] = raw_data[4]
-
-        return tables
-
-    def _create_mappings(self):
-        tables = self.tables
-        year_id_mapping = {}
-        program_year_mapping = {}
-        program_intakes_mapping = {}
-        program_school_mapping = {}
-        school_name_mapping = {}
-        program_name_mapping = {}
-        program_description_mapping = {}
-
-        for entity in tables["program_year"]:
-            year_id_mapping[entity["year_id"]] = entity["program_year"]
-            program_year_mapping[entity["program_id"]] = entity["program_year"]
-
-        for program in tables["program_intakes"]:
-            if program["program_id"] in program_intakes_mapping:
-                program_intakes_mapping[program["program_id"]].append(
-                    program["program_intake"]
-                )
-            else:
-                program_intakes_mapping[program["program_id"]] = [
-                    program["program_intake"]
-                ]
-
-        # mappings for each program_id with it's schools_id
-        for program in tables["programs"]:
-            program_school_mapping[program["program_id"]] = program["school_id"]
-            program_name_mapping[program["program_id"]] = program["program_name"]
-            program_description_mapping[program["program_id"]] = program["overview_en"]
-
-        # mapping for school_id with it's name, description and rank
-        for school in tables["schools"]:
-            school_name_mapping[school["school_id"]] = [
-                school["school_name"],
-                school["description_en"],
-                school["rank"],
-            ]
-
-        # add all mappings to mappings dict and return it
-        mappings = {
-            "year_id": year_id_mapping,
-            "program_year": program_year_mapping,
-            "program_intakes": program_intakes_mapping,
-            "program_school": program_school_mapping,
-            "school_name": school_name_mapping,
-            "program_name": program_name_mapping,
-            "program_description": program_description_mapping,
-        }
-
-        return mappings
-
-    def _create_data(self):
-        mappings = self.mappings
-        tables = self.tables
-
-        dummy_data = []
-
-        program_ids = {program["program_id"] for program in tables["programs"]}
-
-        for program_id in program_ids:
-
-            program_intakes_temp = []  # Storing all intakes for a program
-            program_specializations_temp = (
-                []
-            )  # Storing all specializations for a program
-
-            dummy_dict = (
-                {}
-            )  # The smallest unit of data that will be appended to the data list
-            dummy_dict["program"] = mappings["program_name"][
-                program_id
-            ]  # Get the program name
-            dummy_dict["program_description"] = mappings["program_description"][
-                program_id
-            ]  # Get the program description
-
-            school_id = mappings["program_school"][program_id]
-            dummy_dict["school"] = mappings["school_name"][school_id][
-                0
-            ]  # Get the school name
-            dummy_dict["rank"] = mappings["school_name"][school_id][
-                2
-            ]  # Get the school rank
-
-            for program_intake in tables["program_intakes"]:
-                if program_intake["program_id"] == program_id:
-                    program_intakes_temp.append(program_intake)
-
-                    # Remove unwanted keys
-                    keys_to_exclude = {"program_id", "intake_id", "year_id"}
-                    filtered_intake = {
-                        k: v
-                        for k, v in program_intake.items()
-                        if k not in keys_to_exclude
-                    }
-
-                    year_key = f"year_{mappings['year_id'][program_intake['year_id']]}"
-                    if year_key in dummy_dict:
-                        dummy_dict[f"{year_key}"].append(filtered_intake)
-                    else:
-                        dummy_dict[f"{year_key}"] = [filtered_intake]
-
-            for program_specialization in tables["program_specializations"]:
-                if program_specialization["program_id"] == program_id:
-                    program_specializations_temp.append(program_specialization)
-
-                    # Remove unwanted keys
-                    keys_to_exclude = {
-                        "program_id",
-                        "specialization_id",
-                        "year_id",
-                        "live_in_eu",
-                        "not_live_in_eu",
-                        "price",
-                    }
-                    filtered_specialization = {
-                        k: v
-                        for k, v in program_specialization.items()
-                        if k not in keys_to_exclude
-                    }
-
-                    year_key = (
-                        f"year_{mappings['year_id'][program_specialization['year_id']]}"
-                    )
-                    if year_key in dummy_dict:
-                        dummy_dict[f"{year_key}"].append(filtered_specialization)
-
-            dummy_data.append(dummy_dict)
-        save_json_file("data/programs/raw_data.json", dummy_data)
-        return dummy_data
-
-    def add_specializations_and_prices(self):
-        data = self.data
-        for entry in data:
-
-            # Extract all specializations
-            specializations = []
-            prices = []
-
-            for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
-                if year_key in entry:
-                    for year_data in entry[year_key]:
-
-                        if (
-                            isinstance(year_data, dict)
-                            and "specialization" in year_data
-                        ):
-                            spec = year_data["specialization"]
-                            if spec and spec not in specializations:
-                                specializations.append(spec.strip())
-
-                        if isinstance(year_data, dict) and "price" in year_data:
-                            try:
-                                # Clean and convert price to float
-                                price_str = str(year_data["price"]).strip()
-                                if price_str and price_str.lower() not in [
-                                    "nan",
-                                    "none",
-                                    "",
-                                    "null",
-                                ]:
-                                    # Remove currency symbols and commas
-                                    clean_price = (
-                                        price_str.replace("€", "")
-                                        .replace(",", "")
-                                        .replace(" ", "")
-                                    )
-                                    price_value = float(clean_price)
-                                    if price_value > 0:  # Only add positive prices
-                                        prices.append(price_value)
-                            except (ValueError, TypeError):
-                                # Skip invalid price values
-                                continue
-
-            # Add specializations to top level
-            entry["specializations"] = (
-                specializations if specializations else "no specializations"
-            )
-
-            if prices:
-                min_price = min(prices)
-                max_price = max(prices)
-                if min_price == max_price:
-                    entry["price_range"] = f"€{int(min_price)}"
-                else:
-                    entry["price_range"] = f"€{int(min_price)}-€{int(max_price)}"
-            else:
-                entry["price_range"] = "Price not available"
-        save_json_file("data/programs/programs.json", data)
-        self.data = data  # Update the data attribute with the modified data
-        return data
-
-    def school_field_type_matcher(self):
-        data = self.data
-        programs = pd.read_csv("data/raw/programs.csv")
-
-        # Replace all columns names spaces with underscores and lowercase them
-        programs.columns = programs.columns.str.replace(" ", "_")
-        programs.columns = programs.columns.str.lower()
-
-        # Apply to specific columns
-        programs["field"] = programs["field"].apply(remove_emojis)
-        programs["grande_ecole_or_ecole_spécialisée"] = programs[
-            "grande_ecole_or_ecole_spécialisée"
-        ].apply(remove_emojis)
-
-        csv_schools = programs["school_name"].unique().tolist()
-        # make all school names lowercase and strip spaces
-        csv_schools = [school.strip() for school in csv_schools]
-        # make all school names lowercase and strip spaces in programs csv
-        programs["school_name"] = programs["school_name"].str.strip()
-
-        data_entry_schools = [item["school"].strip() for item in data]
-
-        matched_schools = {}
-        unmatched_schools = []
-        for csv_school in csv_schools:
-            # print(csv_school)
-            match = False
-            for data_entry_school in data_entry_schools:
-                score = simple_fuzzy_match(csv_school, data_entry_school)
-                if score == 1:  # If the match is good enough
-                    match = True
-                    filtered_programs = programs[programs["school_name"] == csv_school]
-                    dummy = {
-                        f"{data_entry_school}": {
-                            "school_type": filtered_programs[
-                                "grande_ecole_or_ecole_spécialisée"
-                            ].values[0],
-                            "field": filtered_programs["field"].values[0],
-                        }
-                    }
-                    matched_schools.update(dummy)
-                    break
-
-            if not match:
-                unmatched_schools.append(csv_school)
-                print(f"no match found for csv school {csv_school}")
-
-        save_json_file("data/mappings/school_type_and_field.json", matched_schools)
-        save_json_file("data/mappings/unmatched_schools.json", unmatched_schools)
-
-    def school_type_field_adder(self):
-        data = self.data
-        data_with_school_type = read_json_file(
-            "data/mappings/school_type_and_field.json"
-        )
-        # add for each index of the list data the school type and field according to the school name
-        for item in data:
-            school_name = item["school"].strip()  # Get the school name and strip spaces
-            if school_name in data_with_school_type:
-                item["school_type"] = data_with_school_type[school_name][
-                    "school_type"
-                ].strip()
-                item["field"] = data_with_school_type[school_name]["field"].strip()
-                continue
-            else:
-                print(f"no match found for {school_name}")
-                item["school_type"] = None
-                item["field"] = None
-
-        save_json_file("data/programs/programs.json", data)
-        self.data = data  # Update the data attribute with the modified data
-
-    def program_mapper(self):
-        data = self.data
-
-        programs_list = []
-        for entity in data:
-            programs_list.append(entity["program"].strip().lower())
-
-        save_json_file("data/mappings/programs.json", list(programs_list))
-
-        classified_programs = {
-            program: classify_program(program) for program in programs_list
-        }
-        save_json_file(
-            "data/mappings/programs_classification.json", classified_programs
-        )
-
-        # Add a program_type filed to the data and fill it from the classified_programs
-        for entity in data:
-            program_name = entity["program"].strip().lower()
-            # Check if the program name exists in classified_programs
-            if program_name in classified_programs:
-                program_type = classified_programs[program_name]
-                entity["program_type"] = program_type
-            else:
-                entity["program_type"] = ""
-
-        # For each entity in data look for entity['program_type'] == 'MBA'
-        # Then look for entity['school_type'] if school_type is ecole specialise then program_type = 'mastere'
-        for entity in data:
-            if entity["program_type"] == "MBA":
-                if entity["school_type"] == "Ecole Spécialisée":
-                    entity["program_type"] = "less selective master"
-
-        # for any less selective master in grande ecole turn it into Master
-        for entity in data:
-            if entity["program_type"] == "less selective master":
-                if entity["school_type"] == "Grande Ecole":
-                    entity["program_type"] = "Master"
-
-        for entity in data:
-            if entity["program_type"] == "Master":
-                if entity["school_type"] == "Ecole Spécialisée":
-                    entity["program_type"] = "less selective master"
-
-        save_json_file("data/programs/programs.json", data)
-
-        # generator = DataSummaryGenerator(data = data)
-        # summary = generator.generate_complete_summary()
-
-    def transform_data(self):
-        self.program_mapper()
+def run_full_pipeline():
+    """
+    Run the complete data processing pipeline.
+    """
+    print("\n" + "="*60)
+    print(" STARTING FULL DATA PIPELINE")
+    print("="*60 + "\n")
+    
+    
+    print("Step 1: Fetching data from API...")
+    fetch_and_save_filtered_data(output_path="data/raw/new_tables.json")
+    print()
+    
+    print("Step 2: Loading tables...")
+    tables = load_tables("data/raw/new_tables.json")
+    print()
+    
+    print("Step 3: Creating mappings...")
+    mappings = create_mappings(tables)
+    print(" Mappings created")
+    print()
+    
+    print("Step 4: Creating program data structure...")
+    data = create_program_data(tables, mappings)
+    print()
+    
+    print("Step 5: Adding specializations and prices...")
+    data = add_specializations_and_prices(data)
+    print()
+    
+    print("Step 6: Matching schools with types and fields...")
+    school_field_type_matcher(data)
+    print()
+    
+    print("Step 7: Adding school types and fields to programs...")
+    data = school_type_field_adder(data)
+    print()
+    
+    print("Step 8: Classifying programs and applying business rules...")
+    data = program_mapper(data)
+    print()
+    
+    print("="*60)
+    print(f"PIPELINE COMPLETE - Processed {len(data)} programs")
+    print("="*60 + "\n")
+    
+    return data
 
 
 if __name__ == "__main__":
-    processor = DataProcessor("data/raw/new_tables.json")
-    processor.add_specializations_and_prices()
-    processor.school_field_type_matcher()
-    processor.school_type_field_adder()
-    processor.program_mapper()
-    processor.transform_data()
+    run_full_pipeline()

@@ -1,24 +1,11 @@
-from helper_functions import load_json, save_json_file
-
-tables = load_json("data/raw/new_tables.json")
+from helper_functions import read_json_file, save_json_file
 
 
-def load_tables():
-    raw_data = read_json_file(self.json_file_path)
-    print(f"Loaded raw data from {self.json_file_path}")
-
-    tables = dict()
-    tables["schools"] = raw_data[0]
-    tables["programs"] = raw_data[1]
-    tables["program_year"] = raw_data[2]
-    tables["program_intakes"] = raw_data[3]
-    tables["program_specializations"] = raw_data[4]
-
-    return tables
-
-
-def create_mappings():
-
+def create_mappings(tables):
+    """
+    Create all mappings from tables.
+    Moved from full_data_pipeline.py DataProcessor._create_mappings()
+    """
     year_id_mapping = {}
     program_year_mapping = {}
     program_intakes_mapping = {}
@@ -64,5 +51,4 @@ def create_mappings():
         "program_description": program_description_mapping,
     }
 
-    save_json_file("data/mappings.json", mappings)
     return mappings
