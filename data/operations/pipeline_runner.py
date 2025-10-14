@@ -28,6 +28,7 @@ class SmartPipelineRunner:
         self.fingerprint_file = self.data_dir / "raw" / "programs_fingerprint.json"
         self.programs_file = self.data_dir / "programs" / "programs.json"
         self.result_file = self.data_dir / "raw" / "pipeline_result.json"
+        self.root_result_file = project_root / "pipeline_result.json"  # Also save to root for GitHub Actions
         self.vector_store_path = self.data_dir / "vector_store" / "combined_collections"
 
     def generate_fingerprint(self, file_path):
@@ -64,9 +65,14 @@ class SmartPipelineRunner:
             json.dump(fingerprint_data, f, indent=2, ensure_ascii=False)
 
     def save_result(self, result):
-        """Save pipeline result"""
+        """Save pipeline result to both locations"""
+        # Save to data/raw/ directory
         self.result_file.parent.mkdir(parents=True, exist_ok=True)
         with open(self.result_file, "w", encoding="utf-8") as f:
+            json.dump(result, f, indent=2, ensure_ascii=False)
+        
+        # Also save to root directory for GitHub Actions compatibility
+        with open(self.root_result_file, "w", encoding="utf-8") as f:
             json.dump(result, f, indent=2, ensure_ascii=False)
 
     def clean_vector_store(self):
