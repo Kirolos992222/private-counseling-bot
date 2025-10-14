@@ -35,6 +35,8 @@ jobs:
     - name: Activate virtual environment
       run: |
         source /home/omar_magdy/sg/bin/activate
+    - name: Copy env file
+      run: cp /home/omar_magdy/counselling-bot/.env .env
     # TODO: check for the file name
     - name: Run Smart Pipeline
       id: pipeline
