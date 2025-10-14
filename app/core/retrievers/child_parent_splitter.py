@@ -68,12 +68,13 @@ class ChildParentSplitter:
                 )
             )
 
-    # def save_parent_documents(self, output_path: str):
-    #     """
-    #     Save the parent documents to the specified output path.
-    #     """
-    #     with open(output_path, "w") as f:
-    #         json.dump(self.full_content, f, indent=4, ensure_ascii=False)
+    def save_parent_documents(self, output_path: str):
+        """
+        Save the parent documents to the specified output path.
+        Format: {"program_0001": "full content string", ...}
+        """
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(self.full_content, f, indent=4, ensure_ascii=False)
 
     def create_vectorstore(self, persist_directory):
         model_name = "intfloat/e5-large"
@@ -81,7 +82,8 @@ class ChildParentSplitter:
         model_kwargs = {"device": "cpu"}
         encode_kwargs = {"normalize_embeddings": False}
 
-        with open("data/chroma_document/pecialization_chroma_documents.json", "r", encoding="utf-8") as f:
+        # Fix: corrected path typo
+        with open("data/chroma_documents/specialization_chroma_documents.json", "r", encoding="utf-8") as f:
             specializations_documents = json.load(f)
         
         
@@ -120,16 +122,24 @@ class ChildParentSplitter:
 
 if __name__ == "__main__":
     # Example usage
+    print("\n" + "="*70)
+    print("CHILD-PARENT DOCUMENT SPLITTER")
+    print("="*70 + "\n")
+    
     splitter = ChildParentSplitter(
         "data/chroma_documents/chroma_documents.json", "## 📅 Detailed Program Information"
     )
     splitter.create_child_documents()
-    # splitter.save_parent_documents("data/processed/chroma_parent_documents.json")
-    # splitter.save_parent_documents("D:\counselling-bot\data\parents\parents_docs.json")
-    vector_store = splitter.create_vectorstore(
+    
+    # Save parent documents for visual debugging
+    splitter.save_parent_documents("data/parents/parent_documents.json")
+    print(f"Saved {len(splitter.full_content)} parent documents")
+    
+    # Create vector store with both collections
+    programs_coll, spec_coll = splitter.create_vectorstore(
         persist_directory="data/vector_store/combined_collections"
     )
-    # vector_store = splitter.create_vectorstore(
-    #     persist_directory="data/vector_store/secondcup_intfloat_e5_large"
-    # )
-    print("Vector store created with child documents.")
+    
+    print(f"Child documents indexed: {len(programs_coll.get()['ids'])}")
+    print(f"Specialization docs: {len(spec_coll.get()['ids'])}")
+    print(f"Parent documents saved: data/parents/parent_documents.json")
