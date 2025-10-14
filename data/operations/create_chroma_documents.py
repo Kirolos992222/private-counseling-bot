@@ -24,6 +24,43 @@ class ChromaDocumentCreator:
         self.data_file = os.path.join(self.data_dir, data_file)
         self.programs = []
 
+    def _calculate_price_range(self, program: Dict[str, Any]) -> str:
+        """Calculate price range from year_details. Logic from data_enrichers.py"""
+        prices = []
+        year_details = program.get("year_details", {})
+        
+        for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
+            if year_key in year_details:
+                for year_data in year_details[year_key]:
+                    if isinstance(year_data, dict) and "price" in year_data:
+                        try:
+                            # Clean and convert price to float
+                            price_str = str(year_data["price"]).strip()
+                            if price_str and price_str.lower() not in [
+                                "nan", "none", "", "null"
+                            ]:
+                                # Remove currency symbols and commas
+                                clean_price = (
+                                    price_str.replace("€", "")
+                                    .replace(",", "")
+                                    .replace(" ", "")
+                                )
+                                price_value = float(clean_price)
+                                if price_value > 0:  # Only add positive prices
+                                    prices.append(price_value)
+                        except (ValueError, TypeError):
+                            continue
+        
+        if prices:
+            min_price = min(prices)
+            max_price = max(prices)
+            if min_price == max_price:
+                return f"€{int(min_price)}"
+            else:
+                return f"€{int(min_price)}-€{int(max_price)}"
+        else:
+            return "Price not available"
+
     def load_data(self) -> None:
         """Load program data from JSON file."""
         with open(self.data_file, "r", encoding="utf-8") as f:
@@ -198,7 +235,7 @@ class ChromaDocumentCreator:
             "school_type": program.get("school_type", "Unknown"),
             "field": program.get("field", "Unknown Field"),
             "rank": program.get("rank", "0"),
-            "price_range": program.get("price_range", "N/A"),
+            "price_range": self._calculate_price_range(program),
             "specializations": program.get("specializations", []),
         }
 
