@@ -35,7 +35,7 @@ def call_endpoint(endpoint: str):
         return None
 
 
-def fetch_and_save_filtered_data(output_path="../raw/new_tables.json"):
+def fetch_and_save_filtered_data(output_path="data/raw/new_tables.json"):
     """
     Fetch data from API endpoints, filter out test data, and save to JSON file.
     """
@@ -47,15 +47,15 @@ def fetch_and_save_filtered_data(output_path="../raw/new_tables.json"):
     intake = call_endpoint("/agent/all-program-intakes")
     specializations = call_endpoint("/agent/all-program-specializations")
 
-    tables = dict()
-    tables["schools"] = schools["data"]
-    tables["programs"] = programs["data"]
-    tables["program_year"] = years["data"]
-    tables["program_intakes"] = intake["data"]
-    tables["program_specializations"] = specializations["data"]
+    tables = [
+        schools["data"],
+        programs["data"],
+        years["data"],
+        intake["data"],
+        specializations["data"]
+    ]
 
     save_json_file(output_path, tables)
-
     print(f"✅ Data saved to {output_path}")
 
 

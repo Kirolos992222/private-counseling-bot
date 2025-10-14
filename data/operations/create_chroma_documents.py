@@ -8,6 +8,7 @@ import ast
 import re
 from typing import Dict, List, Any
 from langchain_core.documents import Document
+from collections import defaultdict
 
 
 class ChromaDocumentCreator:
@@ -196,10 +197,11 @@ class ChromaDocumentCreator:
             "specializations": program.get("specializations", []),
         }
 
-        # Add year data
+        # Add year data from year_details
+        year_details = program.get("year_details", {})
         for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
-            if year_key in program:
-                data[year_key] = program[year_key]
+            if year_key in year_details:
+                data[year_key] = year_details[year_key]
 
         # Convert price range format
         price_range = data.get("price_range", "N/A")
@@ -226,16 +228,19 @@ class ChromaDocumentCreator:
 
         return header + "\n".join(years) + f"--------End of program--------"
 
-    def create_document(self, program: Dict[str, Any], doc_id: str) -> Dict[str, Any]:
+    def create_document(self, program: Dict[str, Any], doc_id: str, json_transformation: bool = False) -> Dict[str, Any]:
         """Create a Document dictionary for ChromaDB."""
         school = program.get("school", "Unknown School")
         school_type = program.get("school_type", "Unknown")
 
         # Get program type from data (fallback to extraction if not available)
         program_type = program.get("program_type")
-
-        # Generate markdown content
-        page_content = self.generate_markdown_content(program)
+        
+        if json_transformation:
+            page_content = program
+            
+        else:
+            page_content = self.generate_markdown_content(program)
 
         # Create document structure as dictionary
         document = {
@@ -255,14 +260,26 @@ class ChromaDocumentCreator:
             self.load_data()
 
         documents = []
+        json_documents = []
+        parent_documents = defaultdict()
 
         for i, program in enumerate(self.programs):
-            doc_id = f"program_{i+1:04d}"  # e.g., program_0001, program_0002
+            doc_id = f"program_{i+1:04d}"  # e.g., program_0001, program_0002 
+            parent_documents[doc_id] = str(program)
+            json_document = self.create_document(json_transformation=True, doc_id=doc_id, program=program)
             document = self.create_document(program, doc_id)
             documents.append(document)
+            json_documents.append(json_document)
+            
+        with open("chroma_documents/chroma_json_documents.json", "w", encoding="utf-8") as f:
+            json.dump(json_documents, f, indent=2, ensure_ascii=False)
 
         print(f"Created {len(documents)} document objects")
+        with open("parents/parent_documents.json", "w", encoding="utf-8") as f:
+            json.dump(parent_documents, f, indent=2, ensure_ascii=False)
         return documents
+            
+        
 
     def save_documents_json(self, output_file: str) -> None:
         """Save documents as JSON for inspection."""
