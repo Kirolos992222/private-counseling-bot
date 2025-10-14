@@ -772,6 +772,27 @@
             "school_metadata": null
         },
         {
+            "school_id": 11872,
+            "school_name": "test school",
+            "campus": [
+                "Agen",
+                "Aix-en-Provence",
+                "Amiens"
+            ],
+            "rank": "top 10",
+            "description_en": "test ",
+            "description_fr": "Pas de Description",
+            "school_type": [
+                "Other"
+            ],
+            "logo_pic_link": "",
+            "cover_pic_link": "https://firebasestorage.googleapis.com/v0/b/main-byte-304814.appspot.com/o/test%20schoolScreenshot-2025-05-08-at-12.11.51%E2%80%AFPM.png?alt=media&token=2418df65-4f67-4ef1-a910-179124b76879",
+            "is_dummy": false,
+            "archive": false,
+            "country_tenant_code": "FRANCE",
+            "school_metadata": null
+        },
+        {
             "school_id": 124,
             "school_name": "ECAM LaSalle",
             "campus": [
@@ -13001,6 +13022,15 @@
             "program_metadata": null
         },
         {
+            "program_id": 190048,
+            "program_name": "test",
+            "school_id": 11872,
+            "overview_fr": "Pas de Description",
+            "overview_en": "test",
+            "archive": false,
+            "program_metadata": null
+        },
+        {
             "program_id": 916,
             "program_name": "Bachelor Sport Business",
             "school_id": 105,
@@ -13066,6 +13096,15 @@
             "school_id": 110,
             "overview_fr": "Pas De Description",
             "overview_en": "This Bachelor aims to equip students with comprehensive skills in motion design and animation. The curriculum emphasizes both the technical and creative aspects of visual storytelling, offering a pathway to careers in digital animation, motion graphics, and related fields. It spans three years, providing foundational training in visual design and animation. In the first year, students focus on essential skills like graphic culture, drawing, photography, and film techniques. The second year broadens these basics with core courses in audiovisual techniques, motion design, and video production, encompassing the entire process from scripting to post-production. By the third year, students engage in more specialized training with an emphasis on 2D and 3D animation, utilizing a variety of tools and software, including industry-standard programs like After Effects and Figma. This hands-on approach is enhanced through workshops and seminars that focus on real-world applications in sectors like gaming, digital media, and advertising.",
+            "archive": false,
+            "program_metadata": null
+        },
+        {
+            "program_id": 190049,
+            "program_name": "test",
+            "school_id": 11872,
+            "overview_fr": "Pas de Description",
+            "overview_en": "test",
             "archive": false,
             "program_metadata": null
         },
@@ -13667,6 +13706,15 @@
                 "program_description": "The MSc specialisation in Digital Marketing at Excelia Business School educates students to become experts in designing and executing effective digital marketing strategies. The programme combines practical learning with company-based experiences, agile methodologies, and advanced digital marketing techniques such as AI & Marketing Automation, SEO/SEA, Data Mining & Visualization, Customer Experience Management, Digital Entrepreneurship, and prompt engineering. It is a State-accredited qualification (Grade de Master) recognised by the French Ministry of Higher Education. The teaching is delivered by both research-active faculty and industry professionals, and students benefit from immersive pedagogy including internships, business games, work-study, and support from the Talent Centre for vocational integration. ",
                 "study_abroad_options": "Opportunities include internships or study-placements in France or abroad during Year 1 (Classic Track) and Year 2, as well as the possibility of double qualifications with French partner universities (e.g., ULCO for Management, ESTHUA for Tourism) and access to international partner university network for mobility."
             }
+        },
+        {
+            "program_id": 190127,
+            "program_name": "Test",
+            "school_id": 1,
+            "overview_fr": "Pas De Description",
+            "overview_en": "Test",
+            "archive": false,
+            "program_metadata": null
         },
         {
             "program_id": 190101,
