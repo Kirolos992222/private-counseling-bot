@@ -76,6 +76,17 @@ class ChildParentSplitter:
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(self.full_content, f, indent=4, ensure_ascii=False)
 
+    def _convert_specializations_to_documents(self, specializations_list):
+        """Convert specialization dicts to LangChain Document objects."""
+        documents = []
+        for spec in specializations_list:
+            doc = Document(
+                page_content=json.dumps(spec.get("page_content", {}), ensure_ascii=False),
+                metadata=spec.get("metadata", {})
+            )
+            documents.append(doc)
+        return documents
+
     def create_vectorstore(self, persist_directory):
         model_name = "intfloat/e5-large"
         # model_name = self.config.embeddings_name
@@ -84,8 +95,10 @@ class ChildParentSplitter:
 
         # Fix: corrected path typo
         with open("data/chroma_documents/specialization_chroma_documents.json", "r", encoding="utf-8") as f:
-            specializations_documents = json.load(f)
+            specializations_raw = json.load(f)
         
+        # Convert specializations to Document objects
+        specializations_documents = self._convert_specializations_to_documents(specializations_raw)
         
         embeddings = HuggingFaceEmbeddings(
             model_name=model_name,
