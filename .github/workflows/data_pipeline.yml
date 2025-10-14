@@ -28,15 +28,14 @@ jobs:
         fetch-depth: 0
         ref: test
     
-    - name: Activate virtual environment
-      run: |
-        source /home/omar_magdy/sg/bin/activate
     - name: Copy env file
       run: cp /home/omar_magdy/counselling-bot/.env .env
+    
     # TODO: check for the file name
     - name: Run Smart Pipeline
       id: pipeline
       run: |
+        source /home/omar_magdy/sg/bin/activate
         echo "Starting Smart Pipeline execution..."
         echo "Start time: $(date)"
         
@@ -74,6 +73,7 @@ jobs:
       if: steps.check_results.outputs.status == 'success'
       run: |
         if [ -f "pipeline_result.json" ]; then
+          source /home/omar_magdy/sg/bin/activate
           TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
           
           # Extract stats from result
