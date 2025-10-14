@@ -32,7 +32,6 @@ jobs:
       with:
         python-version: '3.12'
         cache: 'pip'
-    # replace this with activate the venv (/home/omar_magdy/sg)
     - name: Activate virtual environment
       run: |
         source /home/omar_magdy/sg/bin/activate
@@ -45,10 +44,10 @@ jobs:
         
         if [ "${{ github.event.inputs.force_run }}" == "true" ]; then
           echo "Force run enabled - skipping comparison"
-          python data/operations/smart_pipeline_runner.py --force
+          python data/operations/pipeline_runner.py --force
         else
           echo "Running smart comparison"
-          python data/operations/smart_pipeline_runner.py
+          python data/operations/pipeline_runner.py
         fi
         
         echo "End time: $(date)"
@@ -107,7 +106,15 @@ jobs:
           git push origin test
           echo "Changes committed and pushed"
         fi
-
+      # TODO: for testing only, remove this in prod
+    - name: Switch to production branch
+      if: steps.check_results.outputs.status == 'success'
+      run: |
+        echo "Switching to production branch..."
+        git fetch origin production
+        git checkout production
+        echo "Successfully switched to production branch"
+    # TODO: uncomment this in prod
     # - name: Restart ChromaDB Docker Container
     #   if: steps.check_results.outputs.status == 'success'
     #   run: |
