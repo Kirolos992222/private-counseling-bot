@@ -90,7 +90,7 @@ class ChildParentSplitter:
     def create_vectorstore(self, persist_directory):
         model_name = "intfloat/e5-large"
         # model_name = self.config.embeddings_name
-        model_kwargs = {"device": "cpu"}
+        model_kwargs = {"device": "cuda"}
         encode_kwargs = {"normalize_embeddings": False}
 
         # Use absolute path for specialization documents
