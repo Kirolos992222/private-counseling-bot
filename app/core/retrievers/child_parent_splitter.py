@@ -108,13 +108,13 @@ class ChildParentSplitter:
         print(f"embeddings loaded: {embeddings}")
 
         programs_collection = Chroma(
-            collection_name="programs",
+            collection_name="program_selection",
             embedding_function=embeddings,
             persist_directory=persist_directory,
         )
         
         specializations_collection = Chroma(
-            collection_name="specializations",
+            collection_name="specialization",
             embedding_function=embeddings,
             persist_directory=persist_directory,
         )
