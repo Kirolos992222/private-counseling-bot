@@ -8,6 +8,7 @@ from data_enrichers import (
     school_type_field_adder,
     program_mapper
 )
+from specialization_extractors import create_specializations_json
 
 
 def run_full_pipeline():
@@ -52,8 +53,12 @@ def run_full_pipeline():
     data = program_mapper(data)
     print()
     
+    print("intermediary step")
+    specializations_data = create_specializations_json(data)
+    print()
+    
     print("="*60)
-    print(f"PIPELINE COMPLETE - Processed {len(data)} programs")
+    print(f"PIPELINE COMPLETE - Processed {len(data)} programs and {len(specializations_data)} specializations")
     print("="*60 + "\n")
     
     return data

@@ -13,9 +13,12 @@ def add_specializations_and_prices(data):
         specializations = []
         prices = []
 
+        # Access year data from year_details structure
+        year_details = entry.get("year_details", {})
+        
         for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
-            if year_key in entry:
-                for year_data in entry[year_key]:
+            if year_key in year_details:
+                for year_data in year_details[year_key]:
 
                     if (
                         isinstance(year_data, dict)
@@ -195,7 +198,12 @@ def program_mapper(data):
         if entity["program_type"] == "Master":
             if entity["school_type"] == "Ecole Spécialisée":
                 entity["program_type"] = "less selective master"
-
+    
+    i = 1
+    for entity in data:
+        entity['program_id'] += i
+        i+=1
+    
     save_json_file("data/programs/programs.json", data)
     print("✅ Classified programs, saved to data/programs/programs.json")
     return data

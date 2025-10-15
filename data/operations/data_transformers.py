@@ -34,6 +34,8 @@ def create_program_data(tables, mappings):
         dummy_dict["rank"] = mappings["school_name"][school_id][
             2
         ]  # Get the school rank
+        
+        dummy_dict['program_id'] = 0
 
         # Initialize year_details dictionary
         year_details = {}
