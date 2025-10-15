@@ -39,6 +39,9 @@ jobs:
         echo "Starting Smart Pipeline execution..."
         echo "Start time: $(date)"
         
+        echo "Debug: force_run input value: '${{ github.event.inputs.force_run }}'"
+        echo "Debug: event name: '${{ github.event_name }}'"
+        
         if [ "${{ github.event.inputs.force_run }}" == "true" ]; then
           echo "Force run enabled - skipping comparison"
           python data/operations/pipeline_runner.py --force
