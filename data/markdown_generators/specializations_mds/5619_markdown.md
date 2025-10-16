@@ -1,22 +1,22 @@
 
-# Design de Service & d'Espaces Interactifs 
+# UX/UI Design
 
 ## School Information
 - **School**: LISAA (Galileo Group)
 - **School Type**: Ecole Spécialisée
 - **Field**: Arts Schools
-- **Program**: Master in Interior Architecture & Design 
+- **Program**: Master Art Direction
 - **School Rank**: Unranked
 
 ## Specialization Details
-- **Specialization**: Design de Service & d'Espaces Interactifs 
-- **Academic Year**: Year 2
-- **Duration**: 1.0 year(s)
-- **Entry Level**: BAC4
+- **Specialization**: UX/UI Design
+- **Academic Year**: Year 1
+- **Duration**: 2.0 year(s)
+- **Entry Level**: BAC3
 
 ## Practical Information
-- **Campus Location(s)**: Paris
-- **Language of Instruction**: French
+- **Campus Location(s)**: Strasbourg
+- **Language of Instruction**: Both
 - **Intake Period**: ['FALL']
 - **Annual Tuition Fee**: €13,440
 - **Work-Study Program (Alternance)**: Available

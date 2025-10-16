@@ -1,12 +1,12 @@
 
-# 🎓 Master in Digital Marketing & Data Analytics
+# 🎓 MSc in Logistics, Supply Chain & Purchasing
 
-**School:** emlyon business school   
-**Program Type:** Master  
+**School:** Rennes School of Business  
+**Program Type:** MSc  
 **School Type:** Grande Ecole  
 **Field:** Business School  
-**Rank:** top 5  
-**Price Range:** from €19250 to €28750  
+**Rank:** Unranked  
+**Price Range:** from €14000 to €18000  
 **Available Specializations:** no specializations
         
 ## 📅 Detailed Program Information
@@ -19,9 +19,9 @@
 
 **Program Requirements:**
 • Entry Level: BAC3
-• Campuses: Paris  
+• Campuses: Rennes  
 • Language: English  
-• Price: €19250.0  
+• Price: €14000.0  
 • Duration: 2.0 year(s)  
 • Alternance: Not_Available  
 • Live in EU Required: No
@@ -38,9 +38,9 @@
 
 **Program Requirements:**
 • Entry Level: BAC4
-• Campuses: Paris  
+• Campuses: Rennes  
 • Language: English  
-• Price: €28750.0  
+• Price: €18000.0  
 • Duration: 1.0 year(s)  
 • Alternance: Not_Available  
 • Live in EU Required: No

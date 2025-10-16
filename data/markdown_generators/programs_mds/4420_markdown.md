@@ -1,12 +1,12 @@
 
-# 🎓 Mastère UX Design
+# 🎓 Mastère Gestion de production 3D
 
-**School:** EFREI   
-**Program Type:** Master  
-**School Type:** Grande Ecole  
+**School:** IIM La grande école du digital   
+**Program Type:** less selective master  
+**School Type:** Ecole Spécialisée  
 **Field:** Engineering  
 **Rank:** Unranked  
-**Price Range:** €10750  
+**Price Range:** €8700  
 **Available Specializations:** no specializations
         
 ## 📅 Detailed Program Information
@@ -21,7 +21,7 @@
 • Entry Level: BAC3
 • Campuses: Paris  
 • Language: French  
-• Price: €10750.0  
+• Price: €8700.0  
 • Duration: 2.0 year(s)  
 • Alternance: Available  
 • Live in EU Required: Yes
@@ -40,7 +40,7 @@
 • Entry Level: BAC4
 • Campuses: Paris  
 • Language: French  
-• Price: €10750.0  
+• Price: €8700.0  
 • Duration: 1.0 year(s)  
 • Alternance: Available  
 • Live in EU Required: Yes
