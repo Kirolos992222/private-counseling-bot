@@ -55,7 +55,9 @@ class WorkFlow:
         graph.add_node("follow_up", self.follow_up_agent)
         graph.add_node("query_classification", self.query_classification_agent)
         graph.add_node("child_parent_retriever", self.child_parent_retriever_agent)
-        graph.add_node("filter_parameters_extraction", self.filter_parameters_extraction_agent)
+        graph.add_node(
+            "filter_parameters_extraction", self.filter_parameters_extraction_agent
+        )
         graph.add_node("sg_bot", self.sg_bot_agent)
         graph.add_node("primo_arrivant_agent", self.primo_arrivant_agent)
 
@@ -81,9 +83,7 @@ class WorkFlow:
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
 
-        graph.add_edge(
-            "filter_parameters_extraction", "child_parent_retriever"
-        )
+        graph.add_edge("filter_parameters_extraction", "child_parent_retriever")
         graph.add_edge("child_parent_retriever", "sg_bot")
         graph.add_edge("sg_bot", END)
 
@@ -120,7 +120,9 @@ class WorkFlow:
             all_messages = []
             if conversation_messages and isinstance(conversation_messages, list):
                 # Convert database format to LangChain messages
-                converted_messages = chat_formatter.convert_db_messages_to_langchain(conversation_messages)
+                converted_messages = chat_formatter.convert_db_messages_to_langchain(
+                    conversation_messages
+                )
                 all_messages.extend(converted_messages)
 
             # Extract query text - this is the critical part
@@ -145,13 +147,13 @@ class WorkFlow:
 
             # Make defensive copy to prevent input mutation
             safe_excluded_ids = (excluded_ids or []).copy()
-            
+
             print(f"Initial excluded_ids: {excluded_ids}")
             print(f"DEBUG workflow initial state:")
             print(f"  excluded_ids parameter: {excluded_ids}")
             print(f"  type: {type(excluded_ids)}")
             print(f"  len: {len(excluded_ids) if excluded_ids else 'None'}")
-            
+
             initial_state = State(
                 query=query_text,
                 messages=all_messages,
@@ -198,19 +200,23 @@ class WorkFlow:
             print(f"user_message: {repr(user_message)}")
             print(f"type: {type(user_message)}")
             raise e
+
     def get_stream_metadata(self):
         metadata = {
             "completed": getattr(self, "stream_completed", False),
             "run_id": self.current_run_id,
             "rewritten_query": self.rewritten_query,
-            "excluded_ids": self.current_exclude_ids.copy() if self.current_exclude_ids else [],
+            "excluded_ids": (
+                self.current_exclude_ids.copy() if self.current_exclude_ids else []
+            ),
         }
-        
+
         print(f"DEBUG get_stream_metadata returning:")
         print(f"  completed: {metadata['completed']}")
         print(f"  excluded_ids: {metadata['excluded_ids']}")
         print(f"  rewritten_query: {metadata['rewritten_query']}")
-        
+
         return metadata
+
 
 bot = WorkFlow()

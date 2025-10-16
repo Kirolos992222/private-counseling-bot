@@ -23,21 +23,29 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             )
             if conversation:
                 conversation["_id"] = str(conversation["_id"])
-                
+
                 # Handle field name mismatch: database uses 'exclude_ids', code expects 'excluded_ids'
                 if "exclude_ids" in conversation:
                     # Copy database field to expected field name
                     conversation["excluded_ids"] = conversation["exclude_ids"]
-                    print(f"🔍 DEBUG find_by_id: Found exclude_ids field, copied to excluded_ids: {conversation['excluded_ids']}")
+                    print(
+                        f"🔍 DEBUG find_by_id: Found exclude_ids field, copied to excluded_ids: {conversation['excluded_ids']}"
+                    )
                 elif "excluded_ids" not in conversation:
                     # No field exists, create empty one
-                    print(f"🔍 DEBUG find_by_id: No exclude_ids field found, creating empty excluded_ids")
+                    print(
+                        f"🔍 DEBUG find_by_id: No exclude_ids field found, creating empty excluded_ids"
+                    )
                     conversation["excluded_ids"] = []
-                
-                print(f"🔍 DEBUG find_by_id: Final excluded_ids: {conversation.get('excluded_ids', 'STILL_NOT_FOUND')}")
+
+                print(
+                    f"🔍 DEBUG find_by_id: Final excluded_ids: {conversation.get('excluded_ids', 'STILL_NOT_FOUND')}"
+                )
                 return dict(conversation)
             else:
-                print(f"🔍 DEBUG find_by_id: No conversation found for {conversation_id}")
+                print(
+                    f"🔍 DEBUG find_by_id: No conversation found for {conversation_id}"
+                )
         except Exception as e:
             self.logger.error(
                 f"[DATABASE] Error finding conversation by ID {conversation_id}: {e}"
@@ -126,9 +134,11 @@ class ConversationRepository(BaseConnection, IBaseRepository):
     def update_excluded_ids(self, conversation_id: str, exclude_ids: List[str]) -> bool:
         """Update conversation exclude_ids."""
         try:
-            print(f"🔍 DEBUG update_excluded_ids: Updating conversation {conversation_id}")
+            print(
+                f"🔍 DEBUG update_excluded_ids: Updating conversation {conversation_id}"
+            )
             print(f"🔍 DEBUG update_excluded_ids: New excluded_ids: {exclude_ids}")
-            
+
             # Update the correct database field name 'exclude_ids' (not 'excluded_ids')
             result = self.conversations.update_one(
                 {"_id": ObjectId(conversation_id)},
@@ -139,8 +149,10 @@ class ConversationRepository(BaseConnection, IBaseRepository):
                     }
                 },
             )
-            
-            print(f"🔍 DEBUG update_excluded_ids: Update result - matched: {result.matched_count}, modified: {result.modified_count}")
+
+            print(
+                f"🔍 DEBUG update_excluded_ids: Update result - matched: {result.matched_count}, modified: {result.modified_count}"
+            )
             return result.modified_count > 0
         except Exception as e:
             self.logger.error(

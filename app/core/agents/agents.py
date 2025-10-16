@@ -9,6 +9,7 @@ from .llms import *
 from utils.formatting_utils import chat_formatter, streaming_helper
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
+
 logger = get_logger(__name__)
 load_dotenv()
 
@@ -81,6 +82,7 @@ async def query_classification_agent(state: State) -> dict:
         print(f"Error in four_way_question_classifier_agent: {e}")
         return {"question_category": "general"}  # Default to general
 
+
 async def general_question_agent(state: State) -> str:
     """
     Handle general questions by providing a logical response.
@@ -148,7 +150,6 @@ async def child_parent_retriever_agent(state: State) -> dict:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
-
         rewritten_query = state.get("rewritten_query", "")
         program_type = state.get("program_type", [])
         exclude_ids = state.get("excluded_ids", [])
@@ -174,13 +175,14 @@ async def child_parent_retriever_agent(state: State) -> dict:
             )
         )
         if exclude:
-            ids = [doc.metadata['id'] for doc in results]
+            ids = [doc.metadata["id"] for doc in results]
 
         content = results.get("content", [])
         return {"content": content, "excluded_ids": ids}
     except Exception as e:
         print(f"Error in child_parent_retriever_agent: {e}")
         return {"content": []}
+
 
 async def rules_agent(state: State) -> str:
     """
@@ -202,6 +204,7 @@ async def rules_agent(state: State) -> str:
         logger.error(f"Error in rules_agent: {e}")
         return None
 
+
 async def filter_parameters_extraction_agent(
     state: State,
 ) -> dict:
@@ -214,7 +217,9 @@ async def filter_parameters_extraction_agent(
     formatted_hist = format_history_with_summary(chat_history)
     program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
     k_value_prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
-    retriever_selection_prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
+    retriever_selection_prompt = pull_prompt_from_langsmith(
+        "retriever-selection-prompt"
+    )
     program_extraction_combined_prompt = program_extraction_prompt.format(
         user_input=user_input
     )
@@ -227,9 +232,9 @@ async def filter_parameters_extraction_agent(
     program_extraction_task = llm_google_flash.with_structured_output(
         ProgramExtractionOutput
     ).ainvoke([HumanMessage(content=program_extraction_combined_prompt)])
-    k_value_task = llm_google_flash.with_structured_output(
-        KValueOutput
-    ).ainvoke([HumanMessage(content=k_value_combined_prompt)])
+    k_value_task = llm_google_flash.with_structured_output(KValueOutput).ainvoke(
+        [HumanMessage(content=k_value_combined_prompt)]
+    )
     retriever_selection_task = llm_google_flash.with_structured_output(
         RetrieverIntentOutput
     ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
@@ -245,8 +250,9 @@ async def filter_parameters_extraction_agent(
         "dynamic_k": k_value_result,
         "retriever_intent": retriever_result,
     }.items():
-            combined_result.update(result)
+        combined_result.update(result)
     return combined_result
+
 
 async def follow_up_agent(state: State) -> dict:
     """

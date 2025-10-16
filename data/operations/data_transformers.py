@@ -13,9 +13,7 @@ def create_program_data(tables, mappings):
     for program_id in program_ids:
 
         program_intakes_temp = []  # Storing all intakes for a program
-        program_specializations_temp = (
-            []
-        )  # Storing all specializations for a program
+        program_specializations_temp = []  # Storing all specializations for a program
 
         dummy_dict = (
             {}
@@ -34,8 +32,8 @@ def create_program_data(tables, mappings):
         dummy_dict["rank"] = mappings["school_name"][school_id][
             2
         ]  # Get the school rank
-        
-        dummy_dict['program_id'] = 0
+
+        dummy_dict["program_id"] = 0
 
         # Initialize year_details dictionary
         year_details = {}
@@ -47,9 +45,7 @@ def create_program_data(tables, mappings):
                 # Remove unwanted keys
                 keys_to_exclude = {"program_id", "intake_id", "year_id"}
                 filtered_intake = {
-                    k: v
-                    for k, v in program_intake.items()
-                    if k not in keys_to_exclude
+                    k: v for k, v in program_intake.items() if k not in keys_to_exclude
                 }
 
                 year_key = f"year_{mappings['year_id'][program_intake['year_id']]}"
@@ -86,7 +82,7 @@ def create_program_data(tables, mappings):
         # Add year_details to dummy_dict instead of individual year keys
         dummy_dict["year_details"] = year_details
         dummy_data.append(dummy_dict)
-    
-    save_json_file("data/programs/raw_data.json", dummy_data)
-    print("✅ Saved raw program data to data/programs/raw_data.json")
+
+    save_json_file("programs/raw_data.json", dummy_data)
+    print("✅ Saved raw program data to programs/raw_data.json")
     return dummy_data

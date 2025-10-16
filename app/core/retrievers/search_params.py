@@ -10,10 +10,10 @@ def create_filter_conditions(program_types, exclude_ids_list):
         - filter_conditions, dict
     """
     conditions = []
-    
+
     # Always add program type filter
     conditions.append({"program_type": {"$in": program_types}})
-    
+
     # Only add exclude filter if there are IDs to exclude
     if exclude_ids_list and len(exclude_ids_list) > 0:
         conditions.append({"id": {"$nin": exclude_ids_list}})
@@ -54,17 +54,20 @@ def child_parent_retriever_search_params(program_types, k, exclude_ids):
         }
 
     else:
-        conditions = create_filter_conditions([
-            "less selective master",
-            "Mastère Spécialisé®",
-            "MSc",
-            "BBA",
-            "Other",
-            "Bachelor",
-            "MBA",
-            "Cycle Préparatoire",
-            "BTS",
-        ], exclude_ids)
+        conditions = create_filter_conditions(
+            [
+                "less selective master",
+                "Mastère Spécialisé®",
+                "MSc",
+                "BBA",
+                "Other",
+                "Bachelor",
+                "MBA",
+                "Cycle Préparatoire",
+                "BTS",
+            ],
+            exclude_ids,
+        )
 
         search_params["search_kwargs"] = {"k": k, "filter": conditions}
     print("Search params:", search_params)

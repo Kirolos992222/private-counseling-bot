@@ -5,6 +5,7 @@ from app.api.services.message_services import MessageService
 from app.core.src.prompts import pull_prompt_from_langsmith
 from langsmith.run_helpers import tracing_context
 
+
 class ConversationService:
     """Service for conversation operations."""
 
@@ -221,9 +222,8 @@ class ConversationService:
                 title = llm_google_flash.invoke(combined_prompt).content
 
                 generated_title = (
-
-                        title if title != "No Title Yet" else "New Conversation"
-                    )
+                    title if title != "No Title Yet" else "New Conversation"
+                )
 
                 # Update the title in the database
                 update_result = self.update_conversation_title(

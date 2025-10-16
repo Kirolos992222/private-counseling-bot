@@ -52,7 +52,7 @@ def fetch_and_save_filtered_data(output_path="data/raw/new_tables.json"):
         programs["data"],
         years["data"],
         intake["data"],
-        specializations["data"]
+        specializations["data"],
     ]
 
     save_json_file(output_path, tables)

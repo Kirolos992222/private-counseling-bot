@@ -1,5 +1,11 @@
 import pandas as pd
-from helper_functions import save_json_file, read_json_file, simple_fuzzy_match, remove_emojis, classify_program
+from helper_functions import (
+    save_json_file,
+    read_json_file,
+    simple_fuzzy_match,
+    remove_emojis,
+    classify_program,
+)
 
 
 def add_specializations_and_prices(data):
@@ -15,15 +21,12 @@ def add_specializations_and_prices(data):
 
         # Access year data from year_details structure
         year_details = entry.get("year_details", {})
-        
+
         for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
             if year_key in year_details:
                 for year_data in year_details[year_key]:
 
-                    if (
-                        isinstance(year_data, dict)
-                        and "specialization" in year_data
-                    ):
+                    if isinstance(year_data, dict) and "specialization" in year_data:
                         spec = year_data["specialization"]
                         if spec and spec not in specializations:
                             specializations.append(spec.strip())
@@ -65,9 +68,9 @@ def add_specializations_and_prices(data):
                 entry["price_range"] = f"€{int(min_price)}-€{int(max_price)}"
         else:
             entry["price_range"] = "Price not available"
-    
-    save_json_file("data/programs/programs.json", data)
-    print("✅ Added specializations and prices, saved to data/programs/programs.json")
+
+    save_json_file("programs/programs.json", data)
+    print("✅ Added specializations and prices, saved to programs/programs.json")
     return data
 
 
@@ -76,7 +79,7 @@ def school_field_type_matcher(data):
     Match schools with their type and field from CSV.
     Moved from full_data_pipeline.py DataProcessor.school_field_type_matcher()
     """
-    programs = pd.read_csv("data/raw/programs.csv")
+    programs = pd.read_csv("raw/programs.csv")
 
     # Replace all columns names spaces with underscores and lowercase them
     programs.columns = programs.columns.str.replace(" ", "_")
@@ -121,9 +124,9 @@ def school_field_type_matcher(data):
             unmatched_schools.append(csv_school)
             print(f"no match found for csv school {csv_school}")
 
-    save_json_file("data/mappings/school_type_and_field.json", matched_schools)
-    save_json_file("data/mappings/unmatched_schools.json", unmatched_schools)
-    print("✅ Matched schools, saved to data/mappings/school_type_and_field.json")
+    save_json_file("mappings/school_type_and_field.json", matched_schools)
+    save_json_file("mappings/unmatched_schools.json", unmatched_schools)
+    print("✅ Matched schools, saved to mappings/school_type_and_field.json")
 
 
 def school_type_field_adder(data):
@@ -131,9 +134,7 @@ def school_type_field_adder(data):
     Add school type and field to each program from matched schools.
     Moved from full_data_pipeline.py DataProcessor.school_type_field_adder()
     """
-    data_with_school_type = read_json_file(
-        "data/mappings/school_type_and_field.json"
-    )
+    data_with_school_type = read_json_file("mappings/school_type_and_field.json")
     # add for each index of the list data the school type and field according to the school name
     for item in data:
         school_name = item["school"].strip()  # Get the school name and strip spaces
@@ -148,8 +149,8 @@ def school_type_field_adder(data):
             item["school_type"] = None
             item["field"] = None
 
-    save_json_file("data/programs/programs.json", data)
-    print("✅ Added school types and fields, saved to data/programs/programs.json")
+    save_json_file("programs/programs.json", data)
+    print("✅ Added school types and fields, saved to programs/programs.json")
     return data
 
 
@@ -162,14 +163,12 @@ def program_mapper(data):
     for entity in data:
         programs_list.append(entity["program"].strip().lower())
 
-    save_json_file("data/mappings/programs.json", list(programs_list))
+    save_json_file("mappings/programs.json", list(programs_list))
 
     classified_programs = {
         program: classify_program(program) for program in programs_list
     }
-    save_json_file(
-        "data/mappings/programs_classification.json", classified_programs
-    )
+    save_json_file("mappings/programs_classification.json", classified_programs)
 
     # Add a program_type filed to the data and fill it from the classified_programs
     for entity in data:
@@ -198,12 +197,12 @@ def program_mapper(data):
         if entity["program_type"] == "Master":
             if entity["school_type"] == "Ecole Spécialisée":
                 entity["program_type"] = "less selective master"
-    
+
     i = 1
     for entity in data:
-        entity['program_id'] += i
-        i+=1
-    
-    save_json_file("data/programs/programs.json", data)
-    print("✅ Classified programs, saved to data/programs/programs.json")
+        entity["program_id"] += i
+        i += 1
+
+    save_json_file("programs/programs.json", data)
+    print("✅ Classified programs, saved to programs/programs.json")
     return data

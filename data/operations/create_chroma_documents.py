@@ -12,7 +12,6 @@ from collections import defaultdict
 import os
 
 
-
 class ChromaDocumentCreator:
     """Creates ChromaDB Document objects from program data."""
 
@@ -28,7 +27,7 @@ class ChromaDocumentCreator:
         """Calculate price range from year_details. Logic from data_enrichers.py"""
         prices = []
         year_details = program.get("year_details", {})
-        
+
         for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
             if year_key in year_details:
                 for year_data in year_details[year_key]:
@@ -37,7 +36,10 @@ class ChromaDocumentCreator:
                             # Clean and convert price to float
                             price_str = str(year_data["price"]).strip()
                             if price_str and price_str.lower() not in [
-                                "nan", "none", "", "null"
+                                "nan",
+                                "none",
+                                "",
+                                "null",
                             ]:
                                 # Remove currency symbols and commas
                                 clean_price = (
@@ -50,7 +52,7 @@ class ChromaDocumentCreator:
                                     prices.append(price_value)
                         except (ValueError, TypeError):
                             continue
-        
+
         if prices:
             min_price = min(prices)
             max_price = max(prices)
@@ -264,26 +266,33 @@ class ChromaDocumentCreator:
 
         # Add the detailed program information section heading (for child-parent split)
         detailed_section = "\n## 📅 Detailed Program Information\n"
-        
+
         years = []
         # Handle year data
         for year_key in sorted([k for k in data.keys() if k.startswith("year_")]):
             if year_key in data:
                 years.append(self.format_year_entries(year_key, data[year_key]))
 
-        return header + detailed_section + "\n".join(years) + f"--------End of program--------"
+        return (
+            header
+            + detailed_section
+            + "\n".join(years)
+            + f"--------End of program--------"
+        )
 
-    def create_document(self, program: Dict[str, Any], doc_id: str, json_transformation: bool = False) -> Dict[str, Any]:
+    def create_document(
+        self, program: Dict[str, Any], doc_id: str, json_transformation: bool = False
+    ) -> Dict[str, Any]:
         """Create a Document dictionary for ChromaDB."""
         school = program.get("school", "Unknown School")
         school_type = program.get("school_type", "Unknown")
 
         # Get program type from data (fallback to extraction if not available)
         program_type = program.get("program_type")
-        
+
         if json_transformation:
             page_content = program
-            
+
         else:
             page_content = self.generate_markdown_content(program)
 
@@ -309,21 +318,25 @@ class ChromaDocumentCreator:
         parent_documents = defaultdict()
 
         for i, program in enumerate(self.programs):
-            doc_id = f"program_{i+1:04d}"  # e.g., program_0001, program_0002 
+            doc_id = f"program_{i+1:04d}"  # e.g., program_0001, program_0002
             parent_documents[doc_id] = str(program)
-            json_document = self.create_document(json_transformation=True, doc_id=doc_id, program=program)
+            json_document = self.create_document(
+                json_transformation=True, doc_id=doc_id, program=program
+            )
             document = self.create_document(program, doc_id)
             documents.append(document)
             json_documents.append(json_document)
-        
+
         # Use absolute paths relative to data directory
-        json_output = os.path.join(self.data_dir, "chroma_documents", "chroma_json_documents.json")
+        json_output = os.path.join(
+            self.data_dir, "chroma_documents", "chroma_json_documents.json"
+        )
         parent_output = os.path.join(self.data_dir, "parents", "parent_documents.json")
-        
+
         # Create directories if they don't exist
         os.makedirs(os.path.dirname(json_output), exist_ok=True)
         os.makedirs(os.path.dirname(parent_output), exist_ok=True)
-            
+
         with open(json_output, "w", encoding="utf-8") as f:
             json.dump(json_documents, f, indent=2, ensure_ascii=False)
 
@@ -331,8 +344,6 @@ class ChromaDocumentCreator:
         with open(parent_output, "w", encoding="utf-8") as f:
             json.dump(parent_documents, f, indent=2, ensure_ascii=False)
         return documents
-            
-        
 
     def save_documents_json(self, output_file: str) -> None:
         """Save documents as JSON for inspection."""

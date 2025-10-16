@@ -1,6 +1,7 @@
 import json
 from collections import defaultdict
 from langchain_core.documents import Document
+
 # from app.core.src.models import RetrieverConfig
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -81,8 +82,10 @@ class ChildParentSplitter:
         documents = []
         for spec in specializations_list:
             doc = Document(
-                page_content=json.dumps(spec.get("page_content", {}), ensure_ascii=False),
-                metadata=spec.get("metadata", {})
+                page_content=json.dumps(
+                    spec.get("page_content", {}), ensure_ascii=False
+                ),
+                metadata=spec.get("metadata", {}),
             )
             documents.append(doc)
         return documents
@@ -96,14 +99,21 @@ class ChildParentSplitter:
         # Use absolute path for specialization documents
         script_dir = os.path.dirname(os.path.abspath(__file__))
         project_root = os.path.dirname(os.path.dirname(os.path.dirname(script_dir)))
-        spec_doc_path = os.path.join(project_root, "data", "chroma_documents", "specialization_chroma_documents.json")
-        
+        spec_doc_path = os.path.join(
+            project_root,
+            "data",
+            "chroma_documents",
+            "specialization_chroma_documents.json",
+        )
+
         with open(spec_doc_path, "r", encoding="utf-8") as f:
             specializations_raw = json.load(f)
-        
+
         # Convert specializations to Document objects
-        specializations_documents = self._convert_specializations_to_documents(specializations_raw)
-        
+        specializations_documents = self._convert_specializations_to_documents(
+            specializations_raw
+        )
+
         embeddings = HuggingFaceEmbeddings(
             model_name=model_name,
             model_kwargs=model_kwargs,
@@ -116,22 +126,31 @@ class ChildParentSplitter:
             embedding_function=embeddings,
             persist_directory=persist_directory,
         )
-        
+
         specializations_collection = Chroma(
             collection_name="specialization",
             embedding_function=embeddings,
             persist_directory=persist_directory,
         )
 
-        #if collections are empty, add documents
+        # if collections are empty, add documents
         if len(programs_collection.get()["ids"]) == 0:
-            print(f"adding {len(self.children_documents)} child documents to programs collection")
+            print(
+                f"adding {len(self.children_documents)} child documents to programs collection"
+            )
             programs_collection.add_documents(documents=self.children_documents)
             print(f"child documents added to programs collection")
 
-        if specializations_documents and len(specializations_collection.get()["ids"]) == 0:
-            print(f"adding {len(specializations_documents)} specialization documents to specializations collection")
-            specializations_collection.add_documents(documents=specializations_documents)
+        if (
+            specializations_documents
+            and len(specializations_collection.get()["ids"]) == 0
+        ):
+            print(
+                f"adding {len(specializations_documents)} specialization documents to specializations collection"
+            )
+            specializations_collection.add_documents(
+                documents=specializations_documents
+            )
             print(f"specialization documents added to specializations collection")
 
         return programs_collection, specializations_collection
@@ -139,24 +158,25 @@ class ChildParentSplitter:
 
 if __name__ == "__main__":
     # Example usage
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print("CHILD-PARENT DOCUMENT SPLITTER")
-    print("="*70 + "\n")
-    
+    print("=" * 70 + "\n")
+
     splitter = ChildParentSplitter(
-        "data/chroma_documents/chroma_documents.json", "## 📅 Detailed Program Information"
+        "data/chroma_documents/chroma_documents.json",
+        "## 📅 Detailed Program Information",
     )
     splitter.create_child_documents()
-    
+
     # Save parent documents for visual debugging
     splitter.save_parent_documents("data/parents/parent_documents.json")
     print(f"Saved {len(splitter.full_content)} parent documents")
-    
+
     # Create vector store with both collections
     programs_coll, spec_coll = splitter.create_vectorstore(
         persist_directory="data/vector_store/combined_collections"
     )
-    
+
     print(f"Child documents indexed: {len(programs_coll.get()['ids'])}")
     print(f"Specialization docs: {len(spec_coll.get()['ids'])}")
     print(f"Parent documents saved: data/parents/parent_documents.json")

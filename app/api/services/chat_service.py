@@ -14,14 +14,12 @@ class ChatService:
         self.message_service = MessageService()
         self.conversation_messages = get_summarized_chat_history(self.conversation_id)
 
-
     def _save_excluded_ids(self, agent_excluded_ids):
         try:
             self.conversation_service.update_excluded_ids(
-                    self.conversation_id, 
-                    agent_excluded_ids
-                )
-            
+                self.conversation_id, agent_excluded_ids
+            )
+
         except Exception as e:
             print(f"Error saving excluded_ids: {e}")
             return False
@@ -39,8 +37,8 @@ class ChatService:
                 conversation_id, role, content, summary, rewritten_query
             )
         except Exception as e:
-            pass  
-    
+            pass
+
     def get_excluded_ids(self):
         result = self.conversation_service.get_conversation(self.conversation_id)
         return result["conversation"].get("excluded_ids", [])
@@ -56,7 +54,7 @@ class ChatService:
                 escaped_chunk = json.dumps(chunk, ensure_ascii=False)
                 yield f"data: {escaped_chunk}\n\n"
 
-            metadata = bot.get_stream_metadata()    
+            metadata = bot.get_stream_metadata()
 
             if metadata.get("completed"):
                 rewritten_query = metadata.get("rewritten_query")
@@ -69,7 +67,7 @@ class ChatService:
                     role="user",
                     content=user_input,
                     summary=None,
-                    rewritten_query=rewritten_query
+                    rewritten_query=rewritten_query,
                 )
 
                 if full_response.strip():
@@ -87,7 +85,7 @@ class ChatService:
                         role="assistant",
                         content=full_response,
                         summary=summary,
-                        rewritten_query=None
+                        rewritten_query=None,
                     )
 
             # Send completion signal

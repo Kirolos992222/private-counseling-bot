@@ -2,12 +2,13 @@
 Centralized formatting utilities for the counselling bot.
 Handles all chat history formatting and content processing.
 """
+
 from langchain_core.messages import HumanMessage, AIMessage
 
 
 class ChatFormatter:
     """Centralized chat formatting utilities."""
-    
+
     def format_content(self, content):
         """
         Format the content for better readability.
@@ -33,7 +34,9 @@ class ChatFormatter:
             elif isinstance(msg, dict) and "role" in msg:
                 # Handle dictionary format with role key
                 if msg.get("role") == "user":
-                    formatted_messages.append(f"Human: {msg.get('rewritten_query', '')}")
+                    formatted_messages.append(
+                        f"Human: {msg.get('rewritten_query', '')}"
+                    )
                 elif msg.get("role") == "assistant":
                     # Use summary if available, otherwise use content
                     summary = msg.get("summary", "")
@@ -52,9 +55,9 @@ class ChatFormatter:
 
     def get_summarized_chat_history(self, conversation_id: str):
         """Get chat history with summaries for more efficient context usage"""
-        #i imported here to avoid circular dependencies (for some reason it was happening)
+        # i imported here to avoid circular dependencies (for some reason it was happening)
         from app.api.services.message_services import MessageService
-        
+
         message_service = MessageService()
         hist = message_service.get_conversation_messages(conversation_id)
 
@@ -74,7 +77,7 @@ class ChatFormatter:
         """Convert database message format to LangChain messages"""
         if not db_messages:
             return []
-        
+
         langchain_messages = []
         for msg in db_messages:
             if isinstance(msg, dict) and "role" in msg:
@@ -90,7 +93,7 @@ class ChatFormatter:
             else:
                 # Already LangChain message, keep as is
                 langchain_messages.append(msg)
-        
+
         return langchain_messages
 
     def summarize_response(self, response_content: str) -> str:
@@ -102,7 +105,7 @@ class ChatFormatter:
             from langchain_openai import ChatOpenAI
             from app.core.src.prompts import pull_prompt_from_langsmith
             from langsmith.run_helpers import tracing_context
-            
+
             with tracing_context(enabled=False):
                 llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.1)
 
@@ -131,7 +134,7 @@ class ChatFormatter:
 
 class StreamingHelper:
     """Unified streaming pattern for agents."""
-    
+
     @staticmethod
     async def stream_llm_response(llm, messages):
         """
@@ -139,16 +142,16 @@ class StreamingHelper:
         Returns the full accumulated response.
         """
         full_response = ""
-        
+
         async for chunk in llm.astream(messages):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
-        
+
         return full_response.strip()
 
 
-#future addition, move all imports at the beginning of the file and check if everything works.
+# future addition, move all imports at the beginning of the file and check if everything works.
 
-#global instances for easy import
+# global instances for easy import
 chat_formatter = ChatFormatter()
 streaming_helper = StreamingHelper()

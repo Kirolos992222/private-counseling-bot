@@ -20,6 +20,7 @@ from create_chroma_documents import ChromaDocumentCreator
 
 from app.core.retrievers.child_parent_splitter import ChildParentSplitter
 
+
 class SmartPipelineRunner:
     def __init__(self, force_run=False):
         self.force_run = force_run
@@ -27,7 +28,9 @@ class SmartPipelineRunner:
         self.data_dir = project_root / "data"
         self.fingerprint_file = self.data_dir / "raw" / "programs_fingerprint.json"
         self.programs_file = self.data_dir / "programs" / "programs.json"
-        self.result_file = project_root / "pipeline_result.json"  # Save to root directory
+        self.result_file = (
+            project_root / "pipeline_result.json"
+        )  # Save to root directory
         self.vector_store_path = self.data_dir / "vector_store" / "combined_collections"
 
     def generate_fingerprint(self, file_path):
@@ -35,7 +38,7 @@ class SmartPipelineRunner:
         file_path = Path(file_path)
         if not file_path.exists():
             return None
-        
+
         with open(file_path, "r", encoding="utf-8") as f:
             content = f.read()
             return hashlib.sha256(content.encode()).hexdigest()
@@ -91,9 +94,9 @@ class SmartPipelineRunner:
 
     def run(self):
         """Main pipeline runner"""
-        print("\n" + "="*70)
+        print("\n" + "=" * 70)
         print("🚀 SMART PIPELINE RUNNER")
-        print("="*70 + "\n")
+        print("=" * 70 + "\n")
 
         try:
             # Step 1-8: Always run full data pipeline (API → programs.json)
@@ -110,7 +113,9 @@ class SmartPipelineRunner:
 
             # Load previous fingerprint
             previous_fingerprint = self.load_previous_fingerprint()
-            print(f"   Previous: {(previous_fingerprint[:16] + '...') if previous_fingerprint else 'None'}\n")
+            print(
+                f"   Previous: {(previous_fingerprint[:16] + '...') if previous_fingerprint else 'None'}\n"
+            )
 
             # Compare fingerprints
             if not self.force_run and current_fingerprint == previous_fingerprint:
@@ -146,31 +151,37 @@ class SmartPipelineRunner:
             # Step 10: Run child-parent splitter and create vector stores
             print("📝 Step 10: Creating vector stores...")
             self.clean_vector_store()
-            
+
             splitter = ChildParentSplitter(
                 str(self.data_dir / "chroma_documents" / "chroma_documents.json"),
-                "## 📅 Detailed Program Information"
+                "## 📅 Detailed Program Information",
             )
             splitter.create_child_documents()
-            splitter.save_parent_documents(str(self.data_dir / "parents" / "parent_documents.json"))
-            
+            splitter.save_parent_documents(
+                str(self.data_dir / "parents" / "parent_documents.json")
+            )
+
             programs_coll, spec_coll = splitter.create_vectorstore(
                 persist_directory=str(self.vector_store_path)
             )
-            
+
             print(f"✅ Vector stores created:")
-            print(f"   - Programs collection: {len(programs_coll.get()['ids'])} documents")
-            print(f"   - Specializations collection: {len(spec_coll.get()['ids'])} documents\n")
+            print(
+                f"   - Programs collection: {len(programs_coll.get()['ids'])} documents"
+            )
+            print(
+                f"   - Specializations collection: {len(spec_coll.get()['ids'])} documents\n"
+            )
 
             # Save fingerprint and results
             stats = {
                 "programs_processed": program_count,
-                "child_documents": len(programs_coll.get()['ids']),
-                "specialization_documents": len(spec_coll.get()['ids']),
+                "child_documents": len(programs_coll.get()["ids"]),
+                "specialization_documents": len(spec_coll.get()["ids"]),
             }
-            
+
             self.save_fingerprint(current_fingerprint, stats)
-            
+
             result = {
                 "status": "completed",
                 "stats": stats,
@@ -179,17 +190,18 @@ class SmartPipelineRunner:
             }
             self.save_result(result)
 
-            print("="*70)
+            print("=" * 70)
             print("✅ PIPELINE COMPLETED SUCCESSFULLY")
-            print("="*70 + "\n")
-            
+            print("=" * 70 + "\n")
+
             return result
 
         except Exception as e:
             print(f"\n Pipeline failed: {str(e)}")
             import traceback
+
             traceback.print_exc()
-            
+
             result = {
                 "status": "failed",
                 "error": str(e),
