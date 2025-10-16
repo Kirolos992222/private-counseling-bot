@@ -1,3 +1,4 @@
+import shutil
 from get_tables import fetch_and_save_filtered_data
 from data_loaders import load_tables
 from create_mappings import create_mappings
@@ -11,6 +12,7 @@ from data_enrichers import (
 from specialization_extractors import create_specializations_json
 from programs_generator import program_md_generator
 from specializations_generator import specialization_md_generator
+from create_vdb import create_vectorstore
 
 
 def run_full_pipeline():
@@ -62,14 +64,23 @@ def run_full_pipeline():
     print(
         f"PIPELINE COMPLETE - Processed {len(data)} programs and {len(specializations_data)} specializations"
     )
-    print("=" * 60 + "\n")
 
     print("=" * 60)
     program_md_generator()
     print(f"Generated programs markdowns")
-    print("=" * 60 + "\n")
+    print("=" * 60)
     specialization_md_generator()
     print(f"Generated specializations markdowns")
+    print("=" * 60 + "\n")
+
+    print("Step 9: Cleaning up old vector store...")
+    shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
+
+    print("Step 10: Creating vector database...")
+    programs_coll, spec_coll = create_vectorstore(
+        persist_directory="vector_store/combined_collections"
+    )
+    print("Vector database created")
     print("=" * 60 + "\n")
 
     return data
