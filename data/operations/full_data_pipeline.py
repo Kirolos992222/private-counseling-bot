@@ -6,61 +6,72 @@ from data_enrichers import (
     add_specializations_and_prices,
     school_field_type_matcher,
     school_type_field_adder,
-    program_mapper
+    program_mapper,
 )
 from specialization_extractors import create_specializations_json
+from programs_generator import program_md_generator
+from specializations_generator import specialization_md_generator
 
 
 def run_full_pipeline():
     """
     Run the complete data processing pipeline.
     """
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)
     print(" STARTING FULL DATA PIPELINE")
-    print("="*60 + "\n")
-    
-    
+    print("=" * 60 + "\n")
+
     print("Step 1: Fetching data from API...")
-    fetch_and_save_filtered_data(output_path="data/raw/new_tables.json")
+    fetch_and_save_filtered_data(output_path="raw/new_tables.json")
     print()
-    
+
     print("Step 2: Loading tables...")
-    tables = load_tables("data/raw/new_tables.json")
+    tables = load_tables("raw/new_tables.json")
     print()
-    
+
     print("Step 3: Creating mappings...")
     mappings = create_mappings(tables)
     print(" Mappings created")
     print()
-    
+
     print("Step 4: Creating program data structure...")
     data = create_program_data(tables, mappings)
     print()
-    
+
     print("Step 5: Adding specializations and prices...")
     data = add_specializations_and_prices(data)
     print()
-    
+
     print("Step 6: Matching schools with types and fields...")
     school_field_type_matcher(data)
     print()
-    
+
     print("Step 7: Adding school types and fields to programs...")
     data = school_type_field_adder(data)
     print()
-    
+
     print("Step 8: Classifying programs and applying business rules...")
     data = program_mapper(data)
     print()
-    
+
     print("intermediary step")
     specializations_data = create_specializations_json(data)
     print()
-    
-    print("="*60)
-    print(f"PIPELINE COMPLETE - Processed {len(data)} programs and {len(specializations_data)} specializations")
-    print("="*60 + "\n")
-    
+
+    print("=" * 60)
+    print(
+        f"PIPELINE COMPLETE - Processed {len(data)} programs and {len(specializations_data)} specializations"
+    )
+    print("=" * 60 + "\n")
+
+    print("=" * 60)
+    program_md_generator()
+    print(f"Generated programs markdowns")
+    print("=" * 60 + "\n")
+    specialization_md_generator()
+    print(f"Generated specializations markdowns")
+    print("=" * 60 + "\n")
+
     return data
 
 
