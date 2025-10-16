@@ -1,10 +1,9 @@
 from app.core.src.workflow import bot
-from app.api.helpers.chat_helpers import get_summarized_chat_history, summarize_response
 from typing import Optional
 import json
 from app.api.services.conversation_services import ConversationService
 from app.api.services.message_services import MessageService
-
+from utils.formatting_utils import summarize_response
 
 class ChatService:
     def __init__(self, conversation_id: str):
@@ -12,7 +11,7 @@ class ChatService:
         self.conversation_id = conversation_id
         self.conversation_service = ConversationService()
         self.message_service = MessageService()
-        self.conversation_messages = get_summarized_chat_history(self.conversation_id)
+        self.conversation_messages = self.message_service.get_conversation_messages(self.conversation_id)
 
     def _save_excluded_ids(self, agent_excluded_ids):
         try:
@@ -50,9 +49,17 @@ class ChatService:
             async for chunk in bot.stream_workflow(
                 user_input, self.get_excluded_ids(), self.conversation_messages
             ):
-                full_response += chunk
-                escaped_chunk = json.dumps(chunk, ensure_ascii=False)
-                yield f"data: {escaped_chunk}\n\n"
+                if isinstance(chunk, str):
+                    full_response += chunk
+                    escaped_chunk = json.dumps(chunk, ensure_ascii=False)
+                    yield f"data: {escaped_chunk}\n\n"
+                elif isinstance(chunk, dict):
+                # Convert dict to string or handle metadata
+                    if "__stream_complete__" not in chunk:
+                        chunk_str = str(chunk)
+                        full_response += chunk_str
+                        escaped_chunk = json.dumps(chunk_str, ensure_ascii=False)
+                        yield f"data: {escaped_chunk}\n\n"
 
             metadata = bot.get_stream_metadata()
 

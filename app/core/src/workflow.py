@@ -5,7 +5,7 @@ from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List
-from utils.formatting_utils import chat_formatter
+from utils.formatting_utils import convert_db_messages_to_langchain
 
 
 def concatenate_strings(outputs: list):
@@ -120,10 +120,7 @@ class WorkFlow:
             all_messages = []
             if conversation_messages and isinstance(conversation_messages, list):
                 # Convert database format to LangChain messages
-                converted_messages = chat_formatter.convert_db_messages_to_langchain(
-                    conversation_messages
-                )
-                all_messages.extend(converted_messages)
+                converted_messages = convert_db_messages_to_langchain(conversation_messages)
 
             # Extract query text - this is the critical part
             query_text = ""
