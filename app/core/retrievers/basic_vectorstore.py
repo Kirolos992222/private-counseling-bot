@@ -1,13 +1,11 @@
 from abc import ABC
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
-from app.config.vectorstore_config import VectorStoreConfig
 import chromadb
 import logging
 import time
 import hashlib
 import os
-from pathlib import Path
 from threading import Lock
 
 

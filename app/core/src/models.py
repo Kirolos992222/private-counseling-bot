@@ -6,7 +6,7 @@ from langgraph.graph.message import add_messages
 
 class State(TypedDict):
     query: str
-    messages: Annotated[list, add_messages]
+    messages: List[str]
     query_type: str | None
     content: List[str] | None
     response: str | None

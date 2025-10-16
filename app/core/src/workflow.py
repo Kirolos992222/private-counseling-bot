@@ -8,28 +8,6 @@ from typing import Optional, List
 from utils.formatting_utils import convert_db_messages_to_langchain
 
 
-def concatenate_strings(outputs: list):
-    """
-    Concatenate streaming outputs into a single string.
-    Handles various output types from streaming generators.
-    """
-    if not outputs:
-        return ""
-
-    result = []
-    for output in outputs:
-        if isinstance(output, str):
-            result.append(output)
-        elif isinstance(output, dict):
-            # Skip the completion marker completely
-            if "__stream_complete__" not in output:
-                result.append(str(output))
-        else:
-            result.append(str(output))
-
-    return "".join(result)
-
-
 class WorkFlow:
 
     def __init__(self):
@@ -50,10 +28,10 @@ class WorkFlow:
 
         # Add nodes
         graph.add_node("rewrite_query", self.rewrite_query_agent)
+        graph.add_node("query_classification", self.query_classification_agent)
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("follow_up", self.follow_up_agent)
-        graph.add_node("query_classification", self.query_classification_agent)
         graph.add_node("child_parent_retriever", self.child_parent_retriever_agent)
         graph.add_node(
             "filter_parameters_extraction", self.filter_parameters_extraction_agent
@@ -67,10 +45,12 @@ class WorkFlow:
 
         # Five-way conditional routing
         graph.add_conditional_edges(
-            "query_classification",
-            lambda state: state.get("question_category", "general"),
+            "query_classification",  # Analyzes and categorizes the user's question
+            lambda state: state.get(
+                "question_category", "general"
+            ),  # Extracts the question_category from the current state. If no category is found, it defaults to "general"
             {
-                "program_selection": "filter_parameters_extraction",
+                "program_selection": "filter_parameters_extraction",  # Destination mapping
                 "rules": "rules",
                 "follow_up": "follow_up",
                 "general": "general_question",
@@ -78,18 +58,18 @@ class WorkFlow:
             },
         )
 
-        graph.add_edge("primo_arrivant_agent", END)
-        graph.add_edge("general_question", END)
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
-
+        graph.add_edge("general_question", END)
+        graph.add_edge("primo_arrivant_agent", END)
         graph.add_edge("filter_parameters_extraction", "child_parent_retriever")
+
         graph.add_edge("child_parent_retriever", "sg_bot")
         graph.add_edge("sg_bot", END)
 
         return graph.compile()
 
-    @traceable(name="Counseling-Bot", reduce_fn=concatenate_strings)
+    @traceable(name="Counseling-Bot")
     async def stream_workflow(
         self,
         user_message,
@@ -117,43 +97,23 @@ class WorkFlow:
             self.current_run_id = str(current_run.id) if current_run else None
 
             # Handle conversation messages safely
-            all_messages = []
-            if conversation_messages and isinstance(conversation_messages, list):
+            if conversation_messages:
                 # Convert database format to LangChain messages
-                converted_messages = convert_db_messages_to_langchain(conversation_messages)
-
-            # Extract query text - this is the critical part
-            query_text = ""
-
-            # ONLY accept strings for user_message
-            if isinstance(user_message, str) and user_message.strip():
-                query_text = user_message.strip()
-            else:
-                # This should not happen if ChatService is working correctly
-                raise ValueError(
-                    f"user_message must be a string, got {type(user_message)}: {repr(user_message)}"
+                converted_messages = convert_db_messages_to_langchain(
+                    conversation_messages
                 )
-
-            # Create HumanMessage with the string content
-            try:
-                current_user_msg = HumanMessage(content=query_text)
-                all_messages.append(current_user_msg)
-            except Exception as e:
-                print(f"ERROR creating HumanMessage with content: '{query_text}'")
-                raise e
-
+            else:
+                converted_messages = []
             # Make defensive copy to prevent input mutation
             safe_excluded_ids = (excluded_ids or []).copy()
 
-            print(f"Initial excluded_ids: {excluded_ids}")
-            print(f"DEBUG workflow initial state:")
-            print(f"  excluded_ids parameter: {excluded_ids}")
-            print(f"  type: {type(excluded_ids)}")
-            print(f"  len: {len(excluded_ids) if excluded_ids else 'None'}")
+            print(f"excluded_ids parameter: {excluded_ids}")
+            print(f"type: {type(excluded_ids)}")
+            print(f"len: {len(excluded_ids) if excluded_ids else 'None'}")
 
             initial_state = State(
-                query=query_text,
-                messages=all_messages,
+                query=user_message,
+                messages=converted_messages,
                 excluded_ids=safe_excluded_ids,
             )
 
@@ -209,9 +169,9 @@ class WorkFlow:
         }
 
         print(f"DEBUG get_stream_metadata returning:")
-        print(f"  completed: {metadata['completed']}")
-        print(f"  excluded_ids: {metadata['excluded_ids']}")
-        print(f"  rewritten_query: {metadata['rewritten_query']}")
+        print(f"completed: {metadata['completed']}")
+        print(f"excluded_ids: {metadata['excluded_ids']}")
+        print(f"rewritten_query: {metadata['rewritten_query']}")
 
         return metadata
 

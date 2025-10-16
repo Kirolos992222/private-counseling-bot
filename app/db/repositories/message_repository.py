@@ -79,7 +79,6 @@ class MessageRepository(BaseConnection, IBaseRepository):
                 msg["_id"] = str(msg["_id"])
                 if isinstance(msg["conversation_id"], ObjectId):
                     msg["conversation_id"] = str(msg["conversation_id"])
-
             return messages
         except Exception as e:
             self.logger.error(
