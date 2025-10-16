@@ -6,8 +6,8 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import os
 
-chroma_documents_path = "data/chroma_documents/chroma_documents.json"
-specialization_path = "data/chroma_documents/specialization_chroma_documents.json"
+chroma_documents_path = "chroma_documents/chroma_documents.json"
+specialization_path = "chroma_documents/specialization_chroma_documents.json"
 
 
 def convert_to_documents(documents_list):
@@ -24,7 +24,7 @@ def convert_to_documents(documents_list):
 
 def create_vectorstore(persist_directory):
     model_name = "intfloat/e5-large"
-    model_kwargs = {"device": "cpu"}
+    model_kwargs = {"device": "cuda"}
     encode_kwargs = {"normalize_embeddings": False}
 
     # Load program documents
