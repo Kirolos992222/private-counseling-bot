@@ -1,12 +1,16 @@
 
-# 🎓 Bachelor in International Business 
+# 🎓 Acting in English
 
-**School:** INSEEC (OMNES Group)  
+**School:** Cours Florent (Galileo Group)  
 **Program Type:** Bachelor  
-**School Type:** Grande Ecole  
-**Field:** Business School  
-**Rank:** top 100  
-**Price Range:** from €9912 to €11393  
+**School Type:** Ecole Spécialisée  
+**Field:** Arts Schools  
+**Rank:** Unranked  
+**Price Range:** €8500  
+**Available Intakes:** Fall  
+**Available Campuses:** Paris  
+**Available Languages:** English, French  
+**Alternance Options:** Not_Available  
 **Available Specializations:** no specializations
         
 ## 📅 Detailed Program Information
@@ -15,13 +19,13 @@
 
 ### 📆 **INTAKE INFORMATION**
 --------------------
-**Intake Periods:** Spring
+**Intake Periods:** Fall
 
 **Program Requirements:**
 • Entry Level: BAC
 • Campuses: Paris  
 • Language: English  
-• Price: €9912.0  
+• Price: €8500.0  
 • Duration: 3.0 year(s)  
 • Alternance: Not_Available  
 • Live in EU Required: No
@@ -40,7 +44,7 @@
 • Entry Level: BAC1
 • Campuses: Paris  
 • Language: English  
-• Price: €10868.0  
+• Price: €8500.0  
 • Duration: 2.0 year(s)  
 • Alternance: Not_Available  
 • Live in EU Required: No
@@ -53,16 +57,16 @@
 
 ### 📆 **INTAKE INFORMATION**
 --------------------
-**Intake Periods:** Spring
+**Intake Periods:** Fall
 
 **Program Requirements:**
 • Entry Level: BAC2
 • Campuses: Paris  
-• Language: English  
-• Price: €10647.0  
+• Language: French  
+• Price: €8500.0  
 • Duration: 1.0 year(s)  
-• Alternance: Available  
-• Live in EU Required: Yes
+• Alternance: Not_Available  
+• Live in EU Required: No
 
 ### 🎯 **SPECIALIZATIONS**
 **No specific specializations available for this year.**

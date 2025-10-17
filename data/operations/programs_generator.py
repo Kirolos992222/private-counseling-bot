@@ -171,8 +171,15 @@ def format_year_entries(year_name, entries):
     return year_str
 
 
-def generate_markdown_content(program: Dict[str, Any]) -> str:
-    """Generate markdown content for a program using the new format."""
+def generate_markdown_content(
+    program: Dict[str, Any], child_parent_split: bool = False
+) -> str:
+    """Generate markdown content for a program using the new format.
+
+    Args:
+        program: Program data dictionary
+        child_parent_split: If True, excludes year details from markdown
+    """
     # Format data to match expected structure
     data = {
         "program_name": program.get("program", "Unknown Program"),
@@ -191,6 +198,42 @@ def generate_markdown_content(program: Dict[str, Any]) -> str:
         if year_key in year_details:
             data[year_key] = year_details[year_key]
 
+    # Extract unique campuses, languages, and alternance options from all year details
+    available_campuses = set()
+    available_languages = set()
+    available_alternance = set()
+
+    for year_key, year_entries in year_details.items():
+        for entry in year_entries:
+            # Extract campuses
+            campus_raw = entry.get("campus") or entry.get("campuses", "[]")
+            try:
+                if isinstance(campus_raw, list):
+                    available_campuses.update(campus_raw)
+                else:
+                    campus_list = (
+                        ast.literal_eval(campus_raw) if campus_raw != "[]" else []
+                    )
+                    available_campuses.update(campus_list)
+            except Exception:
+                if campus_raw and campus_raw != "[]":
+                    available_campuses.add(str(campus_raw))
+
+            # Extract languages
+            language = entry.get("intake_language") or entry.get("language", "")
+            if language and language != "N/A":
+                available_languages.add(language)
+
+            # Extract alternance options
+            alternance = entry.get("alternance", "")
+            if alternance and alternance != "Not Available":
+                available_alternance.add(alternance)
+
+    # Convert sets to sorted lists, filtering out empty values
+    available_campuses = sorted([c for c in available_campuses if c])
+    available_languages = sorted([l for l in available_languages if l])
+    available_alternance = sorted([a for a in available_alternance if a])
+
     # Convert price range format
     price_range = data.get("price_range", "N/A")
     if price_range != "N/A":
@@ -205,24 +248,38 @@ def generate_markdown_content(program: Dict[str, Any]) -> str:
 **Field:** {data['field']}  
 **Rank:** {"Not Ranked" if data.get("rank") == "0" else data.get("rank")}  
 **Price Range:** {price_range}  
+**Available Intakes:** {', '.join(program.get("available_intakes", [])) if program.get("available_intakes") else "N/A"}  
+**Available Campuses:** {', '.join(available_campuses) if available_campuses else "N/A"}  
+**Available Languages:** {', '.join(available_languages) if available_languages else "N/A"}  
+**Alternance Options:** {', '.join(available_alternance) if available_alternance else "N/A"}  
 **Available Specializations:** {', '.join(data.get("specializations", [])) if isinstance(data.get("specializations"), list) else data.get("specializations", "N/A")}
         """
 
     # Add the detailed program information section heading (for child-parent split)
     detailed_section = "\n## 📅 Detailed Program Information\n"
 
-    years = []
-    # Handle year data
-    for year_key in sorted([k for k in data.keys() if k.startswith("year_")]):
-        if year_key in data:
-            years.append(format_year_entries(year_key, data[year_key]))
+    # Conditionally include year details based on child_parent_split parameter
+    if not child_parent_split:
+        years = []
+        # Handle year data
+        for year_key in sorted([k for k in data.keys() if k.startswith("year_")]):
+            if year_key in data:
+                years.append(format_year_entries(year_key, data[year_key]))
 
-    return (
-        header + detailed_section + "\n".join(years) + f"--------End of program--------"
-    )
+        return (
+            header
+            + detailed_section
+            + "\n".join(years)
+            + f"--------End of program--------"
+        )
+    else:
+        # For child+parent split, return only the header without year details
+        return header + f"--------End of program--------"
 
 
-def create_document(program: Dict[str, Any]) -> Dict[str, Any]:
+def create_document(
+    program: Dict[str, Any], child_parent_split: bool = False
+) -> Dict[str, Any]:
     """Create a Document dictionary for ChromaDB."""
     school = program.get("school", "Unknown School")
     school_type = program.get("school_type", "Unknown")
@@ -231,7 +288,7 @@ def create_document(program: Dict[str, Any]) -> Dict[str, Any]:
     # Get program type from data (fallback to extraction if not available)
     program_type = program.get("program_type")
 
-    page_content = generate_markdown_content(program)
+    page_content = generate_markdown_content(program, child_parent_split)
 
     # Create document structure as dictionary
     document = {
@@ -249,14 +306,15 @@ def create_document(program: Dict[str, Any]) -> Dict[str, Any]:
 def program_md_generator(
     input_file: str = "programs/programs.json",
     output_file: str = "chroma_documents/chroma_documents_programs.json",
+    child_parent_split: bool = False,
 ):
     programs = load_data(input_file)
     json_documents = []
     markdowns = []
     parent_documents = defaultdict()
     for program in programs:
-        document, page_content = create_document(program)
-        parent_documents[program.get("program_id")] = str(program)
+        document, page_content = create_document(program, child_parent_split)
+        parent_documents[str(program.get("program_id"))] = str(program)
 
         json_documents.append(document)
         markdowns.append(page_content)
@@ -281,3 +339,7 @@ def program_md_generator(
         json.dump(json_documents, f, ensure_ascii=False, indent=2)
 
     return json_documents
+
+
+if __name__ == "__main__":
+    program_md_generator()

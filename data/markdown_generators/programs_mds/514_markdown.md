@@ -1,12 +1,16 @@
 
-# 🎓 MSc in Logistics, Supply Chain & Purchasing
+# 🎓 MSc Stratégie et Développement des Ressources Humaines
 
-**School:** Rennes School of Business  
+**School:** EXCELIA Business School  
 **Program Type:** MSc  
 **School Type:** Grande Ecole  
 **Field:** Business School  
-**Rank:** Unranked  
-**Price Range:** from €14000 to €18000  
+**Rank:** top 20  
+**Price Range:** from €12900 to €15000  
+**Available Intakes:** Fall  
+**Available Campuses:** Tours  
+**Available Languages:** French  
+**Alternance Options:** Available  
 **Available Specializations:** no specializations
         
 ## 📅 Detailed Program Information
@@ -19,12 +23,12 @@
 
 **Program Requirements:**
 • Entry Level: BAC3
-• Campuses: Rennes  
-• Language: English  
-• Price: €14000.0  
+• Campuses: Tours  
+• Language: French  
+• Price: €12900.0  
 • Duration: 2.0 year(s)  
-• Alternance: Not_Available  
-• Live in EU Required: No
+• Alternance: Available  
+• Live in EU Required: Yes
 
 ### 🎯 **SPECIALIZATIONS**
 **No specific specializations available for this year.**
@@ -38,12 +42,12 @@
 
 **Program Requirements:**
 • Entry Level: BAC4
-• Campuses: Rennes  
-• Language: English  
-• Price: €18000.0  
+• Campuses: Tours  
+• Language: French  
+• Price: €15000.0  
 • Duration: 1.0 year(s)  
-• Alternance: Not_Available  
-• Live in EU Required: No
+• Alternance: Available  
+• Live in EU Required: Yes
 
 ### 🎯 **SPECIALIZATIONS**
 **No specific specializations available for this year.**

@@ -66,7 +66,7 @@ def run_full_pipeline():
     )
 
     print("=" * 60)
-    program_md_generator()
+    program_md_generator(child_parent_split=True)
     print(f"Generated programs markdowns")
     print("=" * 60)
     specialization_md_generator()
@@ -78,7 +78,7 @@ def run_full_pipeline():
 
     print("Step 10: Creating vector database...")
     programs_coll, spec_coll = create_vectorstore(
-        persist_directory="vector_store/combined_collections"
+        persist_directory="vector_store/combined_collections_v2"
     )
     print("Vector database created")
     print("=" * 60 + "\n")

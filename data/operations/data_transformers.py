@@ -35,12 +35,20 @@ def create_program_data(tables, mappings):
 
         dummy_dict["program_id"] = 0
 
-        # Initialize year_details dictionary
+        # Initialize year_details dictionary and available_intakes set
         year_details = {}
+        available_intakes = set()
 
         for program_intake in tables["program_intakes"]:
             if program_intake["program_id"] == program_id:
                 program_intakes_temp.append(program_intake)
+
+                # Collect intake names for available_intakes (filter out None values)
+                if (
+                    "program_intake" in program_intake
+                    and program_intake["program_intake"] is not None
+                ):
+                    available_intakes.add(program_intake["program_intake"])
 
                 # Remove unwanted keys
                 keys_to_exclude = {"program_id", "intake_id", "year_id"}
@@ -81,6 +89,11 @@ def create_program_data(tables, mappings):
 
         # Add year_details to dummy_dict instead of individual year keys
         dummy_dict["year_details"] = year_details
+
+        # Add available_intakes only if not empty
+        if available_intakes:
+            dummy_dict["available_intakes"] = sorted(list(available_intakes))
+
         dummy_data.append(dummy_dict)
 
     save_json_file("programs/raw_data.json", dummy_data)

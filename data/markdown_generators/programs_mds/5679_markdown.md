@@ -1,12 +1,16 @@
 
-# 🎓 Mastère Gestion de production 3D
+# 🎓 Mastère Marketing et Développement Durable
 
-**School:** IIM La grande école du digital   
+**School:** ESG ACT (GALILEO Group)  
 **Program Type:** less selective master  
 **School Type:** Ecole Spécialisée  
-**Field:** Engineering  
+**Field:** Business School  
 **Rank:** Unranked  
-**Price Range:** €8700  
+**Price Range:** €9700  
+**Available Intakes:** Fall  
+**Available Campuses:** Paris  
+**Available Languages:** French  
+**Alternance Options:** Available  
 **Available Specializations:** no specializations
         
 ## 📅 Detailed Program Information
@@ -21,7 +25,7 @@
 • Entry Level: BAC3
 • Campuses: Paris  
 • Language: French  
-• Price: €8700.0  
+• Price: €9700.0  
 • Duration: 2.0 year(s)  
 • Alternance: Available  
 • Live in EU Required: Yes
@@ -40,7 +44,7 @@
 • Entry Level: BAC4
 • Campuses: Paris  
 • Language: French  
-• Price: €8700.0  
+• Price: €9700.0  
 • Duration: 1.0 year(s)  
 • Alternance: Available  
 • Live in EU Required: Yes
