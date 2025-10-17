@@ -8,8 +8,8 @@ from utils.logging_info import get_logger
 from .llms import *
 from utils.formatting_utils import (
     streaming_helper,
-    convert_db_messages_to_langchain,
-    summarize_response,
+    format_content
+
 )
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
@@ -275,12 +275,13 @@ async def sg_bot_agent(state: State) -> dict:
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
     content = state.get("content")
+    formatted_content = format_content(content)
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
     prompt = pull_prompt_from_langsmith("system-prompt")
 
     combined_prompt = prompt.format(
-        user_input=user_input, chat_history=chat_history, content=content
+        user_input=user_input, chat_history=chat_history, content=formatted_content
     )
     messages = [HumanMessage(content=combined_prompt)]
     try:
