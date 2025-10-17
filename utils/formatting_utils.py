@@ -11,7 +11,7 @@ def convert_db_messages_to_langchain(messages):
             history.append(f'assistant: {message["summary"]}')
         else:
             history.append(message)
-    return history
+    return "".join(history)
 
 
 def summarize_response(response_content: str) -> str:
@@ -36,6 +36,12 @@ def summarize_response(response_content: str) -> str:
                 if len(response_content) > 200
                 else response_content
             )
+def format_content(content):
+    """
+    Format the content for better readability.
+    """
+    if isinstance(content, list):
+        return "\n".join([f"{item}" for item in content])
 
 
 class StreamingHelper:
