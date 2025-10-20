@@ -96,6 +96,7 @@ class ChildParentRetriever(RetrieverInterface):
         self.program_selection = program_selection
         self.specialization = specialization
         self.embedding_name = embedding_name
+
         self.full_retriever = FilterRetriever(
             self.program_selection, self.embedding_name
         )
@@ -130,7 +131,7 @@ class ChildParentRetriever(RetrieverInterface):
             with open(self.parent_json_directory, "r") as f:
                 parent_data = json.load(f)
 
-            ids = [doc.metadata["id"] for doc in children_docs]
+            ids = [doc.metadata["program_id"] for doc in children_docs]
 
             results = []
             for doc_id, document in parent_data.items():
@@ -180,7 +181,7 @@ class ChildParentRetriever(RetrieverInterface):
             with open(self.parent_json_directory, "r") as f:
                 parent_docs = json.load(f)
 
-            ids = [doc.metadata["id"] for doc in children_docs]
+            ids = [str(doc.metadata["program_id"]) for doc in children_docs]
 
             results = []
             for doc_id, document in parent_docs.items():
