@@ -6,11 +6,7 @@ from dotenv import load_dotenv
 import asyncio
 from utils.logging_info import get_logger
 from .llms import *
-from utils.formatting_utils import (
-    streaming_helper,
-    format_content
-
-)
+from utils.formatting_utils import streaming_helper, format_content
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
 
@@ -238,8 +234,10 @@ async def child_parent_retriever_agent(state: State) -> dict:
         exclude_ids = state.get("excluded_ids", [])
         k = state.get("dynamic_k", 10)
         retriever_intent = state.get("retriever_intent", "NEW")
-        # if retriever_intent == "NEW" else False
-        exclude = True
+        if retriever_intent == "NEW":
+            exclude = True
+        else:
+            exclude = False
 
         retriever = ChildParentRetriever(
             os.getenv("program_selection"),
@@ -259,7 +257,8 @@ async def child_parent_retriever_agent(state: State) -> dict:
         )
         if exclude:
             ids = results.get("ids", [])
-
+        else:
+            ids = []
         content = results.get("content", [])
         return {"content": content, "excluded_ids": ids}
     except Exception as e:
