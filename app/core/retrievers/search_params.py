@@ -40,7 +40,7 @@ def child_parent_retriever_search_params(program_types, k, exclude_ids):
         search_params, Dict
     """
     search_params = {}
-    k += 3
+    k += 1
     # if program types is not empty
     if program_types:
         search_params["search_type"] = "mmr"
