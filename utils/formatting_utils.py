@@ -36,12 +36,13 @@ def summarize_response(response_content: str) -> str:
                 if len(response_content) > 200
                 else response_content
             )
+
+
 def format_content(content):
     """
-    Format the content for better readability.
+    Format the content fo better readability.
     """
-    if isinstance(content, list):
-        return "\n".join([f"{item}" for item in content])
+    return "\n".join([f"{item}" for item in content])
 
 
 class StreamingHelper:
