@@ -19,6 +19,7 @@ class State(TypedDict):
     primo_arrivant: str | None
     price_campus_info: dict | None
 
+
 class QueryClassifier(BaseModel):
     is_program_selection: Literal[True, False] = Field(
         ..., description="binary classifier for programs"
@@ -82,12 +83,23 @@ class RetrieverIntentOutput(BaseModel):
         ..., description="Intent for the retriever: REPEAT or NEW"
     )
 
+
 class DocumentMatchResponse(BaseModel):
     matched_ids: list[str] = Field(
         ..., description="List of document IDs that match the query"
     )
 
+
 class PriceCampusExtraction(BaseModel):
-    price: Optional[int] = Field(default=None, description="price in euros, null if not mentioned")
-    campus: Optional[list[str]] = Field(default=None, description="list of campus locations, null if not mentioned")
-    price_condition: Optional[str] = Field(default=None, description="one of 'gt', 'lte', or null")
+    price: Optional[int] = Field(
+        default=None, description="price in euros, null if not mentioned"
+    )
+    campus: Optional[list[str]] = Field(
+        default=None, description="list of campus locations, null if not mentioned"
+    )
+    price_condition: Optional[str] = Field(
+        default=None, description="one of 'gt', 'lte', or null"
+    )
+    languages: str | None = Field(
+        default=None, description="language of instruction, null if not mentioned"
+    )
