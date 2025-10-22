@@ -105,6 +105,33 @@ def add_campuses(data):
     print("✅ Added campuses, saved to programs/programs.json")
     return data
 
+def add_language(data):
+    """
+    Add languages list to each program containing all unique languages across all years.
+    Moved from full_data_pipeline.py DataProcessor.add_language()
+    """
+    for entry in data:
+        # Set to store unique languages
+        all_languages = set()
+
+        # Access year data from year_details structure
+        year_details = entry.get("year_details", {})
+
+        for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
+            if year_key in year_details:
+                for year_data in year_details[year_key]:
+                    if isinstance(year_data, dict) and "intake_language" in year_data:
+                        language = year_data["intake_language"]
+                        if language and language.strip():
+                            all_languages.add(language.strip())
+
+        # Convert set to sorted list and add to entry
+        entry["languages"] = str(sorted(list(all_languages)) if all_languages else [])
+
+    save_json_file("programs/programs.json", data)
+    print("✅ Added languages, saved to programs/programs.json")
+    return data
+
 
 def school_field_type_matcher(data):
     """

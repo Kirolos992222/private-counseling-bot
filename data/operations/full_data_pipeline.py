@@ -9,6 +9,7 @@ from data_enrichers import (
     school_type_field_adder,
     program_mapper,
     add_campuses,
+    add_language,
 )
 from specialization_extractors import create_specializations_json
 from programs_generator import program_md_generator
@@ -50,15 +51,19 @@ def run_full_pipeline():
     data = add_campuses(data)
     print()
 
-    print("Step 7: Matching schools with types and fields...")
+    print("Step 7: Adding language information to programs...")
+    data = add_language(data)
+    print()
+
+    print("Step 8: Matching schools with types and fields...")
     school_field_type_matcher(data)
     print()
 
-    print("Step 8: Adding school types and fields to programs...")
+    print("Step 9: Adding school types and fields to programs...")
     data = school_type_field_adder(data)
     print()
 
-    print("Step 9: Classifying programs and applying business rules...")
+    print("Step 10: Classifying programs and applying business rules...")
     data = program_mapper(data)
     print()
 

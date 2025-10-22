@@ -286,6 +286,7 @@ def create_document(
     program_id = program.get("program_id", "unknown_id")
     price = program.get("price_average", "N/A")
     campuses = program.get("campuses", [])
+    languages = program.get("languages", [])
 
     # Get program type from data (fallback to extraction if not available)
     program_type = program.get("program_type")
@@ -302,6 +303,7 @@ def create_document(
             "school_name": school,
             "price": price,
             "campuses": str(campuses),
+            "languages": str(languages),
         },
     }
     return document, page_content

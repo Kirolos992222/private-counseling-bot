@@ -66,6 +66,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
             "school_name": school,
             "price": price,
             "campuses": str(campus),
+            "languages": language,
         },
     }
     return document, markdown_template
