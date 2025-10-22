@@ -1,3 +1,4 @@
+from multiprocessing import context
 from langchain_core.messages import HumanMessage
 from app.core.src.models import *
 from app.core.src.prompts import *
@@ -234,6 +235,8 @@ async def child_parent_retriever_agent(state: State) -> dict:
         rewritten_query = state.get("rewritten_query", "")
         program_type = state.get("program_type", [])
         exclude_ids = state.get("excluded_ids", [])
+        price_campus_info = state.get("price_campus_info")
+        k = 30
         retriever_intent = state.get("retriever_intent", "NEW")
         if retriever_intent == "NEW":
             exclude = True
@@ -248,7 +251,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         )
 
         search_params = child_parent_retriever_search_params(
-            program_type, exclude_ids, k=30
+            program_type, k, exclude_ids, price_campus_info
         )
 
         results = retriever.multiple_invoke(
@@ -296,3 +299,20 @@ async def sg_bot_agent(state: State) -> dict:
         return {
             "response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists."
         }
+
+def relevant_docs_agent(state: State) -> dict:
+    """
+    Classify the user's query into four categories: program_selection, rules, follow_up, or general.
+    """
+    content = state.get("content", [])
+    response = state.get("response", "")
+    classifier_llm = deep_seek_chat.with_structured_output(DocumentMatchResponse)
+
+    prompt = pull_prompt_from_langsmith("relevant_docs_ids")
+    combined_prompt = prompt.format(
+        response=response, documents=content
+    )
+    messages = [HumanMessage(content=combined_prompt)]
+
+    response = classifier_llm.invoke(messages).matched_ids
+    return response

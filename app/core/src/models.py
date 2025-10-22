@@ -82,6 +82,11 @@ class RetrieverIntentOutput(BaseModel):
         ..., description="Intent for the retriever: REPEAT or NEW"
     )
 
+class DocumentMatchResponse(BaseModel):
+    matched_ids: list[str] = Field(
+        ..., description="List of document IDs that match the query"
+    )
+
 class PriceCampusExtraction(BaseModel):
     price: Optional[int] = Field(default=None, description="price in euros, null if not mentioned")
     campus: Optional[list[str]] = Field(default=None, description="list of campus locations, null if not mentioned")

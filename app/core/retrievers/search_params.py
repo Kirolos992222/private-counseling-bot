@@ -1,4 +1,4 @@
-def create_filter_conditions(program_types, exclude_ids_list):
+def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=None):
     """
     Returns filtering conditions based on 'program_types', "exclude", "exclude_ids"
 
@@ -10,6 +10,15 @@ def create_filter_conditions(program_types, exclude_ids_list):
         - filter_conditions, dict
     """
     conditions = []
+        
+    if price_campus_info['price']:
+        if price_campus_info['price_condition'] == 'gt':
+            conditions.append({"price": {"$gte": price_campus_info['price']}})
+        elif price_campus_info['price_condition'] == 'lt':
+            conditions.append({"price": {"$lte": price_campus_info['price']}})
+
+    # if price_campus_info['campus']:
+    #     conditions.append({"campus": {"$in": price_campus_info['campus']}})
 
     # Always add program type filter
     conditions.append({"program_type": {"$in": program_types}})
@@ -24,7 +33,7 @@ def create_filter_conditions(program_types, exclude_ids_list):
         return {"$and": conditions}
 
 
-def child_parent_retriever_search_params(program_types, k, exclude_ids):
+def child_parent_retriever_search_params(program_types, k, exclude_ids, price_campus_info):
     """
     returns a dict with keyword arguments for the retriever, mainly 'search_type' and 'search_kwargs'
 
@@ -43,14 +52,12 @@ def child_parent_retriever_search_params(program_types, k, exclude_ids):
     k += 1
     # if program types is not empty
     if program_types:
-        search_params["search_type"] = "mmr"
 
-        conditions = create_filter_conditions(program_types, exclude_ids)
+        conditions = create_filter_conditions(program_types, exclude_ids, price_campus_info)
 
         search_params["search_kwargs"] = {
             "k": k,
             "filter": conditions,
-            "lambda_mult": 0.7,
         }
 
     else:
@@ -114,6 +121,6 @@ def filter_retriever_search_params(program_types, k):
 
         filters["program_type"] = {"$in": program_types}
 
-        search_params["search_kwargs"] = {"k": k, "filter": filters, "lambda_mult": 0.7}
+        search_params["search_kwargs"] = {"k": k, "filter": filters}
 
     return search_params
