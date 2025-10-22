@@ -10,17 +10,16 @@ def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=
         - filter_conditions, dict
     """
     conditions = []
-        
-    if price_campus_info['price']:
-        if price_campus_info['price_condition'] == 'gt':
-            conditions.append({"price": {"$gte": price_campus_info['price']}})
-        elif price_campus_info['price_condition'] == 'lt':
-            conditions.append({"price": {"$lte": price_campus_info['price']}})
 
-    # if price_campus_info['campus']:
-    #     conditions.append({"campus": {"$in": price_campus_info['campus']}})
-    if price_campus_info['languages']:
-        conditions.append({"languages": {"$contains": price_campus_info['languages']}})
+    if price_campus_info.price:
+        if price_campus_info.price_condition == "gt":
+            conditions.append({"price": {"$gte": price_campus_info.price}})
+        elif price_campus_info.price_condition == "lt":
+            conditions.append({"price": {"$lte": price_campus_info.price}})
+
+    # if price_campus_info.campus:
+    #     conditions.append({"campus": {"$in": price_campus_info.campus}})
+
     # Always add program type filter
     conditions.append({"program_type": {"$in": program_types}})
 
@@ -34,7 +33,9 @@ def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=
         return {"$and": conditions}
 
 
-def child_parent_retriever_search_params(program_types, k, exclude_ids, price_campus_info):
+def child_parent_retriever_search_params(
+    program_types, k, exclude_ids, price_campus_info
+):
     """
     returns a dict with keyword arguments for the retriever, mainly 'search_type' and 'search_kwargs'
 
@@ -54,7 +55,9 @@ def child_parent_retriever_search_params(program_types, k, exclude_ids, price_ca
     # if program types is not empty
     if program_types:
 
-        conditions = create_filter_conditions(program_types, exclude_ids, price_campus_info)
+        conditions = create_filter_conditions(
+            program_types, exclude_ids, price_campus_info
+        )
 
         search_params["search_kwargs"] = {
             "k": k,
