@@ -1,15 +1,15 @@
 
-# 🎓 MSc Supply Chain Management
+# 🎓 MSc in Leading Sustainable Transformations
 
-**School:** ISC Paris Grande École de Commerce  
+**School:** emlyon business school   
 **Program Type:** MSc  
 **School Type:** Grande Ecole  
 **Field:** Business School  
-**Rank:** top 20  
-**Price Range:** from €11500 to €14850  
+**Rank:** top 5  
+**Price Range:** €28750  
 **Available Intakes:** Fall  
 **Available Campuses:** Paris  
 **Available Languages:** English  
-**Alternance Options:** Available  
+**Alternance Options:** Not_Available  
 **Available Specializations:** no specializations
         --------End of program--------

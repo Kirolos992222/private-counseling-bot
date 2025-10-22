@@ -1,25 +1,25 @@
 
-# Travaux Publics
+# SIG, topographie et numérique
 
 ## School Information
 - **School**: ESTP
 - **School Type**: Grande Ecole
 - **Field**: Engineering
-- **Program**: Master in Engineering Grande École
+- **Program**: Programme Grande École Ingénieur
 - **School Rank**: Unranked
 
 ## Specialization Details
-- **Specialization**: Travaux Publics
-- **Academic Year**: Year 1
-- **Duration**: 2.0 year(s)
-- **Entry Level**: BAC3
+- **Specialization**: SIG, topographie et numérique
+- **Academic Year**: Year 5
+- **Duration**: 1.0 year(s)
+- **Entry Level**: BAC4
 
 ## Practical Information
-- **Campus Location(s)**: Aix-en-Provence
+- **Campus Location(s)**: Cachan, Dijon, Orléans, Troyes
 - **Language of Instruction**: French
 - **Intake Period**: ['FALL']
 - **Annual Tuition Fee**: €9,700
-- **Work-Study Program (Alternance)**: Alternance_Only
+- **Work-Study Program (Alternance)**: Not_Available
 
     --------End of specialization--------
 
