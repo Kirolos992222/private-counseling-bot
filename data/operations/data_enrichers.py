@@ -69,8 +69,40 @@ def add_specializations_and_prices(data):
         else:
             entry["price_range"] = "Price not available"
 
+        if prices:
+            entry["price_average"] = sum(prices) / len(prices)
+
     save_json_file("programs/programs.json", data)
     print("✅ Added specializations and prices, saved to programs/programs.json")
+    return data
+
+def add_campuses(data):
+    """
+    Add campuses list to each program containing all unique campuses across all years.
+    """
+    for entry in data:
+        # Set to store unique campuses
+        all_campuses = set()
+        
+        # Access year data from year_details structure
+        year_details = entry.get("year_details", {})
+        
+        for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
+            if year_key in year_details:
+                for year_data in year_details[year_key]:
+                    if isinstance(year_data, dict) and "campus" in year_data:
+                        campus_list = year_data["campus"]
+                        if isinstance(campus_list, list):
+                            # Add all campuses from this year_data to the set
+                            for campus in campus_list:
+                                if campus and campus.strip():  # Only add non-empty campuses
+                                    all_campuses.add(campus.strip())
+        
+        # Convert set to sorted list and add to entry
+        entry["campuses"] = sorted(list(all_campuses)) if all_campuses else []
+    
+    save_json_file("programs/programs.json", data)
+    print("✅ Added campuses, saved to programs/programs.json")
     return data
 
 

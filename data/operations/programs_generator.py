@@ -284,6 +284,9 @@ def create_document(
     school = program.get("school", "Unknown School")
     school_type = program.get("school_type", "Unknown")
     program_id = program.get("program_id", "unknown_id")
+    price = program.get("price_average", "N/A")
+    campuses = program.get("campuses", [])
+
 
     # Get program type from data (fallback to extraction if not available)
     program_type = program.get("program_type")
@@ -298,6 +301,8 @@ def create_document(
             "program_type": program_type,
             "school_type": school_type,
             "school_name": school,
+            "price": price,
+            "campuses": campuses,
         },
     }
     return document, page_content
@@ -312,15 +317,20 @@ def program_md_generator(
     json_documents = []
     markdowns = []
     parent_documents = defaultdict()
+    metadata_mapping = defaultdict()
     for program in programs:
         document, page_content = create_document(program, child_parent_split)
         parent_documents[str(program.get("program_id"))] = str(program)
 
         json_documents.append(document)
         markdowns.append(page_content)
+        metadata_mapping[str(document['metadata'].get("program_id"))] = document["metadata"]
 
     with open("parents/parent_documents.json", "w") as json_file:
         json.dump(parent_documents, json_file, indent=4)
+
+    with open("mappings/metadata_mapping.json", "w") as json_file:
+        json.dump(metadata_mapping, json_file, indent=4)
 
     shutil.rmtree("markdown_generators/programs_mds", ignore_errors=True)
     os.makedirs("markdown_generators/programs_mds", exist_ok=True)
