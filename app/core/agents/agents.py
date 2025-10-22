@@ -163,15 +163,11 @@ async def filter_parameters_extraction_agent(
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
-    program_extraction_prompt = pull_prompt_from_langsmith(
-        "program-extraction-prompt"
-    )
+    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
     retriever_selection_prompt = pull_prompt_from_langsmith(
         "retriever-selection-prompt"
     )
-    price_campus_extraction_prompt = pull_prompt_from_langsmith(
-        "price_campus_prompt"
-    )
+    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_campus_prompt")
 
     program_extraction_combined_prompt = program_extraction_prompt.format(
         user_input=user_input
@@ -236,7 +232,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         program_type = state.get("program_type", [])
         exclude_ids = state.get("excluded_ids", [])
         price_campus_info = state.get("price_campus_info")
-        k = 30
+        k = 45
         retriever_intent = state.get("retriever_intent", "NEW")
         if retriever_intent == "NEW":
             exclude = True
@@ -244,7 +240,8 @@ async def child_parent_retriever_agent(state: State) -> dict:
             exclude = False
 
         retriever = ChildParentRetriever(
-            os.getenv("program_selection"),
+            os.getenv("grande_ecole"),
+            os.getenv("ecole_specialisee"),
             os.getenv("specialization"),
             embeddings_name,
             json_dir,
@@ -300,6 +297,7 @@ async def sg_bot_agent(state: State) -> dict:
             "response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists."
         }
 
+
 def relevant_docs_agent(state: State) -> dict:
     """
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
@@ -309,9 +307,7 @@ def relevant_docs_agent(state: State) -> dict:
     classifier_llm = deep_seek_chat.with_structured_output(DocumentMatchResponse)
 
     prompt = pull_prompt_from_langsmith("relevant_docs_ids")
-    combined_prompt = prompt.format(
-        response=response, documents=content
-    )
+    combined_prompt = prompt.format(response=response, documents=content)
     messages = [HumanMessage(content=combined_prompt)]
 
     response = classifier_llm.invoke(messages).matched_ids
