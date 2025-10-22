@@ -78,7 +78,8 @@ class FilterRetriever(RetrieverInterface):
 class ChildParentRetriever(RetrieverInterface):
     def __init__(
         self,
-        program_selection,
+        grande_ecole,
+        ecole_specialisee,
         specialization,
         embedding_name,
         parent_json_dir,
@@ -93,12 +94,16 @@ class ChildParentRetriever(RetrieverInterface):
             - parent_json_dir, str: directory of the parent json file
             - specialization_collection, str: name of the specialization collection (optional)
         """
-        self.program_selection = program_selection
+        self.grande_ecole = grande_ecole
+        self.ecole_specialisee = ecole_specialisee
         self.specialization = specialization
         self.embedding_name = embedding_name
 
-        self.full_retriever = FilterRetriever(
-            self.program_selection, self.embedding_name
+        self.grande_ecole_retriever = FilterRetriever(
+            self.grande_ecole, self.embedding_name
+        )
+        self.ecole_specialisee_retriever = FilterRetriever(
+            self.ecole_specialisee, self.embedding_name
         )
         self.specialization_retriever = FilterRetriever(
             self.specialization, self.embedding_name
@@ -156,12 +161,16 @@ class ChildParentRetriever(RetrieverInterface):
         search_params = config.search_params
 
         try:
-            children_result = self.full_retriever.invoke(
+            grande_ecole_result = self.grande_ecole_retriever.invoke(
                 RetrieverConfig(
                     rewritten_query=rewritten_query, search_params=search_params
                 )
             )
-
+            ecole_specialisee_result = self.ecole_specialisee_retriever.invoke(
+                RetrieverConfig(
+                    rewritten_query=rewritten_query, search_params=search_params
+                )
+            )
             specialization_result = self.specialization_retriever.invoke(
                 RetrieverConfig(
                     rewritten_query=rewritten_query, search_params=search_params
@@ -170,11 +179,16 @@ class ChildParentRetriever(RetrieverInterface):
 
             # Extract content from the results
             children_docs = (
-                children_result.get("content", []) if children_result else []
+                grande_ecole_result.get("content", []) if grande_ecole_result else []
             )
             children_docs.extend(
                 specialization_result.get("content", [])
                 if specialization_result
+                else []
+            )
+            children_docs.extend(
+                ecole_specialisee_result.get("content", [])
+                if ecole_specialisee_result
                 else []
             )
 
