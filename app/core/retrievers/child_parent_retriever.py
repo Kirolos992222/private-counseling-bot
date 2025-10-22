@@ -97,28 +97,36 @@ def create_filtered_retriever(
         child_parent_splitter,
     )
     filter_keyword = state.get("program_type")
+    price_campus_info = state.get("price_campus_info")
 
     # Use dynamic k if available, otherwise fall back to config k, then default
     dynamic_k = state.get("dynamic_k")
     k_value = dynamic_k if dynamic_k is not None else (config.k if config.k else 10)
 
-    if filter_keyword and not excluder:
+    if filter_keyword and not excluder :
         retriever = vectorstore.as_retriever(
-            search_type="mmr",
             search_kwargs={
                 "k": k_value,
                 "filter": {"program_type": {"$in": filter_keyword}},
-                "lambda_mult": 0.8,
             },
         )
     else:
         filter_conditions = []
 
-        if exclude_ids:
+        if exclude_ids and excluder:
             filter_conditions.append({"id": {"$nin": exclude_ids}})
 
         if filter_keyword:
             filter_conditions.append({"program_type": {"$in": filter_keyword}})
+        
+        if price_campus_info['price']:
+            if price_campus_info['price_condition'] == 'gt':
+                filter_conditions.append({"price": {"$gt": price_campus_info['price']}})
+            elif price_campus_info['price_condition'] == 'lte':
+                filter_conditions.append({"price": {"$lte": price_campus_info['price']}})
+
+        if price_campus_info['campus']:
+            filter_conditions.append({"campus": {"$in": price_campus_info['campus']}})
 
         # Only apply filter if there are actual filter criteria
         if filter_conditions:
@@ -129,20 +137,16 @@ def create_filtered_retriever(
                 filters = filter_conditions[0]
 
             retriever = vectorstore.as_retriever(
-                search_type="mmr",
                 search_kwargs={
                     "k": k_value,
                     "filter": filters,
-                    "lambda_mult": 0.8,
                 },
             )
         else:
             # No filters to apply, use basic retriever
             retriever = vectorstore.as_retriever(
-                search_type="mmr",
                 search_kwargs={
                     "k": k_value,
-                    "lambda_mult": 0.8,
                 },
             )
     return retriever
