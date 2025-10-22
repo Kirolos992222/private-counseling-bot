@@ -1,4 +1,4 @@
-from typing import Literal, Annotated, List
+from typing import Literal, Annotated, List, Optional
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 from langgraph.graph.message import add_messages
@@ -17,7 +17,7 @@ class State(TypedDict):
     dynamic_k: int | None
     retriever_intent: str | None
     primo_arrivant: str | None
-
+    price_campus_info: dict | None
 
 class QueryClassifier(BaseModel):
     is_program_selection: Literal[True, False] = Field(
@@ -77,17 +77,12 @@ class ProgramExtractionOutput(BaseModel):
     )
 
 
-class KValueOutput(BaseModel):
-    k_value: int = Field(
-        ...,
-        ge=1,
-        le=50,
-        description="Number of documents to retrieve (between 1 and 50)",
-    )
-    reasoning: str = Field(..., description="Brief explanation for the chosen k value")
-
-
 class RetrieverIntentOutput(BaseModel):
     retriever_intent: Literal["REPEAT", "NEW"] = Field(
         ..., description="Intent for the retriever: REPEAT or NEW"
     )
+
+class PriceCampusExtraction(BaseModel):
+    price: Optional[int] = Field(default=None, description="price in euros, null if not mentioned")
+    campus: Optional[list[str]] = Field(default=None, description="list of campus locations, null if not mentioned")
+    price_condition: Optional[str] = Field(default=None, description="one of 'gt', 'lte', or null")

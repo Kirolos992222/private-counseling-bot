@@ -4,6 +4,7 @@ from app.core.src.prompts import *
 from app.core.retrievers.retrievers import *
 from dotenv import load_dotenv
 import asyncio
+import os
 from utils.logging_info import get_logger
 from .llms import *
 from utils.formatting_utils import streaming_helper, format_content
@@ -155,25 +156,28 @@ async def filter_parameters_extraction_agent(
     state: State,
 ) -> dict:
     """
-    Async version: Run program extractor and k-value generator agents in parallel.
+    Async version: Run program extractor, price/campus extractor, and retriever selection agents in parallel.
     Better for I/O-bound operations like API calls to LLMs.
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
-    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
-    k_value_prompt = pull_prompt_from_langsmith("dynamic-k-value-generation-prompt")
+    program_extraction_prompt = pull_prompt_from_langsmith(
+        "program-extraction-prompt"
+    )
     retriever_selection_prompt = pull_prompt_from_langsmith(
         "retriever-selection-prompt"
     )
+    price_campus_extraction_prompt = pull_prompt_from_langsmith(
+        "price_campus_prompt"
+    )
+
     program_extraction_combined_prompt = program_extraction_prompt.format(
         user_input=user_input
     )
-
-    k_value_combined_prompt = k_value_prompt.format(
-        user_input=user_input, chat_history=chat_history
+    price_campus_extraction_combined_prompt = price_campus_extraction_prompt.format(
+        user_input=user_input
     )
-
     retriever_selection_combined_prompt = retriever_selection_prompt.format(
         user_input=user_input, chat_history=chat_history
     )
@@ -181,18 +185,16 @@ async def filter_parameters_extraction_agent(
     program_extraction_task = llm_google_flash.with_structured_output(
         ProgramExtractionOutput
     ).ainvoke([HumanMessage(content=program_extraction_combined_prompt)])
-
-    k_value_task = llm_google_flash.with_structured_output(KValueOutput).ainvoke(
-        [HumanMessage(content=k_value_combined_prompt)]
-    )
-
+    price_campus_extraction_task = deep_seek_chat.with_structured_output(
+        PriceCampusExtraction
+    ).ainvoke([HumanMessage(content=price_campus_extraction_combined_prompt)])
     retriever_selection_task = llm_google_flash.with_structured_output(
         RetrieverIntentOutput
     ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
 
-    program_result, k_value_result, retriever_result = await asyncio.gather(
+    program_result, price_campus_result, retriever_result = await asyncio.gather(
         program_extraction_task,
-        k_value_task,
+        price_campus_extraction_task,
         retriever_selection_task,
         return_exceptions=True,
     )
@@ -201,7 +203,7 @@ async def filter_parameters_extraction_agent(
 
     for name, result in {
         "program_type": {"program_type": program_result.program_type},
-        "dynamic_k": {"dynamic_k": k_value_result.k_value},
+        "price_campus_info": {"price_campus_info": price_campus_result},
         "retriever_intent": {"retriever_intent": retriever_result.retriever_intent},
     }.items():
 
@@ -232,7 +234,6 @@ async def child_parent_retriever_agent(state: State) -> dict:
         rewritten_query = state.get("rewritten_query", "")
         program_type = state.get("program_type", [])
         exclude_ids = state.get("excluded_ids", [])
-        k = state.get("dynamic_k", 10)
         retriever_intent = state.get("retriever_intent", "NEW")
         if retriever_intent == "NEW":
             exclude = True
@@ -247,7 +248,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         )
 
         search_params = child_parent_retriever_search_params(
-            program_type, k, exclude_ids
+            program_type, exclude_ids, k=30
         )
 
         results = retriever.multiple_invoke(
