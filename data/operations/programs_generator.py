@@ -287,7 +287,6 @@ def create_document(
     price = program.get("price_average", "N/A")
     campuses = program.get("campuses", [])
 
-
     # Get program type from data (fallback to extraction if not available)
     program_type = program.get("program_type")
 
@@ -302,7 +301,7 @@ def create_document(
             "school_type": school_type,
             "school_name": school,
             "price": price,
-            "campuses": campuses,
+            "campuses": str(campuses),
         },
     }
     return document, page_content
@@ -324,7 +323,9 @@ def program_md_generator(
 
         json_documents.append(document)
         markdowns.append(page_content)
-        metadata_mapping[str(document['metadata'].get("program_id"))] = document["metadata"]
+        metadata_mapping[str(document["metadata"].get("program_id"))] = document[
+            "metadata"
+        ]
 
     with open("parents/parent_documents.json", "w") as json_file:
         json.dump(parent_documents, json_file, indent=4)
