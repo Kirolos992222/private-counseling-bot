@@ -13,6 +13,7 @@ from data_enrichers import (
 from specialization_extractors import create_specializations_json
 from programs_generator import program_md_generator
 from specializations_generator import specialization_md_generator
+from school_type_splitter import split_school_types
 from create_vdb import create_vectorstore
 
 
@@ -78,14 +79,19 @@ def run_full_pipeline():
     print(f"Generated specializations markdowns")
     print("=" * 60 + "\n")
 
-    print("Step 9: Cleaning up old vector store...")
+    print("Step 10: Splitting programs by school type...")
+    split_school_types()
+    print("Programs split into GE and ES")
+    print("=" * 60 + "\n")
+
+    print("Step 11: Cleaning up old vector store...")
     shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
 
-    print("Step 10: Creating vector database...")
-    programs_coll, spec_coll = create_vectorstore(
+    print("Step 12: Creating vector database...")
+    ge_coll, es_coll, spec_coll = create_vectorstore(
         persist_directory="vector_store/combined_collections_v2"
     )
-    print("Vector database created")
+    print("Vector database created with 3 collections (GE, ES, Specializations)")
     print("=" * 60 + "\n")
 
     return data
