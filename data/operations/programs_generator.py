@@ -190,6 +190,7 @@ def generate_markdown_content(
         "rank": program.get("rank", "0"),
         "price_range": program.get("price_range", "N/A"),
         "specializations": program.get("specializations", []),
+        "school_accreditations": program.get("school_accreditations", []),
     }
 
     # Add year data from year_details
@@ -253,6 +254,7 @@ def generate_markdown_content(
 **Available Languages:** {', '.join(available_languages) if available_languages else "N/A"}  
 **Alternance Options:** {', '.join(available_alternance) if available_alternance else "N/A"}  
 **Available Specializations:** {', '.join(data.get("specializations", [])) if isinstance(data.get("specializations"), list) else data.get("specializations", "N/A")}
+**School Accreditations:** {', '.join(data.get("school_accreditations", [])) if data.get("school_accreditations") else "N/A"}
         """
 
     # Add the detailed program information section heading (for child-parent split)
@@ -330,8 +332,8 @@ def create_document(
 
 
 def program_md_generator(
-    input_file: str = "programs/programs.json",
-    output_file: str = "chroma_documents/chroma_documents_programs.json",
+    input_file: str = "data/programs/programs.json",
+    output_file: str = "data/chroma_documents/chroma_documents_programs.json",
     child_parent_split: bool = False,
 ):
     programs = load_data(input_file)
@@ -349,10 +351,10 @@ def program_md_generator(
             "metadata"
         ]
 
-    with open("parents/parent_documents.json", "w") as json_file:
+    with open("data/parents/parent_documents.json", "w") as json_file:
         json.dump(parent_documents, json_file, indent=4)
 
-    with open("mappings/metadata_mapping.json", "w") as json_file:
+    with open("data/mappings/metadata_mapping.json", "w") as json_file:
         json.dump(metadata_mapping, json_file, indent=4)
 
     shutil.rmtree("markdown_generators/programs_mds", ignore_errors=True)
