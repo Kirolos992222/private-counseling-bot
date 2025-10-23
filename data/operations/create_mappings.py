@@ -1,6 +1,3 @@
-from helper_functions import read_json_file, save_json_file
-
-
 def create_mappings(tables):
     """
     Create all mappings from tables.
@@ -38,6 +35,7 @@ def create_mappings(tables):
             school["school_name"],
             school["description_en"],
             school["rank"],
+            school["school_metadata"].get("accreditations", []),
         ]
 
     # add all mappings to mappings dict and return it
@@ -50,5 +48,4 @@ def create_mappings(tables):
         "program_name": program_name_mapping,
         "program_description": program_description_mapping,
     }
-
     return mappings

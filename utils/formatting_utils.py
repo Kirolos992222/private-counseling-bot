@@ -42,7 +42,7 @@ def format_content(content):
     """
     Format the content fo better readability.
     """
-    return "\n".join([f"{item}" for item in content])
+    return "\n\n----\n\n".join([f"{item}" for item in content])
 
 
 class StreamingHelper:

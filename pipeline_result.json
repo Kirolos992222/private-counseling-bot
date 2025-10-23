@@ -1,10 +1,5 @@
 {
-  "status": "completed",
-  "stats": {
-    "programs_processed": 1380,
-    "child_documents": 1380,
-    "specialization_documents": 1500
-  },
-  "timestamp": "2025-10-15T06:12:33.299162",
-  "force_run": true
+  "status": "failed",
+  "error": "55006",
+  "timestamp": "2025-10-23T12:42:20.416362"
 }

@@ -25,15 +25,18 @@ def create_program_data(tables, mappings):
             program_id
         ]  # Get the program description
 
-        school_id = mappings["program_school"][program_id]
+        school_id = mappings["program_school"][program_id]  
         dummy_dict["school"] = mappings["school_name"][school_id][
             0
         ]  # Get the school name
         dummy_dict["rank"] = mappings["school_name"][school_id][
             2
         ]  # Get the school rank
+        # TODO: Add accreditation info
+        dummy_dict["accreditation"] = mappings['school_name'][school_id][3]
 
         dummy_dict["program_id"] = 0
+
 
         # Initialize year_details dictionary and available_intakes set
         year_details = {}
@@ -96,6 +99,7 @@ def create_program_data(tables, mappings):
 
         dummy_data.append(dummy_dict)
 
-    save_json_file("programs/raw_data.json", dummy_data)
+    save_json_file("data/programs/raw_data.json", dummy_data)
     print("✅ Saved raw program data to programs/raw_data.json")
+    # print(f"✅ Created program data with {dummy_data} entries")
     return dummy_data

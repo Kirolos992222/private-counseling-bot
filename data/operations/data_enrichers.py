@@ -72,7 +72,7 @@ def add_specializations_and_prices(data):
         if prices:
             entry["price_average"] = sum(prices) / len(prices)
 
-    save_json_file("programs/programs.json", data)
+    save_json_file("data/programs/programs.json", data)
     print("✅ Added specializations and prices, saved to programs/programs.json")
     return data
 
@@ -100,10 +100,40 @@ def add_campuses(data):
         
         # Convert set to sorted list and add to entry
         entry["campuses"] = sorted(list(all_campuses)) if all_campuses else []
-    
-    save_json_file("programs/programs.json", data)
+
+    save_json_file("data/programs/programs.json", data)
     print("✅ Added campuses, saved to programs/programs.json")
     return data
+
+def add_accreditations(data):
+    """
+    Add accreditation information to each program.
+    """
+    for entry in data:
+        # Set to store unique campuses
+        all_accreditations = set()
+        
+        # Access year data from year_details structure
+        year_details = entry.get("year_details", {})
+        print(year_details)
+        for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
+            if year_key in year_details:
+                for year_data in year_details[year_key]:
+                    if isinstance(year_data, dict) and "accreditations" in year_data:
+                        accreditation_list = year_data["accreditations"]
+                        if isinstance(accreditation_list, list):
+                            # Add all accreditations from this year_data to the set
+                            for accreditation in accreditation_list:
+                                if accreditation and accreditation.strip():  # Only add non-empty accreditations
+                                    all_accreditations.add(accreditation.strip())
+
+        # Convert set to sorted list and add to entry
+        entry["accreditations"] = sorted(list(all_accreditations)) if all_accreditations else []
+
+    save_json_file("data/programs/programs.json", data)
+    print("✅ Added accreditations, saved to programs/programs.json")
+    return data
+
 
 def add_language(data):
     """
@@ -128,7 +158,7 @@ def add_language(data):
         # Convert set to sorted list and add to entry
         entry["languages"] = sorted(list(all_languages)) if all_languages else []
 
-    save_json_file("programs/programs.json", data)
+    save_json_file("data/programs/programs.json", data)
     print("✅ Added languages, saved to programs/programs.json")
     return data
 
@@ -138,7 +168,7 @@ def school_field_type_matcher(data):
     Match schools with their type and field from CSV.
     Moved from full_data_pipeline.py DataProcessor.school_field_type_matcher()
     """
-    programs = pd.read_csv("raw/programs.csv")
+    programs = pd.read_csv("data/raw/programs.csv")
 
     # Replace all columns names spaces with underscores and lowercase them
     programs.columns = programs.columns.str.replace(" ", "_")
@@ -183,9 +213,9 @@ def school_field_type_matcher(data):
             unmatched_schools.append(csv_school)
             print(f"no match found for csv school {csv_school}")
 
-    save_json_file("mappings/school_type_and_field.json", matched_schools)
-    save_json_file("mappings/unmatched_schools.json", unmatched_schools)
-    print("✅ Matched schools, saved to mappings/school_type_and_field.json")
+    save_json_file("data/mappings/school_type_and_field.json", matched_schools)
+    save_json_file("data/mappings/unmatched_schools.json", unmatched_schools)
+    print("✅ Matched schools, saved to data/mappings/school_type_and_field.json")
 
 
 def school_type_field_adder(data):
@@ -193,7 +223,7 @@ def school_type_field_adder(data):
     Add school type and field to each program from matched schools.
     Moved from full_data_pipeline.py DataProcessor.school_type_field_adder()
     """
-    data_with_school_type = read_json_file("mappings/school_type_and_field.json")
+    data_with_school_type = read_json_file("data/mappings/school_type_and_field.json")
     # add for each index of the list data the school type and field according to the school name
     for item in data:
         school_name = item["school"].strip()  # Get the school name and strip spaces
@@ -208,7 +238,7 @@ def school_type_field_adder(data):
             item["school_type"] = None
             item["field"] = None
 
-    save_json_file("programs/programs.json", data)
+    save_json_file("data/programs/programs.json", data)
     print("✅ Added school types and fields, saved to programs/programs.json")
     return data
 
@@ -222,12 +252,12 @@ def program_mapper(data):
     for entity in data:
         programs_list.append(entity["program"].strip().lower())
 
-    save_json_file("mappings/programs.json", list(programs_list))
+    save_json_file("data/mappings/programs.json", list(programs_list))
 
     classified_programs = {
         program: classify_program(program) for program in programs_list
     }
-    save_json_file("mappings/programs_classification.json", classified_programs)
+    save_json_file("data/mappings/programs_classification.json", classified_programs)
 
     # Add a program_type filed to the data and fill it from the classified_programs
     for entity in data:
@@ -262,6 +292,6 @@ def program_mapper(data):
         entity["program_id"] += i
         i += 1
 
-    save_json_file("programs/programs.json", data)
+    save_json_file("data/programs/programs.json", data)
     print("✅ Classified programs, saved to programs/programs.json")
     return data

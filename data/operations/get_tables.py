@@ -35,7 +35,7 @@ def call_endpoint(endpoint: str):
         return None
 
 
-def fetch_and_save_filtered_data(output_path="data/raw/new_tables.json"):
+def fetch_and_save_filtered_data(output_path="data/operations/raw/new_tables.json"):
     """
     Fetch data from API endpoints, filter out test data, and save to JSON file.
     """
