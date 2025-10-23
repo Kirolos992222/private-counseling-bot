@@ -52,57 +52,53 @@ def run_full_pipeline():
     data = add_campuses(data)
     print()
 
-    print("Step 7: Adding accreditations to programs...")  # NEW
-    data = add_accreditations(data)  # NEW
-    print()  # NEW
+    print("Step 7: Adding language information to programs...")
+    data = add_language(data)
+    print()
 
-    # print("Step 7: Adding language information to programs...")
-    # data = add_language(data)
-    # print()
+    print("Step 8: Matching schools with types and fields...")
+    school_field_type_matcher(data)
+    print()
 
-    # print("Step 8: Matching schools with types and fields...")
-    # school_field_type_matcher(data)
-    # print()
+    print("Step 9: Adding school types and fields to programs...")
+    data = school_type_field_adder(data)
+    print()
 
-    # print("Step 9: Adding school types and fields to programs...")
-    # data = school_type_field_adder(data)
-    # print()
+    print("Step 10: Classifying programs and applying business rules...")
+    data = program_mapper(data)
+    print()
 
-    # print("Step 10: Classifying programs and applying business rules...")
-    # data = program_mapper(data)
-    # print()
+    print("intermediary step")
+    specializations_data = create_specializations_json(data)
+    print()
 
-    # print("intermediary step")
-    # specializations_data = create_specializations_json(data)
-    # print()
+    print("=" * 60)
+    print(
+        f"PIPELINE COMPLETE - Processed {len(data)} programs and {len(specializations_data)} specializations"
+    )
 
-    # print("=" * 60)
-    # print(
-    #     f"PIPELINE COMPLETE - Processed {len(data)} programs and {len(specializations_data)} specializations"
-    # )
+    print("=" * 60)
+    program_md_generator(child_parent_split=True)
+    print(f"Generated programs markdowns")
+    print("=" * 60)
+    specialization_md_generator()
+    print(f"Generated specializations markdowns")
+    print("=" * 60 + "\n")
 
-    # print("=" * 60)
-    # program_md_generator(child_parent_split=True)
-    # print(f"Generated programs markdowns")
-    # print("=" * 60)
-    # specialization_md_generator()
-    # print(f"Generated specializations markdowns")
-    # print("=" * 60 + "\n")
+    print("Step 10: Splitting programs by school type...")
+    split_school_types()
+    print("Programs split into GE and ES")
+    print("=" * 60 + "\n")
 
-    # print("Step 10: Splitting programs by school type...")
-    # split_school_types()
-    # print("Programs split into GE and ES")
-    # print("=" * 60 + "\n")
+    print("Step 11: Cleaning up old vector store...")
+    shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
 
-    # print("Step 11: Cleaning up old vector store...")
-    # shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
-
-    # print("Step 12: Creating vector database...")
-    # # ge_coll, es_coll, spec_coll = create_vectorstore(
-    # #     persist_directory="vector_store/combined_collections_v2"
-    # # )
-    # print("Vector database created with 3 collections (GE, ES, Specializations)")
-    # print("=" * 60 + "\n")
+    print("Step 12: Creating vector database...")
+    ge_coll, es_coll, spec_coll = create_vectorstore(
+        persist_directory="vector_store/combined_collections_v2"
+    )
+    print("Vector database created with 3 collections (GE, ES, Specializations)")
+    print("=" * 60 + "\n")
 
     return data
 
