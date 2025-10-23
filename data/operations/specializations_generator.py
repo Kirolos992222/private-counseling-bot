@@ -57,6 +57,23 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 
 
     """
+    # Process language into boolean keys
+    French = False
+    English = False
+    Both = False
+    Mix = False
+    
+    if language:
+        
+        if 'French' in language:
+            French = True
+        if 'English' in language:
+            English = True
+        if 'Both' in language:
+            Both = True
+        if 'Mix' in language:
+            Mix = True
+
     document = {
         "page_content": markdown_template,
         "metadata": {
@@ -66,7 +83,10 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
             "school_name": school,
             "price": price,
             "campuses": str(campus),
-            "languages": language,
+            "French": French,
+            "English": English,
+            "Both": Both,
+            "Mix": Mix,
         },
     }
     return document, markdown_template

@@ -291,6 +291,23 @@ def create_document(
     # Get program type from data (fallback to extraction if not available)
     program_type = program.get("program_type")
 
+    # Process languages into boolean keys
+    French = False
+    English = False
+    Both = False
+    Mix = False
+    
+    if languages:
+        
+        if 'French' in languages:
+            French = True
+        if 'English' in languages:
+            English = True
+        if 'Both' in languages:
+            Both = True
+        if 'Mix' in languages:
+            Mix = True
+
     page_content = generate_markdown_content(program, child_parent_split)
 
     # Create document structure as dictionary
@@ -303,7 +320,10 @@ def create_document(
             "school_name": school,
             "price": price,
             "campuses": str(campuses),
-            "languages": str(languages),
+            "French": French,
+            "English": English,
+            "Both": Both,
+            "Mix": Mix,
         },
     }
     return document, page_content

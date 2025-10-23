@@ -126,7 +126,7 @@ def add_language(data):
                             all_languages.add(language.strip())
 
         # Convert set to sorted list and add to entry
-        entry["languages"] = str(sorted(list(all_languages)) if all_languages else [])
+        entry["languages"] = sorted(list(all_languages)) if all_languages else []
 
     save_json_file("programs/programs.json", data)
     print("✅ Added languages, saved to programs/programs.json")
