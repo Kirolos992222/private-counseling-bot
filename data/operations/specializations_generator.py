@@ -29,6 +29,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
     price = specialization.get("price")
     duration = specialization.get("duration")
     entry_level = specialization.get("entry_level")
+    accreditations = specialization.get("school_accreditations", [])
 
     markdown_template = f"""
 # {specialization_name}
@@ -39,6 +40,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 - **Field**: {field}
 - **Program**: {program}
 - **School Rank**: {rank}
+- **Accreditations**: {', '.join(accreditations) if accreditations else 'N/A'}
 
 ## Specialization Details
 - **Specialization**: {specialization_name}
@@ -52,6 +54,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 - **Intake Period**: {intake}
 - **Annual Tuition Fee**: €{price:,.0f}
 - **Work-Study Program (Alternance)**: {alternance}
+- **Accreditations**: {', '.join(accreditations) if accreditations else 'N/A'}
 
     --------End of specialization--------
 
@@ -93,8 +96,8 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 
 
 def specialization_md_generator(
-    input_file: str = "specialisation_data/specializations.json",
-    output_file: str = "chroma_documents/chroma_documents_specializations.json",
+    input_file: str = "data/specialisation_data/specializations.json",
+    output_file: str = "data/chroma_documents/chroma_documents_specializations.json",
 ) -> Tuple[Dict[str, Any], str]:
     specializations = load_data(input_file)
 
