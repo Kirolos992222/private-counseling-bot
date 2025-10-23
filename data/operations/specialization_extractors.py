@@ -18,7 +18,7 @@ def create_specializations_json(programs_data):
         program_id = program.get("program_id", "")
         program_type = program.get("program_type", "")
         rank = program.get("rank", "")
-
+        school_accreditations = program.get("school_accreditations", [])
         year_details = program.get("year_details", {})
 
         # Iterate through each year
@@ -76,6 +76,7 @@ def create_specializations_json(programs_data):
                         "price": price,
                         "duration": duration,
                         "entry_level": entry_level,
+                        "school_accreditations": school_accreditations,
                     }
 
                     specializations.append(specialization_entry)
