@@ -5,7 +5,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ../data/vector_store/combined_collections_v2:/data
+      - ../data/vector_store/combined_collections:/data
     environment:
       - IS_PERSISTENT=TRUE
     networks:
