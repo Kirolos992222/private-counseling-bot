@@ -1,8 +1,8 @@
 import json
 
-chroma_documents_programs = "chroma_documents/chroma_documents_programs.json"
-ge_output = "chroma_documents/chroma_documents_ge.json"
-es_output = "chroma_documents/chroma_documents_es.json"
+chroma_documents_programs = "data/chroma_documents/chroma_documents_programs.json"
+ge_output = "data/chroma_documents/chroma_documents_ge.json"
+es_output = "data/chroma_documents/chroma_documents_es.json"
 
 def split_school_types():
     with open(chroma_documents_programs, "r", encoding= "utf-8") as f:
