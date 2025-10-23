@@ -8,7 +8,10 @@
       "school_name": "emlyon business school ",
       "price": 15025.0,
       "campuses": "['Lyon']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -20,7 +23,10 @@
       "school_name": "emlyon business school ",
       "price": 14650.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -32,7 +38,10 @@
       "school_name": "emlyon business school ",
       "price": 21400.0,
       "campuses": "['Lyon', 'Saint-Étienne']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -44,7 +53,10 @@
       "school_name": "emlyon business school ",
       "price": 17450.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -56,7 +68,10 @@
       "school_name": "emlyon business school ",
       "price": 28750.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -68,7 +83,10 @@
       "school_name": "emlyon business school ",
       "price": 28750.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -80,7 +98,10 @@
       "school_name": "emlyon business school ",
       "price": 27900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -92,7 +113,10 @@
       "school_name": "emlyon business school ",
       "price": 28750.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -104,7 +128,10 @@
       "school_name": "emlyon business school ",
       "price": 25900.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -116,7 +143,10 @@
       "school_name": "emlyon business school ",
       "price": 28750.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -128,7 +158,10 @@
       "school_name": "emlyon business school ",
       "price": 19250.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -140,7 +173,10 @@
       "school_name": "emlyon business school ",
       "price": 21900.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -152,7 +188,10 @@
       "school_name": "emlyon business school ",
       "price": 21900.0,
       "campuses": "['Lyon']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -164,7 +203,10 @@
       "school_name": "emlyon business school ",
       "price": 21900.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -176,7 +218,10 @@
       "school_name": "emlyon business school ",
       "price": 21900.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -188,7 +233,10 @@
       "school_name": "École Ferrières",
       "price": 10500.0,
       "campuses": "['Ferrières-en-Brie']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -200,7 +248,10 @@
       "school_name": "École Ferrières",
       "price": 17350.0,
       "campuses": "['Ferrières-en-Brie', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -212,7 +263,10 @@
       "school_name": "École Ferrières",
       "price": 15460.0,
       "campuses": "['Ferrières-en-Brie', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -224,7 +278,10 @@
       "school_name": "École Ferrières",
       "price": 10900.0,
       "campuses": "['Ferrières-en-Brie', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -236,7 +293,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 10533.333333333334,
       "campuses": "['Orléans', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -248,7 +308,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 14300.0,
       "campuses": "['Orléans', 'Paris']",
-      "languages": "['Both', 'French']"
+      "French": true,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -260,7 +323,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12616.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -272,7 +338,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12616.666666666666,
       "campuses": "['Paris']",
-      "languages": "['Both', 'Mix']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": true
     }
   },
   {
@@ -284,7 +353,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": "N/A",
       "campuses": "['Orléans']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -296,7 +368,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12616.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -308,7 +383,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12840.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -320,7 +398,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12616.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -332,7 +413,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12840.0,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -344,7 +428,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12616.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -356,7 +443,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12550.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -368,7 +458,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12616.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -380,7 +473,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 11775.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -392,7 +488,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 11775.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -404,7 +503,10 @@
       "school_name": "Audencia ",
       "price": 9700.0,
       "campuses": "['La Roche-sur-Yon', 'Nantes', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -416,7 +518,10 @@
       "school_name": "Audencia ",
       "price": 7900.0,
       "campuses": "['Nantes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -428,7 +533,10 @@
       "school_name": "Audencia ",
       "price": 8500.0,
       "campuses": "['Nantes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -440,7 +548,10 @@
       "school_name": "Audencia ",
       "price": 16000.0,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -452,7 +563,10 @@
       "school_name": "Audencia ",
       "price": 17500.0,
       "campuses": "['Aix-en-Provence', 'Angers', 'Lyon', 'Nantes', 'Paris', 'Rennes', 'Saint-Germain-en-Laye']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -464,7 +578,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -476,7 +593,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -488,7 +608,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -500,7 +623,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -512,7 +638,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -524,7 +653,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -536,7 +668,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -548,7 +683,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -560,7 +698,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -572,7 +713,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -584,7 +728,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -596,7 +743,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -608,7 +758,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -620,7 +773,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -632,7 +788,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -644,7 +803,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -656,7 +818,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -668,7 +833,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -680,7 +848,10 @@
       "school_name": "Audencia ",
       "price": 15733.333333333334,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -692,7 +863,10 @@
       "school_name": "Audencia ",
       "price": 16900.0,
       "campuses": "['Nantes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -704,7 +878,10 @@
       "school_name": "Audencia ",
       "price": 16900.0,
       "campuses": "['Nantes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -716,7 +893,10 @@
       "school_name": "Audencia ",
       "price": 16900.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -728,7 +908,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 8300.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -740,7 +923,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 8300.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -752,7 +938,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12000.0,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -764,7 +953,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12700.0,
       "campuses": "['Courbevoie', 'La Défense', 'Nanterres']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -776,7 +968,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12700.0,
       "campuses": "['Courbevoie', 'La Défense', 'Nanterres']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -788,7 +983,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12700.0,
       "campuses": "['Courbevoie', 'La Défense', 'Nanterres']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -800,7 +998,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12700.0,
       "campuses": "['Courbevoie', 'La Défense', 'Nanterres']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -812,7 +1013,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12700.0,
       "campuses": "['Courbevoie', 'La Défense', 'Nanterres']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -824,7 +1028,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12700.0,
       "campuses": "['Courbevoie', 'La Défense', 'Nanterres']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -836,7 +1043,10 @@
       "school_name": "Audencia ",
       "price": 16900.0,
       "campuses": "['Nantes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -848,7 +1058,10 @@
       "school_name": "Audencia ",
       "price": 16900.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -860,7 +1073,10 @@
       "school_name": "Audencia ",
       "price": 17900.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -872,7 +1088,10 @@
       "school_name": "Montpellier Business School",
       "price": 10458.333333333334,
       "campuses": "['Montpellier', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -884,7 +1103,10 @@
       "school_name": "Montpellier Business School",
       "price": 14500.0,
       "campuses": "['Montpellier', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -896,7 +1118,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -908,7 +1133,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -920,7 +1148,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -932,7 +1163,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -944,7 +1178,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -956,7 +1193,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -968,7 +1208,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -980,7 +1223,10 @@
       "school_name": "Montpellier Business School",
       "price": 14566.666666666666,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -992,7 +1238,10 @@
       "school_name": "Clermont School of Business",
       "price": 7900.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -1004,7 +1253,10 @@
       "school_name": "Clermont School of Business",
       "price": 7900.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1016,7 +1268,10 @@
       "school_name": "Clermont School of Business",
       "price": 11900.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1028,7 +1283,10 @@
       "school_name": "Clermont School of Business",
       "price": 12950.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1040,7 +1298,10 @@
       "school_name": "Clermont School of Business",
       "price": 12950.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1052,7 +1313,10 @@
       "school_name": "Clermont School of Business",
       "price": 12950.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1064,7 +1328,10 @@
       "school_name": "Clermont School of Business",
       "price": 12950.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1076,7 +1343,10 @@
       "school_name": "Clermont School of Business",
       "price": 9200.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1088,7 +1358,10 @@
       "school_name": "Clermont School of Business",
       "price": 12950.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1100,7 +1373,10 @@
       "school_name": "SKEMA Business School ",
       "price": 14000.0,
       "campuses": "['Lille', 'Sophia Antipolis', 'Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1112,7 +1388,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18500.0,
       "campuses": "['Aix-en-Provence', 'Lille', 'Paris', 'Sophia Antipolis', 'Sophia-Antipolis']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1124,7 +1403,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1136,7 +1418,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Paris', 'Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1148,7 +1433,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Paris', 'Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1160,7 +1448,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1172,7 +1463,10 @@
       "school_name": "SKEMA Business School ",
       "price": 24333.333333333332,
       "campuses": "['Paris', 'Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1184,7 +1478,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1196,7 +1493,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1208,7 +1508,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Lille', 'Paris', 'Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1220,7 +1523,10 @@
       "school_name": "SKEMA Business School ",
       "price": 21000.0,
       "campuses": "['Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1232,7 +1538,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1244,7 +1553,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1256,7 +1568,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Sophia-Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1268,7 +1583,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18000.0,
       "campuses": "['Lille', 'Online', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1280,7 +1598,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18000.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1292,7 +1613,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18000.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -1304,7 +1628,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18000.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1316,7 +1643,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18000.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1328,7 +1658,10 @@
       "school_name": "SKEMA Business School ",
       "price": 18000.0,
       "campuses": "['Lille', 'Online', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1340,7 +1673,10 @@
       "school_name": "SKEMA Business School ",
       "price": 23000.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1352,7 +1688,10 @@
       "school_name": "SKEMA Business School ",
       "price": 23000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1364,7 +1703,10 @@
       "school_name": "SKEMA Business School ",
       "price": 23000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1376,7 +1718,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 11850.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1388,7 +1733,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 10500.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1400,7 +1748,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13180.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['English', 'French', 'Mix']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -1412,7 +1763,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13640.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1424,7 +1778,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1436,7 +1793,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1448,7 +1808,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1460,7 +1823,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 14133.333333333334,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1472,7 +1838,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1484,7 +1853,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1496,7 +1868,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 14133.333333333334,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1508,7 +1883,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1520,7 +1898,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1532,7 +1913,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13133.333333333334,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1544,7 +1928,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 11350.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1556,7 +1943,10 @@
       "school_name": "KEDGE Business School",
       "price": 9200.0,
       "campuses": "['Bordeaux', 'Marseille', 'Paris', 'Toulon']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1568,7 +1958,10 @@
       "school_name": "KEDGE Business School",
       "price": 11200.0,
       "campuses": "['Marseille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1580,7 +1973,10 @@
       "school_name": "KEDGE Business School",
       "price": 8500.0,
       "campuses": "['Marseille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1592,7 +1988,10 @@
       "school_name": "KEDGE Business School",
       "price": 16825.0,
       "campuses": "['Bordeaux', 'Marseille']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1604,7 +2003,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Bordeaux']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1616,7 +2018,10 @@
       "school_name": "KEDGE Business School",
       "price": 14000.0,
       "campuses": "['Bordeaux']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1628,7 +2033,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1640,7 +2048,10 @@
       "school_name": "KEDGE Business School",
       "price": 14950.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1652,7 +2063,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Marseille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1664,7 +2078,10 @@
       "school_name": "KEDGE Business School",
       "price": 14000.0,
       "campuses": "['Bordeaux', 'Marseille', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1676,7 +2093,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Bordeaux', 'Marseille', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1688,7 +2108,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Marseille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1700,7 +2123,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Marseille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1712,7 +2138,10 @@
       "school_name": "KEDGE Business School",
       "price": 14950.0,
       "campuses": "['Bordeaux']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1724,7 +2153,10 @@
       "school_name": "KEDGE Business School",
       "price": 14100.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1736,7 +2168,10 @@
       "school_name": "KEDGE Business School",
       "price": 16000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1748,7 +2183,10 @@
       "school_name": "KEDGE Business School",
       "price": 13500.0,
       "campuses": "['Marseille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1760,7 +2198,10 @@
       "school_name": "KEDGE Business School",
       "price": 16500.0,
       "campuses": "['Marseille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1772,7 +2213,10 @@
       "school_name": "KEDGE Business School",
       "price": 17000.0,
       "campuses": "['Bordeaux']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1784,7 +2228,10 @@
       "school_name": "KEDGE Business School",
       "price": 17500.0,
       "campuses": "['Marseille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1796,7 +2243,10 @@
       "school_name": "KEDGE Business School",
       "price": 17500.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1808,7 +2258,10 @@
       "school_name": "KEDGE Business School",
       "price": 17500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1820,7 +2273,10 @@
       "school_name": "KEDGE Business School",
       "price": 17500.0,
       "campuses": "['Bordeaux']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1832,7 +2288,10 @@
       "school_name": "Rennes School of Business",
       "price": 11000.0,
       "campuses": "['Paris', 'Rennes']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -1844,7 +2303,10 @@
       "school_name": "Rennes School of Business",
       "price": 16150.0,
       "campuses": "['Paris', 'Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1856,7 +2318,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Paris', 'Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1868,7 +2333,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Paris', 'Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1880,7 +2348,10 @@
       "school_name": "Rennes School of Business",
       "price": "N/A",
       "campuses": "['Rennes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1892,7 +2363,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1904,7 +2378,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Paris', 'Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1916,7 +2393,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1928,7 +2408,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1940,7 +2423,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1952,7 +2438,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Paris', 'Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1964,7 +2453,10 @@
       "school_name": "Rennes School of Business",
       "price": 15333.333333333334,
       "campuses": "['Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -1976,7 +2468,10 @@
       "school_name": "EM Normandie Business School",
       "price": 8625.0,
       "campuses": "['Caen', 'Le Havre', 'Paris']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -1988,7 +2483,10 @@
       "school_name": "EM Normandie Business School",
       "price": 10000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2000,7 +2498,10 @@
       "school_name": "EM Normandie Business School",
       "price": 13750.0,
       "campuses": "['Caen', 'Le Havre', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2012,7 +2513,10 @@
       "school_name": "EM Normandie Business School",
       "price": 17000.0,
       "campuses": "['Oxford']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2024,7 +2528,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2036,7 +2543,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2048,7 +2558,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Le Havre']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2060,7 +2573,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Caen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2072,7 +2588,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2084,7 +2603,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Le Havre']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2096,7 +2618,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2108,7 +2633,10 @@
       "school_name": "EM Normandie Business School",
       "price": 12500.0,
       "campuses": "['Rouen']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2120,7 +2648,10 @@
       "school_name": "EM Normandie Business School",
       "price": 14500.0,
       "campuses": "['Caen']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2132,7 +2663,10 @@
       "school_name": "EM Strasbourg Business School",
       "price": 8500.0,
       "campuses": "['Strasbourg']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2144,7 +2678,10 @@
       "school_name": "EM Strasbourg Business School",
       "price": 10500.0,
       "campuses": "['Strasbourg']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2156,7 +2693,10 @@
       "school_name": "IPAG Business School",
       "price": 5950.0,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2168,7 +2708,10 @@
       "school_name": "IPAG Business School",
       "price": 5950.0,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2180,7 +2723,10 @@
       "school_name": "IPAG Business School",
       "price": 5950.0,
       "campuses": "['Nice']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2192,7 +2738,10 @@
       "school_name": "IPAG Business School",
       "price": 5950.0,
       "campuses": "['Nice']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2204,7 +2753,10 @@
       "school_name": "IPAG Business School",
       "price": 5950.0,
       "campuses": "['Nice']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2216,7 +2768,10 @@
       "school_name": "IPAG Business School",
       "price": 8133.333333333333,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2228,7 +2783,10 @@
       "school_name": "IPAG Business School",
       "price": 8133.333333333333,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2240,7 +2798,10 @@
       "school_name": "IPAG Business School",
       "price": 8133.333333333333,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2252,7 +2813,10 @@
       "school_name": "IPAG Business School",
       "price": 8900.0,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2264,7 +2828,10 @@
       "school_name": "IPAG Business School",
       "price": 10800.0,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2276,7 +2843,10 @@
       "school_name": "NEOMA Business School",
       "price": 9750.0,
       "campuses": "['Rouen']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2288,7 +2858,10 @@
       "school_name": "NEOMA Business School",
       "price": 14200.0,
       "campuses": "['Paris', 'Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2300,7 +2873,10 @@
       "school_name": "NEOMA Business School",
       "price": 11200.0,
       "campuses": "['Paris', 'Reims', 'Rouen']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2312,7 +2888,10 @@
       "school_name": "NEOMA Business School",
       "price": 17250.0,
       "campuses": "['Paris', 'Reims', 'Rouen']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2324,7 +2903,10 @@
       "school_name": "NEOMA Business School",
       "price": 18000.0,
       "campuses": "['Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2336,7 +2918,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Paris', 'Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2348,7 +2933,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2360,7 +2948,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2372,7 +2963,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2384,7 +2978,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2396,7 +2993,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2408,7 +3008,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2420,7 +3023,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2432,7 +3038,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2444,7 +3053,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2456,7 +3068,10 @@
       "school_name": "NEOMA Business School",
       "price": 16533.333333333332,
       "campuses": "['Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2468,7 +3083,10 @@
       "school_name": "NEOMA Business School",
       "price": 18500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2480,7 +3098,10 @@
       "school_name": "NEOMA Business School",
       "price": 18500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2492,7 +3113,10 @@
       "school_name": "Toulouse Business School",
       "price": 12700.0,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2504,7 +3128,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2516,7 +3143,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2528,7 +3158,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2540,7 +3173,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2552,7 +3188,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2564,7 +3203,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2576,7 +3218,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2588,7 +3233,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2600,7 +3248,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -2612,7 +3263,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2624,7 +3278,10 @@
       "school_name": "Toulouse Business School",
       "price": 15500.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2636,7 +3293,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2648,7 +3308,10 @@
       "school_name": "NEOMA Business School",
       "price": 18500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2660,7 +3323,10 @@
       "school_name": "NEOMA Business School",
       "price": 10500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2672,7 +3338,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2684,7 +3353,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2696,7 +3368,10 @@
       "school_name": "Toulouse Business School",
       "price": 15500.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2708,7 +3383,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2720,7 +3398,10 @@
       "school_name": "Toulouse Business School",
       "price": 15500.0,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2732,7 +3413,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2744,7 +3428,10 @@
       "school_name": "EXCELIA Business School",
       "price": 9800.0,
       "campuses": "['La Rochelle', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2756,7 +3443,10 @@
       "school_name": "EXCELIA Business School",
       "price": 9660.0,
       "campuses": "['La Rochelle', 'Orléans', 'Tours']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2768,7 +3458,10 @@
       "school_name": "EXCELIA Business School",
       "price": 40300.0,
       "campuses": "['La Rochelle', 'Paris']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2780,7 +3473,10 @@
       "school_name": "EXCELIA Business School",
       "price": 14825.0,
       "campuses": "['La Rochelle', 'Paris', 'Tours']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -2792,7 +3488,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2804,7 +3503,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Orléans']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2816,7 +3518,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Orléans', 'Paris', 'Tours']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2828,7 +3533,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle']",
-      "languages": "['French', 'Mix']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -2840,7 +3548,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Orléans', 'Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2852,7 +3563,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2864,7 +3578,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2876,7 +3593,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2888,7 +3608,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2900,7 +3623,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Orléans']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2912,7 +3638,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2924,7 +3653,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2936,7 +3668,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2948,7 +3683,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2960,7 +3698,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Orléans', 'Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2972,7 +3713,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2984,7 +3728,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -2996,7 +3743,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3008,7 +3758,10 @@
       "school_name": "ICN Business School",
       "price": 9037.5,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3020,7 +3773,10 @@
       "school_name": "ICN Business School",
       "price": 14000.0,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3032,7 +3788,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3044,7 +3803,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3056,7 +3818,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['Both', 'French']"
+      "French": true,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3068,7 +3833,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3080,7 +3848,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3092,7 +3863,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3104,7 +3878,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3116,7 +3893,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3128,7 +3908,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3140,7 +3923,10 @@
       "school_name": "ESSCA Business School ",
       "price": 10800.0,
       "campuses": "['Aix-en-Provence', 'Angers', 'Bordeaux', 'Lyon', 'Paris', 'Strasbourg']",
-      "languages": "['English', 'French', 'Mix']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -3152,7 +3938,10 @@
       "school_name": "ESSCA Business School ",
       "price": 14227.0,
       "campuses": "['Aix-en-Provence', 'Angers', 'Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3164,7 +3953,10 @@
       "school_name": "ESSCA Business School ",
       "price": 18400.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3176,7 +3968,10 @@
       "school_name": "ESSCA Business School ",
       "price": 18400.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3188,7 +3983,10 @@
       "school_name": "ESSCA Business School ",
       "price": 18400.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3200,7 +3998,10 @@
       "school_name": "ESSCA Business School ",
       "price": 18400.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3212,7 +4013,10 @@
       "school_name": "ESSCA Business School ",
       "price": 18400.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3224,7 +4028,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 8650.0,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3236,7 +4043,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 8650.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3248,7 +4058,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 8650.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3260,7 +4073,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 12342.857142857143,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3272,7 +4088,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 14000.0,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3284,7 +4103,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 14000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3296,7 +4118,10 @@
       "school_name": "Paris School of Business",
       "price": 9642.5,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3308,7 +4133,10 @@
       "school_name": "Paris School of Business",
       "price": 11525.0,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3320,7 +4148,10 @@
       "school_name": "Paris School of Business",
       "price": 14020.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3332,7 +4163,10 @@
       "school_name": "Paris School of Business",
       "price": 11026.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3344,7 +4178,10 @@
       "school_name": "Paris School of Business",
       "price": 11026.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3356,7 +4193,10 @@
       "school_name": "Paris School of Business",
       "price": 11026.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3368,7 +4208,10 @@
       "school_name": "Paris School of Business",
       "price": 14566.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3380,7 +4223,10 @@
       "school_name": "Paris School of Business",
       "price": 11026.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3392,7 +4238,10 @@
       "school_name": "Paris School of Business",
       "price": 11026.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3404,7 +4253,10 @@
       "school_name": "Paris School of Business",
       "price": 11026.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3416,7 +4268,10 @@
       "school_name": "Paris School of Business",
       "price": "N/A",
       "campuses": "['Paris']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -3428,7 +4283,10 @@
       "school_name": "Brest Business School",
       "price": 9900.0,
       "campuses": "['Brest']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3440,7 +4298,10 @@
       "school_name": "Brest Business School",
       "price": 13500.0,
       "campuses": "['Brest']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3452,7 +4313,10 @@
       "school_name": "Burgundy School of Business",
       "price": 9890.0,
       "campuses": "['Dijon', 'Lyon']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3464,7 +4328,10 @@
       "school_name": "Burgundy School of Business",
       "price": 13800.0,
       "campuses": "['Dijon', 'Lyon', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3476,7 +4343,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3488,7 +4358,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3500,7 +4373,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3512,7 +4388,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3524,7 +4403,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3536,7 +4418,10 @@
       "school_name": "Burgundy School of Business",
       "price": 18000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3548,7 +4433,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3560,7 +4448,10 @@
       "school_name": "IPSA",
       "price": 12000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3572,7 +4463,10 @@
       "school_name": "Brest Business School",
       "price": 12500.0,
       "campuses": "['Online']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3584,7 +4478,10 @@
       "school_name": "Brest Business School",
       "price": 12500.0,
       "campuses": "['Online']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3596,7 +4493,10 @@
       "school_name": "Brest Business School",
       "price": 12500.0,
       "campuses": "['Online']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3608,7 +4508,10 @@
       "school_name": "Burgundy School of Business",
       "price": 14250.0,
       "campuses": "['Dijon', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3620,7 +4523,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3632,7 +4538,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 10599.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3644,7 +4553,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 10587.0,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3656,7 +4568,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3668,7 +4583,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.0,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3680,7 +4598,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3692,7 +4613,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3704,7 +4628,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3716,7 +4643,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 10599.0,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3728,7 +4658,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 10599.0,
       "campuses": "['Beaune', 'Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3740,7 +4673,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3752,7 +4688,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 11225.0,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3764,7 +4703,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9895.6,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3776,7 +4718,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Online', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3788,7 +4733,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 8900.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3800,7 +4748,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 8900.0,
       "campuses": "['Bordeaux', 'Lyon']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3812,7 +4763,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 9668.8,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3824,7 +4778,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 9204.6,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3836,7 +4793,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 10133.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3848,7 +4808,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 9552.75,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3860,7 +4823,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 13673.6,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3872,7 +4838,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 13283.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3884,7 +4853,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 10873.25,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3896,7 +4868,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 10818.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3908,7 +4883,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 10818.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3920,7 +4898,10 @@
       "school_name": "ESCE International Business School (OMNES Group)",
       "price": 10818.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3932,7 +4913,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 8796.75,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3944,7 +4928,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 11881.166666666666,
       "campuses": "['Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['Both', 'French']"
+      "French": true,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3956,7 +4943,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 12863.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3968,7 +4958,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 13073.0,
       "campuses": "['Paris']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -3980,7 +4973,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 12632.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -3992,7 +4988,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 13073.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4004,7 +5003,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 13073.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4016,7 +5018,10 @@
       "school_name": "ESAIP",
       "price": 6150.0,
       "campuses": "['Angers']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4028,7 +5033,10 @@
       "school_name": "ESAIP",
       "price": 6150.0,
       "campuses": "['Angers']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4040,7 +5048,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['La Rochelle', 'Orléans']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4052,7 +5063,10 @@
       "school_name": "EXCELIA Business School",
       "price": 13600.0,
       "campuses": "['Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4064,7 +5078,10 @@
       "school_name": "IMT Atlantique",
       "price": 9000.0,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4076,7 +5093,10 @@
       "school_name": "IMT Atlantique",
       "price": 9000.0,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4088,7 +5108,10 @@
       "school_name": "IMT Atlantique",
       "price": 9000.0,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4100,7 +5123,10 @@
       "school_name": "IMT Atlantique",
       "price": 9000.0,
       "campuses": "['Nantes']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4112,7 +5138,10 @@
       "school_name": "IMT Atlantique",
       "price": 9000.0,
       "campuses": "['Nantes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4124,7 +5153,10 @@
       "school_name": "EFREI ",
       "price": 6700.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4136,7 +5168,10 @@
       "school_name": "EFREI ",
       "price": 6700.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4148,7 +5183,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4160,7 +5198,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4172,7 +5213,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4184,7 +5228,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4196,7 +5243,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4208,7 +5258,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4220,7 +5273,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4232,7 +5288,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4244,7 +5303,10 @@
       "school_name": "EFREI ",
       "price": 9033.333333333334,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4256,7 +5318,10 @@
       "school_name": "EFREI ",
       "price": 10700.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4268,7 +5333,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4280,7 +5348,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4292,7 +5363,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4304,7 +5378,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Paris']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -4316,7 +5393,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Paris']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -4328,7 +5408,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4340,7 +5423,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4352,7 +5438,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4364,7 +5453,10 @@
       "school_name": "EFREI ",
       "price": 10750.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4376,7 +5468,10 @@
       "school_name": "EFREI ",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4388,7 +5483,10 @@
       "school_name": "EFREI ",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4400,7 +5498,10 @@
       "school_name": "EPITA",
       "price": 8010.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4412,7 +5513,10 @@
       "school_name": "EPITA",
       "price": 10066.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4424,7 +5528,10 @@
       "school_name": "EPITA",
       "price": 10766.666666666666,
       "campuses": "['Lyon', 'Paris', 'Rennes', 'Strasbourg', 'Toulouse']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4436,7 +5543,10 @@
       "school_name": "EPITA",
       "price": 14760.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4448,7 +5558,10 @@
       "school_name": "EPITA",
       "price": 18000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4460,7 +5573,10 @@
       "school_name": "EPITA",
       "price": 19400.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4472,7 +5588,10 @@
       "school_name": "EPITA",
       "price": "N/A",
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4484,7 +5603,10 @@
       "school_name": "IMT Business School",
       "price": 7500.0,
       "campuses": "['Évry-Courcouronnes']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4496,7 +5618,10 @@
       "school_name": "IMT Business School",
       "price": 10800.0,
       "campuses": "['Paris', 'Évry-Courcouronnes']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4508,7 +5633,10 @@
       "school_name": "AIVANCITY",
       "price": 9500.0,
       "campuses": "['Nice']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4520,7 +5648,10 @@
       "school_name": "ESAIP",
       "price": 6150.0,
       "campuses": "['Aix-en-Provence']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4532,7 +5663,10 @@
       "school_name": "ESAIP",
       "price": 7670.0,
       "campuses": "['Aix-en-Provence', 'Angers']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4544,7 +5678,10 @@
       "school_name": "ESAIP",
       "price": 7670.0,
       "campuses": "['Aix-en-Provence', 'Angers']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4556,7 +5693,10 @@
       "school_name": "ESAIP",
       "price": 8650.0,
       "campuses": "['Angers']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4568,7 +5708,10 @@
       "school_name": "ESAIP",
       "price": "N/A",
       "campuses": "['Angers']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4580,7 +5723,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9783.75,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4592,7 +5738,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 9694.222222222223,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4604,7 +5753,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13353.0,
       "campuses": "['Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4616,7 +5768,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14795.0,
       "campuses": "['Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4628,7 +5783,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13802.75,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4640,7 +5798,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14244.6,
       "campuses": "['Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4652,7 +5813,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14869.625,
       "campuses": "['Barcelona', 'Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4664,7 +5828,10 @@
       "school_name": "AIVANCITY",
       "price": 12850.0,
       "campuses": "['Cachan']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4676,7 +5843,10 @@
       "school_name": "AIVANCITY",
       "price": 12500.0,
       "campuses": "['Cachan', 'Nice']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4688,7 +5858,10 @@
       "school_name": "AIVANCITY",
       "price": "N/A",
       "campuses": "['Cachan', 'Nice']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4700,7 +5873,10 @@
       "school_name": "AIVANCITY",
       "price": 12500.0,
       "campuses": "['Cachan', 'Nice']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4712,7 +5888,10 @@
       "school_name": "EDC Paris Business School",
       "price": 10320.0,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4724,7 +5903,10 @@
       "school_name": "EDC Paris Business School",
       "price": 11162.5,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4736,7 +5918,10 @@
       "school_name": "EDC Paris Business School",
       "price": 11500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4748,7 +5933,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14466.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4760,7 +5948,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14780.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4772,7 +5963,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14466.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4784,7 +5978,10 @@
       "school_name": "EDC Paris Business School",
       "price": 15000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4796,7 +5993,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14300.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4808,7 +6008,10 @@
       "school_name": "EDC Paris Business School",
       "price": 15000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4820,7 +6023,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14466.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4832,7 +6038,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14466.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4844,7 +6053,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14780.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4856,7 +6068,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14300.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4868,7 +6083,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14350.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4880,7 +6098,10 @@
       "school_name": "EDC Paris Business School",
       "price": 14350.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4892,7 +6113,10 @@
       "school_name": "EDC Paris Business School",
       "price": 15150.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4904,7 +6128,10 @@
       "school_name": "ISEP",
       "price": 7956.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4916,7 +6143,10 @@
       "school_name": "ISEP",
       "price": 7956.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4928,7 +6158,10 @@
       "school_name": "ISEP",
       "price": 9970.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4940,7 +6173,10 @@
       "school_name": "ISEP",
       "price": 10200.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4952,7 +6188,10 @@
       "school_name": "ISEP",
       "price": 14500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4964,7 +6203,10 @@
       "school_name": "ISEP",
       "price": 9280.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -4976,7 +6218,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 10632.6,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -4988,7 +6233,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14049.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Paris', 'Rennes']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5000,7 +6248,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 15073.125,
       "campuses": "['Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5012,7 +6263,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13474.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5024,7 +6278,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 12999.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5036,7 +6293,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13573.333333333334,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5048,7 +6308,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 12999.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5060,7 +6323,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14800.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5072,7 +6338,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14271.8,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5084,7 +6353,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13304.0,
       "campuses": "['Chambéry']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5096,7 +6368,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13192.4,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5108,7 +6383,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14012.5,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5120,7 +6398,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14049.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5132,7 +6413,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13192.4,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5144,7 +6428,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14238.0,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5156,7 +6443,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 12999.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5168,7 +6458,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14301.0,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5180,7 +6473,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13529.5,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5192,7 +6488,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13599.5,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5204,7 +6503,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13221.8,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5216,7 +6518,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 13498.0,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5228,7 +6533,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 12999.25,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5240,7 +6548,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 12999.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5252,7 +6563,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 12999.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5264,7 +6578,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14049.25,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Paris', 'Rennes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5276,7 +6593,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14301.0,
       "campuses": "['Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5288,7 +6608,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14012.5,
       "campuses": "['Bordeaux', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5300,7 +6623,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14301.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5312,7 +6638,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14301.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5324,7 +6653,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 13073.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5336,7 +6668,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 13073.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5348,7 +6683,10 @@
       "school_name": "ECE (OMNES Group)",
       "price": 13073.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5360,7 +6698,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Aix-en-Provence', 'Angoulême', 'Arras', 'Bordeaux', 'Brest', 'Dijon', 'Grenoble', 'La Rochelle', 'Lyon', 'Montpellier', 'Nancy', 'Nice', 'Orléans', 'Paris', 'Pau', 'Reims', 'Rouen', 'Saint-Nazaire', 'Strasbourg', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5372,7 +6713,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Aix-en-Provence', 'Angoulême', 'Arras', 'Bordeaux', 'Brest', 'Caen', 'La Rochelle', 'Lyon', 'Nancy', 'Nantes', 'Paris', 'Pau', 'Reims', 'Rouen', 'Strasbourg', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5384,7 +6728,10 @@
       "school_name": "CESI",
       "price": 8000.0,
       "campuses": "['Arras', 'Caen', 'Lille', 'Nancy', 'Rouen']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5396,7 +6743,10 @@
       "school_name": "CESI",
       "price": 8000.0,
       "campuses": "['Arras', 'Bordeaux', 'Brest', 'Caen', 'Dijon', 'Grenoble', 'La Rochelle', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Nice', 'Paris', 'Pau', 'Reims', 'Rouen', 'Strasbourg']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5408,7 +6758,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "[]",
-      "languages": "[]"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5420,7 +6773,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Aix-en-Provence', 'Arras', 'Bordeaux', 'Brest', 'Caen', 'Châteauroux', 'Dijon', 'Grenoble', 'La Rochelle', 'Le Mans', 'Lille', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Orléans', 'Paris', 'Pau', 'Reims', 'Strasbourg', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5432,7 +6788,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Arras', 'Rouen']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5444,7 +6803,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Aix-en-Provence', 'Arras', 'Bordeaux', 'Brest', 'Caen', 'Dijon', 'La Rochelle', 'Lille', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Paris', 'Pau', 'Reims', 'Rouen', 'Strasbourg', 'Thionville', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5456,7 +6818,10 @@
       "school_name": "CESI",
       "price": 8000.0,
       "campuses": "['Caen', 'Rouen']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5468,7 +6833,10 @@
       "school_name": "CESI",
       "price": 8000.0,
       "campuses": "['Aix-en-Provence', 'Angoulême', 'Arras', 'Bordeaux', 'Brest', 'Dijon', 'Grenoble', 'Le Mans', 'Lille', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Nice', 'Orléans', 'Paris', 'Pau', 'Reims', 'Rouen', 'Saint-Nazaire', 'Strasbourg', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5480,7 +6848,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "[]",
-      "languages": "[]"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5492,7 +6863,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Aix-en-Provence', 'Angoulême', 'Arras', 'Bordeaux', 'Brest', 'Dijon', 'Grenoble', 'Le Mans', 'Lille', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Nice', 'Orléans', 'Paris', 'Pau', 'Reims', 'Rouen', 'Saint-Nazaire', 'Strasbourg', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5504,7 +6878,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Aix-en-Provence', 'Bordeaux', 'Grenoble', 'Lille', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Orléans', 'Paris', 'Rouen', 'Strasbourg', 'Tours']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5516,7 +6893,10 @@
       "school_name": "CESI",
       "price": "N/A",
       "campuses": "['Arras', 'Orléans']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5528,7 +6908,10 @@
       "school_name": "CESI",
       "price": 8000.0,
       "campuses": "['Dijon']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5540,7 +6923,10 @@
       "school_name": "CESI",
       "price": 8000.0,
       "campuses": "['Aix-en-Provence', 'Lyon', 'Nancy', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5552,7 +6938,10 @@
       "school_name": "CESI",
       "price": 9100.0,
       "campuses": "['Aix-en-Provence', 'Angoulême', 'Arras', 'Bordeaux', 'Brest', 'Caen', 'Dijon', 'La Rochelle', 'Le Mans', 'Lille', 'Lyon', 'Montpellier', 'Nancy', 'Nantes', 'Nice', 'Orléans', 'Paris', 'Pau', 'Reims', 'Rouen', 'Saint-Nazaire', 'Strasbourg', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5564,7 +6953,10 @@
       "school_name": "ECAM LaSalle",
       "price": 7900.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5576,7 +6968,10 @@
       "school_name": "ECAM LaSalle",
       "price": 9175.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5588,7 +6983,10 @@
       "school_name": "ECAM LaSalle",
       "price": 7770.0,
       "campuses": "['Aix-en-Provence', 'Angers', 'Bordeaux', 'Lyon', 'Paris', 'Strasbourg']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5600,7 +6998,10 @@
       "school_name": "FERRANDI Paris",
       "price": 14700.0,
       "campuses": "['Bordeaux', 'Paris', 'Rennes']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5612,7 +7013,10 @@
       "school_name": "FERRANDI Paris",
       "price": 13900.0,
       "campuses": "['Bordeaux', 'Paris', 'Rennes']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5624,7 +7028,10 @@
       "school_name": "FERRANDI Paris",
       "price": 16300.0,
       "campuses": "['Bordeaux', 'Paris', 'Rennes']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5636,7 +7043,10 @@
       "school_name": "ESDES Business School",
       "price": 8962.2,
       "campuses": "['Annecy', 'Lyon']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5648,7 +7058,10 @@
       "school_name": "ESDES Business School",
       "price": 12063.875,
       "campuses": "['Annecy', 'Lyon']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5660,7 +7073,10 @@
       "school_name": "ESDES Business School",
       "price": 13000.0,
       "campuses": "['Annecy', 'Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5672,7 +7088,10 @@
       "school_name": "ESDES Business School",
       "price": 13000.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5684,7 +7103,10 @@
       "school_name": "ESDES Business School",
       "price": 13000.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5696,7 +7118,10 @@
       "school_name": "ESDES Business School",
       "price": 13900.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5708,7 +7133,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 8000.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5720,7 +7148,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 10555.555555555555,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5732,7 +7163,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 11000.0,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5744,7 +7178,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 12250.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5756,7 +7193,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 12250.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5768,7 +7208,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 12250.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5780,7 +7223,10 @@
       "school_name": "EBS European Business School (GA ÉDUCATION)",
       "price": 12500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5792,7 +7238,10 @@
       "school_name": "ESTP",
       "price": 7800.0,
       "campuses": "['Cachan', 'Dijon', 'Orléans']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5804,7 +7253,10 @@
       "school_name": "ESTP",
       "price": 7100.0,
       "campuses": "['Cachan']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5816,7 +7268,10 @@
       "school_name": "ESTP",
       "price": 7800.0,
       "campuses": "['Troyes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5828,7 +7283,10 @@
       "school_name": "ESTP",
       "price": 7100.0,
       "campuses": "['Cachan']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5840,7 +7298,10 @@
       "school_name": "ESTP",
       "price": 8514.285714285714,
       "campuses": "['Aix-en-Provence', 'Cachan', 'Dijon', 'Orléans', 'Troyes']",
-      "languages": "['Both', 'French']"
+      "French": true,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5852,7 +7313,10 @@
       "school_name": "ESTP",
       "price": 9700.0,
       "campuses": "['Aix-en-Provence', 'Cachan', 'Dijon', 'Orléans', 'Troyes']",
-      "languages": "['Both', 'French']"
+      "French": true,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5864,7 +7328,10 @@
       "school_name": "ESTP",
       "price": 15750.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5876,7 +7343,10 @@
       "school_name": "ESTP",
       "price": 17000.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5888,7 +7358,10 @@
       "school_name": "ESTP",
       "price": 13500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5900,7 +7373,10 @@
       "school_name": "ESTP",
       "price": 13500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5912,7 +7388,10 @@
       "school_name": "ESTP",
       "price": 13000.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5924,7 +7403,10 @@
       "school_name": "ESTP",
       "price": 15750.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5936,7 +7418,10 @@
       "school_name": "ESTP",
       "price": 15750.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5948,7 +7433,10 @@
       "school_name": "SupBiotech",
       "price": 8776.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5960,7 +7448,10 @@
       "school_name": "SupBiotech",
       "price": 14544.0,
       "campuses": "['Lyon', 'Paris']",
-      "languages": "['Both', 'English']"
+      "French": false,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5972,7 +7463,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 9575.0,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -5984,7 +7478,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 11685.714285714286,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -5996,7 +7493,10 @@
       "school_name": "CY Tech",
       "price": 10000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6008,7 +7508,10 @@
       "school_name": "CY Tech",
       "price": 6000.0,
       "campuses": "['Paris', 'Pau']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6020,7 +7523,10 @@
       "school_name": "CY Tech",
       "price": 11500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6032,7 +7538,10 @@
       "school_name": "CY Tech",
       "price": 11500.0,
       "campuses": "['Paris', 'Pau']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6044,7 +7553,10 @@
       "school_name": "Paris School of Business",
       "price": 12200.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6056,7 +7568,10 @@
       "school_name": "SupBiotech",
       "price": 13245.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6068,7 +7583,10 @@
       "school_name": "JUNIA HEI ",
       "price": 8750.0,
       "campuses": "['Bordeaux', 'Châteauroux', 'Lille']",
-      "languages": "['Both', 'French']"
+      "French": true,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -6080,7 +7598,10 @@
       "school_name": "JUNIA HEI ",
       "price": 9500.0,
       "campuses": "['Châteauroux', 'Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6092,7 +7613,10 @@
       "school_name": "JUNIA HEI ",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6104,7 +7628,10 @@
       "school_name": "JUNIA ISEN",
       "price": 8785.714285714286,
       "campuses": "['Bordeaux', 'Lille']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6116,7 +7643,10 @@
       "school_name": "JUNIA ISEN",
       "price": 9500.0,
       "campuses": "['Bordeaux', 'Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6128,7 +7658,10 @@
       "school_name": "JUNIA ISEN",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6140,7 +7673,10 @@
       "school_name": "JUNIA ISEN",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6152,7 +7688,10 @@
       "school_name": "JUNIA ISEN",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6164,7 +7703,10 @@
       "school_name": "JUNIA ISEN",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6176,7 +7718,10 @@
       "school_name": "JUNIA ISEN",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6188,7 +7733,10 @@
       "school_name": "JUNIA ISA",
       "price": 8240.0,
       "campuses": "['Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6200,7 +7748,10 @@
       "school_name": "JUNIA ISA",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6212,7 +7763,10 @@
       "school_name": "JUNIA ISA",
       "price": 6850.0,
       "campuses": "['Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6224,7 +7778,10 @@
       "school_name": "JUNIA ISA",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6236,7 +7793,10 @@
       "school_name": "JUNIA ISA",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6248,7 +7808,10 @@
       "school_name": "JUNIA ISA",
       "price": 9500.0,
       "campuses": "['Lille']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -6260,7 +7823,10 @@
       "school_name": "JUNIA ISEN",
       "price": 8500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6272,7 +7838,10 @@
       "school_name": "JUNIA HEI ",
       "price": 8500.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6284,7 +7853,10 @@
       "school_name": "JUNIA ISEN",
       "price": 3910.0,
       "campuses": "['Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6296,7 +7868,10 @@
       "school_name": "JUNIA HEI ",
       "price": 3950.0,
       "campuses": "['Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6308,7 +7883,10 @@
       "school_name": "JUNIA ISEN",
       "price": 6850.0,
       "campuses": "['Bordeaux', 'Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6320,7 +7898,10 @@
       "school_name": "JUNIA ISEN",
       "price": 6850.0,
       "campuses": "['Bordeaux', 'Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6332,7 +7913,10 @@
       "school_name": "JUNIA HEI ",
       "price": 6850.0,
       "campuses": "['Bordeaux', 'Lille']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6344,7 +7928,10 @@
       "school_name": "AIVANCITY",
       "price": 14900.0,
       "campuses": "['Cachan']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -6356,7 +7943,10 @@
       "school_name": "Audencia ",
       "price": 22000.0,
       "campuses": "['Nantes', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6368,7 +7958,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6380,7 +7973,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -6392,7 +7988,10 @@
       "school_name": "Toulouse Business School",
       "price": 16000.0,
       "campuses": "['Toulouse']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6404,7 +8003,10 @@
       "school_name": "ESSCA Business School ",
       "price": 18400.0,
       "campuses": "['Lyon']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6416,7 +8018,10 @@
       "school_name": "ESSCA Business School ",
       "price": 14500.0,
       "campuses": "['Aix-en-Provence', 'Angers', 'Bordeaux', 'Lyon', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6428,7 +8033,10 @@
       "school_name": "IÉSEG School of Management",
       "price": 13200.0,
       "campuses": "['Lille', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6440,7 +8048,10 @@
       "school_name": "KEDGE Business School",
       "price": 20400.0,
       "campuses": "['Marseille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6452,7 +8063,10 @@
       "school_name": "KEDGE Business School",
       "price": 17500.0,
       "campuses": "['Bordeaux']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6464,7 +8078,10 @@
       "school_name": "KEDGE Business School",
       "price": 12800.0,
       "campuses": "['Toulon']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6476,7 +8093,10 @@
       "school_name": "Brest Business School",
       "price": 13900.0,
       "campuses": "['Brest']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6488,7 +8108,10 @@
       "school_name": "CY Tech",
       "price": 11500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6500,7 +8123,10 @@
       "school_name": "CY Tech",
       "price": 6000.0,
       "campuses": "['Paris', 'Pau']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6512,7 +8138,10 @@
       "school_name": "CY Tech",
       "price": 6000.0,
       "campuses": "['Paris', 'Pau']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6524,7 +8153,10 @@
       "school_name": "CY Tech",
       "price": 6000.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6536,7 +8168,10 @@
       "school_name": "CY Tech",
       "price": 11500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6548,7 +8183,10 @@
       "school_name": "CY Tech",
       "price": 11500.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6560,7 +8198,10 @@
       "school_name": "ICN Business School",
       "price": 12666.666666666666,
       "campuses": "['Nancy', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6572,7 +8213,10 @@
       "school_name": "KEDGE Business School",
       "price": 17500.0,
       "campuses": "['Bordeaux', 'Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6584,7 +8228,10 @@
       "school_name": "ICD (IGENSIA Group)",
       "price": 12600.0,
       "campuses": "['Paris', 'Toulouse']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6596,7 +8243,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 7500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6608,7 +8258,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 7500.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6620,7 +8273,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 10900.0,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6632,7 +8288,10 @@
       "school_name": "SupBiotech",
       "price": 13680.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6644,7 +8303,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 12500.0,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6656,7 +8318,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6668,7 +8333,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6680,7 +8348,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6692,7 +8363,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6704,7 +8378,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6716,7 +8393,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6728,7 +8408,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6740,7 +8423,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6752,7 +8438,10 @@
       "school_name": "ISTEC Business School Paris",
       "price": 8286.666666666666,
       "campuses": "['Paris']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6764,7 +8453,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 10900.0,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6776,7 +8468,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 10900.0,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6788,7 +8483,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6800,7 +8498,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6812,7 +8513,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6824,7 +8528,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6836,7 +8543,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6848,7 +8558,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6860,7 +8573,10 @@
       "school_name": "ESILV (Léonard de Vinci)",
       "price": 12900.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6872,7 +8588,10 @@
       "school_name": "emlyon business school ",
       "price": 19250.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6884,7 +8603,10 @@
       "school_name": "emlyon business school ",
       "price": 17450.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6896,7 +8618,10 @@
       "school_name": "emlyon business school ",
       "price": 19250.0,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6908,7 +8633,10 @@
       "school_name": "emlyon business school ",
       "price": 22416.666666666668,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6920,7 +8648,10 @@
       "school_name": "emlyon business school ",
       "price": 19250.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6932,7 +8663,10 @@
       "school_name": "emlyon business school ",
       "price": 22913.333333333332,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6944,7 +8678,10 @@
       "school_name": "emlyon business school ",
       "price": 22416.666666666668,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6956,7 +8693,10 @@
       "school_name": "emlyon business school ",
       "price": 22416.666666666668,
       "campuses": "['Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6968,7 +8708,10 @@
       "school_name": "IMT Business School",
       "price": 12000.0,
       "campuses": "['Évry-Courcouronnes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6980,7 +8723,10 @@
       "school_name": "INSEEC (OMNES Group)",
       "price": 14045.666666666666,
       "campuses": "['Bordeaux', 'Chambéry', 'Lyon', 'Marseille', 'Paris', 'Rennes', 'Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -6992,7 +8738,10 @@
       "school_name": "ICN Business School",
       "price": 13000.0,
       "campuses": "['Paris']",
-      "languages": "['Mix']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": true
     }
   },
   {
@@ -7004,7 +8753,10 @@
       "school_name": "Burgundy School of Business",
       "price": 8500.0,
       "campuses": "['Lyon']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7016,7 +8768,10 @@
       "school_name": "EM Strasbourg Business School",
       "price": 10500.0,
       "campuses": "['Strasbourg']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7028,7 +8783,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7040,7 +8798,10 @@
       "school_name": "Burgundy School of Business",
       "price": 16000.0,
       "campuses": "['Lyon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7052,7 +8813,10 @@
       "school_name": "Burgundy School of Business",
       "price": 34000.0,
       "campuses": "['Dijon']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7064,7 +8828,10 @@
       "school_name": "Toulouse Business School",
       "price": 14400.0,
       "campuses": "['Toulouse']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7076,7 +8843,10 @@
       "school_name": "EMLV Business School (Léonard de Vinci)",
       "price": 12000.0,
       "campuses": "['Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7088,7 +8858,10 @@
       "school_name": "SKEMA Business School ",
       "price": 19000.0,
       "campuses": "['Sophia Antipolis']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7100,7 +8873,10 @@
       "school_name": "SKEMA Business School ",
       "price": 14000.0,
       "campuses": "['Lille']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7112,7 +8888,10 @@
       "school_name": "Montpellier Business School",
       "price": 13400.0,
       "campuses": "['Montpellier']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7124,7 +8903,10 @@
       "school_name": "Paris School of Business",
       "price": 9626.666666666666,
       "campuses": "['Paris']",
-      "languages": "['Both', 'English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -7136,7 +8918,10 @@
       "school_name": "IPAG Business School",
       "price": 10400.0,
       "campuses": "['Nice', 'Paris']",
-      "languages": "['English', 'French']"
+      "French": true,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7148,7 +8933,10 @@
       "school_name": "IPAG Business School",
       "price": 11075.0,
       "campuses": "['Online']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -7160,7 +8948,10 @@
       "school_name": "IPAG Business School",
       "price": 11500.0,
       "campuses": "['Online']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -7172,7 +8963,10 @@
       "school_name": "IPAG Business School",
       "price": 11075.0,
       "campuses": "['Online']",
-      "languages": "['Both']"
+      "French": false,
+      "English": false,
+      "Both": true,
+      "Mix": false
     }
   },
   {
@@ -7184,7 +8978,10 @@
       "school_name": "Clermont School of Business",
       "price": 12950.0,
       "campuses": "['Clermont-Ferrand']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7196,7 +8993,10 @@
       "school_name": "IPAG Business School",
       "price": 16000.0,
       "campuses": "['Online', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7208,7 +9008,10 @@
       "school_name": "NEOMA Business School",
       "price": 15700.0,
       "campuses": "['Paris', 'Reims', 'Rouen']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7220,7 +9023,10 @@
       "school_name": "IPAG Business School",
       "price": 16000.0,
       "campuses": "['Online', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7232,7 +9038,10 @@
       "school_name": "IPAG Business School",
       "price": 16000.0,
       "campuses": "['Online', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7244,7 +9053,10 @@
       "school_name": "IPAG Business School",
       "price": 16000.0,
       "campuses": "['Online', 'Paris']",
-      "languages": "['English']"
+      "French": false,
+      "English": true,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7256,7 +9068,10 @@
       "school_name": "IMT Business School",
       "price": "N/A",
       "campuses": "['Évry-Courcouronnes']",
-      "languages": "['French']"
+      "French": true,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7268,7 +9083,10 @@
       "school_name": "IMT Business School",
       "price": "N/A",
       "campuses": "[]",
-      "languages": "[]"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   },
   {
@@ -7280,7 +9098,10 @@
       "school_name": "ISC Paris Grande École de Commerce",
       "price": 12.0,
       "campuses": "['Angoulême']",
-      "languages": "['Spanish']"
+      "French": false,
+      "English": false,
+      "Both": false,
+      "Mix": false
     }
   }
 ]

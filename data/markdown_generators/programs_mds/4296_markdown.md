@@ -1,14 +1,14 @@
 
-# 🎓 MSc in Digital Marketing & Artificial Intelligence
+# 🎓 MSc Luxury & Fashion Management
 
-**School:** Clermont School of Business  
+**School:** SKEMA Business School   
 **Program Type:** MSc  
 **School Type:** Grande Ecole  
 **Field:** Business School  
-**Rank:** Unranked  
-**Price Range:** €12950  
+**Rank:** Not Ranked  
+**Price Range:** from €20500 to €22000  
 **Available Intakes:** Fall  
-**Available Campuses:** Clermont-Ferrand  
+**Available Campuses:** Sophia-Antipolis  
 **Available Languages:** English  
 **Alternance Options:** Not_Available  
 **Available Specializations:** no specializations

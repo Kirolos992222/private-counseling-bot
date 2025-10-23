@@ -1,15 +1,15 @@
 
-# 🎓 MSc in Leading Sustainable Transformations
+# 🎓 MBA Fashion Entrepreneurship – Tech Major
 
-**School:** emlyon business school   
-**Program Type:** MSc  
-**School Type:** Grande Ecole  
-**Field:** Business School  
-**Rank:** top 5  
-**Price Range:** €28750  
+**School:** IFA Paris (EDH Group)  
+**Program Type:** less selective master  
+**School Type:** Ecole Spécialisée  
+**Field:** Arts Schools  
+**Rank:** Unranked  
+**Price Range:** from €8650 to €9500  
 **Available Intakes:** Fall  
 **Available Campuses:** Paris  
-**Available Languages:** English  
-**Alternance Options:** Not_Available  
+**Available Languages:** English, French  
+**Alternance Options:** Available, Not_Available  
 **Available Specializations:** no specializations
         --------End of program--------
