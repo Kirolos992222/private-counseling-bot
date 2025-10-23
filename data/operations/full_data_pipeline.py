@@ -94,7 +94,7 @@ def run_full_pipeline():
 
     print("Step 12: Creating vector database...")
     ge_coll, es_coll, spec_coll = create_vectorstore(
-        persist_directory="vector_store/combined_collections_v2"
+        persist_directory="vector_store/combined_collections"
     )
     print("Vector database created with 3 collections (GE, ES, Specializations)")
     print("=" * 60 + "\n")
