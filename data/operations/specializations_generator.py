@@ -54,7 +54,6 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 - **Intake Period**: {intake}
 - **Annual Tuition Fee**: €{price:,.0f}
 - **Work-Study Program (Alternance)**: {alternance}
-- **Accreditations**: {', '.join(accreditations) if accreditations else 'N/A'}
 
     --------End of specialization--------
 
@@ -110,8 +109,8 @@ def specialization_md_generator(
         markdowns.append(markdown_template)
 
     # remove and recreate the dir
-    shutil.rmtree("markdown_generators/specializations_mds", ignore_errors=True)
-    os.makedirs("markdown_generators/specializations_mds", exist_ok=True)
+    shutil.rmtree("data/markdown_generators/specializations_mds", ignore_errors=True)
+    os.makedirs("data/markdown_generators/specializations_mds", exist_ok=True)
 
     # save documents to a json file
     with open(output_file, "w", encoding="utf-8") as f:
@@ -122,7 +121,7 @@ def specialization_md_generator(
         markdown = random.choice(markdowns)
         # save each markdown to a separate file in the "specializations_mds" directory
         with open(
-            f"markdown_generators/specializations_mds/{random.randint(1, 10000)}_markdown.md",
+            f"data/markdown_generators/specializations_mds/{random.randint(1, 10000)}_markdown.md",
             "w",
             encoding="utf-8",
         ) as f:
