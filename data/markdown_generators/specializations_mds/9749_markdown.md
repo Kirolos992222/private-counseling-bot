@@ -1,24 +1,25 @@
 
-#  Contrôle de Gestion
+# Finance d'entreprise
 
 ## School Information
-- **School**: Brest Business School
+- **School**: ICN Business School
 - **School Type**: Grande Ecole
 - **Field**: Business School
 - **Program**: Master in Management (Master Grande École)
-- **School Rank**: top 100
+- **School Rank**: Unranked
+- **Accreditations**: AACSB, EQUIS, AMBA
 
 ## Specialization Details
-- **Specialization**:  Contrôle de Gestion
+- **Specialization**: Finance d'entreprise
 - **Academic Year**: Year 2
 - **Duration**: 1.0 year(s)
 - **Entry Level**: BAC4
 
 ## Practical Information
-- **Campus Location(s)**: Brest
+- **Campus Location(s)**: Nancy, Paris
 - **Language of Instruction**: French
 - **Intake Period**: FALL
-- **Annual Tuition Fee**: €13,500
+- **Annual Tuition Fee**: €14,000
 - **Work-Study Program (Alternance)**: Available
 
     --------End of specialization--------

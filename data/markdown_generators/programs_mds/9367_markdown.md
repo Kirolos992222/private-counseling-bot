@@ -1,15 +1,16 @@
 
-# 🎓 MBA Fashion Entrepreneurship – Tech Major
+# 🎓 Bachelor E-Commerce
 
-**School:** IFA Paris (EDH Group)  
-**Program Type:** less selective master  
+**School:** Paris School Of Technology & Business (Galileo Group)  
+**Program Type:** Bachelor  
 **School Type:** Ecole Spécialisée  
-**Field:** Arts Schools  
+**Field:** Engineering  
 **Rank:** Unranked  
-**Price Range:** from €8650 to €9500  
+**Price Range:** from €8750 to €9450  
 **Available Intakes:** Fall  
 **Available Campuses:** Paris  
-**Available Languages:** English, French  
+**Available Languages:** French  
 **Alternance Options:** Available, Not_Available  
 **Available Specializations:** no specializations
+**School Accreditations:** N/A
         --------End of program--------

@@ -1,15 +1,16 @@
 
-# 🎓 Mastère Marketing Commerce 
+# 🎓 Bachelor Tourisme et Développement Commercial 
 
-**School:** ESG Toulouse (Galileo Group)  
-**Program Type:** less selective master  
+**School:** ESG TOURISME (GALILEO Group)   
+**Program Type:** Bachelor  
 **School Type:** Ecole Spécialisée  
 **Field:** Business School  
 **Rank:** Unranked  
-**Price Range:** from €8900 to €9100  
+**Price Range:** €9300  
 **Available Intakes:** Fall  
-**Available Campuses:** Toulouse  
+**Available Campuses:** Paris  
 **Available Languages:** French  
 **Alternance Options:** Available  
 **Available Specializations:** no specializations
+**School Accreditations:** Qualiopi
         --------End of program--------
