@@ -7,9 +7,9 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import os
 
-ge_path = "chroma_documents/chroma_documents_ge.json"
-es_path = "chroma_documents/chroma_documents_es.json"
-specialization_path = "chroma_documents/chroma_documents_specializations.json"
+ge_path = "data/chroma_documents/chroma_documents_ge.json"
+es_path = "data/chroma_documents/chroma_documents_es.json"
+specialization_path = "data/chroma_documents/chroma_documents_specializations.json"
 
 
 def convert_to_documents(documents_list):
