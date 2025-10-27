@@ -11,6 +11,7 @@ from .llms import *
 from utils.formatting_utils import streaming_helper, format_content
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
+from app.core.src.models import TopProgramIDs
 
 logger = get_logger(__name__)
 load_dotenv()
@@ -215,7 +216,7 @@ async def filter_parameters_extraction_agent(
 
 async def child_parent_retriever_agent(state: State) -> dict:
     """
-    Retrieve documents based on the user's query and program type using child-parent splitting.
+    Two-Stage Retrieval: Retrieve 45 docs → Re-rank with LLM → Return top 12
     """
     try:
         json_dir = config.json_dir
@@ -232,6 +233,8 @@ async def child_parent_retriever_agent(state: State) -> dict:
         program_type = state.get("program_type", [])
         exclude_ids = state.get("excluded_ids", [])
         price_campus_info = state.get("price_campus_info")
+        
+        #Retrieve 45 candidates (broad recall)
         k = 45
         retriever_intent = state.get("retriever_intent", "NEW")
         if retriever_intent == "NEW":
@@ -256,15 +259,76 @@ async def child_parent_retriever_agent(state: State) -> dict:
                 rewritten_query=rewritten_query, search_params=search_params
             )
         )
-        if exclude:
-            ids = results.get("ids", [])
+        
+        # Extract all retrieved docs and IDs
+        all_docs = results.get("content", [])
+        all_ids = results.get("ids", [])
+        
+        logger.info(f"Stage 1: Retrieved {len(all_docs)} candidate programs")
+        
+        # after getting the 45 docs,  Re-rank with GPT-4o-mini
+        if len(all_docs) > 12:
+            # Format docs for ranking (extract key info only)
+            docs_for_ranking = []
+            for i, doc in enumerate(all_docs):
+                # Extract first 300 chars (program name, school, type, price)
+                preview = doc[:300] if len(doc) > 300 else doc #i'm ranking the first 300 characters, since it contains the most important info, can be adjusted
+                docs_for_ranking.append(f"ID_{i}: {preview}")
+            
+            docs_text = "\n\n".join(docs_for_ranking[:45])  # Limit to first 45 
+            
+            reranker_prompt = f"""Query: {rewritten_query} 
+
+Rank these {len(docs_for_ranking[:45])} programs by relevance to the user's query.
+Return the top 12 most relevant program IDs (format: ID_0, ID_1, etc.).
+
+Programs:
+{docs_text}
+
+Return ONLY the top 12 IDs in order of relevance (most relevant first).
+"""
+#the query above could be moved to a prompt file or langsmith for easier editing
+            
+            try:
+                ranker_llm = llm_4o_mini.with_structured_output(TopProgramIDs)
+                ranking_result = await ranker_llm.ainvoke([HumanMessage(content=reranker_prompt)])
+                
+                # Extract top 12 indices from ID_X format
+                top_indices = []
+                for id_str in ranking_result.top_ids[:12]:
+                    try:
+                        idx = int(id_str.replace("ID_", ""))
+                        if 0 <= idx < len(all_docs):
+                            top_indices.append(idx)
+                    except (ValueError, AttributeError):
+                        continue
+                
+                # Get top 12 docs and their IDs
+                final_docs = [all_docs[i] for i in top_indices[:12]]
+                final_ids = [all_ids[i] for i in top_indices[:12]]
+                
+                logger.info(f"Stage 2: Re-ranked to top {len(final_docs)} programs")
+                
+            except Exception as e:
+                logger.error(f"Re-ranking failed: {e}, using top 12 from retrieval")
+                final_docs = all_docs[:12]
+                final_ids = all_ids[:12]
         else:
-            ids = []
-        content = results.get("content", [])
-        return {"content": content, "excluded_ids": ids}
+            # If 12 or fewer docs, use all
+            final_docs = all_docs
+            final_ids = all_ids
+        
+        # Return final re-ranked results
+        if exclude:
+            excluded_ids = final_ids
+        else:
+            excluded_ids = []
+            
+        return {"content": final_docs, "excluded_ids": excluded_ids}
+        
     except Exception as e:
-        print(f"Error in child_parent_retriever_agent: {e}")
-        return {"content": []}
+        logger.error(f"Error in child_parent_retriever_agent: {e}")
+        return {"content": [], "excluded_ids": []}
 
 
 async def sg_bot_agent(state: State) -> dict:

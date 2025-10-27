@@ -103,3 +103,11 @@ class PriceCampusExtraction(BaseModel):
     languages: str | None = Field(
         default=None, description="language of instruction, null if not mentioned"
     )
+
+
+class TopProgramIDs(BaseModel):
+    """Top ranked program IDs after re-ranking"""
+    top_ids: List[str] = Field(
+        ..., 
+        description="List of program IDs ranked by relevance (most relevant first)"
+    )
