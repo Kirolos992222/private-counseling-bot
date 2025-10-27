@@ -357,14 +357,14 @@ def program_md_generator(
     with open("data/mappings/metadata_mapping.json", "w") as json_file:
         json.dump(metadata_mapping, json_file, indent=4)
 
-    shutil.rmtree("markdown_generators/programs_mds", ignore_errors=True)
-    os.makedirs("markdown_generators/programs_mds", exist_ok=True)
+    shutil.rmtree("data/markdown_generators/programs_mds", ignore_errors=True)
+    os.makedirs("data/markdown_generators/programs_mds", exist_ok=True)
 
     for _ in range(5):
         markdown = random.choice(markdowns)
         # save each markdown to a separate file in the current directory
         with open(
-            f"markdown_generators/programs_mds/{random.randint(1, 10000)}_markdown.md",
+            f"data/markdown_generators/programs_mds/{random.randint(1, 10000)}_markdown.md",
             "w",
             encoding="utf-8",
         ) as f:
