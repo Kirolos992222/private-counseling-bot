@@ -1,17 +1,17 @@
 
-# Ingénieur d'affaires
+# Management en Agroalimentaire
 
 ## School Information
-- **School**: JUNIA ISEN
-- **School Type**: Grande Ecole
-- **Field**: Engineering
-- **Program**: Programme Ingénieur
+- **School**: JUNIA: ISA
+- **School Type**: None
+- **Field**: None
+- **Program**: MSc Innovation and management in the food industry
 - **School Rank**: Unranked
-- **Accreditations**: Commission des Titres d’Ingénieur (CTI), EESPIG, Bienvenue en France (3-star label)
+- **Accreditations**: CTI, EESPIG
 
 ## Specialization Details
-- **Specialization**: Ingénieur d'affaires
-- **Academic Year**: Year 5
+- **Specialization**: Management en Agroalimentaire
+- **Academic Year**: Year 2
 - **Duration**: 1.0 year(s)
 - **Entry Level**: BAC4
 

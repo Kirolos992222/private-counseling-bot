@@ -8,6 +8,143 @@ import random
 import shutil
 
 
+def generate_program_text(program: Dict[str, Any]) -> str:
+    """
+    Generate structured text description for a single program (for parent document).
+    Based on json_to_text_converter.py logic.
+    """
+    text_output = []
+
+    # Basic Program Information
+    if program.get("program"):
+        text_output.append(f"**Program Name:** {program['program']}\n")
+
+    if program.get("program_id"):
+        text_output.append(f"**Program ID:** {program['program_id']}\n")
+
+    if program.get("program_type"):
+        text_output.append(f"**Program Type:** {program['program_type']}\n")
+
+    # Institution Details
+    text_output.append("\n### Institution Information\n")
+
+    if program.get("school"):
+        text_output.append(f"**School:** {program['school']}\n")
+
+    if program.get("school_type"):
+        text_output.append(f"**School Type:** {program['school_type']}\n")
+
+    if program.get("field"):
+        text_output.append(f"**Field:** {program['field']}\n")
+
+    if program.get("rank"):
+        text_output.append(f"**Ranking:** {program['rank']}\n")
+
+    if program.get("school_accreditations"):
+        accreditations = ", ".join(program["school_accreditations"])
+        text_output.append(f"**Accreditations:** {accreditations}\n")
+
+    # Program Characteristics
+    text_output.append("\n### Program Details\n")
+
+    if program.get("specializations"):
+        if isinstance(program["specializations"], list):
+            specs = ", ".join(program["specializations"])
+        else:
+            specs = program["specializations"]
+        text_output.append(f"**Specializations:** {specs}\n")
+
+    if program.get("languages"):
+        langs = (
+            ", ".join(program["languages"])
+            if isinstance(program["languages"], list)
+            else program["languages"]
+        )
+        text_output.append(f"**Languages of Instruction:** {langs}\n")
+
+    if program.get("campuses"):
+        campuses = (
+            ", ".join(program["campuses"])
+            if isinstance(program["campuses"], list)
+            else program["campuses"]
+        )
+        text_output.append(f"**Campus Locations:** {campuses}\n")
+
+    if program.get("duration"):
+        text_output.append(f"**Duration:** {program['duration']} years\n")
+
+    # Financial Information
+    text_output.append("\n### Financial Information\n")
+
+    if program.get("price_range"):
+        text_output.append(f"**Price Range:** {program['price_range']}\n")
+
+    if program.get("price_average"):
+        text_output.append(f"**Average Price:** €{program['price_average']:.2f}\n")
+
+    # Year Details
+    if program.get("year_details"):
+        text_output.append("\n### Year-by-Year Information\n")
+        year_details = program["year_details"]
+
+        for year, details_list in sorted(year_details.items()):
+            if not details_list:
+                continue
+
+            text_output.append(f"\n**{year.replace('_', ' ').title()}:**\n")
+
+            for detail_idx, detail in enumerate(details_list, 1):
+                if not isinstance(detail, dict):
+                    continue
+
+                text_output.append(f"  Option {detail_idx}:\n")
+
+                if detail.get("program_intake"):
+                    text_output.append(f"    - Intake: {detail['program_intake']}\n")
+                if detail.get("intake"):
+                    text_output.append(f"    - Intake: {detail['intake']}\n")
+                if detail.get("campus"):
+                    campus_str = (
+                        ", ".join(detail["campus"])
+                        if isinstance(detail["campus"], list)
+                        else detail["campus"]
+                    )
+                    text_output.append(f"    - Campus: {campus_str}\n")
+                if detail.get("price"):
+                    text_output.append(f"    - Price: €{detail['price']}\n")
+                if detail.get("duration"):
+                    text_output.append(f"    - Duration: {detail['duration']} years\n")
+                if detail.get("entry_level"):
+                    entry = (
+                        ", ".join(detail["entry_level"])
+                        if isinstance(detail["entry_level"], list)
+                        else detail["entry_level"]
+                    )
+                    text_output.append(f"    - Entry Level: {entry}\n")
+                if detail.get("alternance"):
+                    text_output.append(
+                        f"    - Work-Study Option: {detail['alternance']}\n"
+                    )
+                if detail.get("live_in_eu"):
+                    text_output.append(f"    - Live in EU: {detail['live_in_eu']}\n")
+                if detail.get("not_live_in_eu"):
+                    text_output.append(
+                        f"    - Not Live in EU: {detail['not_live_in_eu']}\n"
+                    )
+                if detail.get("intake_language"):
+                    text_output.append(
+                        f"    - Intake Language: {detail['intake_language']}\n"
+                    )
+                if detail.get("language"):
+                    text_output.append(f"    - Language: {detail['language']}\n")
+                if detail.get("specialization"):
+                    text_output.append(
+                        f"    - Specialization: {detail['specialization']}\n"
+                    )
+
+    return "".join(text_output)
+
+
 def load_data(data_file) -> None:
     """Load program data from JSON file."""
     with open(data_file, "r", encoding="utf-8") as f:
@@ -298,16 +435,16 @@ def create_document(
     English = False
     Both = False
     Mix = False
-    
+
     if languages:
-        
-        if 'French' in languages:
+
+        if "French" in languages:
             French = True
-        if 'English' in languages:
+        if "English" in languages:
             English = True
-        if 'Both' in languages:
+        if "Both" in languages:
             Both = True
-        if 'Mix' in languages:
+        if "Mix" in languages:
             Mix = True
 
     page_content = generate_markdown_content(program, child_parent_split)
@@ -343,7 +480,10 @@ def program_md_generator(
     metadata_mapping = defaultdict()
     for program in programs:
         document, page_content = create_document(program, child_parent_split)
-        parent_documents[str(program.get("program_id"))] = str(program)
+
+        # Generate structured text for parent document
+        program_text = generate_program_text(program)
+        parent_documents[str(program.get("program_id"))] = program_text
 
         json_documents.append(document)
         markdowns.append(page_content)

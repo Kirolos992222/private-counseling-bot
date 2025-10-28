@@ -10,7 +10,7 @@ from data_enrichers import (
     program_mapper,
     add_campuses,
     add_language,
-    add_accreditations
+    add_accreditations,
 )
 from specialization_extractors import create_specializations_json
 from programs_generator import program_md_generator
@@ -48,7 +48,7 @@ def run_full_pipeline():
     data = add_specializations_and_prices(data)
     print()
 
-    print ("step 6: Adding campuses to programs...")
+    print("step 6: Adding campuses to programs...")
     data = add_campuses(data)
     print()
 
@@ -90,13 +90,13 @@ def run_full_pipeline():
     print("Programs split into GE and ES")
     print("=" * 60 + "\n")
 
-    print("Step 11: Cleaning up old vector store...")
-    shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
+    # print("Step 11: Cleaning up old vector store...")
+    # shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
 
-    print("Step 12: Creating vector database...")
-    ge_coll, es_coll, spec_coll = create_vectorstore(
-        persist_directory="vector_store/combined_collections_v2"
-    )
+    # print("Step 12: Creating vector database...")
+    # ge_coll, es_coll, spec_coll = create_vectorstore(
+    #     persist_directory="vector_store/combined_collections_v2"
+    # )
     print("Vector database created with 3 collections (GE, ES, Specializations)")
     print("=" * 60 + "\n")
 

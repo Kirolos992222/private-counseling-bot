@@ -92,8 +92,8 @@ def create_program_data(tables, mappings):
         dummy_dict["year_details"] = year_details
 
         # Add available_intakes only if not empty
-        if available_intakes:
-            dummy_dict["available_intakes"] = sorted(list(available_intakes))
+        # if available_intakes:
+        #     dummy_dict["available_intakes"] = sorted(list(available_intakes))
 
         dummy_data.append(dummy_dict)
 
