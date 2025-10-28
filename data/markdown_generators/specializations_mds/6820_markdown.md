@@ -1,26 +1,26 @@
 
-# Brand Content
+# Communication Visuelle 
 
 ## School Information
 - **School**: LISAA - GALILEO Group
 - **School Type**: Ecole Spécialisée
 - **Field**: Arts Schools
-- **Program**: Master Art Direction
+- **Program**: Bachelor Graphic Design
 - **School Rank**: Unranked
 - **Accreditations**: Recognized by the French Ministry of Culture and Communication, Member of Cumulus Association
 
 ## Specialization Details
-- **Specialization**: Brand Content
-- **Academic Year**: Year 1
+- **Specialization**: Communication Visuelle 
+- **Academic Year**: Year 2
 - **Duration**: 2.0 year(s)
-- **Entry Level**: BAC3
+- **Entry Level**: BAC1
 
 ## Practical Information
 - **Campus Location(s)**: Paris
 - **Language of Instruction**: French
-- **Intake Period**: ['FALL']
+- **Intake Period**: FALL
 - **Annual Tuition Fee**: €13,440
-- **Work-Study Program (Alternance)**: Available
+- **Work-Study Program (Alternance)**: Not_Available
 
     --------End of specialization--------
 
