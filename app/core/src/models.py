@@ -19,7 +19,7 @@ class State(TypedDict):
     primo_arrivant: str | None
     price_campus_info: dict | None
     suggestion: str | None
-    rules: str | None
+    rules_prompt: str | None
 
 
 class QueryClassifier(BaseModel):
