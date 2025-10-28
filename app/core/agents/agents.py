@@ -158,7 +158,7 @@ async def filter_parameters_extraction_agent(
     state: State,
 ) -> dict:
     """
-    Async version: Run program extractor, price/campus extractor, and retriever selection agents in parallel.
+    Async version: Run program extractor, price/campus extractor, retriever selection, and suggestion agents in parallel.
     Better for I/O-bound operations like API calls to LLMs.
     """
     user_input = state.get("rewritten_query", "")
@@ -169,6 +169,8 @@ async def filter_parameters_extraction_agent(
         "retriever-selection-prompt"
     )
     price_campus_extraction_prompt = pull_prompt_from_langsmith("price_campus_prompt")
+    suggestion_prompt = pull_prompt_from_langsmith("suggestion_prompt")
+    rules_extraction_prompt = pull_prompt_from_langsmith("rules-agent-prompt")
 
     program_extraction_combined_prompt = program_extraction_prompt.format(
         user_input=user_input
@@ -179,6 +181,13 @@ async def filter_parameters_extraction_agent(
     retriever_selection_combined_prompt = retriever_selection_prompt.format(
         user_input=user_input, chat_history=chat_history
     )
+    suggestion_combined_prompt = suggestion_prompt.format(
+        user_input=user_input
+    )
+    rules_extraction_combined_prompt = rules_extraction_prompt.format(
+        user_input=user_input, chat_history=""
+    )
+
 
     program_extraction_task = llm_google_flash.with_structured_output(
         ProgramExtractionOutput
@@ -189,11 +198,15 @@ async def filter_parameters_extraction_agent(
     retriever_selection_task = llm_google_flash.with_structured_output(
         RetrieverIntentOutput
     ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
+    suggestion_task = llm_4o.ainvoke([HumanMessage(content=suggestion_combined_prompt)])
+    rules_extraction_task = llm_4o.ainvoke([HumanMessage(content=rules_extraction_combined_prompt)])
 
-    program_result, price_campus_result, retriever_result = await asyncio.gather(
+    program_result, price_campus_result, retriever_result, suggestion_result, rules_extraction_result = await asyncio.gather(
         program_extraction_task,
         price_campus_extraction_task,
         retriever_selection_task,
+        suggestion_task,
+        rules_extraction_task,
         return_exceptions=True,
     )
 
@@ -203,6 +216,8 @@ async def filter_parameters_extraction_agent(
         "program_type": {"program_type": program_result.program_type},
         "price_campus_info": {"price_campus_info": price_campus_result},
         "retriever_intent": {"retriever_intent": retriever_result.retriever_intent},
+        "suggestion": {"suggestion": suggestion_result.content},
+        "rules": {"rules": rules_extraction_result.content},
     }.items():
 
         if isinstance(result, Exception):
@@ -338,17 +353,19 @@ async def sg_bot_agent(state: State) -> dict:
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
     content = state.get("content")
+    rules = state.get("rules", "") # TODO: integrate rules 
+    suggest = state.get("suggestion", "")
     formatted_content = format_content(content)
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
-    prompt = pull_prompt_from_langsmith("system-prompt")
+    prompt = pull_prompt_from_langsmith("new_system_prompt")
 
     combined_prompt = prompt.format(
-        user_input=user_input, chat_history=chat_history, content=formatted_content
+        user_input=user_input, chat_history=chat_history, content=formatted_content, rules=rules, suggestion=suggest
     )
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = await streaming_helper.stream_llm_response(llm_4o, messages)
+        full_response = await streaming_helper.stream_llm_response(llm_5_mini, messages)
         return {"response": full_response}
 
     except Exception as e:

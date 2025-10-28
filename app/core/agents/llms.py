@@ -2,6 +2,8 @@ from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 from langchain_deepseek import ChatDeepSeek
+# from langchain_xai import ChatXAI
+
 
 
 load_dotenv()
@@ -36,3 +38,19 @@ deep_seek_chat = ChatDeepSeek(
     model="deepseek-chat",
     temperature=0,
 )
+
+llm_5_mini = ChatOpenAI(
+    model="gpt-5-nano",
+    temperature=0.0,
+)
+
+llm_3_5_turbo = ChatOpenAI(
+    model="gpt-4.5",
+    temperature=0.0,
+)
+
+# chat = ChatXAI(
+#     # xai_api_key="YOUR_API_KEY",
+#     model="grok-4-fast-non-reasoning",
+#     temperature=0.0,
+# )

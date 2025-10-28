@@ -18,6 +18,8 @@ class State(TypedDict):
     retriever_intent: str | None
     primo_arrivant: str | None
     price_campus_info: dict | None
+    suggestion: str | None
+    rules: str | None
 
 
 class QueryClassifier(BaseModel):
