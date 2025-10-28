@@ -1,17 +1,17 @@
 
-# Conception et construction bas carbone 
+# Rénovation et réhabilitation du patrimoine bâti 
 
 ## School Information
 - **School**: ESTP Engineering School
-- **School Type**: None
-- **Field**: None
-- **Program**: Programme Grande École Ingénieur
+- **School Type**: Grande Ecole
+- **Field**: Engineering
+- **Program**: Master in Engineering Grande École
 - **School Rank**: Unranked
 - **Accreditations**: CTI – Commission des Titres d’Ingénieur, HappyIndex®AtSchool
 
 ## Specialization Details
-- **Specialization**: Conception et construction bas carbone 
-- **Academic Year**: Year 5
+- **Specialization**: Rénovation et réhabilitation du patrimoine bâti 
+- **Academic Year**: Year 2
 - **Duration**: 1.0 year(s)
 - **Entry Level**: BAC4
 

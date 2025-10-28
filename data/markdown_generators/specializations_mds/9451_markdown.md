@@ -1,25 +1,25 @@
 
-# Operational and Strategic Marketing
+# Financial Analysis
 
 ## School Information
-- **School**: EM Strasbourg Business School
+- **School**: Toulouse Business School
 - **School Type**: Grande Ecole
 - **Field**: Business School
-- **Program**: Programme Grande École
+- **Program**: Master in Management (Master Grande Ecole) 
 - **School Rank**: top 20
 - **Accreditations**: AACSB, EQUIS, AMBA
 
 ## Specialization Details
-- **Specialization**: Operational and Strategic Marketing
-- **Academic Year**: Year 5
-- **Duration**: 1.0 year(s)
-- **Entry Level**: BAC4
+- **Specialization**: Financial Analysis
+- **Academic Year**: Year 1
+- **Duration**: 2.0 year(s)
+- **Entry Level**: BAC3
 
 ## Practical Information
-- **Campus Location(s)**: Strasbourg
+- **Campus Location(s)**: Toulouse
 - **Language of Instruction**: English
 - **Intake Period**: FALL
-- **Annual Tuition Fee**: €10,500
+- **Annual Tuition Fee**: €0
 - **Work-Study Program (Alternance)**: Not_Available
 
     --------End of specialization--------

@@ -45,30 +45,30 @@ def generate_program_text(program: Dict[str, Any]) -> str:
         text_output.append(f"**Accreditations:** {accreditations}\n")
 
     # Program Characteristics
-    text_output.append("\n### Program Details\n")
+    # text_output.append("\n### Program Details\n")
 
-    if program.get("specializations"):
-        if isinstance(program["specializations"], list):
-            specs = ", ".join(program["specializations"])
-        else:
-            specs = program["specializations"]
-        text_output.append(f"**Specializations:** {specs}\n")
+    # if program.get("specializations"):
+    #     if isinstance(program["specializations"], list):
+    #         specs = ", ".join(program["specializations"])
+    #     else:
+    #         specs = program["specializations"]
+    #     text_output.append(f"**Specializations:** {specs}\n")
 
-    if program.get("languages"):
-        langs = (
-            ", ".join(program["languages"])
-            if isinstance(program["languages"], list)
-            else program["languages"]
-        )
-        text_output.append(f"**Languages of Instruction:** {langs}\n")
+    # if program.get("languages"):
+    #     langs = (
+    #         ", ".join(program["languages"])
+    #         if isinstance(program["languages"], list)
+    #         else program["languages"]
+    #     )
+    #     text_output.append(f"**Languages of Instruction:** {langs}\n")
 
-    if program.get("campuses"):
-        campuses = (
-            ", ".join(program["campuses"])
-            if isinstance(program["campuses"], list)
-            else program["campuses"]
-        )
-        text_output.append(f"**Campus Locations:** {campuses}\n")
+    # if program.get("campuses"):
+    #     campuses = (
+    #         ", ".join(program["campuses"])
+    #         if isinstance(program["campuses"], list)
+    #         else program["campuses"]
+    #     )
+    #     text_output.append(f"**Campus Locations:** {campuses}\n")
 
     if program.get("duration"):
         text_output.append(f"**Duration:** {program['duration']} years\n")

@@ -16392,6 +16392,22 @@
                     "live_in_eu": "No",
                     "not_live_in_eu": "No",
                     "intake_language": "French"
+                },
+                {
+                    "program_intake": "Spring",
+                    "campus": [
+                        "Lyon",
+                        "Paris"
+                    ],
+                    "price": 8500.0,
+                    "duration": 3.0,
+                    "entry_level": [
+                        "BAC"
+                    ],
+                    "alternance": "Not_Available",
+                    "live_in_eu": "No",
+                    "not_live_in_eu": "No",
+                    "intake_language": "French"
                 }
             ],
             "year_2": [
