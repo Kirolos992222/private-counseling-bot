@@ -26,14 +26,14 @@ def convert_to_documents(documents_list):
 
 def create_vectorstore(persist_directory):
     model_name = "intfloat/e5-large"
-    model_kwargs = {"device": "cpu"}
+    model_kwargs = {"device": "gpu"}
     encode_kwargs = {"normalize_embeddings": False}
 
-    #loadd Grande Ecole programs
+    # loadd Grande Ecole programs
     with open(ge_path, "r", encoding="utf-8") as f:
         ge_programs_raw = json.load(f)
 
-    #load Ecole Spécialisée programs
+    # load Ecole Spécialisée programs
     with open(es_path, "r", encoding="utf-8") as f:
         es_programs_raw = json.load(f)
 
