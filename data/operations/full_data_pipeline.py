@@ -91,11 +91,11 @@ def run_full_pipeline():
     print("=" * 60 + "\n")
 
     print("Step 11: Cleaning up old vector store...")
-    shutil.rmtree("vector_store/combined_collections", ignore_errors=True)
+    shutil.rmtree("data/vector_store/combined_collections", ignore_errors=True)
 
     print("Step 12: Creating vector database...")
     ge_coll, es_coll, spec_coll = create_vectorstore(
-        persist_directory="vector_store/combined_collections"
+        persist_directory="data/vector_store/combined_collections"
     )
     print("Vector database created with 3 collections (GE, ES, Specializations)")
     print("=" * 60 + "\n")
