@@ -2,8 +2,8 @@ from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 from langchain_deepseek import ChatDeepSeek
-# from langchain_xai import ChatXAI
 
+# from langchain_xai import ChatXAI
 
 
 load_dotenv()
@@ -30,6 +30,11 @@ llm_4o_mini = ChatOpenAI(
 
 llm_4_1_mini = ChatOpenAI(
     model="gpt-4.1-mini",
+    temperature=0.0,
+)
+
+llm_4_1 = ChatOpenAI(
+    model="gpt-4.1",
     temperature=0.0,
 )
 

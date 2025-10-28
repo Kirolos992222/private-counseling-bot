@@ -181,13 +181,10 @@ async def filter_parameters_extraction_agent(
     retriever_selection_combined_prompt = retriever_selection_prompt.format(
         user_input=user_input, chat_history=chat_history
     )
-    suggestion_combined_prompt = suggestion_prompt.format(
-        user_input=user_input
-    )
+    suggestion_combined_prompt = suggestion_prompt.format(user_input=user_input)
     rules_extraction_combined_prompt = rules_extraction_prompt.format(
         user_input=user_input, chat_history=""
     )
-
 
     program_extraction_task = llm_google_flash.with_structured_output(
         ProgramExtractionOutput
@@ -199,9 +196,17 @@ async def filter_parameters_extraction_agent(
         RetrieverIntentOutput
     ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
     suggestion_task = llm_4o.ainvoke([HumanMessage(content=suggestion_combined_prompt)])
-    rules_extraction_task = llm_4o.ainvoke([HumanMessage(content=rules_extraction_combined_prompt)])
+    rules_extraction_task = llm_4o.ainvoke(
+        [HumanMessage(content=rules_extraction_combined_prompt)]
+    )
 
-    program_result, price_campus_result, retriever_result, suggestion_result, rules_extraction_result = await asyncio.gather(
+    (
+        program_result,
+        price_campus_result,
+        retriever_result,
+        suggestion_result,
+        rules_extraction_result,
+    ) = await asyncio.gather(
         program_extraction_task,
         price_campus_extraction_task,
         retriever_selection_task,
@@ -353,7 +358,7 @@ async def sg_bot_agent(state: State) -> dict:
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
     content = state.get("content")
-    rules = state.get("rules", "") # TODO: integrate rules 
+    rules = state.get("rules", "")  # TODO: integrate rules
     suggest = state.get("suggestion", "")
     formatted_content = format_content(content)
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
@@ -361,11 +366,17 @@ async def sg_bot_agent(state: State) -> dict:
     prompt = pull_prompt_from_langsmith("new_system_prompt")
 
     combined_prompt = prompt.format(
-        user_input=user_input, chat_history=chat_history, content=formatted_content, rules=rules, suggestion=suggest
+        user_input=user_input,
+        chat_history=chat_history,
+        content=formatted_content,
+        rules=rules,
+        suggestion=suggest,
     )
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = await streaming_helper.stream_llm_response(llm_5_mini, messages)
+        full_response = await streaming_helper.stream_llm_response(
+            llm_google_flash, messages
+        )
         return {"response": full_response}
 
     except Exception as e:

@@ -482,8 +482,8 @@ def program_md_generator(
         document, page_content = create_document(program, child_parent_split)
 
         # Generate structured text for parent document
-        program_text = generate_program_text(program)
-        parent_documents[str(program.get("program_id"))] = program_text
+        # program_text = generate_program_text(program)
+        parent_documents[str(program.get("program_id"))] = program
 
         json_documents.append(document)
         markdowns.append(page_content)
