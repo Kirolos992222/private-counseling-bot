@@ -105,21 +105,17 @@ class WorkFlow:
             else:
                 converted_messages = []
             # Make defensive copy to prevent input mutation
-            safe_excluded_ids = (excluded_ids or []).copy()
-
-            print(f"excluded_ids parameter: {excluded_ids}")
-            print(f"type: {type(excluded_ids)}")
-            print(f"len: {len(excluded_ids) if excluded_ids else 'None'}")
 
             initial_state = State(
                 query=user_message,
                 messages=converted_messages,
-                excluded_ids=safe_excluded_ids,
+                excluded_ids=excluded_ids,
             )
+
+            self.new_excluded_ids = excluded_ids.copy() if excluded_ids else []
 
             # Track state changes in instance attributes
             self.rewritten_query = None
-            self.current_exclude_ids = safe_excluded_ids.copy()
             content_yielded = False
 
             # Stream events from whichever node executes based on routing
@@ -141,7 +137,7 @@ class WorkFlow:
                     node_data = event["data"].get("output", {})
                     if isinstance(node_data, dict):
                         if "excluded_ids" in node_data:
-                            self.current_exclude_ids = node_data["excluded_ids"]
+                            self.new_excluded_ids.extend(node_data["excluded_ids"])
                         if "rewritten_query" in node_data:
                             self.rewritten_query = node_data["rewritten_query"]
 
@@ -163,9 +159,7 @@ class WorkFlow:
             "completed": getattr(self, "stream_completed", False),
             "run_id": self.current_run_id,
             "rewritten_query": self.rewritten_query,
-            "excluded_ids": (
-                self.current_exclude_ids.copy() if self.current_exclude_ids else []
-            ),
+            "excluded_ids": self.new_excluded_ids,
         }
 
         print(f"DEBUG get_stream_metadata returning:")
