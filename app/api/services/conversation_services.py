@@ -140,7 +140,7 @@ class ConversationService:
             return {"success": False, "message": "Failed to update conversation title"}
 
     def update_excluded_ids(
-        self, conversation_id: str, exclude_ids: List[str]
+        self, conversation_id: str, excluded_ids: List[str]
     ) -> Dict[str, Any]:
         """
         Update conversation excluded_ids.
@@ -153,7 +153,7 @@ class ConversationService:
             Dictionary with operation result
         """
         result = self.conversation_repository.update_excluded_ids(
-            conversation_id, exclude_ids
+            conversation_id, excluded_ids
         )
 
         if result:

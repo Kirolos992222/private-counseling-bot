@@ -41,18 +41,15 @@ class ChatService:
         except Exception as e:
             pass
 
-    def get_excluded_ids(self):
+    def _get_excluded_ids(self):
         result = self.conversation_service.get_conversation(self.conversation_id)
         return result["conversation"].get("excluded_ids", [])
 
     async def stream_chat(self, user_input: str):
         full_response = ""
         try:
-            print(
-                f"conversation messages from chat_service are {self.conversation_messages}"
-            )
             async for chunk in bot.stream_workflow(
-                user_input, self.get_excluded_ids(), self.conversation_messages
+                user_input, self._get_excluded_ids(), self.conversation_messages
             ):
                 if isinstance(chunk, str):
                     full_response += chunk
