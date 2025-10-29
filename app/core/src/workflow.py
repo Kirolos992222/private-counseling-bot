@@ -156,21 +156,22 @@ class WorkFlow:
                                 # Add chunk to line buffer
                                 line_buffer += chunk.content
 
-                                # Check if we're starting a school logo line
+                                # Check if we're starting a school logo line (case insensitive)
                                 if (
-                                    "school logo:" in line_buffer
+                                    "school logo" in line_buffer.lower()
                                     and not in_school_logo_line
                                 ):
                                     in_school_logo_line = True
 
                                 # If we're in a school logo line and hit newline, extract it
                                 if in_school_logo_line and "\n" in line_buffer:
-                                    # Extract the school logo URL
+                                    # Extract the school logo URL (case insensitive)
                                     import re
 
                                     match = re.search(
-                                        r"\*\*school logo\*\*:\s*(https?://[^\s\n]+)",
+                                        r"school logo\s*:\s*(https?://[^\s\n]+)",
                                         line_buffer,
+                                        re.IGNORECASE,
                                     )
                                     if match:
                                         school_logo_url = match.group(1)
@@ -186,13 +187,11 @@ class WorkFlow:
                                     line_buffer = ""
                                     in_school_logo_line = False
 
-                                # If we're NOT in a school logo line, yield buffered text
-                                elif not in_school_logo_line:
-                                    # Check if buffer is large enough to determine it's not a logo line
-                                    if len(line_buffer) > 20 or "\n" in line_buffer:
-                                        # Yield the buffered content
-                                        yield line_buffer
-                                        line_buffer = ""
+                                # If we're NOT in a school logo line, yield buffered text when we hit a newline
+                                elif not in_school_logo_line and "\n" in line_buffer:
+                                    # Yield the buffered content
+                                    yield line_buffer
+                                    line_buffer = ""
                             else:
                                 # For non-program responses, stream normally
                                 yield chunk.content
