@@ -80,9 +80,7 @@ async def general_question_agent(state: State) -> str:
     combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = await streaming_helper.stream_llm_response(
-            deep_seek_chat, messages
-        )
+        full_response = await llm_4_1_mini.ainvoke(messages)
         return {"response": full_response}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
@@ -100,9 +98,7 @@ async def primo_arrivant_agent(state: State) -> dict:
         combined_prompt = prompt.format(question=user_input, chat_history=chat_history)
         messages = [HumanMessage(content=combined_prompt)]
 
-        full_response = await streaming_helper.stream_llm_response(
-            deep_seek_chat, messages
-        )
+        full_response = await deep_seek_chat.ainvoke(messages)
         return {"response": full_response}
     except Exception as e:
         logger.error(f"Error in primo_arrivant_agent: {e}")
@@ -122,9 +118,7 @@ async def follow_up_agent(state: State) -> dict:
     combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
     messages = [HumanMessage(content=combined_prompt)]
     try:
-        full_response = await streaming_helper.stream_llm_response(
-            deep_seek_chat, messages
-        )
+        full_response = await deep_seek_chat.ainvoke(messages)
         return {"response": full_response}
     except Exception as e:
         print(f"Error in follow_up_agent: {e}")
@@ -136,18 +130,16 @@ async def rules_agent(state: State) -> str:
     Handle rules and system explanation questions.
     """
     user_input = state.get("rewritten_query", "")
-    chat_history = state.get("messages", [])
+    # chat_history = state.get("messages", [])
 
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
     prompt = pull_prompt_from_langsmith("rules-agent-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
-    messages = [HumanMessage(content=combined_prompt)]
+    combined_prompt = prompt.format(user_input=user_input)
+    # messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        full_response = await streaming_helper.stream_llm_response(
-            deep_seek_chat, messages
-        )
+        full_response = await deep_seek_chat.ainvoke(combined_prompt)
         return {"response": full_response}
     except Exception as e:
         logger.error(f"Error in rules_agent: {e}")

@@ -69,6 +69,11 @@ llm_3_5_turbo = ChatOpenAI(
     temperature=0.0,
 )
 
+llm_google_flash_min = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0.0,
+    max_tokens=1024,
+)
 # chat = ChatXAI(
 #     # xai_api_key="YOUR_API_KEY",
 #     model="grok-4-fast-non-reasoning",
