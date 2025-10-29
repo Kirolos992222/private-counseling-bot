@@ -88,7 +88,7 @@ class RetrieverIntentOutput(BaseModel):
 
 
 class DocumentMatchResponse(BaseModel):
-    matched_ids: list[str] = Field(
+    matched_ids: list[int] = Field(
         ..., description="List of document IDs that match the query"
     )
 
