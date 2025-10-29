@@ -28,7 +28,7 @@ def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=
 
     # Only add exclude filter if there are IDs to exclude
     if exclude_ids_list and len(exclude_ids_list) > 0:
-        conditions.append({"id": {"$nin": exclude_ids_list}})
+        conditions.append({"program_id": {"$nin": exclude_ids_list}})
     # If only one condition, return it directly; if multiple, use $and
     if len(conditions) == 1:
         return conditions[0]
