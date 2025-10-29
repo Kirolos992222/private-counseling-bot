@@ -491,8 +491,16 @@ def program_md_generator(
             "metadata"
         ]
 
+    with open("data/raw/new_tables.json", "r") as json_file:
+        schools = json.load(json_file)[0]
+    # TODO: Add school logos to parent documents
+    for school in schools:
+        for program in parent_documents:
+            if parent_documents[program]['school'] == school["school_name"]:
+                parent_documents[program]['school_logo'] = school['logo_pic_link']
+    
     with open("data/parents/parent_documents.json", "w") as json_file:
-        json.dump(parent_documents, json_file, indent=4)
+        json.dump(parent_documents, json_file, indent=4, ensure_ascii=False)
 
     with open("data/mappings/metadata_mapping.json", "w") as json_file:
         json.dump(metadata_mapping, json_file, indent=4)
