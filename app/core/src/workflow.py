@@ -169,7 +169,7 @@ class WorkFlow:
                                     import re
 
                                     match = re.search(
-                                        r"\*\*School Logo\*\*:\s*(https?://[^\s\n]+)",
+                                        r"\*\*school logo\*\*:\s*(https?://[^\s\n]+)",
                                         line_buffer,
                                     )
                                     if match:
