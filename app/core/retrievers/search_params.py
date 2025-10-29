@@ -1,4 +1,4 @@
-def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=None):
+def create_filter_conditions(program_types, exclude_ids_list, exclude, price_campus_info=None):
     """
     Returns filtering conditions based on 'program_types', "exclude", "exclude_ids"
 
@@ -27,7 +27,7 @@ def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=
     conditions.append({"program_type": {"$in": program_types}})
 
     # Only add exclude filter if there are IDs to exclude
-    if exclude_ids_list and len(exclude_ids_list) > 0:
+    if exclude_ids_list and len(exclude_ids_list) > 0 and exclude:
         conditions.append({"program_id": {"$nin": exclude_ids_list}})
     # If only one condition, return it directly; if multiple, use $and
     if len(conditions) == 1:
@@ -37,7 +37,7 @@ def create_filter_conditions(program_types, exclude_ids_list, price_campus_info=
 
 
 def child_parent_retriever_search_params(
-    program_types, k, exclude_ids, price_campus_info
+    program_types, k, exclude_ids, price_campus_info, exclude=True
 ):
     """
     returns a dict with keyword arguments for the retriever, mainly 'search_type' and 'search_kwargs'
@@ -55,11 +55,11 @@ def child_parent_retriever_search_params(
     """
     search_params = {}
     k += 1
-    # if program types is not empty
+
     if program_types:
 
         conditions = create_filter_conditions(
-            program_types, exclude_ids, price_campus_info
+            program_types, exclude_ids, exclude, price_campus_info
         )
 
         search_params["search_kwargs"] = {
