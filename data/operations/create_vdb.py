@@ -25,8 +25,8 @@ def convert_to_documents(documents_list):
 
 
 def create_vectorstore(persist_directory):
-    model_name = "intfloat/e5-large"
-    model_kwargs = {"device": "cuda"}
+    model_name = "nvidia/NV-Embed-v2"
+    model_kwargs = {"device": "cuda", "trust_remote_code": True}
     encode_kwargs = {"normalize_embeddings": False}
 
     # loadd Grande Ecole programs
