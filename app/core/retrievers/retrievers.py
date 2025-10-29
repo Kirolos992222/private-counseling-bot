@@ -1,6 +1,79 @@
 from .retriever_interface import *
 from .basic_vectorstore import BasicVectorstore
 import json
+import ast
+
+
+def format_program_for_context(program_dict):
+    """
+    Format a program dictionary into a structured context for LLM.
+    Separates program header from year details with clear dividers.
+    Includes all year entries (even with program_intake: None) as they contain important info like price.
+    """
+    # Program Header
+    program = program_dict.get("program", "Unknown")
+    description = program_dict.get("program_description", "N/A")
+    school = program_dict.get("school", "Unknown")
+    rank = program_dict.get("rank", "Unranked")
+    accreditations = program_dict.get("school_accreditations", [])
+    program_id = program_dict.get("program_id", "N/A")
+
+    # Start with program name as a clear identifier
+    program_name_header = f"Program: {program}\n\n"
+
+    header = f"{{'program': '{program}', 'school': '{school}', 'rank': '{rank}', 'school_accreditations': {accreditations}, 'program_id': {program_id}}}"
+
+    formatted_parts = [program_name_header, header]
+
+    # Get year_details
+    year_details = program_dict.get("year_details", {})
+
+    # Process each year
+    for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
+        if year_key not in year_details:
+            continue
+
+        year_data = year_details[year_key]
+
+        # Include ALL entries (no filtering) - they all contain important information
+        # This includes entries with program_intake: None which still have price, campus, etc.
+        if year_data:
+            # Rename 'program_intake' to 'year_intake' in each entry
+            modified_year_data = []
+            for entry in year_data:
+                entry_copy = entry.copy()
+                if "program_intake" in entry_copy:
+                    entry_copy["year_intake"] = entry_copy.pop("program_intake")
+                modified_year_data.append(entry_copy)
+
+            year_section = f"\n---------------------------------------------------------------------------------------------------------------------------\n\n'{year_key}': {modified_year_data}"
+            formatted_parts.append(year_section)
+
+    # Add remaining fields at the end
+    footer_fields = [
+        "price_range",
+        "price_average",
+        "campuses",
+        "languages",
+        "school_type",
+        "field",
+        "program_type",
+    ]
+    footer = []
+    for field in footer_fields:
+        if field in program_dict:
+            value = program_dict[field]
+            if isinstance(value, str):
+                footer.append(f"'{field}': '{value}'")
+            else:
+                footer.append(f"'{field}': {value}")
+
+    if footer:
+        formatted_parts.append(
+            f"\n---------------------------------------------------------------------------------------------------------------------------\n\n{', '.join(footer)}"
+        )
+
+    return "".join(formatted_parts)
 
 
 class FilterRetriever(RetrieverInterface):
@@ -141,7 +214,9 @@ class ChildParentRetriever(RetrieverInterface):
             results = []
             for doc_id, document in parent_data.items():
                 if doc_id in ids:
-                    results.append(document)
+                    # Format the program dictionary for better LLM context
+                    formatted_program = format_program_for_context(document)
+                    results.append(formatted_program)
 
             return {"content": results, "ids": ids}
 
@@ -200,7 +275,9 @@ class ChildParentRetriever(RetrieverInterface):
             results = []
             for doc_id, document in parent_docs.items():
                 if doc_id in set(ids):
-                    results.append(document)
+                    # Format the program dictionary for better LLM context
+                    formatted_program = format_program_for_context(document)
+                    results.append(formatted_program)
 
             return {"content": results, "ids": ids}
 
