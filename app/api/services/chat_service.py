@@ -57,14 +57,10 @@ class ChatService:
                     escaped_chunk = json.dumps(chunk, ensure_ascii=False)
                     yield f"data: {escaped_chunk}\n\n"
                 elif isinstance(chunk, dict):
-                    # Handle metadata events from workflow
-                    if chunk.get("type") == "metadata":
-                        # Send as named SSE event (not 'message')
-                        # This won't trigger onmessage, frontend must use addEventListener('metadata')
-                        yield f"event: metadata\ndata: {json.dumps(chunk)}\n\n"
-                    elif "__stream_complete__" not in chunk:
-                        # Unknown dict type - skip
-                        pass
+                    # Skip internal control dict
+                    if "__stream_complete__" not in chunk:
+                        # Pass all other dicts to frontend (including metadata)
+                        yield f"data: {json.dumps(chunk)}\n\n"
 
             # Get final metadata for saving to DB
             metadata = bot.get_stream_metadata()
