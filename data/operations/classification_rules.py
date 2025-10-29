@@ -15,6 +15,11 @@ CLASSIFICATION_RULES = {
         "ecam arts et métiers",
         "programme grande école",
         "acting in english",
+        "prépa",
+        "preparatory cycle",
+        "cycle prépa",
+        "Cycle Pré-ingénieur",
+        "Programme Ingénieur",
     ],
     "less selective master": [
         "Mastère",
@@ -29,11 +34,4 @@ CLASSIFICATION_RULES = {
     ],
     "MBA": ["mba"],
     "Cycle Ingénieur": ["cycle ingénieur", "engineering program"],
-    "Cycle Préparatoire": [
-        "prépa",
-        "preparatory cycle",
-        "cycle prépa",
-        "Cycle Pré-ingénieur",
-    ],
-    "Programme d’Ingénieur": ["Programme Ingénieur"],
 }
