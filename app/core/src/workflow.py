@@ -158,7 +158,7 @@ class WorkFlow:
 
                                 # Check if we're starting a school logo line
                                 if (
-                                    "**School Logo**:" in line_buffer
+                                    "school logo:" in line_buffer
                                     and not in_school_logo_line
                                 ):
                                     in_school_logo_line = True
