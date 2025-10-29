@@ -33,7 +33,7 @@ async def rewrite_query_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        rewritten_query = await llm_4o_mini.ainvoke(messages)
+        rewritten_query = await llm_grok.ainvoke(messages)
         return {"rewritten_query": rewritten_query.content}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")

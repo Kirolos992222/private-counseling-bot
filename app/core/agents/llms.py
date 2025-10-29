@@ -15,6 +15,7 @@ load_dotenv()
 llm_grok = ChatXAI(
     # xai_api_key="YOUR_API_KEY",
     model="grok-4-fast",
+    temperature=0.0,
 )
 
 llm_4o = ChatOpenAI(

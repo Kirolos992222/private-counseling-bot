@@ -20,7 +20,9 @@ class State(TypedDict):
     price_campus_info: dict | None
     suggestion: str | None
     rules_prompt: str | None
-    response_type: str | None #response type field (used as a flag) for tracking response type
+    response_type: (
+        str | None
+    )  # response type field (used as a flag) for tracking response type
 
 
 class QueryClassifier(BaseModel):
@@ -97,9 +99,6 @@ class PriceCampusExtraction(BaseModel):
     price: Optional[int] = Field(
         default=None, description="price in euros, null if not mentioned"
     )
-    campus: Optional[list[str]] = Field(
-        default=None, description="list of campus locations, null if not mentioned"
-    )
     price_condition: Optional[str] = Field(
         default=None, description="one of 'gt', 'lte', or null"
     )
@@ -110,7 +109,7 @@ class PriceCampusExtraction(BaseModel):
 
 class TopProgramIDs(BaseModel):
     """Top ranked program IDs after re-ranking"""
+
     top_ids: List[str] = Field(
-        ..., 
-        description="List of program IDs ranked by relevance (most relevant first)"
+        ..., description="List of program IDs ranked by relevance (most relevant first)"
     )
