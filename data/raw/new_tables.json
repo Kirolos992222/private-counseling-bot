@@ -12372,6 +12372,15 @@
             "program_metadata": null
         },
         {
+            "program_id": 190145,
+            "program_name": "Master in Business Analytics and Business Intelligence",
+            "school_id": 55013,
+            "overview_fr": "Pas de Description",
+            "overview_en": "This Master’s program focuses on collecting, structuring, and analyzing data within organizations to optimize decision-making. Students learn to use advanced tools for data processing, analysis, and visualization, gaining the skills needed to make data-driven business decisions. The curriculum covers business transformation strategies, business intelligence, and financial and insurance analytics. Graduates develop a deep understanding of how to obtain and manage data to support strategic goals. They are prepared for careers as Data Scientists, Business Intelligence Analysts, Project Managers, Business Managers, or Chief Data Officers (CDOs).",
+            "archive": false,
+            "program_metadata": null
+        },
+        {
             "program_id": 1067,
             "program_name": "MSc Communication, Marketing d'Influence & Relations Presse",
             "school_id": 105,
@@ -12385,6 +12394,15 @@
                 "program_description": "The MSc Communication, Marketing d’Influence & Relations Presse (“Communication, Influence Marketing & Press Relations”) is a professional program designed to train experts capable of mastering communication, influencer marketing, and public/media relations strategies within a dynamic digital environment. Students learn to analyze market trends, understand consumer behavior, manage brand reputation, anticipate crises, and build lasting stakeholder relationships. The curriculum emphasizes creativity, innovation, and the effective use of digital media, including modules such as digital communication strategy, influencer strategy, content creation, media relations, PR, digital strategy & CRM, social media strategy, and applied research via an individual dissertation.",
                 "study_abroad_options": "INSEEC as part of OMNES Education has a network of partner universities worldwide, allowing study abroad opportunities; while the MSc program page does not list specific partner institutions, INSEEC/OMNES overall offers extensive international exchange via its 183 partner universities across 41 countries including institutions like LSE, Georgetown University, UC Berkeley, Sorbonne University, Renmin University, Fudan University, etc."
             }
+        },
+        {
+            "program_id": 190146,
+            "program_name": "Master in Financial Management",
+            "school_id": 55013,
+            "overview_fr": "Pas de Description",
+            "overview_en": "The Master in Financial Management at Universidad Europea is the only postgraduate program offering hands-on experience with the Refinitiv financial software used worldwide in trading, investment, and risk management. Students gain advanced digital and analytical skills, mastering tools like Cognos, Tableau, and Big Data for strategic decision-making. The program combines theory with practical learning in financial management, consulting, and intermediation. Graduates are prepared for high-level roles such as Chief Financial Officer (CFO), Finance Director, or Bank Executive in international business environments.",
+            "archive": false,
+            "program_metadata": null
         },
         {
             "program_id": 79,
@@ -51235,6 +51253,18 @@
             "year_id": 1023332,
             "program_year": 1,
             "program_id": 190144,
+            "is_dummy": false
+        },
+        {
+            "year_id": 1023333,
+            "program_year": 1,
+            "program_id": 190145,
+            "is_dummy": false
+        },
+        {
+            "year_id": 1023334,
+            "program_year": 1,
+            "program_id": 190146,
             "is_dummy": false
         }
     ],
@@ -134327,6 +134357,78 @@
             "not_live_in_eu": "No",
             "intake_language": "French",
             "year_id": 408
+        },
+        {
+            "intake_id": 438012,
+            "program_id": 190145,
+            "program_intake": "Fall",
+            "campus": [
+                "Madrid"
+            ],
+            "price": 13300.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": null,
+            "live_in_eu": null,
+            "not_live_in_eu": null,
+            "intake_language": "English",
+            "year_id": 1023333
+        },
+        {
+            "intake_id": 438013,
+            "program_id": 190145,
+            "program_intake": "Spring",
+            "campus": [
+                "Madrid"
+            ],
+            "price": 13300.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": null,
+            "live_in_eu": null,
+            "not_live_in_eu": null,
+            "intake_language": "English",
+            "year_id": 1023333
+        },
+        {
+            "intake_id": 438014,
+            "program_id": 190146,
+            "program_intake": "Fall",
+            "campus": [
+                "Madrid"
+            ],
+            "price": 13300.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": null,
+            "live_in_eu": null,
+            "not_live_in_eu": null,
+            "intake_language": "English",
+            "year_id": 1023334
+        },
+        {
+            "intake_id": 438015,
+            "program_id": 190146,
+            "program_intake": "Spring",
+            "campus": [
+                "Madrid"
+            ],
+            "price": 13300.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": null,
+            "live_in_eu": null,
+            "not_live_in_eu": null,
+            "intake_language": "English",
+            "year_id": 1023334
         }
     ],
     [

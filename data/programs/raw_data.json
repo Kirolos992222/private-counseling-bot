@@ -110558,5 +110558,89 @@
                 }
             ]
         }
+    },
+    {
+        "program": "Master in Business Analytics and Business Intelligence",
+        "program_description": "This Master’s program focuses on collecting, structuring, and analyzing data within organizations to optimize decision-making. Students learn to use advanced tools for data processing, analysis, and visualization, gaining the skills needed to make data-driven business decisions. The curriculum covers business transformation strategies, business intelligence, and financial and insurance analytics. Graduates develop a deep understanding of how to obtain and manage data to support strategic goals. They are prepared for careers as Data Scientists, Business Intelligence Analysts, Project Managers, Business Managers, or Chief Data Officers (CDOs).",
+        "school": "Universidad Europeaa",
+        "rank": "top 5",
+        "school_accreditations": [],
+        "program_id": 0,
+        "year_details": {
+            "year_1": [
+                {
+                    "program_intake": "Fall",
+                    "campus": [
+                        "Madrid"
+                    ],
+                    "price": 13300.0,
+                    "duration": 1.0,
+                    "entry_level": [
+                        "BAC3"
+                    ],
+                    "alternance": null,
+                    "live_in_eu": null,
+                    "not_live_in_eu": null,
+                    "intake_language": "English"
+                },
+                {
+                    "program_intake": "Spring",
+                    "campus": [
+                        "Madrid"
+                    ],
+                    "price": 13300.0,
+                    "duration": 1.0,
+                    "entry_level": [
+                        "BAC3"
+                    ],
+                    "alternance": null,
+                    "live_in_eu": null,
+                    "not_live_in_eu": null,
+                    "intake_language": "English"
+                }
+            ]
+        }
+    },
+    {
+        "program": "Master in Financial Management",
+        "program_description": "The Master in Financial Management at Universidad Europea is the only postgraduate program offering hands-on experience with the Refinitiv financial software used worldwide in trading, investment, and risk management. Students gain advanced digital and analytical skills, mastering tools like Cognos, Tableau, and Big Data for strategic decision-making. The program combines theory with practical learning in financial management, consulting, and intermediation. Graduates are prepared for high-level roles such as Chief Financial Officer (CFO), Finance Director, or Bank Executive in international business environments.",
+        "school": "Universidad Europeaa",
+        "rank": "top 5",
+        "school_accreditations": [],
+        "program_id": 0,
+        "year_details": {
+            "year_1": [
+                {
+                    "program_intake": "Fall",
+                    "campus": [
+                        "Madrid"
+                    ],
+                    "price": 13300.0,
+                    "duration": 1.0,
+                    "entry_level": [
+                        "BAC3"
+                    ],
+                    "alternance": null,
+                    "live_in_eu": null,
+                    "not_live_in_eu": null,
+                    "intake_language": "English"
+                },
+                {
+                    "program_intake": "Spring",
+                    "campus": [
+                        "Madrid"
+                    ],
+                    "price": 13300.0,
+                    "duration": 1.0,
+                    "entry_level": [
+                        "BAC3"
+                    ],
+                    "alternance": null,
+                    "live_in_eu": null,
+                    "not_live_in_eu": null,
+                    "intake_language": "English"
+                }
+            ]
+        }
     }
 ]

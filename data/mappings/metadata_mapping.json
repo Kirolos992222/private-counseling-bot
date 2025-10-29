@@ -16894,5 +16894,29 @@
         "English": true,
         "Both": false,
         "Mix": false
+    },
+    "1409": {
+        "program_id": 1409,
+        "program_type": "Master",
+        "school_type": null,
+        "school_name": "Universidad Europeaa",
+        "price": 13300.0,
+        "campuses": "['Madrid']",
+        "French": false,
+        "English": true,
+        "Both": false,
+        "Mix": false
+    },
+    "1410": {
+        "program_id": 1410,
+        "program_type": "Master",
+        "school_type": null,
+        "school_name": "Universidad Europeaa",
+        "price": 13300.0,
+        "campuses": "['Madrid']",
+        "French": false,
+        "English": true,
+        "Both": false,
+        "Mix": false
     }
 }
