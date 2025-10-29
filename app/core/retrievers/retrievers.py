@@ -20,9 +20,11 @@ def format_program_for_context(program_dict):
     school_logo = program_dict.get("school_logo", "N/A")
 
     # Start with program name as a clear identifier
-    header = f"{{'school_logo': {school_logo}, Program: {program}\n\n, 'program': '{program}', 'school': '{school}', 'rank': '{rank}', 'school_accreditations': {accreditations}, 'program_id': {program_id}}}"
+    program_name_header = f"Program: {program}\n\n"
 
-    formatted_parts = [header]
+    header = f"{{'school_logo': {school_logo}, 'program': '{program}', 'school': '{school}', 'rank': '{rank}', 'school_accreditations': {accreditations}, 'program_id': {program_id}}}"
+
+    formatted_parts = [program_name_header, header]
 
     # Get year_details
     year_details = program_dict.get("year_details", {})
