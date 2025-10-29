@@ -265,7 +265,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         )
 
         search_params = child_parent_retriever_search_params(
-            program_type, k, excluded_ids, price_campus_info
+            program_type, k, excluded_ids, price_campus_info, exclude
         )
 
         results = retriever.multiple_invoke(
