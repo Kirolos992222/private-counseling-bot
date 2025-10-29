@@ -86,17 +86,17 @@ def run_full_pipeline():
     print("=" * 60 + "\n")
 
     print("Step 10: Splitting programs by school type...")
-    # split_school_types()
-    # print("Programs split into GE and ES")
-    # print("=" * 60 + "\n")
+    split_school_types()
+    print("Programs split into GE and ES")
+    print("=" * 60 + "\n")
 
-    # print("Step 11: Cleaning up old vector store...")
-    # shutil.rmtree("data/vector_store/combined_collections", ignore_errors=True)
+    print("Step 11: Cleaning up old vector store...")
+    shutil.rmtree("data/vector_store/combined_collections", ignore_errors=True)
 
-    # print("Step 12: Creating vector database...")
-    # ge_coll, es_coll, spec_coll = create_vectorstore(
-    #     persist_directory="data/vector_store/combined_collections"
-    # )
+    print("Step 12: Creating vector database...")
+    ge_coll, es_coll, spec_coll = create_vectorstore(
+        persist_directory="data/vector_store/combined_collections"
+    )
     print("Vector database created with 3 collections (GE, ES, Specializations)")
     print("=" * 60 + "\n")
 
