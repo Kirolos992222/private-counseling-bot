@@ -52,17 +52,21 @@ class ChatService:
                 user_input, self._get_excluded_ids(), self.conversation_messages
             ):
                 if isinstance(chunk, str):
+                    # Regular text chunk
                     full_response += chunk
                     escaped_chunk = json.dumps(chunk, ensure_ascii=False)
                     yield f"data: {escaped_chunk}\n\n"
                 elif isinstance(chunk, dict):
-                    # Convert dict to string or handle metadata
-                    if "__stream_complete__" not in chunk:
-                        chunk_str = str(chunk)
-                        full_response += chunk_str
-                        escaped_chunk = json.dumps(chunk_str, ensure_ascii=False)
-                        yield f"data: {escaped_chunk}\n\n"
+                    # Handle metadata events from workflow
+                    if chunk.get("type") == "metadata":
+                        # Send as named SSE event (not 'message')
+                        # This won't trigger onmessage, frontend must use addEventListener('metadata')
+                        yield f"event: metadata\ndata: {json.dumps(chunk)}\n\n"
+                    elif "__stream_complete__" not in chunk:
+                        # Unknown dict type - skip
+                        pass
 
+            # Get final metadata for saving to DB
             metadata = bot.get_stream_metadata()
 
             if metadata.get("completed"):

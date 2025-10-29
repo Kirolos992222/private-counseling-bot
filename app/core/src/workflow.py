@@ -119,19 +119,32 @@ class WorkFlow:
 
             # Track state changes in instance attributes
             self.rewritten_query = None
+            self.response_type = None  #Tracking  response type as a flag
             content_yielded = False
 
             # Stream events from whichever node executes based on routing
             async for event in self.graph.astream_events(initial_state, version="v1"):
                 # Capture streaming from whichever endpoint node runs
-                if (
-                    event["event"] == "on_chat_model_stream"
-                    and event["metadata"].get("langgraph_node") in STREAMING_NODES
-                ):
-                    chunk = event["data"]["chunk"]
-                    if hasattr(chunk, "content") and chunk.content:
-                        content_yielded = True
-                        yield chunk.content  # Only yield strings
+                if event["event"] == "on_chat_model_stream":
+                    node_name = event["metadata"].get("langgraph_node")
+                    
+                    if node_name in STREAMING_NODES:
+                        #send metadata BEFORE first chunk
+                        if self.response_type is None:
+                            self.response_type = "programs" if node_name == "sg_bot" else "text"
+                            
+                            # Yield early metadata event
+                            early_metadata = {
+                                "type": "metadata",
+                                "response_type": self.response_type
+                            }
+                            yield early_metadata
+                        
+                        #then we stream the chunk
+                        chunk = event["data"]["chunk"]
+                        if hasattr(chunk, "content") and chunk.content:
+                            content_yielded = True
+                            yield chunk.content  #string chunks
 
                 # Capture state changes for tracking
                 elif event["event"] == "on_chain_end" and event["metadata"].get(
@@ -147,8 +160,16 @@ class WorkFlow:
             # Store final metadata in instance attributes (don't yield)
             self.stream_completed = content_yielded
 
-            # Yield completion marker instead of run_id string
+            # Send final metadata with run_id BEFORE completion marker
             if content_yielded:
+                final_metadata = {
+                    "type": "metadata",
+                    "run_id": self.current_run_id,
+                    "rewritten_query": self.rewritten_query
+                }
+                yield final_metadata
+                
+                # Then yield completion marker
                 yield {"__stream_complete__": True}
 
         except Exception as e:
@@ -163,12 +184,14 @@ class WorkFlow:
             "run_id": self.current_run_id,
             "rewritten_query": self.rewritten_query,
             "excluded_ids": self.new_excluded_ids,
+            "response_type": getattr(self, "response_type", "text"),  #added response type 
         }
 
         print(f"DEBUG get_stream_metadata returning:")
         print(f"completed: {metadata['completed']}")
         print(f"excluded_ids: {metadata['excluded_ids']}")
         print(f"rewritten_query: {metadata['rewritten_query']}")
+        print(f"response_type: {metadata['response_type']}")  #added response type for debugging
 
         return metadata
 

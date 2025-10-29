@@ -20,6 +20,7 @@ class State(TypedDict):
     price_campus_info: dict | None
     suggestion: str | None
     rules_prompt: str | None
+    response_type: str | None #response type field (used as a flag) for tracking response type
 
 
 class QueryClassifier(BaseModel):
