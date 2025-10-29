@@ -25,7 +25,7 @@ def convert_to_documents(documents_list):
 
 
 def create_vectorstore(persist_directory):
-    model_name = "BAAI/bge-base-en-v1.5"
+    model_name = "BAAI/bge-m3"
     model_kwargs = {"device": "cuda", "trust_remote_code": True}
     encode_kwargs = {"normalize_embeddings": False}
 
