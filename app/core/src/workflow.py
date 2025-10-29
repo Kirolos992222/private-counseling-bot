@@ -119,32 +119,83 @@ class WorkFlow:
 
             # Track state changes in instance attributes
             self.rewritten_query = None
-            self.response_type = None  #Tracking  response type as a flag
+            self.response_type = None  # Tracking  response type as a flag
             content_yielded = False
+
+            # Buffer for detecting school logo lines
+            line_buffer = ""
+            in_school_logo_line = False
 
             # Stream events from whichever node executes based on routing
             async for event in self.graph.astream_events(initial_state, version="v1"):
                 # Capture streaming from whichever endpoint node runs
                 if event["event"] == "on_chat_model_stream":
                     node_name = event["metadata"].get("langgraph_node")
-                    
+
                     if node_name in STREAMING_NODES:
-                        #send metadata BEFORE first chunk
+                        # send metadata BEFORE first chunk
                         if self.response_type is None:
-                            self.response_type = "programs" if node_name == "sg_bot" else "text"
-                            
+                            self.response_type = (
+                                "programs" if node_name == "sg_bot" else "text"
+                            )
+
                             # Yield early metadata event
                             early_metadata = {
                                 "type": "metadata",
-                                "response_type": self.response_type
+                                "response_type": self.response_type,
                             }
                             yield early_metadata
-                        
-                        #then we stream the chunk
+
+                        # then we stream the chunk
                         chunk = event["data"]["chunk"]
                         if hasattr(chunk, "content") and chunk.content:
                             content_yielded = True
-                            yield chunk.content  #string chunks
+
+                            # For programs response type, detect and extract school logos
+                            if self.response_type == "programs":
+                                # Add chunk to line buffer
+                                line_buffer += chunk.content
+
+                                # Check if we're starting a school logo line
+                                if (
+                                    "**School Logo**:" in line_buffer
+                                    and not in_school_logo_line
+                                ):
+                                    in_school_logo_line = True
+
+                                # If we're in a school logo line and hit newline, extract it
+                                if in_school_logo_line and "\n" in line_buffer:
+                                    # Extract the school logo URL
+                                    import re
+
+                                    match = re.search(
+                                        r"\*\*School Logo\*\*:\s*(https?://[^\s\n]+)",
+                                        line_buffer,
+                                    )
+                                    if match:
+                                        school_logo_url = match.group(1)
+
+                                        # Yield school logo as metadata event
+                                        logo_metadata = {
+                                            "type": "school_logo",
+                                            "school_logo": school_logo_url,
+                                        }
+                                        yield logo_metadata
+
+                                    # Clear the line buffer (don't yield the school logo line as text)
+                                    line_buffer = ""
+                                    in_school_logo_line = False
+
+                                # If we're NOT in a school logo line, yield buffered text
+                                elif not in_school_logo_line:
+                                    # Check if buffer is large enough to determine it's not a logo line
+                                    if len(line_buffer) > 20 or "\n" in line_buffer:
+                                        # Yield the buffered content
+                                        yield line_buffer
+                                        line_buffer = ""
+                            else:
+                                # For non-program responses, stream normally
+                                yield chunk.content
 
                 # Capture state changes for tracking
                 elif event["event"] == "on_chain_end" and event["metadata"].get(
@@ -157,6 +208,10 @@ class WorkFlow:
                         if "rewritten_query" in node_data:
                             self.rewritten_query = node_data["rewritten_query"]
 
+            # Flush any remaining buffer
+            if line_buffer and not in_school_logo_line:
+                yield line_buffer
+
             # Store final metadata in instance attributes (don't yield)
             self.stream_completed = content_yielded
 
@@ -165,10 +220,10 @@ class WorkFlow:
                 final_metadata = {
                     "type": "metadata",
                     "run_id": self.current_run_id,
-                    "rewritten_query": self.rewritten_query
+                    "rewritten_query": self.rewritten_query,
                 }
                 yield final_metadata
-                
+
                 # Then yield completion marker
                 yield {"__stream_complete__": True}
 
@@ -184,14 +239,18 @@ class WorkFlow:
             "run_id": self.current_run_id,
             "rewritten_query": self.rewritten_query,
             "excluded_ids": self.new_excluded_ids,
-            "response_type": getattr(self, "response_type", "text"),  #added response type 
+            "response_type": getattr(
+                self, "response_type", "text"
+            ),  # added response type
         }
 
         print(f"DEBUG get_stream_metadata returning:")
         print(f"completed: {metadata['completed']}")
         print(f"excluded_ids: {metadata['excluded_ids']}")
         print(f"rewritten_query: {metadata['rewritten_query']}")
-        print(f"response_type: {metadata['response_type']}")  #added response type for debugging
+        print(
+            f"response_type: {metadata['response_type']}"
+        )  # added response type for debugging
 
         return metadata
 
