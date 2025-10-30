@@ -7921,7 +7921,7 @@
     },
     "661": {
         "program_id": 661,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Ecole Sp\u00e9cialis\u00e9e",
         "school_name": "Atelier De S\u00e8vres - GALILEO Group",
         "price": 11190.0,
@@ -7933,7 +7933,7 @@
     },
     "662": {
         "program_id": 662,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Ecole Sp\u00e9cialis\u00e9e",
         "school_name": "Atelier De S\u00e8vres - GALILEO Group",
         "price": 12190.0,
@@ -7945,7 +7945,7 @@
     },
     "663": {
         "program_id": 663,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Ecole Sp\u00e9cialis\u00e9e",
         "school_name": "Atelier De S\u00e8vres - GALILEO Group",
         "price": 11190.0,
@@ -7957,7 +7957,7 @@
     },
     "664": {
         "program_id": 664,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Ecole Sp\u00e9cialis\u00e9e",
         "school_name": "Atelier De S\u00e8vres - GALILEO Group",
         "price": 12190.0,
@@ -10309,7 +10309,7 @@
     },
     "860": {
         "program_id": 860,
-        "program_type": "less selective master",
+        "program_type": "Bachelor",
         "school_type": "Ecole Sp\u00e9cialis\u00e9e",
         "school_name": "HETIC - GALILEO Group",
         "price": 9600.0,
@@ -11473,7 +11473,7 @@
     },
     "957": {
         "program_id": 957,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "EFREI",
         "price": 10700.0,
@@ -11641,7 +11641,7 @@
     },
     "971": {
         "program_id": 971,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "EPITA Engineering School",
         "price": 10766.666666666666,
@@ -11773,7 +11773,7 @@
     },
     "982": {
         "program_id": 982,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "ESAIP Engineering Sch",
         "price": 7475.0,
@@ -11785,7 +11785,7 @@
     },
     "983": {
         "program_id": 983,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "ESAIP Engineering Sch",
         "price": 7475.0,
@@ -12217,7 +12217,7 @@
     },
     "1019": {
         "program_id": 1019,
-        "program_type": "Cycle Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "ISEP Engineering School",
         "price": 9280.0,
@@ -13945,7 +13945,7 @@
     },
     "1163": {
         "program_id": 1163,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: HEI",
         "price": 8750.0,
@@ -13981,7 +13981,7 @@
     },
     "1166": {
         "program_id": 1166,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISEN",
         "price": 8785.714285714286,
@@ -14125,7 +14125,7 @@
     },
     "1178": {
         "program_id": 1178,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISA",
         "price": 8240.0,
@@ -14149,7 +14149,7 @@
     },
     "1180": {
         "program_id": 1180,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISA",
         "price": 6850.0,
@@ -14197,7 +14197,7 @@
     },
     "1184": {
         "program_id": 1184,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISEN",
         "price": 8500.0,
@@ -14209,7 +14209,7 @@
     },
     "1185": {
         "program_id": 1185,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: HEI",
         "price": 8500.0,
@@ -14221,7 +14221,7 @@
     },
     "1186": {
         "program_id": 1186,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISEN",
         "price": 3910.0,
@@ -14233,7 +14233,7 @@
     },
     "1187": {
         "program_id": 1187,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: HEI",
         "price": 3950.0,
@@ -14245,7 +14245,7 @@
     },
     "1188": {
         "program_id": 1188,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISEN",
         "price": 6850.0,
@@ -14257,7 +14257,7 @@
     },
     "1189": {
         "program_id": 1189,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: ISEN",
         "price": 6850.0,
@@ -14269,7 +14269,7 @@
     },
     "1190": {
         "program_id": 1190,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "JUNIA: HEI",
         "price": 6850.0,
@@ -14473,7 +14473,7 @@
     },
     "1207": {
         "program_id": 1207,
-        "program_type": "Programme d\u2019Ing\u00e9nieur",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "KEDGE Business School",
         "price": 12800.0,
@@ -14833,7 +14833,7 @@
     },
     "1237": {
         "program_id": 1237,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "CY Tech",
         "price": 6000.0,
@@ -14929,7 +14929,7 @@
     },
     "1245": {
         "program_id": 1245,
-        "program_type": "less selective master",
+        "program_type": "Bachelor",
         "school_type": "Ecole Sp\u00e9cialis\u00e9e",
         "school_name": "Digital Campus - GALILEO Group",
         "price": 6950.0,
@@ -14989,7 +14989,7 @@
     },
     "1250": {
         "program_id": 1250,
-        "program_type": "Cycle Pr\u00e9paratoire",
+        "program_type": "Bachelor",
         "school_type": "Grande Ecole",
         "school_name": "ESILV - P\u00f4le L\u00e9onard de Vinci",
         "price": 10900.0,

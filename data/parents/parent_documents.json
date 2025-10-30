@@ -59361,7 +59361,7 @@
         ],
         "school_type": "Ecole Spécialisée",
         "field": "Arts Schools",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FAtelier%2520De%2520S%25C3%25A8vres%2520%28Galileo%2520Group%29Atelier-de-S%25C3%25A8vres.jpg%3Falt%3Dmedia%26token%3D94bd9670-d196-47aa-b057-d62f6a1fcaa5"
     },
     "662": {
@@ -59404,7 +59404,7 @@
         ],
         "school_type": "Ecole Spécialisée",
         "field": "Arts Schools",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FAtelier%2520De%2520S%25C3%25A8vres%2520%28Galileo%2520Group%29Atelier-de-S%25C3%25A8vres.jpg%3Falt%3Dmedia%26token%3D94bd9670-d196-47aa-b057-d62f6a1fcaa5"
     },
     "663": {
@@ -59447,7 +59447,7 @@
         ],
         "school_type": "Ecole Spécialisée",
         "field": "Arts Schools",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FAtelier%2520De%2520S%25C3%25A8vres%2520%28Galileo%2520Group%29Atelier-de-S%25C3%25A8vres.jpg%3Falt%3Dmedia%26token%3D94bd9670-d196-47aa-b057-d62f6a1fcaa5"
     },
     "664": {
@@ -59490,7 +59490,7 @@
         ],
         "school_type": "Ecole Spécialisée",
         "field": "Arts Schools",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FAtelier%2520De%2520S%25C3%25A8vres%2520%28Galileo%2520Group%29Atelier-de-S%25C3%25A8vres.jpg%3Falt%3Dmedia%26token%3D94bd9670-d196-47aa-b057-d62f6a1fcaa5"
     },
     "665": {
@@ -75723,7 +75723,7 @@
         ],
         "school_type": "Ecole Spécialisée",
         "field": "Engineering",
-        "program_type": "less selective master",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FHETIC%2520%28Galileo%2520Group%29HETIC.jpg%3Falt%3Dmedia%26token%3D9babdb09-9fea-4380-8733-6173adb872eb"
     },
     "861": {
@@ -87497,7 +87497,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FEFREI%2520Efrei-%25C3%2589cole-ding%25C3%25A9nieur.jpg%3Falt%3Dmedia%26token%3Ddca8bd3f-860b-4877-9d93-370a97fac0c0"
     },
     "958": {
@@ -88709,7 +88709,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FEPITAEPITA.jpg%3Falt%3Dmedia%26token%3Dfa4fbe85-c3a4-4734-bcad-0c1b30db7be7"
     },
     "972": {
@@ -89953,7 +89953,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FESAIPESAIP-%25C3%2589cole-dIng%25C3%25A9nieurs.jpg%3Falt%3Dmedia%26token%3Dec8e8c99-5a99-4e7e-8f39-47e8d3eefe91"
     },
     "983": {
@@ -90241,7 +90241,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FESAIPESAIP-%25C3%2589cole-dIng%25C3%25A9nieurs.jpg%3Falt%3Dmedia%26token%3Dec8e8c99-5a99-4e7e-8f39-47e8d3eefe91"
     },
     "984": {
@@ -95040,7 +95040,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FISEPISEP.jpg%3Falt%3Dmedia%26token%3D19ca776b-dda1-477f-9853-b994bb9a747a"
     },
     "1020": {
@@ -110597,7 +110597,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJUNIA%2520HEI%2520JUNIA-HEI.jpg%3Falt%3Dmedia%26token%3D3747bc56-98d1-45c9-9a06-1e4d00578bc7"
     },
     "1164": {
@@ -111348,7 +111348,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJunia-ISEN.jpg%3Falt%3Dmedia%26token%3Dc575857b-aee6-4f9f-b284-4240e97102c6"
     },
     "1167": {
@@ -112777,7 +112777,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJUNIA%2520ISAJunia-ISA.jpg%3Falt%3Dmedia%26token%3D2f211ca5-6941-4168-9ca0-4fa24422c700"
     },
     "1179": {
@@ -112988,7 +112988,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJUNIA%2520ISAJunia-ISA.jpg%3Falt%3Dmedia%26token%3D2f211ca5-6941-4168-9ca0-4fa24422c700"
     },
     "1181": {
@@ -113283,7 +113283,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJunia-ISEN.jpg%3Falt%3Dmedia%26token%3Dc575857b-aee6-4f9f-b284-4240e97102c6"
     },
     "1185": {
@@ -113340,7 +113340,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJUNIA%2520HEI%2520JUNIA-HEI.jpg%3Falt%3Dmedia%26token%3D3747bc56-98d1-45c9-9a06-1e4d00578bc7"
     },
     "1186": {
@@ -113397,7 +113397,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJunia-ISEN.jpg%3Falt%3Dmedia%26token%3Dc575857b-aee6-4f9f-b284-4240e97102c6"
     },
     "1187": {
@@ -113454,7 +113454,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJUNIA%2520HEI%2520JUNIA-HEI.jpg%3Falt%3Dmedia%26token%3D3747bc56-98d1-45c9-9a06-1e4d00578bc7"
     },
     "1188": {
@@ -113514,7 +113514,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJunia-ISEN.jpg%3Falt%3Dmedia%26token%3Dc575857b-aee6-4f9f-b284-4240e97102c6"
     },
     "1189": {
@@ -113574,7 +113574,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJunia-ISEN.jpg%3Falt%3Dmedia%26token%3Dc575857b-aee6-4f9f-b284-4240e97102c6"
     },
     "1190": {
@@ -113634,7 +113634,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FJUNIA%2520HEI%2520JUNIA-HEI.jpg%3Falt%3Dmedia%26token%3D3747bc56-98d1-45c9-9a06-1e4d00578bc7"
     },
     "1191": {
@@ -115260,7 +115260,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Business School",
-        "program_type": "Programme d’Ingénieur",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FKEDGE%2520Business%2520SchoolKEDGE-Business-School.jpg%3Falt%3Dmedia%26token%3D4e668eea-e9c0-4dc2-8f64-0c469921b84f"
     },
     "1208": {
@@ -117180,7 +117180,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "DO NOT SEND APPLICATIONS",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FCY%2520TechCY-Tech.jpg%3Falt%3Dmedia%26token%3Dc5a2b173-3765-4bd8-a7ac-6b96055c4051"
     },
     "1238": {
@@ -117881,7 +117881,7 @@
         ],
         "school_type": "Ecole Spécialisée",
         "field": "Engineering",
-        "program_type": "less selective master",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FDigital%2520Campus%2520%28Galileo%2520Group%29Digital-Campus.jpg%3Falt%3Dmedia%26token%3De1e386da-b8a3-45e8-ba58-8cd1c885ad74"
     },
     "1246": {
@@ -118373,7 +118373,7 @@
         ],
         "school_type": "Grande Ecole",
         "field": "Engineering",
-        "program_type": "Cycle Préparatoire",
+        "program_type": "Bachelor",
         "school_logo": "https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fmain-byte-304814.appspot.com%2Fo%2FESILV%2520ESILV.jpg%3Falt%3Dmedia%26token%3De28779f5-6557-4d7f-a6d0-2706a250e206"
     },
     "1251": {

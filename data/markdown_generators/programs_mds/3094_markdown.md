@@ -1,16 +1,16 @@
 
-# 🎓 Bachelor Communication Culturelle
+# 🎓 Bachelor Finance
 
-**School:** IESA arts & Culture - GALILEO Group  
+**School:** ESG Finance - GALILEO Group  
 **Program Type:** Bachelor  
 **School Type:** Ecole Spécialisée  
-**Field:** Arts Schools  
+**Field:** Business School  
 **Rank:** Unranked  
-**Price Range:** from €8450 to €9650  
+**Price Range:** from €8900 to €9400  
 **Available Intakes:** N/A  
 **Available Campuses:** Paris  
 **Available Languages:** French  
 **Alternance Options:** Available, Not_Available  
 **Available Specializations:** no specializations
-**School Accreditations:** N/A
+**School Accreditations:** RNCP (State-recognized professional certifications, level 7)
         --------End of program--------

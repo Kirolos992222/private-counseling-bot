@@ -12405,6 +12405,21 @@
             "program_metadata": null
         },
         {
+            "program_id": 89,
+            "program_name": "BBA Big Data & Management",
+            "school_id": 12,
+            "overview_fr": "Pas De Description",
+            "overview_en": "The BBA in Big Data & Management at Audencia Business School prepares students to take on cross-functional management positions. It provides them both strong managerial skills (finance, management, marketing, strategy) and advanced technical skills in the collection, analysis, and use of data for business performance. The courses covers essential concepts and tools in big data analytics. They learn how to collect, analyze, and interpret large datasets to make informed business decisions. This includes working with data management systems, statistical analysis, and data visualization.",
+            "archive": true,
+            "program_metadata": {
+                "language": "English",
+                "duration_years": 4,
+                "employment_rate_6m": null,
+                "program_description": "Jointly developed by Audencia and Centrale Nantes, the four-year BBA in Big Data & Management combines strong managerial foundations (finance, management, marketing, strategy) with advanced technical skills in the collection, analysis and use of data to drive business performance. The program is delivered 100% in English, includes 12 months of mandatory internships, and features two compulsory study-abroad semesters (Casablanca, Morocco and Shenzhen, China).",
+                "study_abroad_options": "Minimum 15 months abroad with two mandatory study-abroad semesters: one in Casablanca (Morocco) and one in Shenzhen (China); conducted through Audencia partner universities/campuses."
+            }
+        },
+        {
             "program_id": 79,
             "program_name": "MSc International Marketing",
             "school_id": 11,
@@ -29538,21 +29553,6 @@
                 "employment_rate_6m": 91,
                 "program_description": "The Master in Business Consulting is a specialization within the two‑year Masters Cycle of the Programme Grande École (5 years post‑secondary education). It is officially recognized by the Ministry of Higher Education and Research, delivered by a triple‑crown accredited school (AACSB, AMBA, EFMD). The specialization prepares students to work in consulting across all business areas and industries, taking on client missions of varied durations (6–24 months) with national and international mobility opportunities.",
                 "study_abroad_options": "The Programme Grande École includes international mobility opportunities during missions; the Business Consulting specialization allows missions with national and international clients, though specific partner universities for study abroad are not listed under this specialization."
-            }
-        },
-        {
-            "program_id": 89,
-            "program_name": "BBA Big Data & Management",
-            "school_id": 12,
-            "overview_fr": "Pas De Description",
-            "overview_en": "The BBA in Big Data & Management at Audencia Business School prepares students to take on cross-functional management positions. It provides them both strong managerial skills (finance, management, marketing, strategy) and advanced technical skills in the collection, analysis, and use of data for business performance. The courses covers essential concepts and tools in big data analytics. They learn how to collect, analyze, and interpret large datasets to make informed business decisions. This includes working with data management systems, statistical analysis, and data visualization.",
-            "archive": false,
-            "program_metadata": {
-                "language": "English",
-                "duration_years": 4,
-                "employment_rate_6m": null,
-                "program_description": "Jointly developed by Audencia and Centrale Nantes, the four-year BBA in Big Data & Management combines strong managerial foundations (finance, management, marketing, strategy) with advanced technical skills in the collection, analysis and use of data to drive business performance. The program is delivered 100% in English, includes 12 months of mandatory internships, and features two compulsory study-abroad semesters (Casablanca, Morocco and Shenzhen, China).",
-                "study_abroad_options": "Minimum 15 months abroad with two mandatory study-abroad semesters: one in Casablanca (Morocco) and one in Shenzhen (China); conducted through Audencia partner universities/campuses."
             }
         },
         {
