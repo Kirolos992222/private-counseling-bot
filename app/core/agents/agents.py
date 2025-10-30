@@ -50,7 +50,7 @@ async def query_classification_agent(state: State) -> dict:
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
     # Use structured output for more reliable classification
-    classifier_llm = llm_4o.with_structured_output(FiveWayQueryClassifier)
+    classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
     combined_prompt = prompt.format(
