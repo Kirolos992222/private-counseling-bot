@@ -38,13 +38,10 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 - **School**: {school}
 - **School Type**: {school_type}
 - **Field**: {field}
-- **Program**: {program}
 - **School Rank**: {rank}
 - **Accreditations**: {', '.join(accreditations) if accreditations else 'N/A'}
 
-## Specialization Details
 - **Specialization**: {specialization_name}
-- **Academic Year**: {year.replace('_', ' ').title()}
 - **Duration**: {duration} year(s)
 - **Entry Level**: {', '.join(entry_level) if entry_level else 'N/A'}
 
@@ -52,8 +49,8 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 - **Campus Location(s)**: {', '.join(campus) if campus else 'N/A'}
 - **Language of Instruction**: {language}
 - **Intake Period**: {intake}
-- **Annual Tuition Fee**: €{price:,.0f}
-- **Work-Study Program (Alternance)**: {alternance}
+- **Tuition Fee**: €{price:,.0f}
+- **Alternance**: {alternance}
 
     --------End of specialization--------
 
@@ -64,16 +61,16 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
     English = False
     Both = False
     Mix = False
-    
+
     if language:
-        
-        if 'French' in language:
+
+        if "French" in language:
             French = True
-        if 'English' in language:
+        if "English" in language:
             English = True
-        if 'Both' in language:
+        if "Both" in language:
             Both = True
-        if 'Mix' in language:
+        if "Mix" in language:
             Mix = True
 
     document = {
