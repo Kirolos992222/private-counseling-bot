@@ -11,14 +11,19 @@ class ConversationRepository(BaseConnection, IBaseRepository):
 
     def __init__(self, db=None):
         super().__init__(db)
-        self.conversations = self.db["conversations"]
+
+    async def _get_collection(self):
+        """Get conversations collection."""
+        database = await self.db
+        return database["conversations"]
 
     # Base Repository Methods
-    def find_by_id(self, conversation_id: str) -> Optional[Dict[str, Any]]:
+    async def find_by_id(self, conversation_id: str) -> Optional[Dict[str, Any]]:
         """Find conversation by ID."""
         try:
             print(f"🔍 DEBUG find_by_id: Looking for conversation {conversation_id}")
-            conversation = self.conversations.find_one(
+            conversations = await self._get_collection()
+            conversation = await conversations.find_one(
                 {"_id": ObjectId(conversation_id)}
             )
             if conversation:
@@ -35,7 +40,7 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             print(f"🔍 DEBUG find_by_id: Exception: {e}")
             return None
 
-    def create(self, data: Dict[str, Any]) -> Dict[str, Any]:
+    async def create(self, data: Dict[str, Any]) -> Dict[str, Any]:
         """Create new conversation and return structured result."""
         try:
             conversation = Conversation(
@@ -47,17 +52,19 @@ class ConversationRepository(BaseConnection, IBaseRepository):
                 excluded_ids=[],
             )
 
-            result = self.conversations.insert_one(dict(conversation))
+            conversations = await self._get_collection()
+            result = await conversations.insert_one(dict(conversation))
 
             return str(result.inserted_id)
         except Exception as e:
             self.logger.error(f"[DATABASE] Error creating conversation: {e}")
             return None
 
-    def update(self, conversation_id: str, data: Dict[str, Any]) -> bool:
+    async def update(self, conversation_id: str, data: Dict[str, Any]) -> bool:
         """Update conversation by ID."""
         try:
-            result = self.conversations.update_one(
+            conversations = await self._get_collection()
+            result = await conversations.update_one(
                 {"_id": ObjectId(conversation_id)}, {"$set": data}
             )
             return result.modified_count > 0
@@ -67,10 +74,11 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             )
             return False
 
-    def delete(self, conversation_id: str) -> bool:
+    async def delete(self, conversation_id: str) -> bool:
         """Delete conversation by ID."""
         try:
-            result = self.conversations.delete_one({"_id": ObjectId(conversation_id)})
+            conversations = await self._get_collection()
+            result = await conversations.delete_one({"_id": ObjectId(conversation_id)})
             return result.deleted_count > 0
         except Exception as e:
             self.logger.error(
@@ -79,13 +87,15 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             return False
 
     # Conversation-specific Methods
-    def find_all(self, user_id: str) -> List[Dict[str, Any]]:
+    async def find_all(self, user_id: str) -> List[Dict[str, Any]]:
         """Get all conversations for a user."""
         try:
+            conversations_collection = await self._get_collection()
             # Use string comparison instead of ObjectId
-            conversations = list(
-                self.conversations.find({"user_id": user_id}).sort("created_at", -1)
+            cursor = conversations_collection.find({"user_id": user_id}).sort(
+                "created_at", -1
             )
+            conversations = await cursor.to_list(length=None)
 
             for conv in conversations:
                 conv["_id"] = str(conv["_id"])
@@ -99,10 +109,11 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             )
             return []
 
-    def update_title(self, conversation_id: str, title: str) -> bool:
+    async def update_title(self, conversation_id: str, title: str) -> bool:
         """Update conversation title."""
         try:
-            result = self.conversations.update_one(
+            conversations = await self._get_collection()
+            result = await conversations.update_one(
                 {"_id": ObjectId(conversation_id)},
                 {"$set": {"title": title, "updated_at": datetime.now(timezone.utc)}},
             )
@@ -113,7 +124,7 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             )
             return False
 
-    def update_excluded_ids(
+    async def update_excluded_ids(
         self, conversation_id: str, excluded_ids: List[str]
     ) -> bool:
         """Update conversation excluded_ids."""
@@ -122,7 +133,8 @@ class ConversationRepository(BaseConnection, IBaseRepository):
                 f"🔍 DEBUG update_excluded_ids: Updating conversation {conversation_id}"
             )
             print(f"🔍 DEBUG update_excluded_ids: New excluded_ids: {excluded_ids}")
-            result = self.conversations.update_one(
+            conversations = await self._get_collection()
+            result = await conversations.update_one(
                 {"_id": ObjectId(conversation_id)},
                 {
                     "$set": {
@@ -143,12 +155,13 @@ class ConversationRepository(BaseConnection, IBaseRepository):
             print(f"🔍 DEBUG update_excluded_ids: Exception: {e}")
             return False
 
-    def increment_message_count(self, conversation_id: str) -> bool:
+    async def increment_message_count(self, conversation_id: str) -> bool:
         """Increment message count for conversation."""
         from datetime import datetime
 
         try:
-            result = self.conversations.update_one(
+            conversations = await self._get_collection()
+            result = await conversations.update_one(
                 {"_id": ObjectId(conversation_id)},
                 {
                     "$inc": {"message_count": 1},

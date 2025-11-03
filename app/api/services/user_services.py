@@ -9,7 +9,7 @@ class UserService:
         """Initialize with repository or create a new one if not provided."""
         self.user_repository = user_repository or UserRepository()
 
-    def create_user(self, user_data: Dict[str, Any]) -> Dict[str, Any]:
+    async def create_user(self, user_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         Create a new user.
 
@@ -20,18 +20,18 @@ class UserService:
             Dictionary with operation result and user ID
         """
         try:
-            user_found = self.get_user_by_email(user_data.get("email"))
+            user_found = await self.get_user_by_email(user_data.get("email"))
             if user_found.get("success"):
                 return {
                     "success": False,
                     "user_id": None,
                     "message": "User already exists",
                 }
-            user_id = self.user_repository.create(user_data)
+            user_id = await self.user_repository.create(user_data)
 
             if user_id:
                 # Retrieve the created user to return in the response
-                created_user = self.get_user(user_id)
+                created_user = await self.get_user(user_id)
                 return {
                     "success": True,
                     "user_id": user_id,
@@ -51,7 +51,7 @@ class UserService:
                 "message": f"Error creating user: {str(e)}",
             }
 
-    def get_user(self, user_id: str) -> Dict[str, Any]:
+    async def get_user(self, user_id: str) -> Dict[str, Any]:
         """
         Get a user by their ID.
 
@@ -61,12 +61,12 @@ class UserService:
         Returns:
             Dictionary with success flag and user data
         """
-        result = self.user_repository.find_by_id(user_id)
+        result = await self.user_repository.find_by_id(user_id)
         if result:
             return {"success": True, "user": result}
         return {"success": False, "message": "User not found"}
 
-    def get_user_by_email(self, email: str) -> Optional[Dict[str, Any]]:
+    async def get_user_by_email(self, email: str) -> Optional[Dict[str, Any]]:
         """
         Get a user by their email.
 
@@ -76,12 +76,14 @@ class UserService:
         Returns:
             User data or None if not found
         """
-        result = self.user_repository.find_by_email(email)
+        result = await self.user_repository.find_by_email(email)
         if result:
             return {"success": True, "user": result}
         return {"success": False, "message": "User not found"}
 
-    def update_user(self, user_id: str, update_data: Dict[str, Any]) -> Dict[str, Any]:
+    async def update_user(
+        self, user_id: str, update_data: Dict[str, Any]
+    ) -> Dict[str, Any]:
         """
         Update a user.
 
@@ -92,14 +94,14 @@ class UserService:
         Returns:
             Dictionary with operation result
         """
-        result = self.user_repository.update(user_id, update_data)
+        result = await self.user_repository.update(user_id, update_data)
 
         if result:
             return {"success": True, "message": "User updated successfully"}
         else:
             return {"success": False, "message": "Failed to update user"}
 
-    def delete_user(self, user_id: str) -> Dict[str, Any]:
+    async def delete_user(self, user_id: str) -> Dict[str, Any]:
         """
         Delete a user.
 
@@ -109,14 +111,14 @@ class UserService:
         Returns:
             Dictionary with operation result
         """
-        result = self.user_repository.delete(user_id)
+        result = await self.user_repository.delete(user_id)
 
         if result:
             return {"success": True, "message": "User deleted successfully"}
         else:
             return {"success": False, "message": "Failed to delete user"}
 
-    def user_exists(self, email: str) -> bool:
+    async def user_exists(self, email: str) -> bool:
         """
         Check if a user with the given email exists.
 
@@ -126,5 +128,5 @@ class UserService:
         Returns:
             True if the user exists, False otherwise
         """
-        user = self.user_repository.find_by_email(email)
+        user = await self.user_repository.find_by_email(email)
         return user is not None

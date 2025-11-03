@@ -19,7 +19,7 @@ async def create_conversation(
 ):
     """Create a new conversation."""
 
-    result = conversation_service.create_conversation(user_id)
+    result = await conversation_service.create_conversation(user_id)
     if result["success"]:
         return StandardResponse(
             success=True,
@@ -35,7 +35,7 @@ async def create_conversation(
 @router.get("/conversations", response_model=StandardResponse)
 async def get_user_conversations(user_id: str = Query(..., description="Your User ID")):
     """Get all conversations for a user."""
-    conversations = conversation_service.get_user_conversations(user_id)
+    conversations = await conversation_service.get_user_conversations(user_id)
 
     return StandardResponse(
         success=True,
@@ -48,7 +48,9 @@ async def get_user_conversations(user_id: str = Query(..., description="Your Use
 async def get_conversation(conversation_id: str):
     """Get a specific conversation."""
 
-    conversation = conversation_service.get_conversation(conversation_id)  # in facade
+    conversation = await conversation_service.get_conversation(
+        conversation_id
+    )  # in facade
 
     if conversation:
         return StandardResponse(
@@ -66,7 +68,7 @@ async def get_conversation(conversation_id: str):
 @router.delete("/conversations/{conversation_id}", response_model=StandardResponse)
 async def delete_conversation(conversation_id: str):
     """Delete a conversation."""
-    result = conversation_service.delete_conversation(conversation_id)
+    result = await conversation_service.delete_conversation(conversation_id)
 
     if result["success"]:
         return StandardResponse(success=True, message=result["message"])
@@ -83,12 +85,12 @@ async def update_conversation_title(
     """Update conversation title automatically based on conversation content."""
     try:
         # Get user
-        user_result = user_service.get_user(user_id)
+        user_result = await user_service.get_user(user_id)
         if not user_result["success"]:
             return StandardResponse(success=False, message="User not found", data=None)
 
         # Generate new title
-        result = conversation_service.generate_new_title(conversation_id)
+        result = await conversation_service.generate_new_title(conversation_id)
 
         if result["success"]:
             return StandardResponse(

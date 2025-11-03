@@ -9,10 +9,14 @@ class FeedbackRepository(BaseConnection, IBaseRepository):
 
     def __init__(self, db=None):
         super().__init__(db)
-        self.feedback = self.db["feedback"]
+
+    async def _get_collection(self):
+        """Get feedback collection."""
+        database = await self.db
+        return database["feedback"]
 
     # Base Repository Methods
-    def find_by_id(
+    async def find_by_id(
         self, entity_id: str, user_id: Optional[str] = None
     ) -> Optional[Dict[str, Any]]:
         """Find feedback by ID, optionally filtered by user_id."""
@@ -22,20 +26,21 @@ class FeedbackRepository(BaseConnection, IBaseRepository):
             if user_id:
                 query["user_id"] = user_id
 
-            feedback = self.feedback.find_one(query)
-            if feedback:
-                feedback["_id"] = str(feedback["_id"])
+            feedback = await self._get_collection()
+            feedback_doc = await feedback.find_one(query)
+            if feedback_doc:
+                feedback_doc["_id"] = str(feedback_doc["_id"])
 
-                if feedback.get("message_id") and isinstance(
-                    feedback["message_id"], ObjectId
+                if feedback_doc.get("message_id") and isinstance(
+                    feedback_doc["message_id"], ObjectId
                 ):
-                    feedback["message_id"] = str(feedback["message_id"])
-            return feedback
+                    feedback_doc["message_id"] = str(feedback_doc["message_id"])
+            return feedback_doc
         except Exception as e:
             self.logger.error(f"Error finding feedback by ID {entity_id}: {e}")
             return None
 
-    def create(
+    async def create(
         self,
         conversation_id: str,
         rating: int,
@@ -62,7 +67,8 @@ class FeedbackRepository(BaseConnection, IBaseRepository):
             if message_id:
                 feedback_data["message_id"] = message_id
 
-            result = self.feedback.insert_one(feedback_data)
+            feedback = await self._get_collection()
+            result = await feedback.insert_one(feedback_data)
             feedback_id = str(result.inserted_id)
 
             return {
@@ -78,7 +84,7 @@ class FeedbackRepository(BaseConnection, IBaseRepository):
                 "feedback_id": None,
             }
 
-    def update(
+    async def update(
         self, entity_id: str, data: Dict[str, Any], user_id: Optional[str] = None
     ) -> bool:
         """Update feedback by ID, optionally filtered by user_id."""
@@ -87,29 +93,33 @@ class FeedbackRepository(BaseConnection, IBaseRepository):
             if user_id:
                 query["user_id"] = user_id
 
-            result = self.feedback.update_one(query, {"$set": data})
+            feedback = await self._get_collection()
+            result = await feedback.update_one(query, {"$set": data})
             return result.modified_count > 0
         except Exception as e:
             self.logger.error(f"Error updating feedback {entity_id}: {e}")
             return False
 
-    def delete(self, entity_id: str) -> bool:
+    async def delete(self, entity_id: str) -> bool:
         """Delete feedback by ID."""
         try:
-            result = self.feedback.delete_one({"_id": ObjectId(entity_id)})
+            feedback = await self._get_collection()
+            result = await feedback.delete_one({"_id": ObjectId(entity_id)})
             return result.deleted_count > 0
         except Exception as e:
             self.logger.error(f"Error deleting feedback {entity_id}: {e}")
             return False
 
-    def find_by_conversation_id(self, conversation_id: str) -> List[Dict[str, Any]]:
+    async def find_by_conversation_id(
+        self, conversation_id: str
+    ) -> List[Dict[str, Any]]:
         """Get all feedback for a conversation."""
         try:
-            feedbacks = list(
-                self.feedback.find({"conversation_id": conversation_id}).sort(
-                    "timestamp", -1
-                )
-            )
+            feedback_collection = await self._get_collection()
+            cursor = feedback_collection.find(
+                {"conversation_id": conversation_id}
+            ).sort("timestamp", -1)
+            feedbacks = await cursor.to_list(length=None)
 
             for fb in feedbacks:
                 fb["_id"] = str(fb["_id"])
@@ -123,14 +133,18 @@ class FeedbackRepository(BaseConnection, IBaseRepository):
             )
             return []
 
-    def find_by_user_id(self, user_id: str, limit: int = 50) -> List[Dict[str, Any]]:
+    async def find_by_user_id(
+        self, user_id: str, limit: int = 50
+    ) -> List[Dict[str, Any]]:
         """Get all feedback by user."""
         try:
-            feedbacks = list(
-                self.feedback.find({"user_id": user_id})
+            feedback_collection = await self._get_collection()
+            cursor = (
+                feedback_collection.find({"user_id": user_id})
                 .sort("timestamp", -1)
                 .limit(limit)
             )
+            feedbacks = await cursor.to_list(length=None)
 
             for fb in feedbacks:
                 fb["_id"] = str(fb["_id"])

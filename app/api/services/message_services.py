@@ -24,7 +24,7 @@ class MessageService:
             conversation_repository or ConversationRepository()
         )
 
-    def create_message(self, message_data: Dict[str, Any]) -> Dict[str, Any]:
+    async def create_message(self, message_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         Create a new message and increment the message count in the conversation.
 
@@ -36,12 +36,14 @@ class MessageService:
         """
         try:
             # Create the message
-            message_id = self.message_repository.create(message_data)
+            message_id = await self.message_repository.create(message_data)
 
             if message_id:
                 # Update message count in the conversation
                 conversation_id = message_data.get("conversation_id")
-                self.conversation_repository.increment_message_count(conversation_id)
+                await self.conversation_repository.increment_message_count(
+                    conversation_id
+                )
 
                 return {
                     "success": True,
@@ -61,7 +63,7 @@ class MessageService:
                 "message": f"Error creating message: {str(e)}",
             }
 
-    def get_message(self, message_id: str) -> Optional[Dict[str, Any]]:
+    async def get_message(self, message_id: str) -> Optional[Dict[str, Any]]:
         """
         Get a message by its ID.
 
@@ -71,9 +73,9 @@ class MessageService:
         Returns:
             Message data or None if not found
         """
-        return self.message_repository.find_by_id(message_id)
+        return await self.message_repository.find_by_id(message_id)
 
-    def update_message(
+    async def update_message(
         self, message_id: str, update_data: Dict[str, Any]
     ) -> Dict[str, Any]:
         """
@@ -86,14 +88,14 @@ class MessageService:
         Returns:
             Dictionary with operation result
         """
-        result = self.message_repository.update(message_id, update_data)
+        result = await self.message_repository.update(message_id, update_data)
 
         if result:
             return {"success": True, "message": "Message updated successfully"}
         else:
             return {"success": False, "message": "Failed to update message"}
 
-    def delete_message(self, message_id: str) -> Dict[str, Any]:
+    async def delete_message(self, message_id: str) -> Dict[str, Any]:
         """
         Delete a message.
 
@@ -103,14 +105,16 @@ class MessageService:
         Returns:
             Dictionary with operation result
         """
-        result = self.message_repository.delete(message_id)
+        result = await self.message_repository.delete(message_id)
 
         if result:
             return {"success": True, "message": "Message deleted successfully"}
         else:
             return {"success": False, "message": "Failed to delete message"}
 
-    def get_conversation_messages(self, conversation_id: str) -> List[Dict[str, Any]]:
+    async def get_conversation_messages(
+        self, conversation_id: str
+    ) -> List[Dict[str, Any]]:
         """
         Get all messages for a conversation.
 
@@ -120,10 +124,12 @@ class MessageService:
         Returns:
             List of messages in the conversation
         """
-        messages = self.message_repository.find_all(conversation_id)
+        messages = await self.message_repository.find_all(conversation_id)
         return messages if messages else []
 
-    def update_message_content(self, message_id: str, content: str) -> Dict[str, Any]:
+    async def update_message_content(
+        self, message_id: str, content: str
+    ) -> Dict[str, Any]:
         """
         Update message content.
 
@@ -134,14 +140,16 @@ class MessageService:
         Returns:
             Dictionary with operation result
         """
-        result = self.message_repository.update_content(message_id, content)
+        result = await self.message_repository.update_content(message_id, content)
 
         if result:
             return {"success": True, "message": "Message content updated successfully"}
         else:
             return {"success": False, "message": "Failed to update message content"}
 
-    def update_message_summary(self, message_id: str, summary: str) -> Dict[str, Any]:
+    async def update_message_summary(
+        self, message_id: str, summary: str
+    ) -> Dict[str, Any]:
         """
         Update message summary.
 
@@ -152,14 +160,14 @@ class MessageService:
         Returns:
             Dictionary with operation result
         """
-        result = self.message_repository.update_summary(message_id, summary)
+        result = await self.message_repository.update_summary(message_id, summary)
 
         if result:
             return {"success": True, "message": "Message summary updated successfully"}
         else:
             return {"success": False, "message": "Failed to update message summary"}
 
-    def update_message_rewritten_query(
+    async def update_message_rewritten_query(
         self, message_id: str, rewritten_query: str
     ) -> Dict[str, Any]:
         """
@@ -172,7 +180,7 @@ class MessageService:
         Returns:
             Dictionary with operation result
         """
-        result = self.message_repository.update_rewritten_query(
+        result = await self.message_repository.update_rewritten_query(
             message_id, rewritten_query
         )
 
@@ -187,7 +195,7 @@ class MessageService:
                 "message": "Failed to update message rewritten query",
             }
 
-    def count_messages(self, conversation_id: str) -> int:
+    async def count_messages(self, conversation_id: str) -> int:
         """
         Count messages in a conversation.
 
@@ -197,9 +205,9 @@ class MessageService:
         Returns:
             Number of messages in the conversation
         """
-        return self.message_repository.count_messages(conversation_id)
+        return await self.message_repository.count_messages(conversation_id)
 
-    def save_message(
+    async def save_message(
         self,
         conversation_id: str,
         role: str,
@@ -229,11 +237,13 @@ class MessageService:
                 "rewritten_query": rewritten_query,
             }
 
-            message_id = self.message_repository.create(message_data)
+            message_id = await self.message_repository.create(message_data)
 
             if message_id:
                 # Update message count in the conversation
-                self.conversation_repository.increment_message_count(conversation_id)
+                await self.conversation_repository.increment_message_count(
+                    conversation_id
+                )
                 return message_id
             else:
                 return None

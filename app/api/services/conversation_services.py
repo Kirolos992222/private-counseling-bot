@@ -15,7 +15,7 @@ class ConversationService:
             conversation_repository or ConversationRepository()
         )
 
-    def create_conversation(self, user_id: str) -> Dict[str, Any]:
+    async def create_conversation(self, user_id: str) -> Dict[str, Any]:
         """
         Create a new conversation.
 
@@ -30,7 +30,9 @@ class ConversationService:
             # Create conversation data dictionary
             conversation_data = {"user_id": user_id}
 
-            conversation_id = self.conversation_repository.create(conversation_data)
+            conversation_id = await self.conversation_repository.create(
+                conversation_data
+            )
 
             if conversation_id:
                 return {
@@ -51,7 +53,7 @@ class ConversationService:
                 "message": f"Error creating conversation: {str(e)}",
             }
 
-    def get_conversation(self, conversation_id: str) -> Optional[Dict[str, Any]]:
+    async def get_conversation(self, conversation_id: str) -> Optional[Dict[str, Any]]:
         """
         Get a conversation by its ID.
 
@@ -61,12 +63,12 @@ class ConversationService:
         Returns:
             Conversation data or None if not found
         """
-        conversation = self.conversation_repository.find_by_id(conversation_id)
+        conversation = await self.conversation_repository.find_by_id(conversation_id)
         if conversation:
             return {"success": True, "conversation": conversation}
         return {"success": False, "message": "Conversation not found"}
 
-    def update_conversation(
+    async def update_conversation(
         self, conversation_id: str, update_data: Dict[str, Any]
     ) -> Dict[str, Any]:
         """
@@ -79,14 +81,14 @@ class ConversationService:
         Returns:
             Dictionary with operation result
         """
-        result = self.conversation_repository.update(conversation_id, update_data)
+        result = await self.conversation_repository.update(conversation_id, update_data)
 
         if result:
             return {"success": True, "message": "Conversation updated successfully"}
         else:
             return {"success": False, "message": "Failed to update conversation"}
 
-    def delete_conversation(self, conversation_id: str) -> Dict[str, Any]:
+    async def delete_conversation(self, conversation_id: str) -> Dict[str, Any]:
         """
         Delete a conversation.
 
@@ -96,14 +98,14 @@ class ConversationService:
         Returns:
             Dictionary with operation result
         """
-        result = self.conversation_repository.delete(conversation_id)
+        result = await self.conversation_repository.delete(conversation_id)
 
         if result:
             return {"success": True, "message": "Conversation deleted successfully"}
         else:
             return {"success": False, "message": "Failed to delete conversation"}
 
-    def get_user_conversations(self, user_id: str) -> List[Dict[str, Any]]:
+    async def get_user_conversations(self, user_id: str) -> List[Dict[str, Any]]:
         """
         Get all conversations for a user.
 
@@ -113,10 +115,10 @@ class ConversationService:
         Returns:
             List of conversations for the user
         """
-        conversations = self.conversation_repository.find_all(user_id)
+        conversations = await self.conversation_repository.find_all(user_id)
         return conversations if conversations else []
 
-    def update_conversation_title(
+    async def update_conversation_title(
         self, conversation_id: str, title: str
     ) -> Dict[str, Any]:
         """
@@ -129,7 +131,7 @@ class ConversationService:
         Returns:
             Dictionary with operation result
         """
-        result = self.conversation_repository.update_title(conversation_id, title)
+        result = await self.conversation_repository.update_title(conversation_id, title)
 
         if result:
             return {
@@ -139,7 +141,7 @@ class ConversationService:
         else:
             return {"success": False, "message": "Failed to update conversation title"}
 
-    def update_excluded_ids(
+    async def update_excluded_ids(
         self, conversation_id: str, excluded_ids: List[str]
     ) -> Dict[str, Any]:
         """
@@ -152,7 +154,7 @@ class ConversationService:
         Returns:
             Dictionary with operation result
         """
-        result = self.conversation_repository.update_excluded_ids(
+        result = await self.conversation_repository.update_excluded_ids(
             conversation_id, excluded_ids
         )
 
@@ -167,7 +169,7 @@ class ConversationService:
                 "message": "Failed to update conversation excluded IDs",
             }
 
-    def increment_message_count(self, conversation_id: str) -> Dict[str, Any]:
+    async def increment_message_count(self, conversation_id: str) -> Dict[str, Any]:
         """
         Increment message count for a conversation.
 
@@ -177,7 +179,9 @@ class ConversationService:
         Returns:
             Dictionary with operation result
         """
-        result = self.conversation_repository.increment_message_count(conversation_id)
+        result = await self.conversation_repository.increment_message_count(
+            conversation_id
+        )
 
         if result:
             return {
@@ -187,14 +191,14 @@ class ConversationService:
         else:
             return {"success": False, "message": "Failed to increment message count"}
 
-    def generate_new_title(self, conversation_id: str) -> Dict[str, Any]:
+    async def generate_new_title(self, conversation_id: str) -> Dict[str, Any]:
         """Generate new title for conversation based on message content."""
         try:
             message_service = MessageService()
             content = []
 
             # Get messages and handle potential errors
-            messages = message_service.get_conversation_messages(conversation_id)
+            messages = await message_service.get_conversation_messages(conversation_id)
             if not messages:
                 return {
                     "success": True,
@@ -226,7 +230,7 @@ class ConversationService:
                 )
 
                 # Update the title in the database
-                update_result = self.update_conversation_title(
+                update_result = await self.update_conversation_title(
                     conversation_id, generated_title
                 )
 

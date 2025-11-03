@@ -18,7 +18,7 @@ message_service = MessageService()
 async def get_conversation_messages(conversation_id: str):
     """Get all messages for a conversation."""
     try:
-        messages = message_service.get_conversation_messages(conversation_id)
+        messages = await message_service.get_conversation_messages(conversation_id)
 
         return StandardResponse(
             success=True,
@@ -62,7 +62,7 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
                             if "run_id" in data:
                                 run_id = data["run_id"]
                         except:
-                            pass  
+                            pass
 
                     yield chunk
 
@@ -75,7 +75,7 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
                 }
                 yield f"data: {json.dumps(error_data)}\n\n"
                 yield "data: [DONE]\n\n"
-                
+
         return StreamingResponse(
             response_generator_with_run_id(),
             media_type="text/plain",

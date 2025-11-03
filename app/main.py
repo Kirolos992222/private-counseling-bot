@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from contextlib import asynccontextmanager
 
 # from dotenv import load_dotenv
 
@@ -14,11 +15,24 @@ from app.api.controllers import (
     message_router,
     health_router,
 )
+from app.db.database.connection import db_manager
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Manage application lifespan - startup and shutdown."""
+    # Startup: Connect to database
+    await db_manager.connect()
+    yield
+    # Shutdown: Disconnect from database
+    await db_manager.disconnect()
+
 
 app = FastAPI(
     title="Chatbot API",
     description="API for managing chatbots and conversations with LangSmith feedback system",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Mount static files

@@ -11,13 +11,18 @@ class MessageRepository(BaseConnection, IBaseRepository):
 
     def __init__(self, db=None):
         super().__init__(db)
-        self.messages = self.db["messages"]
+
+    async def _get_collection(self):
+        """Get messages collection."""
+        database = await self.db
+        return database["messages"]
 
     # Base Repository Methods
-    def find_by_id(self, entity_id: str) -> Optional[Dict[str, Any]]:
+    async def find_by_id(self, entity_id: str) -> Optional[Dict[str, Any]]:
         """Find message by ID."""
         try:
-            message = self.messages.find_one({"_id": ObjectId(entity_id)})
+            messages = await self._get_collection()
+            message = await messages.find_one({"_id": ObjectId(entity_id)})
             if message:
                 return message
         except Exception as e:
@@ -26,7 +31,7 @@ class MessageRepository(BaseConnection, IBaseRepository):
             )
             return None
 
-    def create(self, data: Dict[str, Any]) -> str:
+    async def create(self, data: Dict[str, Any]) -> str:
         """Create new message and return ID."""
         try:
             message = Message(
@@ -39,16 +44,18 @@ class MessageRepository(BaseConnection, IBaseRepository):
                 summary=data.get("summary"),
                 rewritten_query=data.get("rewritten_query"),
             )
-            result = self.messages.insert_one(dict(message))
+            messages = await self._get_collection()
+            result = await messages.insert_one(dict(message))
             return str(result.inserted_id)
         except Exception as e:
             self.logger.error(f"[DATABASE] Error creating message: {e}")
             return None
 
-    def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
+    async def update(self, entity_id: str, data: Dict[str, Any]) -> bool:
         """Update message by ID."""
         try:
-            result = self.messages.update_one(
+            messages = await self._get_collection()
+            result = await messages.update_one(
                 {"_id": ObjectId(entity_id)}, {"$set": data}
             )
             return result.modified_count > 0
@@ -56,24 +63,25 @@ class MessageRepository(BaseConnection, IBaseRepository):
             self.logger.error(f"[DATABASE] Error updating message {entity_id}: {e}")
             return False
 
-    def delete(self, entity_id: str) -> bool:
+    async def delete(self, entity_id: str) -> bool:
         """Delete message by ID."""
         try:
-            result = self.messages.delete_one({"_id": ObjectId(entity_id)})
+            messages = await self._get_collection()
+            result = await messages.delete_one({"_id": ObjectId(entity_id)})
             return result.deleted_count > 0
         except Exception as e:
             self.logger.error(f"[DATABASE] Error deleting message {entity_id}: {e}")
             return False
 
     # Message-specific Methods
-    def find_all(self, conversation_id: str) -> List[Dict[str, Any]]:
+    async def find_all(self, conversation_id: str) -> List[Dict[str, Any]]:
         """Get all messages for a conversation."""
         try:
-            messages = list(
-                self.messages.find({"conversation_id": conversation_id}).sort(
-                    "timestamp", 1
-                )
-            )
+            messages_collection = await self._get_collection()
+            cursor = messages_collection.find(
+                {"conversation_id": conversation_id}
+            ).sort("timestamp", 1)
+            messages = await cursor.to_list(length=None)
 
             for msg in messages:
                 msg["_id"] = str(msg["_id"])
@@ -86,10 +94,11 @@ class MessageRepository(BaseConnection, IBaseRepository):
             )
             return []
 
-    def update_content(self, message_id: str, content: str) -> bool:
+    async def update_content(self, message_id: str, content: str) -> bool:
         """Update message content."""
         try:
-            result = self.messages.update_one(
+            messages = await self._get_collection()
+            result = await messages.update_one(
                 {"_id": ObjectId(message_id)}, {"$set": {"content": content}}
             )
             return result.modified_count > 0
@@ -99,10 +108,11 @@ class MessageRepository(BaseConnection, IBaseRepository):
             )
             return False
 
-    def update_summary(self, message_id: str, summary: str) -> bool:
+    async def update_summary(self, message_id: str, summary: str) -> bool:
         """Update message summary."""
         try:
-            result = self.messages.update_one(
+            messages = await self._get_collection()
+            result = await messages.update_one(
                 {"_id": ObjectId(message_id)}, {"$set": {"summary": summary}}
             )
             return result.modified_count > 0
@@ -112,10 +122,13 @@ class MessageRepository(BaseConnection, IBaseRepository):
             )
             return False
 
-    def update_rewritten_query(self, message_id: str, rewritten_query: str) -> bool:
+    async def update_rewritten_query(
+        self, message_id: str, rewritten_query: str
+    ) -> bool:
         """Update message rewritten query."""
         try:
-            result = self.messages.update_one(
+            messages = await self._get_collection()
+            result = await messages.update_one(
                 {"_id": ObjectId(message_id)},
                 {"$set": {"rewritten_query": rewritten_query}},
             )
@@ -126,9 +139,10 @@ class MessageRepository(BaseConnection, IBaseRepository):
             )
             return False
 
-    def count_messages(self, conversation_id: str) -> int:
+    async def count_messages(self, conversation_id: str) -> int:
         try:
-            return self.messages.count_documents({"conversation_id": conversation_id})
+            messages = await self._get_collection()
+            return await messages.count_documents({"conversation_id": conversation_id})
         except Exception as e:
             self.logger.error(
                 f"[DATABASE] Error counting messages for conversation {conversation_id}: {e}"

@@ -14,7 +14,7 @@ async def login_user(email: str = Query(..., description="Your email")):
     try:
         # Use email from request body
         logger.info(f"Login attempt for email: {email}")
-        result = user_service.get_user_by_email(str(email))
+        result = await user_service.get_user_by_email(str(email))
 
         if result["success"]:
             return StandardResponse(
@@ -44,7 +44,7 @@ async def register_user(
     """Register a new user account or return existing user."""
     try:
         # First check if user exists by email
-        existing_user = user_service.get_user_by_email(str(email))
+        existing_user = await user_service.get_user_by_email(str(email))
 
         if existing_user["success"]:
             # User exists, return their ID
@@ -59,7 +59,7 @@ async def register_user(
             "username": str(username),
             "email": str(email),
         }
-        result = user_service.create_user(user_dict)
+        result = await user_service.create_user(user_dict)
         if result["success"]:
             return StandardResponse(
                 success=True,

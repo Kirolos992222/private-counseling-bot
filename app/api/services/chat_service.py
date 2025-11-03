@@ -12,13 +12,16 @@ class ChatService:
         self.conversation_id = conversation_id
         self.conversation_service = ConversationService()
         self.message_service = MessageService()
-        self.conversation_messages = self.message_service.get_conversation_messages(
+
+    async def _get_conversation_messages(self):
+        """Async helper to get conversation messages."""
+        return await self.message_service.get_conversation_messages(
             self.conversation_id
         )
 
-    def _save_excluded_ids(self, agent_excluded_ids):
+    async def _save_excluded_ids(self, agent_excluded_ids):
         try:
-            self.conversation_service.update_excluded_ids(
+            await self.conversation_service.update_excluded_ids(
                 self.conversation_id, agent_excluded_ids
             )
 
@@ -26,7 +29,7 @@ class ChatService:
             print(f"Error saving excluded_ids: {e}")
             return False
 
-    def _save_message(
+    async def _save_message(
         self,
         conversation_id: str,
         role: str,
@@ -35,21 +38,25 @@ class ChatService:
         rewritten_query: Optional[str] = None,
     ):
         try:
-            self.message_service.save_message(
+            await self.message_service.save_message(
                 conversation_id, role, content, summary, rewritten_query
             )
         except Exception as e:
             pass
 
-    def _get_excluded_ids(self):
-        result = self.conversation_service.get_conversation(self.conversation_id)
+    async def _get_excluded_ids(self):
+        result = await self.conversation_service.get_conversation(self.conversation_id)
         return result["conversation"].get("excluded_ids", [])
 
     async def stream_chat(self, user_input: str):
         full_response = ""
         try:
+            # Get conversation messages asynchronously
+            conversation_messages = await self._get_conversation_messages()
+            excluded_ids = await self._get_excluded_ids()
+
             async for chunk in bot.stream_workflow(
-                user_input, self._get_excluded_ids(), self.conversation_messages
+                user_input, excluded_ids, conversation_messages
             ):
                 if isinstance(chunk, str):
                     # Regular text chunk
@@ -69,9 +76,9 @@ class ChatService:
                 rewritten_query = metadata.get("rewritten_query")
                 agent_excluded_ids = metadata.get("excluded_ids")
 
-                self._save_excluded_ids(agent_excluded_ids)
+                await self._save_excluded_ids(agent_excluded_ids)
 
-                self._save_message(
+                await self._save_message(
                     conversation_id=self.conversation_id,
                     role="user",
                     content=user_input,
@@ -89,7 +96,7 @@ class ChatService:
                             else full_response
                         )
 
-                    self._save_message(
+                    await self._save_message(
                         conversation_id=self.conversation_id,
                         role="assistant",
                         content=full_response,
