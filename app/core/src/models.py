@@ -105,6 +105,9 @@ class PriceCampusExtraction(BaseModel):
     languages: str | None = Field(
         default=None, description="language of instruction, null if not mentioned"
     )
+    primos_arrivant: bool | None = Field(
+        default=None, description="True if primos_arrivant is mentioned, False otherwise"
+    )
 
 
 class TopProgramIDs(BaseModel):

@@ -17,9 +17,9 @@ def create_filter_conditions(program_types, exclude_ids_list, exclude, price_cam
         elif price_campus_info.price_condition == "lt":
             conditions.append({"price": {"$lte": price_campus_info.price}})
 
-    # if price_campus_info.campus:
-    #     conditions.append({"campus": {"$in": price_campus_info.campus}})
-    
+    if price_campus_info.primos_arrivant:
+        conditions.append({"primos_arrivant": {"$eq": True}})
+
     if price_campus_info.languages:
         conditions.append({price_campus_info.languages: {"$eq": True}})
 
