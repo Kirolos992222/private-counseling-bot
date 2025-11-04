@@ -34,11 +34,13 @@ class BasicVectorstore(ABC):
         return hashlib.md5(key_string.encode()).hexdigest()
 
     def _get_embeddings(self):
-        """Cache embedding models in memory"""
+        """Cache embedding models in memory with CPU device to avoid CUDA OOM"""
         if self.embedding_name not in self._embedding_cache:
             logging.info(f"Loading embedding model: {self.embedding_name}")
+            # Force CPU usage to avoid CUDA out of memory with multiple workers
+            model_kwargs = {"device": "cpu"}
             self._embedding_cache[self.embedding_name] = HuggingFaceEmbeddings(
-                model_name=self.embedding_name
+                model_name=self.embedding_name, model_kwargs=model_kwargs
             )
         return self._embedding_cache[self.embedding_name]
 
