@@ -36,6 +36,9 @@ def create_program_data(tables, mappings):
 
         dummy_dict["program_id"] = 0
 
+        # Add primos_arrivant key with empty string at program level
+        dummy_dict["primos_arrivant"] = ""
+
         # Initialize year_details dictionary and available_intakes set
         year_details = {}
         available_intakes = set()
@@ -56,6 +59,9 @@ def create_program_data(tables, mappings):
                 filtered_intake = {
                     k: v for k, v in program_intake.items() if k not in keys_to_exclude
                 }
+
+                # Add primos_arrivant key with empty string
+                filtered_intake["primos_arrivant"] = ""
 
                 year_key = f"year_{mappings['year_id'][program_intake['year_id']]}"
                 if year_key in year_details:
