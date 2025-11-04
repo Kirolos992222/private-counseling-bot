@@ -89,7 +89,6 @@ class WorkFlow:
                 "rules",
                 "follow_up",
                 "sg_bot",
-                "primo_arrivant_agent",
             ]
 
             # Try to get current run_id from tracing context
