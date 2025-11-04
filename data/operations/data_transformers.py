@@ -20,7 +20,7 @@ def create_program_data(tables, mappings):
         )  # The smallest unit of data that will be appended to the data list
         dummy_dict["program"] = mappings["program_name"][
             program_id
-        ]  # Get the program name
+        ].strip()  # Get the program name
         dummy_dict["program_description"] = mappings["program_description"][
             program_id
         ]  # Get the program description
