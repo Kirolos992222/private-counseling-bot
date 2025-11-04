@@ -17,6 +17,7 @@ from programs_generator import program_md_generator
 from specializations_generator import specialization_md_generator
 from school_type_splitter import split_school_types
 from create_vdb import create_vectorstore
+from primos_arrivant_mapper import map_primos_arrivant
 
 
 def run_full_pipeline():
@@ -68,6 +69,14 @@ def run_full_pipeline():
     data = program_mapper(data)
     print()
 
+    print("Step 11: Mapping primos arrivant values...")
+    data = map_primos_arrivant(
+        programs_json_path="data/programs/programs.json",
+        csv_path="data/raw/domain expert knowledge - Sheet1.csv",
+        output_path="data/programs/programs.json",
+    )
+    print()
+
     print("intermediary step")
     specializations_data = create_specializations_json(data)
     print()
@@ -85,20 +94,20 @@ def run_full_pipeline():
     print(f"Generated specializations markdowns")
     print("=" * 60 + "\n")
 
-    print("Step 10: Splitting programs by school type...")
+    print("Step 12: Splitting programs by school type...")
     split_school_types()
     print("Programs split into GE and ES")
     print("=" * 60 + "\n")
 
-    print("Step 11: Cleaning up old vector store...")
-    shutil.rmtree("data/vector_store/combined_collections", ignore_errors=True)
+    # print("Step 13: Cleaning up old vector store...")
+    # shutil.rmtree("data/vector_store/combined_collections", ignore_errors=True)
 
-    print("Step 12: Creating vector database...")
-    ge_coll, es_coll, spec_coll = create_vectorstore(
-        persist_directory="data/vector_store/combined_collections"
-    )
-    print("Vector database created with 3 collections (GE, ES, Specializations)")
-    print("=" * 60 + "\n")
+    # print("Step 14: Creating vector database...")
+    # ge_coll, es_coll, spec_coll = create_vectorstore(
+    #     persist_directory="data/vector_store/combined_collections"
+    # )
+    # print("Vector database created with 3 collections (GE, ES, Specializations)")
+    # print("=" * 60 + "\n")
 
     return data
 
