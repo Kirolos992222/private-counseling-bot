@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
+import os
 
 # from dotenv import load_dotenv
 
@@ -25,6 +26,13 @@ def preload_embedding_model():
     """
     Pre-load the embedding model at startup to avoid 8-second delay on first request.
     This loads the HuggingFace model into memory and caches it.
+
+    IMPORTANT: When using gunicorn with preload_app=True, this runs in the MASTER process
+    before forking workers. All workers inherit the loaded model via Copy-on-Write,
+    reducing memory usage from 8x to ~1.2x the model size.
+
+    The model is forced to use CPU to avoid CUDA out of memory errors when multiple
+    workers are forked (each worker would try to initialize its own CUDA context).
     """
     try:
         from langchain_huggingface import HuggingFaceEmbeddings
@@ -36,7 +44,12 @@ def preload_embedding_model():
         start = time.time()
 
         embedding_name = config.embeddings_name
-        embeddings = HuggingFaceEmbeddings(model_name=embedding_name)
+
+        # Force CPU usage to avoid CUDA OOM with multiple workers
+        model_kwargs = {"device": "cpu"}
+        embeddings = HuggingFaceEmbeddings(
+            model_name=embedding_name, model_kwargs=model_kwargs
+        )
 
         # Test the model by encoding a dummy text
         _ = embeddings.embed_query("warmup")
@@ -44,6 +57,9 @@ def preload_embedding_model():
         elapsed = time.time() - start
         logger.info(f"✅ Embedding model pre-loaded successfully in {elapsed:.2f}s")
         logger.info(f"   Model: {embedding_name}")
+        logger.info(
+            f"   Device: CPU (shared across {os.getenv('WORKERS', 'N')} workers)"
+        )
 
     except Exception as e:
         logger.error(f"⚠️ Failed to pre-load embedding model: {e}")
