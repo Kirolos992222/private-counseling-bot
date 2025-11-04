@@ -37,7 +37,6 @@ class WorkFlow:
             "filter_parameters_extraction", self.filter_parameters_extraction_agent
         )
         graph.add_node("sg_bot", self.sg_bot_agent)
-        graph.add_node("primo_arrivant_agent", self.primo_arrivant_agent)
         graph.add_node("relevant_docs_id", self.relevant_docs_id)
 
         # Connect nodes
