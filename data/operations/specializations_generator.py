@@ -86,6 +86,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
             "English": English,
             "Both": Both,
             "Mix": Mix,
+            "primos_arrivant": specialization.get("primos_arrivant", False),
         },
     }
     return document, markdown_template

@@ -57,6 +57,11 @@ def create_specializations_json(programs_data):
                         if program_intake_info
                         else []
                     )
+                    primos_arrivant = (
+                        program_intake_info.get("primos_arrivant", False)
+                        if program_intake_info
+                        else False
+                    )
 
                     # specialization entry
                     specialization_entry = {
@@ -77,6 +82,7 @@ def create_specializations_json(programs_data):
                         "duration": duration,
                         "entry_level": entry_level,
                         "school_accreditations": school_accreditations,
+                        "primos_arrivant": primos_arrivant,
                     }
 
                     specializations.append(specialization_entry)

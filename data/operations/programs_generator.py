@@ -463,6 +463,7 @@ def create_document(
             "English": English,
             "Both": Both,
             "Mix": Mix,
+            "primos_arrivant": program.get("primos_arrivant", False),
         },
     }
     return document, page_content
@@ -496,9 +497,9 @@ def program_md_generator(
     # TODO: Add school logos to parent documents
     for school in schools:
         for program in parent_documents:
-            if parent_documents[program]['school'] == school["school_name"]:
-                parent_documents[program]['school_logo'] = school['logo_pic_link']
-    
+            if parent_documents[program]["school"] == school["school_name"]:
+                parent_documents[program]["school_logo"] = school["logo_pic_link"]
+
     with open("data/parents/parent_documents.json", "w") as json_file:
         json.dump(parent_documents, json_file, indent=4, ensure_ascii=False)
 
