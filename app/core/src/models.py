@@ -16,7 +16,6 @@ class State(TypedDict):
     question_category: str | None
     dynamic_k: int | None
     retriever_intent: str | None
-    primo_arrivant: str | None
     price_campus_info: dict | None
     suggestion: str | None
     rules_prompt: str | None
@@ -33,10 +32,10 @@ class QueryClassifier(BaseModel):
 
 class FiveWayQueryClassifier(BaseModel):
     question_category: Literal[
-        "program_selection", "rules", "follow_up", "general", "primo_arrivant"
+        "program_selection", "rules", "follow_up", "general"
     ] = Field(
         ...,
-        description="Classify query into program selection, rules explanation, follow-up for missing info, general question or primo_arrivant",
+        description="Classify query into program selection, rules explanation, follow-up for missing info, general question",
     )
 
     class Config:

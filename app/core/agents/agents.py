@@ -87,26 +87,6 @@ async def general_question_agent(state: State) -> str:
         return None
 
 
-async def primo_arrivant_agent(state: State) -> dict:
-    user_input = state.get("rewritten_query", "")
-    chat_history = state.get("messages", [])
-
-    # formated_hist = convert_db_messages_to_langchain(chat_history)
-
-    try:
-        prompt = pull_prompt_from_langsmith("primo_arrivant_prompt")
-        combined_prompt = prompt.format(question=user_input, chat_history=chat_history)
-        messages = [HumanMessage(content=combined_prompt)]
-
-        full_response = await deep_seek_chat.ainvoke(messages)
-        return {"response": full_response}
-    except Exception as e:
-        logger.error(f"Error in primo_arrivant_agent: {e}")
-        return {
-            "response": "I'm experiencing technical difficulties. Please try again."
-        }
-
-
 async def follow_up_agent(state: State) -> dict:
     """
     Handle follow-up questions and responses.
@@ -223,8 +203,6 @@ async def filter_parameters_extraction_agent(
             logger.error(f"{name} failed: {result}")
         elif result:
             combined_result.update(result)
-            print(f"dict {combined_result}")
-
     return combined_result
 
 

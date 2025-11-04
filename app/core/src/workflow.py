@@ -18,7 +18,6 @@ class WorkFlow:
         self.follow_up_agent = follow_up_agent
         self.query_classification_agent = query_classification_agent
         self.filter_parameters_extraction_agent = filter_parameters_extraction_agent
-        self.primo_arrivant_agent = primo_arrivant_agent
         self.child_parent_retriever_agent = child_parent_retriever_agent
         self.relevant_docs_id = relevant_docs_agent
         self.graph = self._build_graph()
@@ -56,14 +55,12 @@ class WorkFlow:
                 "rules": "rules",
                 "follow_up": "follow_up",
                 "general": "general_question",
-                "primo_arrivant": "primo_arrivant_agent",
             },
         )
 
         graph.add_edge("rules", END)
         graph.add_edge("follow_up", END)
         graph.add_edge("general_question", END)
-        graph.add_edge("primo_arrivant_agent", END)
         graph.add_edge("filter_parameters_extraction", "child_parent_retriever")
 
         graph.add_edge("child_parent_retriever", "sg_bot")
