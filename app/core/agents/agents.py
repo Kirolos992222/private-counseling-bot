@@ -16,6 +16,49 @@ from app.core.src.models import TopProgramIDs
 logger = get_logger(__name__)
 load_dotenv()
 
+# Cache for ChildParentRetriever to avoid recreating it on every request
+_child_parent_retriever_cache = None
+
+
+def get_cached_child_parent_retriever():
+    """
+    Get or create a cached ChildParentRetriever instance.
+    This avoids the expensive 8-9s initialization on every request.
+
+    The first call will take ~9s (loading embeddings + initializing 3 vectorstores),
+    but subsequent calls will be instant.
+    """
+    global _child_parent_retriever_cache
+
+    if _child_parent_retriever_cache is None:
+        logger.info("🔨 Creating new ChildParentRetriever instance (first time)")
+        import time
+
+        start = time.time()
+
+        embeddings_name = config.embeddings_name
+        json_dir = config.json_dir
+
+        if not json_dir or not embeddings_name:
+            logger.error("Missing configuration: json_dir or embeddings_name")
+            raise ValueError("Configuration error: missing json_dir or embeddings_name")
+
+        _child_parent_retriever_cache = ChildParentRetriever(
+            os.getenv("grande_ecole"),
+            os.getenv("ecole_specialisee"),
+            os.getenv("specialization"),
+            embeddings_name,
+            json_dir,
+        )
+
+        elapsed = time.time() - start
+        logger.info(f"✅ ChildParentRetriever cached (took {elapsed:.3f}s)")
+    else:
+        logger.info("✅ Using cached ChildParentRetriever instance (0.000s)")
+
+    return _child_parent_retriever_cache
+
+
 # Agents
 # Each agent is implemented according to its specific order in the workflow.
 
@@ -43,14 +86,15 @@ async def rewrite_query_agent(state: State) -> dict:
 async def query_classification_agent(state: State) -> dict:
     """
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
+    Uses Gemini Flash - 5x faster than DeepSeek for classification tasks.
     """
     rewritten_query = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
-    # Use structured output for more reliable classification
-    classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
+    # ✅ Use fastest model for classification (Gemini Flash instead of DeepSeek)
+    classifier_llm = llm_google_flash.with_structured_output(FiveWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
     combined_prompt = prompt.format(
@@ -155,9 +199,12 @@ async def filter_parameters_extraction_agent(
     program_extraction_task = llm_google_flash.with_structured_output(
         ProgramExtractionOutput
     ).ainvoke([HumanMessage(content=program_extraction_combined_prompt)])
-    price_campus_extraction_task = deep_seek_chat.with_structured_output(
+
+    # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
+    price_campus_extraction_task = deep_seek_chat_extractor.with_structured_output(
         PriceCampusExtraction
     ).ainvoke([HumanMessage(content=price_campus_extraction_combined_prompt)])
+
     retriever_selection_task = llm_google_flash.with_structured_output(
         RetrieverIntentOutput
     ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
@@ -209,20 +256,15 @@ async def child_parent_retriever_agent(state: State) -> dict:
         price_campus_info = state.get("price_campus_info")
 
         # Retrieve 45 candidates (broad recall)
-        k = 25
+        k = 10
         retriever_intent = state.get("retriever_intent", "NEW")
         if retriever_intent == "NEW":
             exclude = True
         else:
             exclude = False
 
-        retriever = ChildParentRetriever(
-            os.getenv("grande_ecole"),
-            os.getenv("ecole_specialisee"),
-            os.getenv("specialization"),
-            embeddings_name,
-            json_dir,
-        )
+        # Use cached retriever instead of creating new one every time (saves 8-9s!)
+        retriever = get_cached_child_parent_retriever()
 
         search_params = child_parent_retriever_search_params(
             program_type, k, excluded_ids, price_campus_info, exclude
@@ -279,11 +321,16 @@ async def sg_bot_agent(state: State) -> dict:
 
 def relevant_docs_agent(state: State) -> dict:
     """
-    Classify the user's query into four categories: program_selection, rules, follow_up, or general.
+    Extract relevant document IDs from response.
+    Uses optimized DeepSeek with reduced tokens for faster extraction.
     """
     content = state.get("content", [])
     response = state.get("response", "")
-    classifier_llm = deep_seek_chat.with_structured_output(DocumentMatchResponse)
+
+    # ✅ Use optimized DeepSeek with 512 tokens (faster extraction)
+    classifier_llm = deep_seek_chat_extractor.with_structured_output(
+        DocumentMatchResponse
+    )
 
     prompt = pull_prompt_from_langsmith("relevant_docs_ids")
     combined_prompt = prompt.format(response=response, documents=content)
