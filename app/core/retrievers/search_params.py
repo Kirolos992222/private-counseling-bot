@@ -23,6 +23,9 @@ def create_filter_conditions(program_types, exclude_ids_list, exclude, price_cam
     if price_campus_info.languages:
         conditions.append({price_campus_info.languages: {"$eq": True}})
 
+    if price_campus_info.school_name:
+        conditions.append({"school_name": {"$eq": price_campus_info.school_name}})
+
     # Always add program type filter
     conditions.append({"program_type": {"$in": program_types}})
 

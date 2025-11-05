@@ -107,6 +107,9 @@ class PriceCampusExtraction(BaseModel):
     primos_arrivant: bool | None = Field(
         default=None, description="True if primos_arrivant is mentioned, False otherwise"
     )
+    school_name: str | None = Field(
+        default=None, description="name of the school, null if not mentioned"
+    )
 
 
 class TopProgramIDs(BaseModel):
