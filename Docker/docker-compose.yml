@@ -18,7 +18,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ./Docker/mongodb:/data/db
+      - ./mongodb:/data/db
     networks:
       - backend
     restart: always
