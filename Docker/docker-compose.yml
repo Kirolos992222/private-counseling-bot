@@ -18,7 +18,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - mongodb-data:/data/db
+      - ./Docker/mongodb:/data/db
     networks:
       - backend
     restart: always
@@ -40,6 +40,7 @@ services:
     environment:
       - CHROMA_HOST=chromadb
       - CHROMA_PORT=8000
+      - WORKERS=8  # Number of workers (embeddings shared via gunicorn preload)
     volumes:
       - hf-models:/app/models
     networks:

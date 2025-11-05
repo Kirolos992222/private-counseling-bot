@@ -19,5 +19,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 EXPOSE 8001
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "6"]
+# Use gunicorn with preload to share embeddings across workers
+# Preload loads the embedding model once in master, then forks workers
+# This reduces memory from 8x to ~1.2x the model size
+CMD ["gunicorn", "app.main:app", "-c", "gunicorn_conf.py"]
 
