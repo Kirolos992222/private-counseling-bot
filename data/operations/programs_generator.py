@@ -499,6 +499,12 @@ def program_md_generator(
         for program in parent_documents:
             if parent_documents[program]["school"] == school["school_name"]:
                 parent_documents[program]["school_logo"] = school["logo_pic_link"]
+    
+    # TODO: Add program links to parent documents
+    for program in programs:
+        for p in parent_documents:
+            if parent_documents[p]["program"] == program["program"] and parent_documents[p]["school"] == program["school"]:
+                parent_documents[p]["program_link"] = program.get("program_link", "N/A")
 
     with open("data/parents/parent_documents.json", "w") as json_file:
         json.dump(parent_documents, json_file, indent=4, ensure_ascii=False)

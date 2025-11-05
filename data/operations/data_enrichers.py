@@ -1,3 +1,4 @@
+import json
 import pandas as pd
 from helper_functions import (
     save_json_file,
@@ -291,6 +292,21 @@ def program_mapper(data):
     for entity in data:
         entity["program_id"] += i
         i += 1
+
+    with open("data/raw/program_links_from_google_merged_WITH_MISSING (1).json", "r") as f:
+        programs_link = json.load(f)
+
+    programs_lst = []
+    for i in programs_link:
+        programs = i['programs']
+        for program in programs:
+            programs_lst.append(program)
+    
+    programs_dict = {program['program_name'].strip(): program['found_link'] for program in programs_lst}
+    for program in data:
+        program_name = program['program'].strip() 
+        if program_name in programs_dict:
+           program['program_link'] = programs_dict[program_name]
 
     save_json_file("data/programs/programs.json", data)
     print("✅ Classified programs, saved to programs/programs.json")
