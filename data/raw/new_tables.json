@@ -53587,42 +53587,6 @@
             "year_id": 2108
         },
         {
-            "intake_id": 3407,
-            "program_id": 1195,
-            "program_intake": "Fall",
-            "campus": [
-                "Paris"
-            ],
-            "price": 12200.0,
-            "duration": 2.0,
-            "entry_level": [
-                "BAC3"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "Yes",
-            "intake_language": "English",
-            "year_id": 2680
-        },
-        {
-            "intake_id": 3408,
-            "program_id": 1195,
-            "program_intake": "Fall",
-            "campus": [
-                "Paris"
-            ],
-            "price": 12200.0,
-            "duration": 1.0,
-            "entry_level": [
-                "BAC4"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "Yes",
-            "intake_language": "English",
-            "year_id": 2681
-        },
-        {
             "intake_id": 3412,
             "program_id": 410,
             "program_intake": "Fall",
@@ -53678,24 +53642,6 @@
             "year_id": 1734
         },
         {
-            "intake_id": 3406,
-            "program_id": 464,
-            "program_intake": null,
-            "campus": [
-                "Paris"
-            ],
-            "price": 12200.0,
-            "duration": 1.0,
-            "entry_level": [
-                "BAC4"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "Yes",
-            "intake_language": "Both",
-            "year_id": 989
-        },
-        {
             "intake_id": 3409,
             "program_id": 410,
             "program_intake": "Fall",
@@ -53749,6 +53695,60 @@
             "not_live_in_eu": "No",
             "intake_language": "English",
             "year_id": 862
+        },
+        {
+            "intake_id": 3406,
+            "program_id": 464,
+            "program_intake": null,
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC4"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "French",
+            "year_id": 989
+        },
+        {
+            "intake_id": 3407,
+            "program_id": 1195,
+            "program_intake": "Fall",
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "French",
+            "year_id": 2680
+        },
+        {
+            "intake_id": 3408,
+            "program_id": 1195,
+            "program_intake": null,
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC4"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "French",
+            "year_id": 2681
         },
         {
             "intake_id": 2006,
@@ -66814,24 +66814,6 @@
             "year_id": 864
         },
         {
-            "intake_id": 1096,
-            "program_id": 412,
-            "program_intake": "Fall",
-            "campus": [
-                "Nancy"
-            ],
-            "price": 12000.0,
-            "duration": 2.0,
-            "entry_level": [
-                "BAC3"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "Yes",
-            "intake_language": "English",
-            "year_id": 865
-        },
-        {
             "intake_id": 1097,
             "program_id": 412,
             "program_intake": "Fall",
@@ -67028,6 +67010,24 @@
             "not_live_in_eu": "Yes",
             "intake_language": "French",
             "year_id": 872
+        },
+        {
+            "intake_id": 1096,
+            "program_id": 412,
+            "program_intake": null,
+            "campus": [
+                "Nancy"
+            ],
+            "price": 12000.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "English",
+            "year_id": 865
         },
         {
             "intake_id": 600,
@@ -90581,44 +90581,6 @@
             "year_id": 2845
         },
         {
-            "intake_id": 3786,
-            "program_id": 1276,
-            "program_intake": "Fall",
-            "campus": [
-                "Nancy",
-                "Paris"
-            ],
-            "price": 12000.0,
-            "duration": 2.0,
-            "entry_level": [
-                "BAC3"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "No",
-            "not_live_in_eu": "No",
-            "intake_language": "French",
-            "year_id": 2846
-        },
-        {
-            "intake_id": 3787,
-            "program_id": 1276,
-            "program_intake": "Fall",
-            "campus": [
-                "Nancy",
-                "Paris"
-            ],
-            "price": 12000.0,
-            "duration": 1.0,
-            "entry_level": [
-                "BAC4"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "No",
-            "intake_language": "French",
-            "year_id": 2847
-        },
-        {
             "intake_id": 3788,
             "program_id": 1276,
             "program_intake": "Fall",
@@ -91198,6 +91160,44 @@
             "not_live_in_eu": "No",
             "intake_language": "Both",
             "year_id": 2866
+        },
+        {
+            "intake_id": 3786,
+            "program_id": 1276,
+            "program_intake": "Fall",
+            "campus": [
+                "Nancy",
+                "Paris"
+            ],
+            "price": 12000.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "No",
+            "intake_language": "French",
+            "year_id": 2846
+        },
+        {
+            "intake_id": 3787,
+            "program_id": 1276,
+            "program_intake": "Fall",
+            "campus": [
+                "Nancy",
+                "Paris"
+            ],
+            "price": 12000.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC4"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "No",
+            "intake_language": "French",
+            "year_id": 2847
         },
         {
             "intake_id": 1770,
@@ -95363,24 +95363,6 @@
             "year_id": 2616
         },
         {
-            "intake_id": 3309,
-            "program_id": 1168,
-            "program_intake": "Fall",
-            "campus": [
-                "Paris"
-            ],
-            "price": 11000.0,
-            "duration": 2.0,
-            "entry_level": [
-                "BAC3"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "No",
-            "intake_language": "French",
-            "year_id": 2616
-        },
-        {
             "intake_id": 3310,
             "program_id": 1168,
             "program_intake": "Spring",
@@ -95976,6 +95958,24 @@
             "not_live_in_eu": "No",
             "intake_language": "Both",
             "year_id": 2642
+        },
+        {
+            "intake_id": 3309,
+            "program_id": 1168,
+            "program_intake": "Fall",
+            "campus": [
+                "Paris"
+            ],
+            "price": 11000.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "French",
+            "year_id": 2616
         },
         {
             "intake_id": 779,
@@ -109285,24 +109285,6 @@
             "year_id": 987
         },
         {
-            "intake_id": 3405,
-            "program_id": 464,
-            "program_intake": "Fall",
-            "campus": [
-                "Paris"
-            ],
-            "price": 12200.0,
-            "duration": 2.0,
-            "entry_level": [
-                "BAC3"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "Yes",
-            "intake_language": "Both",
-            "year_id": 988
-        },
-        {
             "intake_id": 2414,
             "program_id": 913,
             "program_intake": "Fall",
@@ -109754,6 +109736,24 @@
             "not_live_in_eu": "No",
             "intake_language": "English",
             "year_id": 2376
+        },
+        {
+            "intake_id": 3405,
+            "program_id": 464,
+            "program_intake": "Fall",
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "French",
+            "year_id": 988
         },
         {
             "intake_id": 884,
@@ -124892,24 +124892,6 @@
             "year_id": 1023183
         },
         {
-            "intake_id": 437485,
-            "program_id": 1169,
-            "program_intake": "Fall",
-            "campus": [
-                "Paris"
-            ],
-            "price": 11000.0,
-            "duration": 2.0,
-            "entry_level": [
-                "BAC3"
-            ],
-            "alternance": "Available",
-            "live_in_eu": "Yes",
-            "not_live_in_eu": "No",
-            "intake_language": "French",
-            "year_id": 2618
-        },
-        {
             "intake_id": 437487,
             "program_id": 848,
             "program_intake": "Fall",
@@ -125017,6 +124999,24 @@
             "not_live_in_eu": "No",
             "intake_language": "French",
             "year_id": 384
+        },
+        {
+            "intake_id": 437485,
+            "program_id": 1169,
+            "program_intake": "Fall",
+            "campus": [
+                "Paris"
+            ],
+            "price": 11000.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Available",
+            "live_in_eu": "Yes",
+            "not_live_in_eu": "Yes",
+            "intake_language": "French",
+            "year_id": 2618
         },
         {
             "intake_id": 437490,
@@ -134429,6 +134429,96 @@
             "not_live_in_eu": null,
             "intake_language": "English",
             "year_id": 1023334
+        },
+        {
+            "intake_id": 438017,
+            "program_id": 464,
+            "program_intake": "Fall",
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Not_Available",
+            "live_in_eu": "No",
+            "not_live_in_eu": "No",
+            "intake_language": "English",
+            "year_id": 988
+        },
+        {
+            "intake_id": 438018,
+            "program_id": 464,
+            "program_intake": null,
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC4"
+            ],
+            "alternance": "Not_Available",
+            "live_in_eu": "No",
+            "not_live_in_eu": "No",
+            "intake_language": "English",
+            "year_id": 989
+        },
+        {
+            "intake_id": 438019,
+            "program_id": 1195,
+            "program_intake": "Fall",
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 2.0,
+            "entry_level": [
+                "BAC3"
+            ],
+            "alternance": "Not_Available",
+            "live_in_eu": "No",
+            "not_live_in_eu": "No",
+            "intake_language": "English",
+            "year_id": 2680
+        },
+        {
+            "intake_id": 438020,
+            "program_id": 1195,
+            "program_intake": null,
+            "campus": [
+                "Paris"
+            ],
+            "price": 12200.0,
+            "duration": 1.0,
+            "entry_level": [
+                "BAC4"
+            ],
+            "alternance": "Not_Available",
+            "live_in_eu": "No",
+            "not_live_in_eu": "No",
+            "intake_language": "English",
+            "year_id": 2681
+        },
+        {
+            "intake_id": 438021,
+            "program_id": 320,
+            "program_intake": "Spring",
+            "campus": [
+                "Paris"
+            ],
+            "price": 13750.0,
+            "duration": 5.0,
+            "entry_level": [
+                "BAC"
+            ],
+            "alternance": "Not_Available",
+            "live_in_eu": "No",
+            "not_live_in_eu": "No",
+            "intake_language": "French",
+            "year_id": 674
         }
     ],
     [
