@@ -31,19 +31,21 @@ def create_mappings(tables):
 
     # mapping for school_id with it's name, description and rank
     for school in tables["schools"]:
-        if school['school_metadata']:
+        if school["school_metadata"]:
             school_name_mapping[school["school_id"]] = [
                 school["school_name"],
                 school["description_en"],
-                school["rank"],
-                school["school_metadata"].get("accreditations", [])
+                school["school_metadata"].get("accreditations", []),
+                school["school_metadata"]
+                .get("rankings", dict())
+                .get("average_fr_rank"),
             ]
         else:
             school_name_mapping[school["school_id"]] = [
                 school["school_name"],
                 school["description_en"],
-                school["rank"],
-                []
+                [],
+                dict(),
             ]
 
     # add all mappings to mappings dict and return it
