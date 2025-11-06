@@ -12,6 +12,7 @@ from data_enrichers import (
     add_language,
     add_accreditations,
 )
+from rankings_formatting import add_rankings_numbers
 from specialization_extractors import create_specializations_json
 from programs_generator import program_md_generator
 from specializations_generator import specialization_md_generator
@@ -70,12 +71,14 @@ def run_full_pipeline():
     print()
 
     print("Step 11: Mapping primos arrivant values...")
+
     data = map_primos_arrivant(
         programs_json_path="data/programs/programs.json",
         csv_path="data/raw/domain expert knowledge - Sheet1.csv",
         output_path="data/programs/programs.json",
     )
-    print()
+
+    data = add_rankings_numbers(data, output_path="data/programs/programs.json")
 
     print("intermediary step")
     specializations_data = create_specializations_json(data)
