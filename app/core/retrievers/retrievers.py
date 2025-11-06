@@ -23,7 +23,7 @@ def format_program_for_context(program_dict):
     # Start with program name as a clear identifier
     program_name_header = f"Program: {program}\n\n"
 
-    header = f"{{'school_logo': {school_logo}, 'program': '{program}', 'school': '{school}', 'rank': '{rank}', 'school_accreditations': {accreditations}, 'program_id': {program_id}, 'program_link': {program_link}}}"
+    header = f"{{'school_logo': {school_logo}, 'program': '{program}', 'program_description': {description}, 'school': '{school}', 'rank': '{rank}', 'school_accreditations': {accreditations}, 'program_id': {program_id}, 'program_link': {program_link}}}"
 
     formatted_parts = [program_name_header, header]
 
