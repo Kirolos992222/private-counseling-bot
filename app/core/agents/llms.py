@@ -43,7 +43,7 @@ llm_google_flash = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
     temperature=0.0,
     max_output_tokens=2048,
-    request_timeout=20.0,
+    timeout=20.0,
     max_retries=2,
     # Note: Google client handles connection pooling internally
 )
@@ -52,7 +52,7 @@ llm_google_pro = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
     temperature=0.0,
     max_output_tokens=4096,
-    request_timeout=40.0,
+    timeout=40.0,
     max_retries=2,
     # Note: Google client handles connection pooling internally
 )
