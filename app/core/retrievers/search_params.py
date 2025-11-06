@@ -1,4 +1,6 @@
-def create_filter_conditions(program_types, exclude_ids_list, exclude, price_campus_info=None):
+def create_filter_conditions(
+    program_types, exclude_ids_list, exclude, price_campus_info=None
+):
     """
     Returns filtering conditions based on 'program_types', "exclude", "exclude_ids"
 
@@ -26,6 +28,8 @@ def create_filter_conditions(program_types, exclude_ids_list, exclude, price_cam
     if price_campus_info.school_name:
         conditions.append({"school_name": {"$eq": price_campus_info.school_name}})
 
+    if price_campus_info.school_rank:
+        conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
     # Always add program type filter
     conditions.append({"program_type": {"$in": program_types}})
 
