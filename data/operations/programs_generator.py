@@ -426,7 +426,9 @@ def create_document(
     price = program.get("price_average", "N/A")
     campuses = program.get("campuses", [])
     languages = program.get("languages", [])
-
+    school_rank = program.get("school_rank")
+    if school_rank == "un ranked":
+        school_rank = 50
     # Get program type from data (fallback to extraction if not available)
     program_type = program.get("program_type")
 
@@ -450,6 +452,7 @@ def create_document(
     page_content = generate_markdown_content(program, child_parent_split)
 
     # Create document structure as dictionary
+
     document = {
         "page_content": page_content,
         "metadata": {
@@ -464,6 +467,7 @@ def create_document(
             "Both": Both,
             "Mix": Mix,
             "primos_arrivant": program.get("primos_arrivant", False),
+            "school_rank": school_rank,
         },
     }
     return document, page_content
@@ -499,11 +503,14 @@ def program_md_generator(
         for program in parent_documents:
             if parent_documents[program]["school"] == school["school_name"]:
                 parent_documents[program]["school_logo"] = school["logo_pic_link"]
-    
+
     # TODO: Add program links to parent documents
     for program in programs:
         for p in parent_documents:
-            if parent_documents[p]["program"] == program["program"] and parent_documents[p]["school"] == program["school"]:
+            if (
+                parent_documents[p]["program"] == program["program"]
+                and parent_documents[p]["school"] == program["school"]
+            ):
                 parent_documents[p]["program_link"] = program.get("program_link", "N/A")
 
     with open("data/parents/parent_documents.json", "w") as json_file:

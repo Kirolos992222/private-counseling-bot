@@ -30,7 +30,9 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
     duration = specialization.get("duration")
     entry_level = specialization.get("entry_level")
     accreditations = specialization.get("school_accreditations", [])
-
+    school_rank = specialization.get("school_rank")
+    if school_rank == "un ranked":
+        school_rank = 50
     markdown_template = f"""
 # {specialization_name}
 
@@ -87,6 +89,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
             "Both": Both,
             "Mix": Mix,
             "primos_arrivant": specialization.get("primos_arrivant", False),
+            school_rank: school_rank,
         },
     }
     return document, markdown_template
