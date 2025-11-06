@@ -324,7 +324,7 @@ def generate_markdown_content(
         "program_type": program.get("program_type", "Unknown Type"),
         "school_type": program.get("school_type", "Unknown"),
         "field": program.get("field", "Unknown Field"),
-        "rank": program.get("rank", "0"),
+        "school_rank": program.get("school_rank"),
         "price_range": program.get("price_range", "N/A"),
         "specializations": program.get("specializations", []),
         "school_accreditations": program.get("school_accreditations", []),
@@ -384,7 +384,7 @@ def generate_markdown_content(
 **Program Type:** {data['program_type']}  
 **School Type:** {data['school_type']}  
 **Field:** {data['field']}  
-**Rank:** {"Not Ranked" if data.get("rank") == "0" else data.get("rank")}  
+**School Rank** {data['school_rank']}
 **Price Range:** {price_range}  
 **Available Intakes:** {', '.join(program.get("available_intakes", [])) if program.get("available_intakes") else "N/A"}  
 **Available Campuses:** {', '.join(available_campuses) if available_campuses else "N/A"}  
