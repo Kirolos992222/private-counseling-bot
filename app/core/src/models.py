@@ -31,11 +31,11 @@ class QueryClassifier(BaseModel):
 
 
 class FiveWayQueryClassifier(BaseModel):
-    question_category: Literal[
-        "program_selection", "rules", "follow_up", "general"
-    ] = Field(
-        ...,
-        description="Classify query into program selection, rules explanation, follow-up for missing info, general question",
+    question_category: Literal["program_selection", "rules", "follow_up", "general"] = (
+        Field(
+            ...,
+            description="Classify query into program selection, rules explanation, follow-up for missing info, general question",
+        )
     )
 
     class Config:
@@ -105,10 +105,14 @@ class PriceCampusExtraction(BaseModel):
         default=None, description="language of instruction, null if not mentioned"
     )
     primos_arrivant: bool | None = Field(
-        default=None, description="True if primos_arrivant is mentioned, False otherwise"
+        default=None,
+        description="True if primos_arrivant is mentioned, False otherwise",
     )
     school_name: str | None = Field(
         default=None, description="name of the school, null if not mentioned"
+    )
+    school_rank: Optional[int] = Field(
+        default=None, description="maximum school rank, null if not mentioned"
     )
 
 
