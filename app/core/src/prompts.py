@@ -48,6 +48,8 @@ def preload_all_prompts():
     for prompt_name in prompt_names:
         try:
             prompt = client.pull_prompt(prompt_name)
+            if prompt is None:
+                raise ValueError("Prompt not found in LangSmith")
             _prompt_cache[prompt_name] = prompt
             loaded_count += 1
             logger.info(f"  ✅ Loaded: {prompt_name}")
