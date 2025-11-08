@@ -1,78 +1,32 @@
-name: Counselling Bot CI/CD Pipeline
+name: Deploy Counselling Bot
 
 on:
   push:
-    branches: [ "*" ]
+    branches:
+      - production
   pull_request:
-    branches: [ "production", "dev" ]
+    branches:
+      - production
 
 jobs:
-  code-quality:
-    runs-on: ubuntu-latest
-    if: github.event.head_commit.author.name != 'Data Pipeline Bot'
-    steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v4
-      with:
-        python-version: '3.9'
-    - run: pip install black
-    - name: Apply Black formatting
-      run: black .
-    - name: Check if Black formatting is applied
-      run: black --check .
-
-  data-pipeline-pull:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/production' && github.event.head_commit.author.name == 'Data Pipeline Bot'
-    runs-on: self-hosted
-    steps:
-    - name: Pull latest changes
-      run: |
-        cd /home/omar_magdy/counselling-bot
-        git pull origin production
-        echo "✅ Data pipeline changes pulled successfully"
-    
-    - name: Restart ChromaDB server
-      run: |
-        docker restart chromadb
-        echo "✅ ChromaDB server restarted successfully"
-
   deploy:
-    needs: code-quality
-    if: github.event_name == 'push' && github.ref == 'refs/heads/production' && github.event.head_commit.author.name != 'Data Pipeline Bot'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
+    
     steps:
-    - name: Fix permissions for Docker directory
-      run: |
-        sudo chown -R $USER:$USER Docker || true
-  
-    - uses: actions/checkout@v4
-  
-    - name: Copy env file
-      run: cp /home/omar_magdy/counselling-bot/.env .env
-  
-    - name: Stop and remove only the app container
-      run: |
-        cd Docker
-        docker compose stop app || true
-        docker compose rm -f app || true
-        docker images "counselling-bot" -q | xargs -r docker rmi -f || true
-  
-    - name: Build & Run
-      run: |
-        cd Docker
-        docker compose up app -d
-        sleep 10
-        docker compose ps
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  notify:
-    needs: deploy
-    if: always() && (github.event_name == 'push' && github.ref == 'refs/heads/production') && github.event.head_commit.author.name != 'Data Pipeline Bot'
-    runs-on: self-hosted
-    steps:
-    - run: |
-        if [ "${{ needs.deploy.result }}" == "success" ]; then
-          echo "✅ Pipeline completed and deployed on GCP VM"
-        else
-          echo "❌ Pipeline failed, check logs in Actions tab"
-          exit 1
-        fi
+      - name: Deploy to server
+        run: |
+          # Stop and remove the container
+          docker stop counselling-bot || true
+          docker rm counselling-bot || true
+          
+          # Remove the latest image
+          docker rmi $(docker images -q counselling-bot:latest) || true
+          
+          # Build new image
+          docker compose build app
+          
+          # Start the service
+          docker compose up app -d
