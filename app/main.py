@@ -159,22 +159,20 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
-# Serve the main application
+# Root endpoint for API health check
 @app.get("/")
-async def serve_app():
-    return FileResponse("app/index.html")
+async def root():
+    return {
+        "status": "API is running",
+        "message": "Counselling Bot API",
+        "version": "1.0.0",
+    }
 
 
 # Add a simple API health check
 @app.get("/api")
 async def api_health():
     return {"status": "API is running", "message": "Counselling Bot API"}
-
-
-# Serve the feedback demo HTML
-@app.get("/feedback-demo")
-async def feedback_demo():
-    return FileResponse("app/feedback_demo.html")
 
 
 app.add_middleware(
