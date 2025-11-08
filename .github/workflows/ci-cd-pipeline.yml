@@ -10,11 +10,13 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Checkout production branch
+        run: |
+          git checkout production
+          git pull origin production
 
       - name: Deploy to server
         run: |
