@@ -14,11 +14,12 @@ jobs:
     
     steps:
       - name: Checkout production branch
-        run: |
-          git checkout production
-          git pull origin production
+        uses: actions/checkout@v4
+        with:
+          ref: production
 
       - name: Deploy to server
+        working-directory: Docker
         run: |
           # Stop and remove the container
           docker stop counselling-bot || true
