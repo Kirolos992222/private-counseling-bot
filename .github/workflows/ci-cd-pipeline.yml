@@ -13,6 +13,13 @@ jobs:
     runs-on: self-hosted
     
     steps:
+      - name: Debug - Check user and permissions
+        run: |
+          echo "Current user: $(whoami)"
+          echo "User ID: $(id)"
+          ls -la /home/omar_magdy/actions-runner/_work/counselling-bot/counselling-bot/ || true
+          ls -la /home/omar_magdy/actions-runner/_work/counselling-bot/counselling-bot/Docker/ || true
+      
       - name: Checkout production branch
         uses: actions/checkout@v4
         with:
