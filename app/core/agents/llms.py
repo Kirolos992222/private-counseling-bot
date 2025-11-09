@@ -24,16 +24,6 @@ _async_http_client = httpx.AsyncClient(
 llm_grok = ChatXAI(
     model="grok-4-fast",
     temperature=0.0,
-    max_tokens=2048,
-    request_timeout=30.0,
-    max_retries=2,
-    http_async_client=_async_http_client,  # ✅ Reuse connections
-)
-
-llm_4o = ChatOpenAI(
-    model="gpt-4o",
-    temperature=0.0,
-    max_tokens=2048,
     request_timeout=30.0,
     max_retries=2,
     http_async_client=_async_http_client,  # ✅ Reuse connections
@@ -42,7 +32,6 @@ llm_4o = ChatOpenAI(
 llm_google_flash = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
     temperature=0.0,
-    max_output_tokens=2048,
     timeout=20.0,
     max_retries=2,
     # Note: Google client handles connection pooling internally
@@ -51,7 +40,6 @@ llm_google_flash = ChatGoogleGenerativeAI(
 llm_google_pro = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
     temperature=0.0,
-    max_output_tokens=4096,
     timeout=40.0,
     max_retries=2,
     # Note: Google client handles connection pooling internally
