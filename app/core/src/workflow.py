@@ -213,6 +213,7 @@ class WorkFlow:
                                 elif (
                                     not in_school_logo_line
                                     and "program link" not in line_buffer.lower()
+                                    and "\n" in line_buffer
                                 ):
                                     # Yield the buffered content
                                     yield line_buffer
