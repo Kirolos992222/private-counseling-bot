@@ -19,9 +19,9 @@ PATTERNS = {
         re.compile(r'\bengineering\s+program\b', re.IGNORECASE), # “Engineering program”
     ],
     'cycle_ingenieur': re.compile(r'\bcycle\s+(d\'?)?ing[eé]nieur', re.IGNORECASE), # Matches "Cycle d'Ingénieur" or "Cycle Ingenieur"
-    'cycle_prepa': re.compile(r'\b(preparatory\s+cycle|cycle\s+pr[eé]pa|cycle\s+pr[eé]-ing[eé]nieur|international\s+preparatory\s+cycle)', re.IGNORECASE), #Matches "Cycle prépa", "Cycle pre-ingénieur", "Preparatory Cycle", "International Preparatory Cycle"
+    'cycle_prepa': re.compile(r'\b(preparatory\s+cycle|cycle\s+pr[eé]pa|cycle\s+pr[eé]-ing[eé]nieur|international\s+preparatory\s+cycle|pr[eé]pa\s+\w+)', re.IGNORECASE), # Matches "Cycle prépa", "Preparatory Cycle", "Prépa" followed by any word (e.g., "Prépa Art", "Prépa Animation", "Prépa Ingénieur", "Prépa Internationale")
     'master_ge': re.compile(r'\bmaster\s+.*grande\s+[eé]cole\b', re.IGNORECASE), #Matches "Master ... Grande École" — any text in between.
-    'master_in_management': re.compile(r'\bmaster\s+in\s+management\b', re.IGNORECASE), #Matches "Master in Management"
+    'master_in_management': re.compile(r'\bmaster\s+in\s+management\b', re.IGNORECASE), #Matches "Master in Management, case insensitive" 
     'bts': re.compile(r'\bbts\b', re.IGNORECASE), #BTS
     'bba': re.compile(r'\bbba\b', re.IGNORECASE), #BBA
     'mba': re.compile(r'\bmba\b', re.IGNORECASE), #MBA
@@ -107,7 +107,13 @@ def classify_engineering_program(name: str, duration: Optional[int]) -> str:
     if any(pattern.search(name) for pattern in PATTERNS['pge_engineering']):
         return "Programme d'Ingénieur"
     
-    if has_pattern(name, "msc", "master of science", "master"):
+    if has_pattern(name, "master"):
+        return "Master"
+    
+    # if has_pattern(name, "msc", "master of science", "master"):
+    #     return "MSc"
+    
+    if has_pattern(name, "msc", "master of science"):
         return "MSc"
     
     if has_pattern(name, "mastère spécialisé", "mastere specialise", "(ms)"):
@@ -139,8 +145,6 @@ def classify_specialized_program(name: str, duration: Optional[int]) -> str:
 
 def classify_no_metadata(name: str, field: str) -> Optional[str]:
     """Fallback classification for programs with missing metadata."""
-    if "do not send" in field.lower():
-        return "Other"
     
     if has_pattern(name, "msc", "master of science"):
         return "MSc"
@@ -157,6 +161,9 @@ def classify_no_metadata(name: str, field: str) -> Optional[str]:
     if has_pattern(name, "master") and not has_pattern(name, "mastère spécialisé", "mastere specialise"):
         return "MSc"
     
+    if "do not send" in field.lower():
+        return "Other"
+    
     return None
 
 
@@ -165,10 +172,11 @@ def classify_program(program_data: Dict[str, Any]) -> Optional[str]:
     Main classification router.
     
     Priority:
-    1. Special patterns (PGE, Cycle prépa, Cycle d'Ingénieur)
-    2. Grande Ecole special cases (MBA, MS, Master with problematic fields)
-    3. Route by school type → field
-    4. Fallback for missing metadata
+    1. Special cases (specific program names)
+    2. Special patterns (PGE, Cycle prépa, Cycle d'Ingénieur)
+    3. Grande Ecole special cases (MBA, MS, Master with problematic fields)
+    4. Route by school type → field
+    5. Fallback for missing metadata
     """
     name = program_data.get("program", "")
     school = program_data.get("school", "")
@@ -179,6 +187,22 @@ def classify_program(program_data: Dict[str, Any]) -> Optional[str]:
     # Excluded schools
     if school in EXCLUDED_SCHOOLS:
         return None
+    
+    # Special cases - exact program name matches
+    if "TEMA Innovation et Digital Management" in name:
+        return "PGE"
+    if "Cycle Expert" in name:
+        return "Mastère"
+    if "ECAM Engineering (Master's level)" in name or "ECAM Engineering Master" in name:
+        return "Master"
+    if "ECAM Engineering" in name and "Master" not in name:
+        return "PGE"
+    if "Programme Intelligence Artificielle et Science des données Grande École" in name:
+        return "PGE"
+    if "CAM Arts et Métiers" in name:
+        return "PGE"
+    if "Programme Ingénieur d'affaires" in name:
+        return "MSc"
     
     # Special patterns (override school type/field)
     if PATTERNS['pge_business'].search(name):
