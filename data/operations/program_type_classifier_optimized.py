@@ -20,7 +20,8 @@ PATTERNS = {
     ],
     'cycle_ingenieur': re.compile(r'\bcycle\s+(d\'?)?ing[eé]nieur', re.IGNORECASE), # Matches "Cycle d'Ingénieur" or "Cycle Ingenieur"
     'cycle_prepa': re.compile(r'\b(preparatory\s+cycle|cycle\s+pr[eé]pa|cycle\s+pr[eé]-ing[eé]nieur|international\s+preparatory\s+cycle)', re.IGNORECASE), #Matches "Cycle prépa", "Cycle pre-ingénieur", "Preparatory Cycle", "International Preparatory Cycle"
-    'master_ge': re.compile(r'\bmaster\s+.*grande\s+[eé]cole\b', re.IGNORECASE), #Matches “Master ... Grande École” — any text in between.
+    'master_ge': re.compile(r'\bmaster\s+.*grande\s+[eé]cole\b', re.IGNORECASE), #Matches "Master ... Grande École" — any text in between.
+    'master_in_management': re.compile(r'\bmaster\s+in\s+management\b', re.IGNORECASE), #Matches "Master in Management"
     'bts': re.compile(r'\bbts\b', re.IGNORECASE), #BTS
     'bba': re.compile(r'\bbba\b', re.IGNORECASE), #BBA
     'mba': re.compile(r'\bmba\b', re.IGNORECASE), #MBA
@@ -70,7 +71,8 @@ def classify_business_program(name: str, duration: Optional[int], school_type: s
     if has_pattern(name, "bachelor") or PATTERNS['bba'].search(name):
         return classify_bachelor_or_bba(name, duration)
     
-    if PATTERNS['master_ge'].search(name):
+    # MIM: Master in Management or Master ... Grande École
+    if PATTERNS['master_in_management'].search(name) or PATTERNS['master_ge'].search(name):
         return "MIM"
     
     if PATTERNS['pge_business'].search(name):

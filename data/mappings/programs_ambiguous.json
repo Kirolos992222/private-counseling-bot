@@ -446,7 +446,7 @@
     "school_type": "Grande Ecole",
     "duration": 2,
     "classified_as": "Cycle d'Ingénieur",
-    "reason": "Cycle Ingénieur but duration=2 (expected 3.0)"
+    "reason": "Cycle Ingénieur but duration=2 (expected 3)"
   },
   {
     "program": "Cycle Ingénieur",
@@ -455,7 +455,7 @@
     "school_type": "Grande Ecole",
     "duration": 2,
     "classified_as": "Cycle d'Ingénieur",
-    "reason": "Cycle Ingénieur but duration=2 (expected 3.0)"
+    "reason": "Cycle Ingénieur but duration=2 (expected 3)"
   },
   {
     "program": "MBA Ingénierie Culturelle & Management (Double diplôme par ICART)",
@@ -488,7 +488,7 @@
     "school_type": "Grande Ecole",
     "duration": 2,
     "classified_as": "Cycle d'Ingénieur",
-    "reason": "Cycle Ingénieur but duration=2 (expected 3.0)"
+    "reason": "Cycle Ingénieur but duration=2 (expected 3)"
   },
   {
     "program": "MBA International Strategy",
@@ -529,7 +529,7 @@
     "school_type": "Grande Ecole",
     "duration": 2,
     "classified_as": "Cycle prépa",
-    "reason": "Cycle Ingénieur but duration=2 (expected 3.0)"
+    "reason": "Cycle Ingénieur but duration=2 (expected 3)"
   },
   {
     "program": "Cycle Ingénieur Grande École",
@@ -538,7 +538,7 @@
     "school_type": "Grande Ecole",
     "duration": 2,
     "classified_as": "Cycle d'Ingénieur",
-    "reason": "Cycle Ingénieur but duration=2 (expected 3.0)"
+    "reason": "Cycle Ingénieur but duration=2 (expected 3)"
   },
   {
     "program": "Cycle pré-ingénieur intégré",
@@ -547,7 +547,7 @@
     "school_type": "Grande Ecole",
     "duration": 2,
     "classified_as": "Cycle prépa",
-    "reason": "Cycle Ingénieur but duration=2 (expected 3.0)"
+    "reason": "Cycle Ingénieur but duration=2 (expected 3)"
   },
   {
     "program": "MBA Fashion House Creative Direction",
