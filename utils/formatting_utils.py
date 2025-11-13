@@ -47,14 +47,14 @@ def format_content(content):
 
 class StreamingHelper:
     @staticmethod
-    async def stream_llm_response(llm, messages):
+    async def stream_llm_response(llm, messages, config=None):
         """
         Unified streaming pattern for LLM responses.
         Returns the full accumulated response.
         """
         full_response = ""
 
-        async for chunk in llm.astream(messages):
+        async for chunk in llm.astream(messages, config=config):
             if hasattr(chunk, "content") and chunk.content:
                 full_response += chunk.content
 
