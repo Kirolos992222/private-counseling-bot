@@ -8,6 +8,7 @@ from typing import Optional, List
 from utils.formatting_utils import convert_db_messages_to_langchain
 import json
 
+
 class WorkFlow:
 
     def __init__(self):
@@ -146,7 +147,7 @@ class WorkFlow:
                         if hasattr(chunk, "content") and chunk.content:
                             content_yielded = True
 
-                            # For programs response type, detect and extract school logos
+                            # For programs response type, detect and extract school logos and program links
                             if self.response_type == "programs":
                                 # Add chunk to line buffer
                                 line_buffer += chunk.content
@@ -178,17 +179,42 @@ class WorkFlow:
                                         }
                                         yield logo_metadata
 
-                                        yield json.dumps({
-                                                            "type": "school_logo",
-                                                            "school_logo": school_logo_url
-                                                        }) + "\n"
-
                                     # Clear the line buffer (don't yield the school logo line as text)
                                     line_buffer = ""
                                     in_school_logo_line = False
 
-                                # If we're NOT in a school logo line, yield buffered text when we hit a newline
-                                elif not in_school_logo_line and "\n" in line_buffer:
+                                # Check for program link lines and extract them
+                                elif (
+                                    "program link" in line_buffer.lower()
+                                    and "\n" in line_buffer
+                                ):
+                                    # Extract the program link URL (case insensitive)
+                                    import re
+
+                                    match = re.search(
+                                        r"program link\s*:\s*(https?://[^\s\n]+)",
+                                        line_buffer,
+                                        re.IGNORECASE,
+                                    )
+                                    if match:
+                                        program_link_url = match.group(1)
+
+                                        # Yield program link as metadata event
+                                        program_metadata = {
+                                            "type": "program_link",
+                                            "program_link": program_link_url,
+                                        }
+                                        yield program_metadata
+
+                                    # Clear the line buffer (don't yield the program link line as text)
+                                    line_buffer = ""
+
+                                # If we're NOT in a school logo line and no special line detected, yield buffered text when we hit a newline
+                                elif (
+                                    not in_school_logo_line
+                                    and "program link" not in line_buffer.lower()
+                                    and "\n" in line_buffer
+                                ):
                                     # Yield the buffered content
                                     yield line_buffer
                                     line_buffer = ""
