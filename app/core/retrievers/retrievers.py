@@ -59,6 +59,7 @@ def format_program_for_context(program_dict):
         "school_type",
         "field",
         "program_type",
+        "program_link",
     ]
     footer = []
     for field in footer_fields:
