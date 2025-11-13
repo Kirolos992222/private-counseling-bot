@@ -15,9 +15,9 @@ def create_filter_conditions(
 
     if price_campus_info.price:
         if price_campus_info.price_condition == "gt":
-            conditions.append({"price": {"$gte": price_campus_info.price}})
+            conditions.append({"price": {"$gte": price_campus_info.price - 1000}})
         elif price_campus_info.price_condition == "lt":
-            conditions.append({"price": {"$lte": price_campus_info.price}})
+            conditions.append({"price": {"$lte": price_campus_info.price + 2000}})
 
     if price_campus_info.primos_arrivant:
         conditions.append({"primos_arrivant": {"$eq": True}})
