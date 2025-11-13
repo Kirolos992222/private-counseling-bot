@@ -178,6 +178,12 @@ class WorkFlow:
                                             "school_logo": school_logo_url,
                                         }
                                         yield logo_metadata
+                                        yield json.dumps(
+                                            {
+                                                "type": "school_logo",
+                                                "school_logo": school_logo_url,
+                                            }
+                                        ) + "\n"
 
                                     # Clear the line buffer (don't yield the school logo line as text)
                                     line_buffer = ""
@@ -205,6 +211,12 @@ class WorkFlow:
                                             "program_link": program_link_url,
                                         }
                                         yield program_metadata
+                                        yield json.dumps(
+                                            {
+                                                "type": "program_link",
+                                                "program_link": program_link_url,
+                                            }
+                                        ) + "\n"
 
                                     # Clear the line buffer (don't yield the program link line as text)
                                     line_buffer = ""
