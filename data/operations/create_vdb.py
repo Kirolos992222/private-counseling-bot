@@ -25,8 +25,8 @@ def convert_to_documents(documents_list):
 
 
 def create_vectorstore(persist_directory):
-    model_name = "BAAI/bge-m3"
-    model_kwargs = {"device": "cuda", "trust_remote_code": True}
+    model_name = "intfloat/multilingual-e5-large-instruct"
+    model_kwargs = {"device": "cpu", "trust_remote_code": True}
     encode_kwargs = {"normalize_embeddings": False}
 
     # loadd Grande Ecole programs
