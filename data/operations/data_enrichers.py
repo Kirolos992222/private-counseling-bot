@@ -5,8 +5,8 @@ from helper_functions import (
     read_json_file,
     simple_fuzzy_match,
     remove_emojis,
-    classify_program,
 )
+from program_type_classifier_optimized import classify_program
 
 
 def add_specializations_and_prices(data):
@@ -246,53 +246,27 @@ def school_type_field_adder(data):
 
 def program_mapper(data):
     """
-    Classify programs and add program_type field with business rules.
-    Moved from full_data_pipeline.py DataProcessor.program_mapper()
+    Classify programs using optimized classifier and add enrichment data.
+    Classification is handled entirely by the classifier - no manual business rules.
     """
-    programs_list = []
+    # Classify each program using the optimized classifier
+    classified_programs = {}
     for entity in data:
-        programs_list.append(entity["program"].strip().lower())
-
-    save_json_file("data/mappings/programs.json", list(programs_list))
-
-    classified_programs = {
-        program: classify_program(program) for program in programs_list
-    }
+        program_name = entity["program"].strip()
+        program_type = classify_program(entity)  # Pass full entity dict
+        classified_programs[program_name] = program_type
+        entity["program_type"] = program_type if program_type else ""
+    
+    # Save classification mapping
     save_json_file("data/mappings/programs_classification.json", classified_programs)
 
-    # Add a program_type filed to the data and fill it from the classified_programs
-    for entity in data:
-        program_name = entity["program"].strip().lower()
-        # Check if the program name exists in classified_programs
-        if program_name in classified_programs:
-            program_type = classified_programs[program_name]
-            entity["program_type"] = program_type
-        else:
-            entity["program_type"] = ""
-
-    # For each entity in data look for entity['program_type'] == 'MBA'
-    # Then look for entity['school_type'] if school_type is ecole specialise then program_type = 'mastere'
-    for entity in data:
-        if entity["program_type"] == "MBA":
-            if entity["school_type"] == "Ecole Spécialisée":
-                entity["program_type"] = "less selective master"
-
-    # for any less selective master in grande ecole turn it into Master
-    for entity in data:
-        if entity["program_type"] == "less selective master":
-            if entity["school_type"] == "Grande Ecole":
-                entity["program_type"] = "Master"
-
-    for entity in data:
-        if entity["program_type"] == "Master":
-            if entity["school_type"] == "Ecole Spécialisée":
-                entity["program_type"] = "less selective master"
-
+    # Add program IDs
     i = 1
     for entity in data:
         entity["program_id"] += i
         i += 1
 
+    # Add program links
     with open("data/raw/program_links_from_google_merged_WITH_MISSING (1).json", "r") as f:
         programs_link = json.load(f)
 
