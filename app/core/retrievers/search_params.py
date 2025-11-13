@@ -25,8 +25,8 @@ def create_filter_conditions(
     if price_campus_info.languages:
         conditions.append({price_campus_info.languages: {"$eq": True}})
 
-    if price_campus_info.school_name:
-        conditions.append({"school_name": {"$eq": price_campus_info.school_name}})
+    # if price_campus_info.school_name:
+    #     conditions.append({"school_name": {"$eq": price_campus_info.school_name}})
 
     if price_campus_info.school_rank:
         conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
