@@ -71,6 +71,7 @@ deep_seek_chat_extractor = ChatDeepSeek(
 # Main chat for generation
 deep_seek_chat = ChatDeepSeek(
     model="deepseek-chat",
+    temperature=0.0,
 )
 
 llm_5_mini = ChatOpenAI(
