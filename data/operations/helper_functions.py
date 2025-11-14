@@ -84,12 +84,29 @@ def add_specializations_and_prices(data):
     return data
 
 
-# Handling the axon issue in fuzzy match score
 def strip_accents(text):
-    # Normalize unicode to NFKD form, then filter out combining diacritical marks
+    """Normalize unicode to NFKD form and filter out combining diacritical marks."""
     return "".join(
         c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)
     )
+
+
+def normalize_name(name):
+    """
+    Normalize name by removing accents, special characters and extra spaces.
+    """    
+    # Remove accents using strip_accents
+    normalized = strip_accents(name)
+    
+    # Lowercase and remove hyphens, parentheses, brackets
+    normalized = normalized.lower()
+    normalized = normalized.replace('-', ' ').replace('(', ' ').replace(')', ' ')
+    normalized = normalized.replace('[', ' ').replace(']', ' ')
+    
+    # Remove extra spaces
+    normalized = ' '.join(normalized.split())
+    
+    return normalized
 
 
 def simple_fuzzy_match(text1, text2):

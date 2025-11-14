@@ -5,6 +5,7 @@ from helper_functions import (
     read_json_file,
     simple_fuzzy_match,
     remove_emojis,
+    normalize_name
 )
 from program_type_classifier_optimized import classify_program
 
@@ -266,21 +267,130 @@ def program_mapper(data):
         entity["program_id"] += i
         i += 1
 
-    # Add program links
-    with open("data/raw/program_links_from_google_merged_WITH_MISSING (1).json", "r") as f:
-        programs_link = json.load(f)
+    # Add program links with school-specific matching
+    with open("data/mappings/program_links_from_google_merged_WITH_MISSING.json", "r", encoding="utf-8") as f:
+        schools_with_links = json.load(f)
 
-    programs_lst = []
-    for i in programs_link:
-        programs = i['programs']
-        for program in programs:
-            programs_lst.append(program)
+    # Create a mapping: {school_name: {program_name: link}}
+    school_program_links = {}
+    for school_entry in schools_with_links:
+        school_name = school_entry['school_name'].strip()
+        school_program_links[school_name] = {}
+        for program_entry in school_entry.get('programs', []):
+            program_name = program_entry['program_name'].strip()
+            school_program_links[school_name][program_name] = program_entry.get('found_link')
+
+    # Match programs with links based on school + program name
+    matched_count = 0
+    unmatched_schools = set()
+    unmatched_programs = []
     
-    programs_dict = {program['program_name'].strip(): program['found_link'] for program in programs_lst}
     for program in data:
-        program_name = program['program'].strip() 
-        if program_name in programs_dict:
-           program['program_link'] = programs_dict[program_name]
+        program_name = program['program'].strip()
+        school_name = program['school'].strip()
+        
+        #initlaising program_link to None
+        program['program_link'] = None
+        
+        # Normalize school name for matching by removing accents and lowercasing
+        normalized_school = normalize_name(school_name)
+        
+        # Extract first word from normalized school name for pre-filtering
+        school_first_word = normalized_school.split()[0] if normalized_school.split() else normalized_school
+        
+        # Find matching school
+        matched_school = None
+        best_score = 0
+        
+        for link_school_name in school_program_links.keys():
+            normalized_link_school = normalize_name(link_school_name)
+            
+            # Pre-filter: Check if first word matches or has high fuzzy similarity 
+            link_first_word = normalized_link_school.split()[0] if normalized_link_school.split() else normalized_link_school
+            first_word_score = simple_fuzzy_match(school_first_word, link_first_word)
+            
+            #skip if first words don't match well enough
+            if first_word_score < 0.80:
+                continue
+            
+            # Try exact match first
+            if normalized_school == normalized_link_school:
+                matched_school = link_school_name
+                best_score = 1.0
+                break
+            
+            # If first word matches very well (>=90%), accept as match
+            # This handles cases like "IIM Digital School" vs "IIM La grande école", where we can just check the first word
+            if first_word_score >= 0.90 and first_word_score > best_score:
+                best_score = first_word_score
+                matched_school = link_school_name
+            
+            #try fuzzy match on full name
+            score = simple_fuzzy_match(normalized_school, normalized_link_school)
+            if score >= 0.90 and score > best_score:
+                best_score = score
+                matched_school = link_school_name
+        
+        if matched_school:
+            #school is matched, now try to match program
+            school_programs = school_program_links[matched_school]
+            normalized_program = normalize_name(program_name)
+            
+            #try exact program match first
+            program_matched = False
+            for link_program_name, link in school_programs.items():
+                normalized_link_program = normalize_name(link_program_name)
+                
+                if normalized_program == normalized_link_program:
+                    program['program_link'] = link
+                    matched_count += 1
+                    program_matched = True
+                    break
+            
+            # no exact match, try fuzzy
+            if not program_matched:
+                best_prog_score = 0
+                best_prog_link = None
+                
+                for link_program_name, link in school_programs.items():
+                    normalized_link_program = normalize_name(link_program_name)
+                    score = simple_fuzzy_match(normalized_program, normalized_link_program)
+                    
+                    if score >= 0.90 and score > best_prog_score:
+                        best_prog_score = score
+                        best_prog_link = link
+                
+                if best_prog_link:
+                    program['program_link'] = best_prog_link
+                    matched_count += 1
+                else:
+                    # School matched but program didn't
+                    unmatched_programs.append({
+                        'school': school_name,
+                        'matched_to': matched_school,
+                        'program': program_name,
+                        'reason': 'program_not_found_in_school'
+                    })
+        else:
+            # School not matched
+            unmatched_schools.add(school_name)
+            unmatched_programs.append({
+                'school': school_name,
+                'best_match_score': round(best_score, 2),
+                'program': program_name,
+                'reason': 'school_not_found'
+            })
+    
+    # Print statistics
+    print(f"✅ Matched {matched_count}/{len(data)} programs with links")
+    
+    if unmatched_schools:
+        print(f"⚠️  {len(unmatched_schools)} unique schools not found in links file")
+    if unmatched_programs:
+        print(f"⚠️  {len(unmatched_programs)} programs without links (null)")
+        # Save unmatched for debugging
+        save_json_file("data/mappings/unmatched_program_links.json", unmatched_programs)
+        print("   Details saved to data/mappings/unmatched_program_links.json")
 
     save_json_file("data/programs/programs.json", data)
     print("✅ Classified programs, saved to programs/programs.json")
