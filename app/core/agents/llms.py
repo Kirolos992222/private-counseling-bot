@@ -24,42 +24,35 @@ _async_http_client = httpx.AsyncClient(
 llm_grok = ChatXAI(
     model="grok-4-fast",
     temperature=0.0,
-    request_timeout=30.0,
 )
 
 llm_google_flash = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
     temperature=0.0,
-    timeout=20.0,
     # Note: Google client handles connection pooling internally
 )
 
 llm_google_pro = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
-    temperature=0.0,
 )
 
 llm_4o_mini = ChatOpenAI(
     model="gpt-4o-mini",
     temperature=0.0,
-    max_tokens=1024,
 )
 
 llm_4_1_mini = ChatOpenAI(
     model="gpt-4.1-mini",
     temperature=0.0,
-    max_tokens=1024,
 )
 
 llm_4_1 = ChatOpenAI(
     model="gpt-4.1",
     temperature=0.0,
-    max_tokens=2048,
 )
 
 llm_o4_mini = ChatOpenAI(
     model="o4-mini",
-    max_tokens=2048,
 )
 
 # Structured extraction with moderate tokens
