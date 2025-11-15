@@ -309,7 +309,7 @@ async def sg_bot_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
     try:
         full_response = await streaming_helper.stream_llm_response(
-            llm_grok,
+            llm_4_1_mini,
             messages,
             config={"run_name": "SG Bot Query", "metadata": {"user_query": user_input}},
         )
