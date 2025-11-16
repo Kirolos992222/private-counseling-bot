@@ -11,7 +11,6 @@ from .llms import *
 from utils.formatting_utils import streaming_helper, format_content
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
-from app.core.src.models import TopProgramIDs
 
 logger = get_logger(__name__)
 load_dotenv()
@@ -309,7 +308,7 @@ async def sg_bot_agent(state: State) -> dict:
     messages = [HumanMessage(content=combined_prompt)]
     try:
         full_response = await streaming_helper.stream_llm_response(
-            llm_4_1_mini,
+            llm_grok,
             messages,
             config={"run_name": "SG Bot Query", "metadata": {"user_query": user_input}},
         )
