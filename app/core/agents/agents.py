@@ -111,7 +111,7 @@ async def query_classification_agent(state: State) -> dict:
 async def query_rewrite_and_classification_agent(state: State) -> dict:
     user_input = state.get("query", "")
     chat_history = state.get("messages", [])
-    classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
+    classifier_llm = llm_grok.with_structured_output(FiveWayQueryClassifier)
     rewrite_prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
     classification_prompt = pull_prompt_from_langsmith("query-classifier-prompt")
     combined_rewite_query_prompt = rewrite_prompt.format(
