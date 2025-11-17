@@ -105,7 +105,39 @@ async def query_classification_agent(state: State) -> dict:
 
     except Exception as e:
         print(f"Error in four_way_question_classifier_agent: {e}")
-        return {"question_category": "general"}  # Default to general
+        return {"question_category": "general"}  
+    
+async def query_rewrite_and_classification_agent(state: State) -> dict:
+    user_input = state.get("query", "")
+    chat_history = state.get("messages", [])
+    classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
+    rewrite_prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
+    classification_prompt = pull_prompt_from_langsmith("query-classifier-prompt")
+    combined_rewite_query_prompt = rewrite_prompt.format(user_input=user_input, chat_history=chat_history)
+    rewrite_messages = [HumanMessage(content=combined_rewite_query_prompt)]
+    combined_classification_prompt = classification_prompt.format(
+        rewritten_query=user_input, chat_history=chat_history
+    )
+    classification_messages = [HumanMessage(content=combined_classification_prompt)]
+    rewritten_query_task = llm_grok.ainvoke(rewrite_messages)
+    classification_task = classifier_llm.ainvoke(classification_messages)
+    rewritten_query, classification_result = await asyncio.gather(rewritten_query_task, classification_task, return_exceptions = True)
+    combined_result = {}
+
+    for name, result in {
+        "rewritten_query": {"rewritten_query": rewritten_query.content},
+        "classification_result": {"classification_result": classification_result.question_category},
+    }.items():
+
+        if isinstance(result, Exception):
+            logger.error(f"{name} failed: {result}")
+        elif result:
+            combined_result.update(result)
+    return combined_result
+
+
+
+
 
 
 async def general_question_agent(state: State) -> str:
