@@ -50,7 +50,7 @@ class WorkFlow:
         graph.add_conditional_edges(
             "query_classification_agent",  # Analyzes and categorizes the user's question
             lambda state: state.get(
-                "classification_result", "general"
+                "question_category", "general"
             ),  # Extracts the question_category from the current state. If no category is found, it defaults to "general"
             {
                 "program_selection": "filter_parameters_extraction",  # Destination mapping
