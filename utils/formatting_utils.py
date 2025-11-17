@@ -8,7 +8,7 @@ def convert_db_messages_to_langchain(messages):
         if message["role"] == "user":
             history.append(f'\nuser: {message["content"]}\n')
         elif message["role"] == "assistant":
-            history.append(f'\nassistant: {message["summary"]}\n')
+            history.append(f'\nassistant summary: {message["summary"]}\n')
         else:
             history.append(message)
     return "".join(history)
