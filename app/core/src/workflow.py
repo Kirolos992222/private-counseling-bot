@@ -31,7 +31,8 @@ class WorkFlow:
         # Add nodes
         # graph.add_node("rewrite_query", self.rewrite_query_agent)
         # graph.add_node("query_classification", self.query_classification_agent)
-        graph.add_node("query_rewrite_and_classification_agent",  self.query_rewrite_classification_agent)
+        graph.add_node("rewrite_query_agent", self.rewrite_query_agent)
+        graph.add_node("query_classification_agent", self.query_classification_agent)
         graph.add_node("general_question", self.general_question_agent)
         graph.add_node("rules", self.rules_agent)
         graph.add_node("follow_up", self.follow_up_agent)
@@ -43,10 +44,11 @@ class WorkFlow:
         graph.add_node("relevant_docs_id", self.relevant_docs_id)
 
         # Connect nodes
-        graph.add_edge(START, "query_rewrite_and_classification_agent")
+        graph.add_edge(START, "rewrite_query_agent")
+        graph.add_edge("rewrite_query_agent", "query_classification_agent")
         # Five-way conditional routing
         graph.add_conditional_edges(
-            "query_rewrite_and_classification_agent",  # Analyzes and categorizes the user's question
+            "query_classification_agent",  # Analyzes and categorizes the user's question
             lambda state: state.get(
                 "classification_result", "general"
             ),  # Extracts the question_category from the current state. If no category is found, it defaults to "general"

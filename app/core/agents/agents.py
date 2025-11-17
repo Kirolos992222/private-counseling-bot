@@ -87,7 +87,7 @@ async def query_classification_agent(state: State) -> dict:
     Classify the user's query into four categories: program_selection, rules, follow_up, or general.
     Uses Gemini Flash - 5x faster than DeepSeek for classification tasks.
     """
-    user_input = state.get("query", "")
+    rewritten_query = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
@@ -96,7 +96,9 @@ async def query_classification_agent(state: State) -> dict:
     classifier_llm = llm_grok.with_structured_output(FiveWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
+    combined_prompt = prompt.format(
+        rewritten_query=rewritten_query, chat_history=chat_history
+    )
     messages = [HumanMessage(content=combined_prompt)]
 
     try:
