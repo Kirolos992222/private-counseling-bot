@@ -17,11 +17,11 @@ def convert_db_messages_to_langchain(messages):
 
 def summarize_response(response_content: str) -> str:
     from app.core.src.prompts import pull_prompt_from_langsmith
-    from app.core.agents.llms import llm_4o_mini
+    from app.core.agents.llms import deep_seek_chat
     from langsmith.run_helpers import tracing_context
 
     with tracing_context(enabled=False):
-        llm = llm_4o_mini
+        llm = deep_seek_chat
 
         prompt = pull_prompt_from_langsmith("ai-summarize-prompt")
         combined_prompt = prompt.format_messages(ai_response=response_content)
