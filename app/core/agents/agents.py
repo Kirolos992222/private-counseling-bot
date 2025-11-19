@@ -1,5 +1,4 @@
 from multiprocessing import context
-from langchain_core.messages import HumanMessage
 from app.core.src.models import *
 from app.core.src.prompts import *
 from app.core.retrievers.retrievers import *
@@ -71,11 +70,12 @@ async def rewrite_query_agent(state: State) -> dict:
 
     # formated_hist = convert_db_messages_to_langchain(chat_history)
     prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
-    messages = [HumanMessage(content=combined_prompt)]
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=chat_history
+    )
 
     try:
-        rewritten_query = await llm_grok.ainvoke(messages)
+        rewritten_query = await llm_grok.ainvoke(combined_prompt)
         return {"rewritten_query": rewritten_query.content}
     except Exception as e:
         print(f"Error in rewrite_query: {e}")
@@ -96,13 +96,12 @@ async def query_classification_agent(state: State) -> dict:
     classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
 
     prompt = pull_prompt_from_langsmith("query-classifier-prompt")
-    combined_prompt = prompt.format(
+    combined_prompt = prompt.format_messages(
         rewritten_query=rewritten_query, chat_history=chat_history
     )
-    messages = [HumanMessage(content=combined_prompt)]
 
     try:
-        response = await classifier_llm.ainvoke(messages)
+        response = await classifier_llm.ainvoke(combined_prompt)
         return {"question_category": response.question_category}
 
     except Exception as e:
@@ -116,16 +115,14 @@ async def query_rewrite_and_classification_agent(state: State) -> dict:
     classifier_llm = llm_grok.with_structured_output(FiveWayQueryClassifier)
     rewrite_prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
     classification_prompt = pull_prompt_from_langsmith("query-classifier-prompt")
-    combined_rewite_query_prompt = rewrite_prompt.format(
+    combined_rewite_query_prompt = rewrite_prompt.format_messages(
         user_input=user_input, chat_history=chat_history
     )
-    rewrite_messages = [HumanMessage(content=combined_rewite_query_prompt)]
-    combined_classification_prompt = classification_prompt.format(
+    combined_classification_prompt = classification_prompt.format_messages(
         user_input=user_input, chat_history=chat_history
     )
-    classification_messages = [HumanMessage(content=combined_classification_prompt)]
-    rewritten_query_task = llm_grok.ainvoke(rewrite_messages)
-    classification_task = classifier_llm.ainvoke(classification_messages)
+    rewritten_query_task = llm_grok.ainvoke(combined_rewite_query_prompt)
+    classification_task = classifier_llm.ainvoke(combined_classification_prompt)
     rewritten_query, classification_result = await asyncio.gather(
         rewritten_query_task, classification_task, return_exceptions=True
     )
@@ -155,10 +152,11 @@ async def general_question_agent(state: State) -> str:
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
     print(chat_history)
     prompt = pull_prompt_from_langsmith("general-question-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
-    messages = [HumanMessage(content=combined_prompt)]
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=chat_history
+    )
     try:
-        full_response = await llm_4_1_mini.ainvoke(messages)
+        full_response = await llm_4_1_mini.ainvoke(combined_prompt)
         return {"response": full_response}
     except Exception as e:
         print(f"Error in general_question_agent: {e}")
@@ -173,10 +171,11 @@ async def follow_up_agent(state: State) -> dict:
     chat_history = state.get("messages")
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
     prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
-    combined_prompt = prompt.format(user_input=user_input, chat_history=chat_history)
-    messages = [HumanMessage(content=combined_prompt)]
+    combined_prompt = prompt.format_messages(
+        user_input=user_input, chat_history=chat_history
+    )
     try:
-        full_response = await deep_seek_chat.ainvoke(messages)
+        full_response = await deep_seek_chat.ainvoke(combined_prompt)
         return {"response": full_response}
     except Exception as e:
         print(f"Error in follow_up_agent: {e}")
@@ -193,8 +192,7 @@ async def rules_agent(state: State) -> str:
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
     prompt = pull_prompt_from_langsmith("rules-agent-prompt")
-    combined_prompt = prompt.format(user_input=user_input)
-    # messages = [HumanMessage(content=combined_prompt)]
+    combined_prompt = prompt.format_messages(user_input=user_input)
 
     try:
         full_response = await deep_seek_chat.ainvoke(combined_prompt)
@@ -220,28 +218,28 @@ async def filter_parameters_extraction_agent(
     )
     price_campus_extraction_prompt = pull_prompt_from_langsmith("price_campus_prompt")
 
-    program_extraction_combined_prompt = program_extraction_prompt.format(
+    program_extraction_combined_prompt = program_extraction_prompt.format_messages(
         user_input=user_input
     )
-    price_campus_extraction_combined_prompt = price_campus_extraction_prompt.format(
-        user_input=user_input
+    price_campus_extraction_combined_prompt = (
+        price_campus_extraction_prompt.format_messages(user_input=user_input)
     )
-    retriever_selection_combined_prompt = retriever_selection_prompt.format(
+    retriever_selection_combined_prompt = retriever_selection_prompt.format_messages(
         user_input=user_input, chat_history=chat_history
     )
 
     program_extraction_task = llm_4o_mini.with_structured_output(
         ProgramExtractionOutput
-    ).ainvoke([HumanMessage(content=program_extraction_combined_prompt)])
+    ).ainvoke(program_extraction_combined_prompt)
 
     # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
     price_campus_extraction_task = deep_seek_chat_extractor.with_structured_output(
         PriceCampusExtraction
-    ).ainvoke([HumanMessage(content=price_campus_extraction_combined_prompt)])
+    ).ainvoke(price_campus_extraction_combined_prompt)
 
     retriever_selection_task = llm_google_flash.with_structured_output(
         RetrieverIntentOutput
-    ).ainvoke([HumanMessage(content=retriever_selection_combined_prompt)])
+    ).ainvoke(retriever_selection_combined_prompt)
 
     (
         program_result,
@@ -333,18 +331,17 @@ async def sg_bot_agent(state: State) -> dict:
 
     prompt = pull_prompt_from_langsmith("new_system_prompt")
 
-    combined_prompt = prompt.format(
+    combined_prompt = prompt.format_messages(
         user_input=user_input,
         chat_history=chat_history,
         content=formatted_content,
         rules=rules,
         suggestion=suggest,
     )
-    messages = [HumanMessage(content=combined_prompt)]
     try:
         full_response = await streaming_helper.stream_llm_response(
             llm_grok,
-            messages,
+            combined_prompt,
             config={"run_name": "SG Bot Query", "metadata": {"user_query": user_input}},
         )
         return {"response": full_response}
@@ -371,8 +368,7 @@ def relevant_docs_agent(state: State) -> dict:
     )
 
     prompt = pull_prompt_from_langsmith("relevant_docs_ids")
-    combined_prompt = prompt.format(response=response, documents=content)
-    messages = [HumanMessage(content=combined_prompt)]
+    combined_prompt = prompt.format_messages(response=response, documents=content)
 
-    response = classifier_llm.invoke(messages).matched_ids
+    response = classifier_llm.invoke(combined_prompt).matched_ids
     return {"excluded_ids": response}
