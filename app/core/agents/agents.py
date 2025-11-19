@@ -288,7 +288,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         price_campus_info = state.get("price_campus_info")
 
         # Retrieve 45 candidates (broad recall)
-        k = 8
+        k = 14
         retriever_intent = state.get("retriever_intent", "NEW")
         if retriever_intent == "NEW":
             exclude = True
