@@ -347,7 +347,7 @@ async def sg_bot_agent(state: State) -> dict:
         )
         
         program_ids = re.findall(r"Program Id:\s*(\d+)", full_response)
-        program_ids = [pid for pid in program_ids]
+        program_ids = [int(pid) for pid in program_ids]
         print(program_ids)
         return {"response": full_response,"excluded_ids":program_ids}
 
