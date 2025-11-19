@@ -249,7 +249,7 @@ async def filter_parameters_extraction_agent(
         program_extraction_task,
         price_campus_extraction_task,
         retriever_selection_task,
-        return_exceptions=True,
+        return_exceptions=False,
     )
 
     combined_result = {}
