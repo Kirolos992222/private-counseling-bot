@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Query
 from fastapi.responses import StreamingResponse
 from app.api.schemas.schema import StandardResponse, MessageCreate
 from utils.logging_info import get_logger
@@ -53,6 +53,7 @@ async def stream_message(conversation_id: str, message_data: MessageCreate):
             try:
                 async for chunk in chat_service.stream_chat(
                     user_input=message_data.content,
+                    username=message_data.username,
                 ):
                     if chunk.startswith("data: {") and "run_id" in chunk:
                         try:
