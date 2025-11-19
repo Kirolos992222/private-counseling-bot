@@ -29,6 +29,7 @@ class MessageCreate(BaseModel):
     content: str
     role: str = "user"
     email: Optional[EmailStr] = None
+    username: Optional[str] = None
 
 
 class ConversationResponse(BaseModel):
