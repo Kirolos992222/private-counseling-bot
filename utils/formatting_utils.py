@@ -1,3 +1,4 @@
+from pyexpat.errors import messages
 from langchain_core.messages import HumanMessage, AIMessage
 
 
@@ -23,11 +24,10 @@ def summarize_response(response_content: str) -> str:
         llm = llm_4o_mini
 
         prompt = pull_prompt_from_langsmith("ai-summarize-prompt")
-        combined_prompt = prompt.format(ai_response=response_content)
-        messages = [HumanMessage(content=combined_prompt)]
+        combined_prompt = prompt.format_messages(ai_response=response_content)
 
         try:
-            response = llm.invoke(messages)
+            response = llm.invoke(combined_prompt)
             return response.content
         except Exception as e:
             print(f"Error in summarize_response: {e}")
