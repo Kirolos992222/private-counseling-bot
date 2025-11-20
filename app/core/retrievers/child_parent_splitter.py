@@ -29,7 +29,7 @@ class ChildParentSplitter:
         Load Chroma documents from the specified path.
         """
         try:
-            with open(self.chroma_documents_path, "r") as f:
+            with open(self.chroma_documents_path, "r",encoding="utf-8") as f:
                 return json.load(f)
             print(f"{self.chroma_documents_path} loaded successfully.")
         except FileNotFoundError:

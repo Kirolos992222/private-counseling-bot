@@ -25,7 +25,7 @@ def get_logger(name: str = "app", log_dir: str = "logs") -> logging.Logger:
     # Avoid adding multiple handlers if already exists
     if not logger.handlers:
         # File handler
-        file_handler = logging.FileHandler(log_file)
+        file_handler = logging.FileHandler(log_file, encoding="utf-8")
         file_handler.setLevel(logging.DEBUG)
 
         # Console handler

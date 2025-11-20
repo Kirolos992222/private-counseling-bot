@@ -10,6 +10,7 @@ from .llms import *
 from utils.formatting_utils import streaming_helper, format_content
 from app.config import vectorstore_config as config
 from ..retrievers.search_params import child_parent_retriever_search_params
+import re
 
 logger = get_logger(__name__)
 load_dotenv()
@@ -329,7 +330,7 @@ async def sg_bot_agent(state: State) -> dict:
     formatted_content = format_content(content)
     # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
-    prompt = pull_prompt_from_langsmith("new_system_prompt")
+    prompt = pull_prompt_from_langsmith("excluded_ids_test_prompt")
 
     combined_prompt = prompt.format_messages(
         user_input=user_input,
@@ -344,31 +345,36 @@ async def sg_bot_agent(state: State) -> dict:
             combined_prompt,
             config={"run_name": "SG Bot Query", "metadata": {"user_query": user_input}},
         )
-        return {"response": full_response}
+        
+        program_ids = re.findall(r"Program Id:\s*(\d+)", full_response)
+        program_ids = [int(pid) for pid in program_ids]
+        print(program_ids)
+        return {"response": full_response,"excluded_ids":program_ids}
 
     except Exception as e:
         print(f"❌ Error in sg_bot_agent: {e}")
         # Return a fallback response instead of None
         return {
-            "response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists."
+            "response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists.",
+            "excluded_ids": []
         }
 
 
-def relevant_docs_agent(state: State) -> dict:
-    """
-    Extract relevant document IDs from response.
-    Uses optimized DeepSeek with reduced tokens for faster extraction.
-    """
-    content = state.get("content", [])
-    response = state.get("response", "")
+# def relevant_docs_agent(state: State) -> dict:
+#     """
+#     Extract relevant document IDs from response.
+#     Uses optimized DeepSeek with reduced tokens for faster extraction.
+#     """
+#     content = state.get("content", [])
+#     response = state.get("response", "")
 
-    # ✅ Use optimized DeepSeek with 512 tokens (faster extraction)
-    classifier_llm = deep_seek_chat_extractor.with_structured_output(
-        DocumentMatchResponse
-    )
+#     # ✅ Use optimized DeepSeek with 512 tokens (faster extraction)
+#     classifier_llm = deep_seek_chat_extractor.with_structured_output(
+#         DocumentMatchResponse
+#     )
 
-    prompt = pull_prompt_from_langsmith("relevant_docs_ids")
-    combined_prompt = prompt.format_messages(response=response, documents=content)
+#     prompt = pull_prompt_from_langsmith("relevant_docs_ids")
+#     combined_prompt = prompt.format_messages(response=response, documents=content)
 
-    response = classifier_llm.invoke(combined_prompt).matched_ids
-    return {"excluded_ids": response}
+#     response = classifier_llm.invoke(combined_prompt).matched_ids
+#     return {"excluded_ids": response}

@@ -7,7 +7,7 @@ import os
 
 
 def read_json_file(file_name):
-    with open(file_name, "rb") as file:
+    with open(file_name, "rb", encoding="utf-8") as file:
         return json.load(file)
 
 
