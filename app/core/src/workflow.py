@@ -21,7 +21,7 @@ class WorkFlow:
         self.query_classification_agent = query_classification_agent
         self.filter_parameters_extraction_agent = filter_parameters_extraction_agent
         self.child_parent_retriever_agent = child_parent_retriever_agent
-        self.relevant_docs_id = relevant_docs_agent
+        # self.relevant_docs_id = relevant_docs_agent
         self.graph = self._build_graph()
         self.current_run_id = None
 
@@ -41,7 +41,7 @@ class WorkFlow:
             "filter_parameters_extraction", self.filter_parameters_extraction_agent
         )
         graph.add_node("sg_bot", self.sg_bot_agent)
-        graph.add_node("relevant_docs_id", self.relevant_docs_id)
+        # graph.add_node("relevant_docs_id", self.relevant_docs_id)
 
         # Connect nodes
         graph.add_edge(START, "rewrite_query_agent")
@@ -66,8 +66,8 @@ class WorkFlow:
         graph.add_edge("filter_parameters_extraction", "child_parent_retriever")
 
         graph.add_edge("child_parent_retriever", "sg_bot")
-        graph.add_edge("sg_bot", "relevant_docs_id")
-        graph.add_edge("relevant_docs_id", END)
+        graph.add_edge("sg_bot", END)
+        # graph.add_edge("relevant_docs_id", END)
 
         return graph.compile()
 

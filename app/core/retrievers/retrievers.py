@@ -204,7 +204,7 @@ class ChildParentRetriever(RetrieverInterface):
                 children_result.get("content", []) if children_result else []
             )
 
-            with open(self.parent_json_directory, "r") as f:
+            with open(self.parent_json_directory, "r", encoding="utf-8") as f:
                 parent_data = json.load(f)
 
             ids = [doc.metadata["program_id"] for doc in children_docs]
@@ -265,7 +265,7 @@ class ChildParentRetriever(RetrieverInterface):
                 else []
             )
 
-            with open(self.parent_json_directory, "r") as f:
+            with open(self.parent_json_directory, "r", encoding="utf-8") as f:
                 parent_docs = json.load(f)
 
             ids = [str(doc.metadata["program_id"]) for doc in children_docs]
