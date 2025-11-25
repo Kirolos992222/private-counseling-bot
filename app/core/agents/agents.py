@@ -216,7 +216,7 @@ async def filter_parameters_extraction_agent(
     retriever_selection_prompt = pull_prompt_from_langsmith(
         "retriever-selection-prompt"
     )
-    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_campus_prompt")
+    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_prompt_test")
 
     program_extraction_combined_prompt = program_extraction_prompt.format_messages(
         user_input=user_input

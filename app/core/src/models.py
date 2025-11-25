@@ -109,7 +109,7 @@ class PriceCampusExtraction(BaseModel):
     price_condition: Optional[str] = Field(
         default=None, description="one of 'gt', 'lte', or null"
     )
-    languages: str | None = Field(
+    languages: List[str] | None = Field(    
         default=None, description="language of instruction, null if not mentioned"
     )
     primos_arrivant: bool | None = Field(

@@ -12,7 +12,7 @@ def create_filter_conditions(
         - filter_conditions, dict
     """
     conditions = []
-
+    language_conditions = []
     if price_campus_info.price:
         if price_campus_info.price_condition == "gt":
             conditions.append({"price": {"$gte": price_campus_info.price - 1000}})
@@ -23,7 +23,9 @@ def create_filter_conditions(
         conditions.append({"primos_arrivant": {"$eq": True}})
 
     if price_campus_info.languages:
-        conditions.append({price_campus_info.languages: {"$eq": True}})
+        for lang in price_campus_info.languages:
+            language_conditions.append({lang: {"$eq": True}})
+        conditions.append({"$or": language_conditions})
 
     # if price_campus_info.school_name:
     #     conditions.append({"school_name": {"$eq": price_campus_info.school_name}})
@@ -31,6 +33,7 @@ def create_filter_conditions(
     if price_campus_info.school_rank:
         conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
     # Always add program type filter
+
     conditions.append({"program_type": {"$in": program_types}})
 
     # Only add exclude filter if there are IDs to exclude
@@ -40,6 +43,7 @@ def create_filter_conditions(
     if len(conditions) == 1:
         return conditions[0]
     else:
+        print("Conditions: " , conditions)
         return {"$and": conditions}
 
 
