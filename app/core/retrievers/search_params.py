@@ -25,10 +25,10 @@ def create_filter_conditions(
     if price_campus_info.languages:
         for lang in price_campus_info.languages:
             language_conditions.append({lang: {"$eq": True}})
-        conditions.append({"$or": language_conditions})
-
-    # if price_campus_info.school_name:
-    #     conditions.append({"school_name": {"$eq": price_campus_info.school_name}})
+        if len(language_conditions) == 1:
+            conditions.append(language_conditions[0])
+        else:
+            conditions.append({"$or": language_conditions})
 
     if price_campus_info.school_rank:
         conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
