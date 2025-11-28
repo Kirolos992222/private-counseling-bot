@@ -233,7 +233,7 @@ async def filter_parameters_extraction_agent(
     ).ainvoke(program_extraction_combined_prompt)
 
     # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
-    price_campus_extraction_task = deep_seek_chat_extractor.with_structured_output(
+    price_campus_extraction_task = llm_4o_mini.with_structured_output(
         PriceCampusExtraction
     ).ainvoke(price_campus_extraction_combined_prompt)
 
