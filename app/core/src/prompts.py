@@ -37,6 +37,7 @@ def preload_all_prompts():
         "relevant_docs_ids",
         "title-update-prompt",
         "ai-summarize-prompt",
+        "price_prompt_test"
         "excluded_ids_test_prompt"
     ]
 

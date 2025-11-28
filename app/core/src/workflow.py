@@ -78,6 +78,7 @@ class WorkFlow:
         user_message,
         excluded_ids: list = None,
         conversation_messages: Optional[List] = None,
+        username: str = None,
     ):
         """
         Stream user message processing through the compiled graph.
@@ -97,6 +98,15 @@ class WorkFlow:
             # Try to get current run_id from tracing context
             current_run = get_current_run_tree()
             self.current_run_id = str(current_run.id) if current_run else None
+
+            # Add username to LangSmith trace metadata if available
+            if current_run and username:
+                try:
+                    from langsmith import update_current_run
+
+                    update_current_run(metadata={"username": username})
+                except Exception as e:
+                    print(f"Warning: Failed to update LangSmith metadata: {e}")
 
             # Handle conversation messages safely
             if conversation_messages:

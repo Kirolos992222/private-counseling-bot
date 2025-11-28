@@ -48,7 +48,7 @@ class ChatService:
         result = await self.conversation_service.get_conversation(self.conversation_id)
         return result["conversation"].get("excluded_ids", [])
 
-    async def stream_chat(self, user_input: str):
+    async def stream_chat(self, user_input: str, username: str = None):
         full_response = ""
         try:
             # Get conversation messages asynchronously
@@ -56,7 +56,7 @@ class ChatService:
             excluded_ids = await self._get_excluded_ids()
 
             async for chunk in bot.stream_workflow(
-                user_input, excluded_ids, conversation_messages
+                user_input, excluded_ids, conversation_messages, username=username
             ):
                 if isinstance(chunk, str):
                     # Regular text chunk
