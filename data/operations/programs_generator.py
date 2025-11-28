@@ -496,7 +496,7 @@ def program_md_generator(
             "metadata"
         ]
 
-    with open("data/raw/new_tables.json", "r") as json_file:
+    with open("data/raw/new_tables.json", "r", encoding="utf-8") as json_file:
         schools = json.load(json_file)[0]
     # TODO: Add school logos to parent documents
     for school in schools:
@@ -513,10 +513,10 @@ def program_md_generator(
             ):
                 parent_documents[p]["program_link"] = program.get("program_link", "N/A")
 
-    with open("data/parents/parent_documents.json", "w") as json_file:
+    with open("data/parents/parent_documents.json", "w", encoding="utf-8") as json_file:
         json.dump(parent_documents, json_file, indent=4, ensure_ascii=False)
 
-    with open("data/mappings/metadata_mapping.json", "w") as json_file:
+    with open("data/mappings/metadata_mapping.json", "w", encoding="utf-8") as json_file:
         json.dump(metadata_mapping, json_file, indent=4)
 
     shutil.rmtree("data/markdown_generators/programs_mds", ignore_errors=True)

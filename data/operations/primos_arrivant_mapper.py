@@ -10,7 +10,8 @@ import pandas as pd
 import json
 import os
 from helper_functions import save_json_file
-
+import gspread
+from google.oauth2.service_account import Credentials
 
 def normalize_year(year_str):
     """
@@ -31,7 +32,7 @@ def normalize_year(year_str):
     return None
 
 
-def load_primos_arrivant_csv(csv_path):
+def load_primos_arrivant_csv():
     """
     Load and preprocess the primos arrivant CSV file.
 
@@ -41,8 +42,28 @@ def load_primos_arrivant_csv(csv_path):
     Returns:
         dict: Mapping of (school, program) -> year
     """
-    print(f"📄 Loading CSV from: {csv_path}")
-    csv = pd.read_csv(csv_path)
+        # --- Authentication with Google ---
+    scopes = ["https://www.googleapis.com/auth/spreadsheets"]
+    credentials = Credentials.from_service_account_file(
+        r"C:\Users\apder\Downloads\phonic-oxide-478015-f5-b83f121f9ad9.json",
+        scopes=scopes
+    )
+    client = gspread.authorize(credentials)
+
+    # --- Opening the Sheet ---
+    sheet_id = "1S2arFhbhGviXxN5qquDXZPrxCrjovCEqEg3lnRSvkz0"
+    sheet = client.open_by_key(sheet_id).sheet1  # first worksheet
+    values_list = sheet.get_all_values()
+    
+    # --- Convert to DataFrame ---
+    head=values_list[0]
+    values=values_list[1:]
+    for i, h in enumerate(head):
+        if h.strip() == '':
+            head[i] = f'Unnamed:{i}'
+    csv=pd.DataFrame(values,columns=head)
+    print(f"📄 Loaded {len(csv)} rows from Google Sheet")
+
 
     # Rename columns
     csv.rename(columns={csv.columns[3]: "year"}, inplace=True)
@@ -193,7 +214,7 @@ def map_primos_arrivant(
     print(f"✅ Loaded {len(programs)} programs")
 
     # Load and process CSV
-    school_program_year_map = load_primos_arrivant_csv(csv_path)
+    school_program_year_map = load_primos_arrivant_csv()
 
     # Apply mapping
     programs, stats = apply_primos_arrivant_mapping(programs, school_program_year_map)

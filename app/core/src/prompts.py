@@ -38,6 +38,7 @@ def preload_all_prompts():
         "title-update-prompt",
         "ai-summarize-prompt",
         "price_prompt_test"
+        "excluded_ids_test_prompt"
     ]
 
     logger.info("🔥 Pre-loading prompts from LangSmith...")
