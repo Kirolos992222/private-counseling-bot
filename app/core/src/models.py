@@ -116,9 +116,6 @@ class PriceCampusExtraction(BaseModel):
         default=None,
         description="True if primos_arrivant is mentioned, False otherwise",
     )
-    school_name: str | None = Field(
-        default=None, description="name of the school, null if not mentioned"
-    )
     school_rank: Optional[int] = Field(
         default=None, description="maximum school rank, null if not mentioned"
     )
