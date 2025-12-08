@@ -74,6 +74,11 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
 
     if school_rank == "un ranked":
         school_rank = 50
+    entry_levels = ["BAC","BAC1","BAC2","BAC3","BAC4","BAC5"]
+    spec_entry_levels_dict = {}
+    for entry_level in specialization.get("entry_level", []):
+            if entry_level in entry_levels:
+                spec_entry_levels_dict[entry_level] = True
 
     document = {
         "page_content": markdown_template,
@@ -90,7 +95,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
             "Mix": Mix,
             "primos_arrivant": specialization.get("primos_arrivant", False),
             "school_rank": school_rank,
-        },
+        } | spec_entry_levels_dict,
     }
     return document, markdown_template
 
