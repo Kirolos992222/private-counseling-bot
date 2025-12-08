@@ -12,12 +12,6 @@
         "reason": "program_not_found_in_school"
     },
     {
-        "school": "Ecole 89 - GA Education Group",
-        "matched_to": "Ecole 89 - GA Education Group",
-        "program": "Bachelor Cybersécurité & Hacking Éthique",
-        "reason": "program_not_found_in_school"
-    },
-    {
         "school": "ISTEC Business School",
         "matched_to": "ISTEC Business School",
         "program": "Bachelor in Management",
@@ -33,12 +27,6 @@
         "school": "ISCPA - IGENSIA Group",
         "matched_to": "ISCPA (IGENSIA Group)",
         "program": "Bachelor Production",
-        "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "emlyon Business School",
-        "matched_to": "emlyon business school",
-        "program": "Master in Finance",
         "reason": "program_not_found_in_school"
     },
     {
@@ -106,47 +94,5 @@
         "matched_to": "GBSB Global Business School",
         "program": "Master in Digital Marketing",
         "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "Universidad Europea",
-        "matched_to": "Universidad Europeaa",
-        "program": "Bachelor's Degree in Biomedicine",
-        "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "Universidad Europea",
-        "matched_to": "Universidad Europeaa",
-        "program": "Bachelor in Cybersecurity Engineering",
-        "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "EXCELIA Group",
-        "matched_to": "EXCELIA Group",
-        "program": "MSc en Entrepreneuriat et Business Innovation",
-        "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "ESIEE Paris",
-        "best_match_score": 0,
-        "program": "MSc Management of technology & Information systems",
-        "reason": "school_not_found"
-    },
-    {
-        "school": "emlyon Business School",
-        "matched_to": "emlyon business school",
-        "program": "MSc in Strategic Intelligence & Global Risks",
-        "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "emlyon Business School",
-        "matched_to": "emlyon business school",
-        "program": "MSc in Branding & Communication",
-        "reason": "program_not_found_in_school"
-    },
-    {
-        "school": "EADA Business School",
-        "best_match_score": 0,
-        "program": "Global BBA",
-        "reason": "school_not_found"
     }
 ]
