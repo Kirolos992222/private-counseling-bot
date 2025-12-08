@@ -5,12 +5,11 @@ from create_mappings import create_mappings
 from data_transformers import create_program_data
 from data_enrichers import (
     add_specializations_and_prices,
-    school_field_type_matcher,
     school_type_field_adder,
     program_mapper,
     add_campuses,
     add_language,
-    add_accreditations,
+    map_entry_level_with_programs
 )
 from rankings_formatting import add_rankings_numbers
 from specialization_extractors import create_specializations_json
@@ -19,6 +18,7 @@ from specializations_generator import specialization_md_generator
 from school_type_splitter import split_school_types
 from create_vdb import create_vectorstore
 from primos_arrivant_mapper import map_primos_arrivant
+# from entry_level_mapping import map_entry_level_with_programs
 
 
 def run_full_pipeline():
@@ -46,23 +46,23 @@ def run_full_pipeline():
     data = create_program_data(tables, mappings)
     print()
 
-    print("Step 5: Adding specializations and prices...")
+    print("Step 5: Mapping the entry levels with programs...")
+    data = map_entry_level_with_programs(data)
+    print()
+    print("Step 6: Adding specializations and prices...")
     data = add_specializations_and_prices(data)
     print()
 
-    print("step 6: Adding campuses to programs...")
+    print("step 7: Adding campuses to programs...")
     data = add_campuses(data)
     print()
 
-    print("Step 7: Adding language information to programs...")
+    print("Step 8: Adding language information to programs...")
     data = add_language(data)
     print()
 
-    print("Step 8: Matching schools with types and fields...")
-    # school_field_type_matcher(data)
-    print()
 
-    print("Step 9: Adding school types and fields to programs...")
+    print("Step 9 : Adding school types and fields to programs...")
     data = school_type_field_adder(data)
     print()
 
@@ -72,11 +72,11 @@ def run_full_pipeline():
 
     print("Step 11: Mapping primos arrivant values...")
 
-    data = map_primos_arrivant(
-        programs_json_path="data/programs/programs.json",
-        csv_path="data/raw/domain expert knowledge - Sheet1.csv",
-        output_path="data/programs/programs.json",
-    )
+    # data = map_primos_arrivant(
+    #     programs_json_path="data/programs/programs.json",
+    #     csv_path="data/raw/domain expert knowledge - Sheet1.csv",
+    #     output_path="data/programs/programs.json",
+    # )
 
     data = add_rankings_numbers(data, output_path="data/programs/programs.json")
 
