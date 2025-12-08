@@ -13,7 +13,6 @@ import re
 class WorkFlow:
 
     def __init__(self):
-        self.query_rewrite_classification_agent = query_rewrite_and_classification_agent
         self.rewrite_query_agent = rewrite_query_agent
         self.general_question_agent = general_question_agent
         self.sg_bot_agent = sg_bot_agent
@@ -135,8 +134,8 @@ class WorkFlow:
             line_buffer = ""
             in_school_logo_line = False
             inside_program_section = False
-            preamble_buffer = ""    
-            marker = "----program start----"         
+            preamble_buffer = ""
+            marker = "----program start----"
 
             # Stream events from whichever node executes based on routing
             async for event in self.graph.astream_events(initial_state, version="v1"):
@@ -172,16 +171,20 @@ class WorkFlow:
                                     else:
 
                                         yield marker + "\n"
-                                        after_marker = preamble_buffer[idx + len(marker) :]
+                                        after_marker = preamble_buffer[
+                                            idx + len(marker) :
+                                        ]
                                         line_buffer += after_marker
                                         preamble_buffer = ""
                                         inside_program_section = True
 
-
                                 if inside_program_section:
                                     line_buffer += chunk.content
 
-                                    if "school logo" in line_buffer.lower() and not in_school_logo_line:
+                                    if (
+                                        "school logo" in line_buffer.lower()
+                                        and not in_school_logo_line
+                                    ):
                                         in_school_logo_line = True
 
                                     # If we're in a school logo line and hit newline, extract it
@@ -189,11 +192,16 @@ class WorkFlow:
                                         import re
 
                                         match = re.search(
-                                            r"school logo\s*:\s*(https?://[^\s\n]+)", line_buffer, re.IGNORECASE
+                                            r"school logo\s*:\s*(https?://[^\s\n]+)",
+                                            line_buffer,
+                                            re.IGNORECASE,
                                         )
                                         if match:
                                             school_logo_url = match.group(1)
-                                            logo_metadata = {"type": "school_logo", "school_logo": school_logo_url}
+                                            logo_metadata = {
+                                                "type": "school_logo",
+                                                "school_logo": school_logo_url,
+                                            }
                                             yield logo_metadata
                                             yield json.dumps(logo_metadata) + "\n"
 
@@ -202,15 +210,23 @@ class WorkFlow:
                                         in_school_logo_line = False
 
                                     # Check for program link lines and extract them
-                                    elif "program link" in line_buffer.lower() and "\n" in line_buffer:
+                                    elif (
+                                        "program link" in line_buffer.lower()
+                                        and "\n" in line_buffer
+                                    ):
                                         import re
 
                                         match = re.search(
-                                            r"program link\s*:\s*(https?://[^\s\n]+)", line_buffer, re.IGNORECASE
+                                            r"program link\s*:\s*(https?://[^\s\n]+)",
+                                            line_buffer,
+                                            re.IGNORECASE,
                                         )
                                         if match:
                                             program_link_url = match.group(1)
-                                            program_metadata = {"type": "program_link", "program_link": program_link_url}
+                                            program_metadata = {
+                                                "type": "program_link",
+                                                "program_link": program_link_url,
+                                            }
                                             yield program_metadata
                                             yield json.dumps(program_metadata) + "\n"
 
