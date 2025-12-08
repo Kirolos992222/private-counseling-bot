@@ -395,3 +395,46 @@ def program_mapper(data):
     save_json_file("data/programs/programs.json", data)
     print("✅ Classified programs, saved to programs/programs.json")
     return data
+
+
+def map_entry_level_with_programs(data):
+    years_list = ['year_1','year_2', 'year_3', 'year_4', 'year_5']
+    seen_programs = {}  # To track unique school-program combinations
+
+    for program in data:
+        school_name = program['school']
+        program_name = program['program']
+        key = (school_name, program_name)
+        
+        # Initialize entry levels set for this program if not seen before
+        if key not in seen_programs:
+            seen_programs[key] = set()
+        
+        for year in program['year_details']:
+            if year in years_list:
+                for intake in program['year_details'][year]:
+                    if 'program_intake' in intake and intake['program_intake'] is not None:
+                        if 'entry_level' in intake:
+                            entry_level = intake['entry_level']
+                            
+                            if isinstance(entry_level, list):
+                                for level in entry_level:
+                                    if level is not None:
+                                        seen_programs[key].add(level)
+                            else:
+                                if entry_level is not None:
+                                    seen_programs[key].add(entry_level)
+
+    # Create a lookup dictionary for O(1) access
+    entry_levels_lookup = {
+        key: list(entry_levels) for key, entry_levels in seen_programs.items()
+    }
+
+    # Add entry_levels to each program
+    for program in data:
+        key = (program['school'], program['program'])
+        program['entry_levels'] = entry_levels_lookup.get(key, [])
+
+    save_json_file("data/programs/programs.json", data)
+    print("✅ Added entry levels, saved to programs/programs.json")
+    return data
