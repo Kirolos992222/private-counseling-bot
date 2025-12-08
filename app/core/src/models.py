@@ -18,6 +18,7 @@ class State(TypedDict):
     retriever_intent: str | None
     price_campus_info: dict | None
     suggestion: str | None
+    entry_level: List[str] | None
     rules_prompt: str | None
     response_type: (
         str | None
@@ -126,4 +127,11 @@ class TopProgramIDs(BaseModel):
 
     top_ids: List[str] = Field(
         ..., description="List of program IDs ranked by relevance (most relevant first)"
+    )
+
+class EntryLevelPromptOutput(BaseModel):
+    """Entry level prompt output"""
+
+    entry_level: List[str] = Field(
+        ..., description="Entry level information extracted from the query"
     )

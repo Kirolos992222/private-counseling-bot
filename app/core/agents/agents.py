@@ -91,8 +91,6 @@ async def query_classification_agent(state: State) -> dict:
     rewritten_query = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    # formatted_hist = convert_db_messages_to_langchain(chat_history)
-
     # ✅ Use fastest model for classification (Gemini Flash instead of DeepSeek)
     classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
 
@@ -110,39 +108,6 @@ async def query_classification_agent(state: State) -> dict:
         return {"question_category": "general"}
 
 
-async def query_rewrite_and_classification_agent(state: State) -> dict:
-    user_input = state.get("query", "")
-    chat_history = state.get("messages", [])
-    classifier_llm = llm_grok.with_structured_output(FiveWayQueryClassifier)
-    rewrite_prompt = pull_prompt_from_langsmith("rewritten-query-prompt")
-    classification_prompt = pull_prompt_from_langsmith("query-classifier-prompt")
-    combined_rewite_query_prompt = rewrite_prompt.format_messages(
-        user_input=user_input, chat_history=chat_history
-    )
-    combined_classification_prompt = classification_prompt.format_messages(
-        user_input=user_input, chat_history=chat_history
-    )
-    rewritten_query_task = llm_grok.ainvoke(combined_rewite_query_prompt)
-    classification_task = classifier_llm.ainvoke(combined_classification_prompt)
-    rewritten_query, classification_result = await asyncio.gather(
-        rewritten_query_task, classification_task, return_exceptions=True
-    )
-    combined_result = {}
-
-    for name, result in {
-        "rewritten_query": {"rewritten_query": rewritten_query.content},
-        "classification_result": {
-            "classification_result": classification_result.question_category
-        },
-    }.items():
-
-        if isinstance(result, Exception):
-            logger.error(f"{name} failed: {result}")
-        elif result:
-            combined_result.update(result)
-    return combined_result
-
-
 async def general_question_agent(state: State) -> str:
     """
     Handle general questions by providing a logical response.
@@ -150,8 +115,6 @@ async def general_question_agent(state: State) -> str:
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
-    # formatted_hist = convert_db_messages_to_langchain(chat_history)
-    print(chat_history)
     prompt = pull_prompt_from_langsmith("general-question-prompt")
     combined_prompt = prompt.format_messages(
         user_input=user_input, chat_history=chat_history
@@ -170,7 +133,6 @@ async def follow_up_agent(state: State) -> dict:
     """
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
-    # formatted_hist = convert_db_messages_to_langchain(chat_history)
     prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
     combined_prompt = prompt.format_messages(
         user_input=user_input, chat_history=chat_history
@@ -212,44 +174,51 @@ async def filter_parameters_extraction_agent(
     """
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
-    # formatted_hist = convert_db_messages_to_langchain(chat_history)
-    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
-    retriever_selection_prompt = pull_prompt_from_langsmith(
-        "retriever-selection-prompt"
-    )
-    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_prompt_test")
 
-    program_extraction_combined_prompt = program_extraction_prompt.format_messages(
-        user_input=user_input
-    )
+    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_prompt_test")
     price_campus_extraction_combined_prompt = (
         price_campus_extraction_prompt.format_messages(user_input=user_input)
     )
-    retriever_selection_combined_prompt = retriever_selection_prompt.format_messages(
-        user_input=user_input, chat_history=chat_history
-    )
-
-    program_extraction_task = llm_4o_mini.with_structured_output(
-        ProgramExtractionOutput
-    ).ainvoke(program_extraction_combined_prompt)
-
-    # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
     price_campus_extraction_task = llm_4o_mini.with_structured_output(
         PriceCampusExtraction
     ).ainvoke(price_campus_extraction_combined_prompt)
 
+    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
+    program_extraction_combined_prompt = program_extraction_prompt.format_messages(
+        user_input=user_input
+    )
+    program_extraction_task = llm_4o_mini.with_structured_output(
+        ProgramExtractionOutput
+    ).ainvoke(program_extraction_combined_prompt)
+
+    retriever_selection_prompt = pull_prompt_from_langsmith(
+        "retriever-selection-prompt"
+    )
+    retriever_selection_combined_prompt = retriever_selection_prompt.format_messages(
+        user_input=user_input, chat_history=chat_history
+    )
     retriever_selection_task = llm_google_flash.with_structured_output(
         RetrieverIntentOutput
     ).ainvoke(retriever_selection_combined_prompt)
+
+    entry_level = pull_prompt_from_langsmith("entry-level-prompt")
+    entry_level_prompt = entry_level.format_messages(user_input=user_input)
+    entry_level_task = llm_4o_mini.with_structured_output(
+        EntryLevelPromptOutput
+    ).ainvoke(entry_level_prompt)
+
+    # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
 
     (
         program_result,
         price_campus_result,
         retriever_result,
+        entry_level_result,
     ) = await asyncio.gather(
         program_extraction_task,
         price_campus_extraction_task,
         retriever_selection_task,
+        entry_level_task,
         return_exceptions=False,
     )
 
@@ -259,6 +228,7 @@ async def filter_parameters_extraction_agent(
         "program_type": {"program_type": program_result.program_type},
         "price_campus_info": {"price_campus_info": price_campus_result},
         "retriever_intent": {"retriever_intent": retriever_result.retriever_intent},
+        "entry_level": {"entry_level": entry_level_result.entry_level},
     }.items():
 
         if isinstance(result, Exception):
@@ -287,6 +257,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         program_type = state.get("program_type", [])
         excluded_ids = state.get("excluded_ids", [])
         price_campus_info = state.get("price_campus_info")
+        entry_level = state.get("entry_level", [])
 
         # Retrieve 45 candidates (broad recall)
         k = 14
@@ -300,7 +271,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         retriever = get_cached_child_parent_retriever()
 
         search_params = child_parent_retriever_search_params(
-            program_type, k, excluded_ids, price_campus_info, exclude
+            program_type, k, excluded_ids, price_campus_info, entry_level, exclude
         )
 
         results = retriever.multiple_invoke(
@@ -325,10 +296,7 @@ async def sg_bot_agent(state: State) -> dict:
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
     content = state.get("content")
-    rules = state.get("rules_prompt", "")  # TODO: integrate rules
-    suggest = state.get("suggestion", "")
     formatted_content = format_content(content)
-    # formatted_hist = convert_db_messages_to_langchain(chat_history)
 
     prompt = pull_prompt_from_langsmith("excluded_ids_test_prompt")
 
@@ -336,8 +304,6 @@ async def sg_bot_agent(state: State) -> dict:
         user_input=user_input,
         chat_history=chat_history,
         content=formatted_content,
-        rules=rules,
-        suggestion=suggest,
     )
     try:
         full_response = await streaming_helper.stream_llm_response(
@@ -345,36 +311,16 @@ async def sg_bot_agent(state: State) -> dict:
             combined_prompt,
             config={"run_name": "SG Bot Query", "metadata": {"user_query": user_input}},
         )
-        
+
         program_ids = re.findall(r"Program Id:\s*(\d+)", full_response)
         program_ids = [int(pid) for pid in program_ids]
         print(program_ids)
-        return {"response": full_response,"excluded_ids":program_ids}
+        return {"response": full_response, "excluded_ids": program_ids}
 
     except Exception as e:
         print(f"❌ Error in sg_bot_agent: {e}")
         # Return a fallback response instead of None
         return {
             "response": "I apologize, but I'm experiencing technical difficulties. Please try rephrasing your question or contact support if the issue persists.",
-            "excluded_ids": []
+            "excluded_ids": [],
         }
-
-
-# def relevant_docs_agent(state: State) -> dict:
-#     """
-#     Extract relevant document IDs from response.
-#     Uses optimized DeepSeek with reduced tokens for faster extraction.
-#     """
-#     content = state.get("content", [])
-#     response = state.get("response", "")
-
-#     # ✅ Use optimized DeepSeek with 512 tokens (faster extraction)
-#     classifier_llm = deep_seek_chat_extractor.with_structured_output(
-#         DocumentMatchResponse
-#     )
-
-#     prompt = pull_prompt_from_langsmith("relevant_docs_ids")
-#     combined_prompt = prompt.format_messages(response=response, documents=content)
-
-#     response = classifier_llm.invoke(combined_prompt).matched_ids
-#     return {"excluded_ids": response}
