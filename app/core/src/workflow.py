@@ -7,6 +7,7 @@ from langsmith.run_helpers import get_current_run_tree
 from typing import Optional, List
 from utils.formatting_utils import convert_db_messages_to_langchain
 import json
+import re
 
 
 class WorkFlow:
@@ -133,6 +134,9 @@ class WorkFlow:
             # Buffer for detecting school logo lines
             line_buffer = ""
             in_school_logo_line = False
+            inside_program_section = False
+            preamble_buffer = ""    
+            marker = "----program start----"         
 
             # Stream events from whichever node executes based on routing
             async for event in self.graph.astream_events(initial_state, version="v1"):
@@ -158,90 +162,70 @@ class WorkFlow:
                         chunk = event["data"]["chunk"]
                         if hasattr(chunk, "content") and chunk.content:
                             content_yielded = True
-
-                            # For programs response type, detect and extract school logos and program links
                             if self.response_type == "programs":
-                                # Add chunk to line buffer
-                                line_buffer += chunk.content
+                                if not inside_program_section:
+                                    preamble_buffer += chunk.content
 
-                                # Check if we're starting a school logo line (case insensitive)
-                                if (
-                                    "school logo" in line_buffer.lower()
-                                    and not in_school_logo_line
-                                ):
-                                    in_school_logo_line = True
+                                    idx = preamble_buffer.find(marker)
+                                    if idx == -1:
+                                        yield chunk.content
+                                    else:
 
-                                # If we're in a school logo line and hit newline, extract it
-                                if in_school_logo_line and "\n" in line_buffer:
-                                    # Extract the school logo URL (case insensitive)
-                                    import re
+                                        yield marker + "\n"
+                                        after_marker = preamble_buffer[idx + len(marker) :]
+                                        line_buffer += after_marker
+                                        preamble_buffer = ""
+                                        inside_program_section = True
 
-                                    match = re.search(
-                                        r"school logo\s*:\s*(https?://[^\s\n]+)",
-                                        line_buffer,
-                                        re.IGNORECASE,
-                                    )
-                                    if match:
-                                        school_logo_url = match.group(1)
 
-                                        # Yield school logo as metadata event
-                                        logo_metadata = {
-                                            "type": "school_logo",
-                                            "school_logo": school_logo_url,
-                                        }
-                                        yield logo_metadata
-                                        yield json.dumps(
-                                            {
-                                                "type": "school_logo",
-                                                "school_logo": school_logo_url,
-                                            }
-                                        ) + "\n"
+                                if inside_program_section:
+                                    line_buffer += chunk.content
 
-                                    # Clear the line buffer (don't yield the school logo line as text)
-                                    line_buffer = ""
-                                    in_school_logo_line = False
+                                    if "school logo" in line_buffer.lower() and not in_school_logo_line:
+                                        in_school_logo_line = True
 
-                                # Check for program link lines and extract them
-                                elif (
-                                    "program link" in line_buffer.lower()
-                                    and "\n" in line_buffer
-                                ):
-                                    # Extract the program link URL (case insensitive)
-                                    import re
+                                    # If we're in a school logo line and hit newline, extract it
+                                    if in_school_logo_line and "\n" in line_buffer:
+                                        import re
 
-                                    match = re.search(
-                                        r"program link\s*:\s*(https?://[^\s\n]+)",
-                                        line_buffer,
-                                        re.IGNORECASE,
-                                    )
-                                    if match:
-                                        program_link_url = match.group(1)
+                                        match = re.search(
+                                            r"school logo\s*:\s*(https?://[^\s\n]+)", line_buffer, re.IGNORECASE
+                                        )
+                                        if match:
+                                            school_logo_url = match.group(1)
+                                            logo_metadata = {"type": "school_logo", "school_logo": school_logo_url}
+                                            yield logo_metadata
+                                            yield json.dumps(logo_metadata) + "\n"
 
-                                        # Yield program link as metadata event
-                                        program_metadata = {
-                                            "type": "program_link",
-                                            "program_link": program_link_url,
-                                        }
-                                        yield program_metadata
-                                        yield json.dumps(
-                                            {
-                                                "type": "program_link",
-                                                "program_link": program_link_url,
-                                            }
-                                        ) + "\n"
+                                        # Clear the line buffer (don't yield the school logo line as text)
+                                        line_buffer = ""
+                                        in_school_logo_line = False
 
-                                    # Clear the line buffer (don't yield the program link line as text)
-                                    line_buffer = ""
+                                    # Check for program link lines and extract them
+                                    elif "program link" in line_buffer.lower() and "\n" in line_buffer:
+                                        import re
 
-                                # If we're NOT in a school logo line and no special line detected, yield buffered text when we hit a newline
-                                elif (
-                                    not in_school_logo_line
-                                    and "program link" not in line_buffer.lower()
-                                    and "\n" in line_buffer
-                                ):
-                                    # Yield the buffered content
-                                    yield line_buffer
-                                    line_buffer = ""
+                                        match = re.search(
+                                            r"program link\s*:\s*(https?://[^\s\n]+)", line_buffer, re.IGNORECASE
+                                        )
+                                        if match:
+                                            program_link_url = match.group(1)
+                                            program_metadata = {"type": "program_link", "program_link": program_link_url}
+                                            yield program_metadata
+                                            yield json.dumps(program_metadata) + "\n"
+
+                                        # Clear the line buffer
+                                        line_buffer = ""
+
+                                    # If we're NOT in a school logo line and no special line detected, yield buffered text when we hit a newline
+                                    elif (
+                                        not in_school_logo_line
+                                        and "program link" not in line_buffer.lower()
+                                        and "\n" in line_buffer
+                                    ):
+                                        # Yield the buffered content (program textual lines)
+                                        yield line_buffer
+                                        line_buffer = ""
                             else:
                                 # For non-program responses, stream normally
                                 yield chunk.content

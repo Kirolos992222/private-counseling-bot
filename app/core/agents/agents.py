@@ -217,7 +217,7 @@ async def filter_parameters_extraction_agent(
     retriever_selection_prompt = pull_prompt_from_langsmith(
         "retriever-selection-prompt"
     )
-    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_campus_prompt")
+    price_campus_extraction_prompt = pull_prompt_from_langsmith("price_prompt_test")
 
     program_extraction_combined_prompt = program_extraction_prompt.format_messages(
         user_input=user_input
@@ -234,7 +234,7 @@ async def filter_parameters_extraction_agent(
     ).ainvoke(program_extraction_combined_prompt)
 
     # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
-    price_campus_extraction_task = deep_seek_chat_extractor.with_structured_output(
+    price_campus_extraction_task = llm_4o_mini.with_structured_output(
         PriceCampusExtraction
     ).ainvoke(price_campus_extraction_combined_prompt)
 
