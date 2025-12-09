@@ -107,35 +107,6 @@ def add_campuses(data):
     print("✅ Added campuses, saved to programs/programs.json")
     return data
 
-def add_accreditations(data):
-    """
-    Add accreditation information to each program.
-    """
-    for entry in data:
-        # Set to store unique campuses
-        all_accreditations = set()
-        
-        # Access year data from year_details structure
-        year_details = entry.get("year_details", {})
-        print(year_details)
-        for year_key in ["year_1", "year_2", "year_3", "year_4", "year_5"]:
-            if year_key in year_details:
-                for year_data in year_details[year_key]:
-                    if isinstance(year_data, dict) and "accreditations" in year_data:
-                        accreditation_list = year_data["accreditations"]
-                        if isinstance(accreditation_list, list):
-                            # Add all accreditations from this year_data to the set
-                            for accreditation in accreditation_list:
-                                if accreditation and accreditation.strip():  # Only add non-empty accreditations
-                                    all_accreditations.add(accreditation.strip())
-
-        # Convert set to sorted list and add to entry
-        entry["accreditations"] = sorted(list(all_accreditations)) if all_accreditations else []
-
-    save_json_file("data/programs/programs.json", data)
-    print("✅ Added accreditations, saved to programs/programs.json")
-    return data
-
 
 def add_language(data):
     """
@@ -437,4 +408,15 @@ def map_entry_level_with_programs(data):
 
     save_json_file("data/programs/programs.json", data)
     print("✅ Added entry levels, saved to programs/programs.json")
+
+    return data
+
+def new_program_type(data):
+    for program in data:
+        if program['program_type'] == "MSc" or program['program_type'] == "Mastère" or program['program_type'] == "Master" or program['program_type'] == "Mastère Spécialisé®":
+            program['new_program_type'] = "Master"
+        else:
+            program['new_program_type'] = program['program_type']
+    save_json_file("data/programs/programs.json", data)
+    print("✅ Added new program types, saved to programs/programs.json")
     return data

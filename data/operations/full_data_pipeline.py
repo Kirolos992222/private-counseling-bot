@@ -5,6 +5,7 @@ from create_mappings import create_mappings
 from data_transformers import create_program_data
 from data_enrichers import (
     add_specializations_and_prices,
+    new_program_type,
     school_type_field_adder,
     program_mapper,
     add_campuses,
@@ -17,8 +18,7 @@ from programs_generator import program_md_generator
 from specializations_generator import specialization_md_generator
 from school_type_splitter import split_school_types
 from create_vdb import create_vectorstore
-from primos_arrivant_mapper import map_primos_arrivant
-# from entry_level_mapping import map_entry_level_with_programs
+# from primos_arrivant_mapper import map_primos_arrivant
 
 
 def run_full_pipeline():
@@ -49,28 +49,34 @@ def run_full_pipeline():
     print("Step 5: Mapping the entry levels with programs...")
     data = map_entry_level_with_programs(data)
     print()
-    print("Step 6: Adding specializations and prices...")
+
+    print("Step 7: Adding specializations and prices...")
     data = add_specializations_and_prices(data)
     print()
 
-    print("step 7: Adding campuses to programs...")
+    print("Step 8: Adding campuses to programs...")
     data = add_campuses(data)
     print()
 
-    print("Step 8: Adding language information to programs...")
+    print("Step 9: Adding language information to programs...")
     data = add_language(data)
     print()
 
 
-    print("Step 9 : Adding school types and fields to programs...")
+    print("Step 10: Adding school types and fields to programs...")
     data = school_type_field_adder(data)
     print()
 
-    print("Step 10: Classifying programs and applying business rules...")
+    print("Step 11: Classifying programs and applying business rules...")
     data = program_mapper(data)
     print()
 
-    print("Step 11: Mapping primos arrivant values...")
+    print("Step 6:Adding new program types based on existing types...")
+    data = new_program_type(data)
+    print()
+
+
+    print("Step 12: Mapping primos arrivant values...")
 
     # data = map_primos_arrivant(
     #     programs_json_path="data/programs/programs.json",
@@ -97,15 +103,15 @@ def run_full_pipeline():
     print(f"Generated specializations markdowns")
     print("=" * 60 + "\n")
 
-    print("Step 12: Splitting programs by school type...")
+    print("Step 13: Splitting programs by school type...")
     split_school_types()
     print("Programs split into GE and ES")
     print("=" * 60 + "\n")
 
-    print("Step 13: Cleaning up old vector store...")
+    print("Step 14: Cleaning up old vector store...")
     shutil.rmtree("data/vector_store/combined_collections", ignore_errors=True)
 
-    print("Step 14: Creating vector database...")
+    print("Step 15: Creating vector database...")
     ge_coll, es_coll, spec_coll = create_vectorstore(
         persist_directory="data/vector_store/combined_collections"
     )

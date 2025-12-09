@@ -20,6 +20,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
     program = specialization.get("program")
     program_id = specialization.get("program_id")
     program_type = specialization.get("program_type")
+    new_program_type = specialization.get("new_program_type", "N/A")
     year = specialization.get("year")
     intake = specialization.get("intake")
     campus = specialization.get("campus")
@@ -95,6 +96,7 @@ def create_document(specialization: Dict[str, Any]) -> Tuple[Dict[str, Any], str
             "Mix": Mix,
             "primos_arrivant": specialization.get("primos_arrivant", False),
             "school_rank": school_rank,
+            "new_program_type": new_program_type,
         } | spec_entry_levels_dict,
     }
     return document, markdown_template
@@ -110,6 +112,11 @@ def specialization_md_generator(
     markdowns = []
 
     for specialization in specializations:
+        if specialization['program_type'] == "MSc" or specialization['program_type'] == "Mastère" or specialization['program_type'] == "Master" or specialization['program_type'] == "Mastère Spécialisé®":
+            specialization['new_program_type'] = "Master"
+        else:
+            specialization['new_program_type'] = specialization['program_type']
+
         document, markdown_template = create_document(specialization)
         documents.append(document)
         markdowns.append(markdown_template)
