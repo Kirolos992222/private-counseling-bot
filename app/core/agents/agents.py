@@ -94,7 +94,7 @@ async def query_classification_agent(state: State) -> dict:
     # ✅ Use fastest model for classification (Gemini Flash instead of DeepSeek)
     classifier_llm = deep_seek_chat.with_structured_output(FiveWayQueryClassifier)
 
-    prompt = pull_prompt_from_langsmith("query-classifier-prompt")
+    prompt = pull_prompt_from_langsmith("query-classifier-prompt-test")
     combined_prompt = prompt.format_messages(
         rewritten_query=rewritten_query, chat_history=chat_history
     )
@@ -133,7 +133,7 @@ async def follow_up_agent(state: State) -> dict:
     """
     user_input = state.get("rewritten_query")
     chat_history = state.get("messages")
-    prompt = pull_prompt_from_langsmith("follow-up-questions-prompt")
+    prompt = pull_prompt_from_langsmith("follow-up-questions-prompt-test")
     combined_prompt = prompt.format_messages(
         user_input=user_input, chat_history=chat_history
     )
@@ -183,12 +183,12 @@ async def filter_parameters_extraction_agent(
         PriceCampusExtraction
     ).ainvoke(price_campus_extraction_combined_prompt)
 
-    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-prompt")
+    program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-promopt-test") # TODO: test new prompt
     program_extraction_combined_prompt = program_extraction_prompt.format_messages(
         user_input=user_input
     )
     program_extraction_task = llm_4o_mini.with_structured_output(
-        ProgramExtractionOutput
+        ProgramExtractionOutputV2
     ).ainvoke(program_extraction_combined_prompt)
 
     retriever_selection_prompt = pull_prompt_from_langsmith(
@@ -298,7 +298,7 @@ async def sg_bot_agent(state: State) -> dict:
     content = state.get("content")
     formatted_content = format_content(content)
 
-    prompt = pull_prompt_from_langsmith("excluded_ids_test_prompt")
+    prompt = pull_prompt_from_langsmith("system-prompt-test")
 
     combined_prompt = prompt.format_messages(
         user_input=user_input,

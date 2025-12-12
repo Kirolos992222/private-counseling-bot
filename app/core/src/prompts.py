@@ -32,13 +32,16 @@ def preload_all_prompts():
         "rules-agent-prompt",
         "program-extraction-prompt",
         "retriever-selection-prompt",
-        "price_campus_prompt",
-        "new_system_prompt",
-        "relevant_docs_ids",
         "title-update-prompt",
         "ai-summarize-prompt",
         "price_prompt_test",
-        "excluded_ids_test_prompt"
+        "excluded_ids_test_prompt",
+        "entry-level-prompt",
+        "program-extraction-promopt-test",
+        "system-prompt-test",
+        "query-classifier-prompt-test",
+        "follow-up-questions-prompt-test"
+        ""
     ]
 
     logger.info("🔥 Pre-loading prompts from LangSmith...")

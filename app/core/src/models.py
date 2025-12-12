@@ -90,6 +90,39 @@ class ProgramExtractionOutput(BaseModel):
         description="List of program types",
     )
 
+class ProgramExtractionOutputV2(BaseModel):
+    program_type: List[
+        Literal[
+            "PGE",
+            "BTS",
+            "BBA",
+            "MIM",
+            "MBA",
+            "Other",
+            "Bachelor",
+            "Cycle prépa",
+            "Cycle d'Ingénieur",
+            "Cycle Préparatoire",
+            "Programme d'Ingénieur",
+            "Master"
+        ]
+    ] = Field(
+        default=[
+            "PGE",
+            "BTS",
+            "BBA",
+            "MIM",
+            "MBA",
+            "Other",
+            "Bachelor",
+            "Cycle prépa",
+            "Cycle d'Ingénieur",
+            "Cycle Préparatoire",
+            "Programme d'Ingénieur",
+            "Master"
+        ],
+        description="List of program types",
+    )
 
 class RetrieverIntentOutput(BaseModel):
     retriever_intent: Literal["REPEAT", "NEW"] = Field(

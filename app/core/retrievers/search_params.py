@@ -44,7 +44,7 @@ def create_filter_conditions(
         conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
     # Always add program type filter
 
-    conditions.append({"program_type": {"$in": program_types}})
+    conditions.append({"new_program_type": {"$in": program_types}})
 
     # Only add exclude filter if there are IDs to exclude
     if exclude_ids_list and len(exclude_ids_list) > 0 and exclude:
