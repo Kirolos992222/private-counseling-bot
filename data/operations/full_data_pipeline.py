@@ -18,7 +18,7 @@ from programs_generator import program_md_generator
 from specializations_generator import specialization_md_generator
 from school_type_splitter import split_school_types
 from create_vdb import create_vectorstore
-from primos_arrivant_mapper import map_primos_arrivant
+# from primos_arrivant_mapper import map_primos_arrivant
 
 
 def run_full_pipeline():
