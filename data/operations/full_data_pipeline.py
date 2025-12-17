@@ -30,11 +30,11 @@ def run_full_pipeline():
     print("=" * 60 + "\n")
 
     print("Step 1: Fetching data from API...")
-    fetch_and_save_filtered_data(output_path="data/raw/new_tables.json")
+    fetch_and_save_filtered_data(output_path="../raw/new_tables.json")
     print()
 
     print("Step 2: Loading tables...")
-    tables = load_tables("data/raw/new_tables.json")
+    tables = load_tables("../raw/new_tables.json")
     print()
 
     print("Step 3: Creating mappings...")
