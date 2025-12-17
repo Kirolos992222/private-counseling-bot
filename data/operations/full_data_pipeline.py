@@ -72,11 +72,11 @@ def run_full_pipeline():
 
     print("Step 11: Mapping primos arrivant values...")
 
-    data = map_primos_arrivant(
-        programs_json_path="data/programs/programs.json",
-        csv_path="data/raw/domain expert knowledge - Sheet1.csv",
-        output_path="data/programs/programs.json",
-    )
+   #  data = map_primos_arrivant(
+   #      programs_json_path="data/programs/programs.json",
+   #      csv_path="data/raw/domain expert knowledge - Sheet1.csv",
+   #      output_path="data/programs/programs.json",
+   # )
 
     data = add_rankings_numbers(data, output_path="data/programs/programs.json")
 
