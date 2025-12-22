@@ -1,1 +1,7 @@
 chroma_langchain_db/** filter=lfs diff=lfs merge=lfs -text
+
+*.bin binary
+*.sqlite3 binary
+
+data/vector_store/**/*.bin merge=ours
+data/vector_store/**/*.sqlite3 merge=ours
