@@ -26,6 +26,10 @@ The system leverages state-of-the-art natural language processing to understand 
 - 🎨 **User-friendly Interface**: Simple web GUI for easy interaction
 
 
+## Where to Start
+
+The **Student Gator Counselling Bot** is only accessible through the **CRM page** (internal tool). This ensures secure access and proper integration with the existing student management system. You'll need to access the CRM interface to interact with the counselling bot.
+
 ## overview on the architecture
 
 The project consists of several components:
@@ -77,7 +81,7 @@ login using the AI-team account in github (ask for credentials)
 clone this [repo](https://github.com/SG-FRONT-END/StudentGator.git) if it's not already cloned 
 
 ```bash
-git clone [repo](https://github.com/SG-FRONT-END/StudentGator.git)
+git clone https://github.com/SG-FRONT-END/StudentGator.git
 ```
 navigate to 
 
@@ -92,37 +96,6 @@ git pull
 npm run ng s
 ```
 ---
-
-## Where to Start
-
-The **Student Gator Counselling Bot** is only accessible through the **CRM page** (internal tool). This ensures secure access and proper integration with the existing student management system. You'll need to access the CRM interface to interact with the counselling bot.
-
----
-
-This command will:
-- Start the ChromaDB container for vector embeddings
-- Start the MongoDB container for data persistence
-- Start the application container
-
-#### Step 2: Run FastAPI Server
-
-Start the FastAPI backend server:
-
-```bash
-uvicorn integration.fastapi_server:app --reload --host 0.0.0.0 --port 8000
-# Make sure port number is same as configured in frontend
-```
-
-#### Step 3: (Optional) Open GUI
-
-If you need to access the web interface directly:
-
-Open another terminal and run:
-```bash
-python -m http.server 3000
-```
-
-Then navigate to `http://localhost:3000` in your browser.
 
 #### Verify Setup
 
