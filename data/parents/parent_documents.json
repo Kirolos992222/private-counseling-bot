@@ -34293,7 +34293,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 7500.0,
+                    "price": 12000.0,
                     "duration": 3.0,
                     "entry_level": [
                         "BAC"
@@ -34309,7 +34309,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 12000.0,
+                    "price": 8000.0,
                     "duration": 3.0,
                     "entry_level": [
                         "BAC"
@@ -34345,7 +34345,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 7500.0,
+                    "price": 12000.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC1"
@@ -34361,7 +34361,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 12000.0,
+                    "price": 8000.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC1"
@@ -34379,7 +34379,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 7500.0,
+                    "price": 12000.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC2"
@@ -34395,7 +34395,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 12000.0,
+                    "price": 8000.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC2"
@@ -34412,8 +34412,8 @@
             "Management des métiers de la distribution",
             "Management des métiers de la gastronomie"
         ],
-        "price_range": "€7500-€12000",
-        "price_average": 9750.0,
+        "price_range": "€8000-€12000",
+        "price_average": 10000.0,
         "campuses": [
             "Rouen"
         ],
@@ -34447,7 +34447,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 14200.0,
+                    "price": 14000.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC2"
@@ -34467,7 +34467,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 14200.0,
+                    "price": 14000.0,
                     "duration": 3.0,
                     "entry_level": [
                         "BAC1"
@@ -34486,7 +34486,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 14200.0,
+                    "price": 14000.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC3"
@@ -34506,7 +34506,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 14200.0,
+                    "price": 14000.0,
                     "duration": 4.0,
                     "entry_level": [
                         "BAC"
@@ -34520,8 +34520,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€14200",
-        "price_average": 14200.0,
+        "price_range": "€14000",
+        "price_average": 14000.0,
         "campuses": [
             "Paris",
             "Reims",
@@ -34558,7 +34558,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 11200.0,
+                    "price": 11500.0,
                     "duration": 5.0,
                     "entry_level": [
                         "BAC"
@@ -34570,24 +34570,6 @@
                     "primos_arrivant": ""
                 }
             ],
-            "year_4": [
-                {
-                    "program_intake": "Fall",
-                    "campus": [
-                        "Reims"
-                    ],
-                    "price": 11200.0,
-                    "duration": 2.0,
-                    "entry_level": [
-                        "BAC3"
-                    ],
-                    "alternance": "Not_Available",
-                    "live_in_eu": "No",
-                    "not_live_in_eu": "No",
-                    "intake_language": "English",
-                    "primos_arrivant": ""
-                }
-            ],
             "year_2": [
                 {
                     "program_intake": null,
@@ -34596,7 +34578,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 11200.0,
+                    "price": 11500.0,
                     "duration": 4.0,
                     "entry_level": [
                         "BAC1"
@@ -34614,10 +34596,28 @@
                     "campus": [
                         "Reims"
                     ],
-                    "price": 11200.0,
+                    "price": 11500.0,
                     "duration": 3.0,
                     "entry_level": [
                         "BAC2"
+                    ],
+                    "alternance": "Not_Available",
+                    "live_in_eu": "No",
+                    "not_live_in_eu": "No",
+                    "intake_language": "English",
+                    "primos_arrivant": ""
+                }
+            ],
+            "year_4": [
+                {
+                    "program_intake": "Fall",
+                    "campus": [
+                        "Reims"
+                    ],
+                    "price": 11500.0,
+                    "duration": 2.0,
+                    "entry_level": [
+                        "BAC3"
                     ],
                     "alternance": "Not_Available",
                     "live_in_eu": "No",
@@ -34632,7 +34632,7 @@
                     "campus": [
                         "Reims"
                     ],
-                    "price": 11200.0,
+                    "price": 11500.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -34646,8 +34646,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€11200",
-        "price_average": 11200.0,
+        "price_range": "€11500",
+        "price_average": 11500.0,
         "campuses": [
             "Paris",
             "Reims",
@@ -34677,59 +34677,6 @@
         "program_id": 330,
         "primos_arrivant": "",
         "year_details": {
-            "year_1": [
-                {
-                    "program_intake": "Fall",
-                    "campus": [
-                        "Reims",
-                        "Rouen"
-                    ],
-                    "price": 17500.0,
-                    "duration": 2.0,
-                    "entry_level": [
-                        "BAC3"
-                    ],
-                    "alternance": "Available",
-                    "live_in_eu": "Yes",
-                    "not_live_in_eu": "No",
-                    "intake_language": "French",
-                    "primos_arrivant": ""
-                },
-                {
-                    "program_intake": "Fall",
-                    "campus": [
-                        "Reims",
-                        "Rouen"
-                    ],
-                    "price": 17500.0,
-                    "duration": 2.0,
-                    "entry_level": [
-                        "BAC3"
-                    ],
-                    "alternance": "Not_Available",
-                    "live_in_eu": "No",
-                    "not_live_in_eu": "No",
-                    "intake_language": "English",
-                    "primos_arrivant": ""
-                },
-                {
-                    "program_intake": "Spring",
-                    "campus": [
-                        "Reims",
-                        "Rouen"
-                    ],
-                    "price": 17500.0,
-                    "duration": 2.0,
-                    "entry_level": [
-                        "BAC3"
-                    ],
-                    "alternance": "Not_Available",
-                    "live_in_eu": "No",
-                    "not_live_in_eu": "No",
-                    "intake_language": "English",
-                    "primos_arrivant": ""
-                }
-            ],
             "year_2": [
                 {
                     "program_intake": null,
@@ -34737,7 +34684,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 17500.0,
+                    "price": 18500.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -34808,6 +34755,42 @@
                     ],
                     "intake": "Fall"
                 }
+            ],
+            "year_1": [
+                {
+                    "program_intake": "Spring",
+                    "campus": [
+                        "Reims",
+                        "Rouen"
+                    ],
+                    "price": 17500.0,
+                    "duration": 2.0,
+                    "entry_level": [
+                        "BAC3"
+                    ],
+                    "alternance": "Not_Available",
+                    "live_in_eu": "No",
+                    "not_live_in_eu": "No",
+                    "intake_language": "English",
+                    "primos_arrivant": ""
+                },
+                {
+                    "program_intake": "Fall",
+                    "campus": [
+                        "Reims",
+                        "Rouen"
+                    ],
+                    "price": 18500.0,
+                    "duration": 2.0,
+                    "entry_level": [
+                        "BAC3"
+                    ],
+                    "alternance": "Not_Available",
+                    "live_in_eu": "No",
+                    "not_live_in_eu": "No",
+                    "intake_language": "English",
+                    "primos_arrivant": ""
+                }
             ]
         },
         "specializations": [
@@ -34818,16 +34801,15 @@
             "Finance",
             "Supply Chain Management and Purchasing"
         ],
-        "price_range": "€17500",
-        "price_average": 17500.0,
+        "price_range": "€17500-€18500",
+        "price_average": 18166.666666666668,
         "campuses": [
             "Paris",
             "Reims",
             "Rouen"
         ],
         "languages": [
-            "English",
-            "French"
+            "English"
         ],
         "school_type": "Grande Ecole",
         "field": "Business School",
@@ -34855,7 +34837,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 16250.0,
+                    "price": 16750.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -34874,7 +34856,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 16250.0,
+                    "price": 16750.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -34886,12 +34868,12 @@
                     "primos_arrivant": ""
                 },
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 21500.0,
+                    "price": 22500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -34910,7 +34892,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "intake": "FALL"
+                    "intake": "Fall"
                 },
                 {
                     "specialization": "Financial Markets & Risk Management",
@@ -34920,27 +34902,27 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "intake": "FALL"
+                    "intake": "Fall"
                 },
                 {
-                    "specialization": "Real Estate & Wealth Management ",
+                    "specialization": "Asset Management & Investment Research",
                     "alternance": "Not_Available",
                     "language": "English",
                     "campus": [
                         "Reims",
                         "Rouen"
                     ],
-                    "intake": "FALL"
+                    "intake": "Fall"
                 }
             ]
         },
         "specializations": [
             "Corporate Finance & Investment Banking",
             "Financial Markets & Risk Management",
-            "Real Estate & Wealth Management"
+            "Asset Management & Investment Research"
         ],
-        "price_range": "€16250-€21500",
-        "price_average": 18000.0,
+        "price_range": "€16750-€22500",
+        "price_average": 18666.666666666668,
         "campuses": [
             "Reims",
             "Rouen"
@@ -34974,7 +34956,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -34988,14 +34970,14 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Paris",
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 15150.0,
-                    "duration": 1.0,
+                    "price": 19500.0,
+                    "duration": 1.5,
                     "entry_level": [
                         "BAC4"
                     ],
@@ -35012,8 +34994,8 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "price": 19300.0,
-                    "duration": 1.5,
+                    "price": 15250.0,
+                    "duration": 1.0,
                     "entry_level": [
                         "BAC4"
                     ],
@@ -35043,7 +35025,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "intake": "FALL"
+                    "intake": "Fall"
                 },
                 {
                     "specialization": "Luxury Marketing ",
@@ -35054,7 +35036,7 @@
                         "Reims",
                         "Rouen"
                     ],
-                    "intake": "Not Specified"
+                    "intake": "Fall"
                 }
             ]
         },
@@ -35063,8 +35045,8 @@
             "International Brand Management",
             "Luxury Marketing"
         ],
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Paris",
             "Reims",
@@ -35099,7 +35081,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35117,7 +35099,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35133,7 +35115,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35147,8 +35129,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35181,7 +35163,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35195,11 +35177,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35215,7 +35197,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35229,8 +35211,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35263,7 +35245,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35277,11 +35259,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Reims"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35297,7 +35279,7 @@
                     "campus": [
                         "Reims"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35311,8 +35293,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Reims",
             "Rouen"
@@ -35346,7 +35328,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35360,11 +35342,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35380,7 +35362,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35394,8 +35376,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35428,7 +35410,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35446,8 +35428,8 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
-                    "duration": 1.5,
+                    "price": 15250.0,
+                    "duration": 1.0,
                     "entry_level": [
                         "BAC4"
                     ],
@@ -35458,12 +35440,12 @@
                     "primos_arrivant": ""
                 },
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
-                    "duration": 1.0,
+                    "price": 19500.0,
+                    "duration": 1.5,
                     "entry_level": [
                         "BAC4"
                     ],
@@ -35476,8 +35458,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35506,11 +35488,11 @@
         "year_details": {
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35526,7 +35508,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35544,7 +35526,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35558,8 +35540,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35592,7 +35574,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35606,11 +35588,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35626,7 +35608,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35640,8 +35622,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35674,7 +35656,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35688,11 +35670,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35708,7 +35690,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35722,8 +35704,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Rouen"
         ],
@@ -35756,7 +35738,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35770,11 +35752,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Reims"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35790,7 +35772,7 @@
                     "campus": [
                         "Reims"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35804,8 +35786,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Reims",
             "Rouen"
@@ -35839,7 +35821,7 @@
                     "campus": [
                         "Rouen"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -35853,11 +35835,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Reims"
                     ],
-                    "price": 19300.0,
+                    "price": 19500.0,
                     "duration": 1.5,
                     "entry_level": [
                         "BAC4"
@@ -35873,7 +35855,7 @@
                     "campus": [
                         "Reims"
                     ],
-                    "price": 15150.0,
+                    "price": 15250.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -35887,8 +35869,8 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€15150-€19300",
-        "price_average": 16533.333333333332,
+        "price_range": "€15250-€19500",
+        "price_average": 16666.666666666668,
         "campuses": [
             "Reims",
             "Rouen"
@@ -38659,12 +38641,12 @@
                         "La Rochelle",
                         "Orléans"
                     ],
-                    "price": 13500.0,
+                    "price": 0.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -38678,29 +38660,12 @@
                         "La Rochelle",
                         "Orléans"
                     ],
-                    "price": 16000.0,
+                    "price": 0.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
-                    "live_in_eu": "Yes",
-                    "not_live_in_eu": "No",
-                    "intake_language": "French",
-                    "primos_arrivant": ""
-                },
-                {
-                    "program_intake": null,
-                    "campus": [
-                        "La Rochelle",
-                        "Orléans"
-                    ],
-                    "price": 13500.0,
-                    "duration": 1.0,
-                    "entry_level": [
-                        "BAC4"
-                    ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -38709,8 +38674,7 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€13500-€16000",
-        "price_average": 14333.333333333334,
+        "price_range": "Price not available",
         "campuses": [
             "La Rochelle",
             "Orléans"
@@ -38870,7 +38834,7 @@
                     "entry_level": [
                         "BAC3"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -38878,22 +38842,6 @@
                 }
             ],
             "year_2": [
-                {
-                    "program_intake": null,
-                    "campus": [
-                        "La Rochelle"
-                    ],
-                    "price": 0.0,
-                    "duration": 1.0,
-                    "entry_level": [
-                        "BAC4"
-                    ],
-                    "alternance": "Available",
-                    "live_in_eu": "Yes",
-                    "not_live_in_eu": "No",
-                    "intake_language": "Mix",
-                    "primos_arrivant": ""
-                },
                 {
                     "program_intake": "Fall",
                     "campus": [
@@ -38904,7 +38852,7 @@
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "Mix",
@@ -39136,12 +39084,12 @@
                     "campus": [
                         "Tours"
                     ],
-                    "price": 13500.0,
+                    "price": 0.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39150,32 +39098,16 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
-                    "campus": [
-                        "Tours"
-                    ],
-                    "price": 13500.0,
-                    "duration": 1.0,
-                    "entry_level": [
-                        "BAC4"
-                    ],
-                    "alternance": "Available",
-                    "live_in_eu": "Yes",
-                    "not_live_in_eu": "No",
-                    "intake_language": "French",
-                    "primos_arrivant": ""
-                },
-                {
                     "program_intake": "Fall",
                     "campus": [
                         "Tours"
                     ],
-                    "price": 16000.0,
+                    "price": 0.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39184,8 +39116,7 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€13500-€16000",
-        "price_average": 14333.333333333334,
+        "price_range": "Price not available",
         "campuses": [
             "Tours"
         ],
@@ -39309,7 +39240,7 @@
                     "entry_level": [
                         "BAC3"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39327,7 +39258,7 @@
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39468,7 +39399,7 @@
                     "campus": [
                         "La Rochelle"
                     ],
-                    "price": 12900.0,
+                    "price": 0.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -39482,27 +39413,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "La Rochelle"
                     ],
-                    "price": 12900.0,
-                    "duration": 1.0,
-                    "entry_level": [
-                        "BAC4"
-                    ],
-                    "alternance": "Available",
-                    "live_in_eu": "Yes",
-                    "not_live_in_eu": "No",
-                    "intake_language": "French",
-                    "primos_arrivant": ""
-                },
-                {
-                    "program_intake": null,
-                    "campus": [
-                        "La Rochelle"
-                    ],
-                    "price": 15000.0,
+                    "price": 0.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -39516,8 +39431,7 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€12900-€15000",
-        "price_average": 13600.0,
+        "price_range": "Price not available",
         "campuses": [
             "La Rochelle"
         ],
@@ -39719,7 +39633,7 @@
                     "entry_level": [
                         "BAC3"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39737,7 +39651,7 @@
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39786,7 +39700,7 @@
                     "entry_level": [
                         "BAC3"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -39806,7 +39720,7 @@
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -40037,7 +39951,7 @@
                     "entry_level": [
                         "BAC4"
                     ],
-                    "alternance": "Available",
+                    "alternance": "Alternance_Only",
                     "live_in_eu": "Yes",
                     "not_live_in_eu": "No",
                     "intake_language": "French",
@@ -90096,7 +90010,7 @@
                     "campus": [
                         "Tours"
                     ],
-                    "price": 12900.0,
+                    "price": 0.0,
                     "duration": 2.0,
                     "entry_level": [
                         "BAC3"
@@ -90110,27 +90024,11 @@
             ],
             "year_2": [
                 {
-                    "program_intake": null,
+                    "program_intake": "Fall",
                     "campus": [
                         "Tours"
                     ],
-                    "price": 12900.0,
-                    "duration": 1.0,
-                    "entry_level": [
-                        "BAC4"
-                    ],
-                    "alternance": "Available",
-                    "live_in_eu": "Yes",
-                    "not_live_in_eu": "No",
-                    "intake_language": "French",
-                    "primos_arrivant": ""
-                },
-                {
-                    "program_intake": null,
-                    "campus": [
-                        "Tours"
-                    ],
-                    "price": 15000.0,
+                    "price": 0.0,
                     "duration": 1.0,
                     "entry_level": [
                         "BAC4"
@@ -90144,8 +90042,7 @@
             ]
         },
         "specializations": "no specializations",
-        "price_range": "€12900-€15000",
-        "price_average": 13600.0,
+        "price_range": "Price not available",
         "campuses": [
             "Tours"
         ],
