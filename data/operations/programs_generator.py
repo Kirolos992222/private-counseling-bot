@@ -340,11 +340,12 @@ def generate_markdown_content(
     available_campuses = set()
     available_languages = set()
     available_alternance = set()
+    available_intakes = set()
 
     for year_key, year_entries in year_details.items():
-        for entry in year_entries:
+        for year in year_entries:
             # Extract campuses
-            campus_raw = entry.get("campus") or entry.get("campuses", "[]")
+            campus_raw = year.get("campus") or year.get("campuses", "[]")
             try:
                 if isinstance(campus_raw, list):
                     available_campuses.update(campus_raw)
@@ -358,14 +359,20 @@ def generate_markdown_content(
                     available_campuses.add(str(campus_raw))
 
             # Extract languages
-            language = entry.get("intake_language") or entry.get("language", "")
+            language = year.get("intake_language") or year.get("language", "")
             if language and language != "N/A":
                 available_languages.add(language)
 
             # Extract alternance options
-            alternance = entry.get("alternance", "")
+            alternance = year.get("alternance", "")
             if alternance and alternance != "Not Available":
                 available_alternance.add(alternance)
+
+            intake_raw = year.get("program_intake") 
+            if intake_raw:
+                available_intakes.add(intake_raw)
+
+
 
     # Convert sets to sorted lists, filtering out empty values
     available_campuses = sorted([c for c in available_campuses if c])
@@ -386,7 +393,7 @@ def generate_markdown_content(
 **Field:** {data['field']}  
 **School Rank** {data['school_rank']}
 **Price Range:** {price_range}  
-**Available Intakes:** {', '.join(program.get("available_intakes", [])) if program.get("available_intakes") else "N/A"}  
+**Available Intakes:** {', '.join(available_intakes) if available_intakes else "N/A"}  
 **Available Campuses:** {', '.join(available_campuses) if available_campuses else "N/A"}  
 **Available Languages:** {', '.join(available_languages) if available_languages else "N/A"}  
 **Alternance Options:** {', '.join(available_alternance) if available_alternance else "N/A"}  
