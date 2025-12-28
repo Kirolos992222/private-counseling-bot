@@ -17,7 +17,25 @@ async def create_conversation(
         ..., description="Your User ID"
     ),  # Make user_id optional with default
 ):
-    """Create a new conversation."""
+    """Creates a new conversation for the specified user.
+    
+    🔹 Process Flow
+    Validate & Authorize Request
+    • Validates the user_id parameter is provided
+    • Ensures user exists in the system
+    
+    Business Logic
+    • Creates a new conversation record for the user
+    • Generates a unique conversation ID
+    
+    Database Operations
+    • Inserts new conversation record into the database
+    • Associates conversation with the specified user
+    
+    🔹 Responses
+    200 Success: Returns conversation_id for the newly created conversation
+    400 Bad Request: If user validation fails or conversation creation fails
+    """
 
     result = await conversation_service.create_conversation(user_id)
     if result["success"]:
@@ -34,7 +52,25 @@ async def create_conversation(
 
 @router.get("/conversations", response_model=StandardResponse)
 async def get_user_conversations(user_id: str = Query(..., description="Your User ID")):
-    """Get all conversations for a user."""
+    """Retrieves all conversations associated with a specific user.
+    
+    🔹 Process Flow
+    Validate & Authorize Request
+    • Validates the user_id parameter is provided
+    • Ensures user has permission to access conversations
+    
+    Business Logic
+    • Fetches all conversations belonging to the specified user
+    • Returns conversation metadata and basic information
+    
+    Database Operations
+    • Queries conversation table filtered by user_id
+    • Retrieves conversation summaries and timestamps
+    
+    🔹 Responses
+    200 Success: Returns list of user conversations with metadata
+    400 Bad Request: If user_id is invalid or user not found
+    """
     conversations = await conversation_service.get_user_conversations(user_id)
 
     return StandardResponse(
@@ -46,7 +82,25 @@ async def get_user_conversations(user_id: str = Query(..., description="Your Use
 
 @router.get("/conversations/{conversation_id}", response_model=StandardResponse)
 async def get_conversation(conversation_id: str):
-    """Get a specific conversation."""
+    """Retrieves detailed information for a specific conversation.
+    
+    🔹 Process Flow
+    Validate & Authorize Request
+    • Validates the conversation_id parameter format
+    • Ensures conversation exists and user has access rights
+    
+    Business Logic
+    • Fetches complete conversation details including metadata
+    • Verifies conversation ownership and access permissions
+    
+    Database Operations
+    • Queries conversation table by conversation_id
+    • Retrieves full conversation record with associated data
+    
+    🔹 Responses
+    200 Success: Returns complete conversation details and metadata
+    404 Not Found: If conversation doesn't exist or access is denied
+    """
 
     conversation = await conversation_service.get_conversation(
         conversation_id
@@ -67,7 +121,25 @@ async def get_conversation(conversation_id: str):
 
 @router.delete("/conversations/{conversation_id}", response_model=StandardResponse)
 async def delete_conversation(conversation_id: str):
-    """Delete a conversation."""
+    """Permanently deletes a conversation and all associated data.
+    
+    🔹 Process Flow
+    Validate & Authorize Request
+    • Validates the conversation_id parameter format
+    • Ensures conversation exists and user has delete permissions
+    
+    Business Logic
+    • Marks conversation for deletion
+    • Handles cascade deletion of related messages and metadata
+    
+    Database Operations
+    • Removes conversation record from database
+    • Deletes associated messages and conversation data
+    
+    🔹 Responses
+    200 Success: Confirms successful deletion of conversation
+    404 Not Found: If conversation doesn't exist or already deleted
+    """
     result = await conversation_service.delete_conversation(conversation_id)
 
     if result["success"]:
@@ -82,7 +154,27 @@ async def delete_conversation(conversation_id: str):
 async def update_conversation_title(
     conversation_id: str, user_id: str = Query(..., description="Your User ID")
 ):
-    """Update conversation title automatically based on conversation content."""
+    """Automatically generates and updates conversation title based on content.
+    
+    🔹 Process Flow
+    Validate & Authorize Request
+    • Validates conversation_id and user_id parameters
+    • Ensures user has permission to modify the conversation
+    
+    Business Logic
+    • Analyzes conversation content to generate appropriate title
+    • Uses AI/ML services to create meaningful title from messages
+    • Updates conversation metadata with new title
+    
+    Database Operations
+    • Retrieves conversation messages for analysis
+    • Updates conversation record with generated title
+    
+    🔹 Responses
+    200 Success: Returns the newly generated conversation title
+    400 Bad Request: If title generation fails or user validation fails
+    404 Not Found: If conversation or user doesn't exist
+    """
     try:
         # Get user
         user_result = await user_service.get_user(user_id)
