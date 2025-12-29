@@ -271,13 +271,15 @@ class ChildParentRetriever(RetrieverInterface):
             ids = [str(doc.metadata["program_id"]) for doc in children_docs]
 
             results = []
-            for doc_id, document in parent_docs.items():
-                if doc_id in set(ids):
-                    # Format the program dictionary for better LLM context
+            import time
+            start = time.time()
+            for parent_id in ids:
+                document = parent_docs.get(parent_id)
+                if document:
                     formatted_program = format_program_for_context(document)
                     results.append(formatted_program)
-
-            return {"content": results, "ids": ids}
+            end = time.time()
+            print(f"Time taken to process parent_docs: {end - start} seconds")
 
         except Exception as e:
             print(f"⚠️ Warning: ChildParentRetriever multiple_invoke failed: {e}")
