@@ -4,9 +4,17 @@ on:
   push:
     branches:
       - production
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'README.md'
+  
   pull_request:
     branches:
       - production
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
 
 jobs:
   deploy:
