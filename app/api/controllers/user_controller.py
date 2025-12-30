@@ -11,27 +11,6 @@ user_service = UserService()
 
 @router.post("/login", response_model=StandardResponse)
 async def login_user(email: str = Query(..., description="Your email")):
-    """Authenticates user login and returns user session information.
-    
-    🔹 Process Flow
-    Validate & Authorize Request
-    • Validates email parameter format and presence
-    • Ensures email meets basic validation requirements
-    
-    Business Logic
-    • Searches for user account by email address
-    • Validates user credentials and account status
-    • Creates user session and authentication state
-    
-    Database Operations
-    • Queries user table by email address
-    • Retrieves user account information and preferences
-    
-    🔹 Responses
-    200 Success: Returns user ID and authentication success status
-    404 Not Found: If user account doesn't exist with provided email
-    500 Internal Server Error: If authentication service encounters an error
-    """
     try:
         # Use email from request body
         logger.info(f"Login attempt for email: {email}")
@@ -62,28 +41,7 @@ async def register_user(
     username: str = Query(..., description="Your username"),
     email: str = Query(..., description="Your email"),
 ):
-    """Registers a new user account or returns existing user information.
-    
-    🔹 Process Flow
-    Validate & Authorize Request
-    • Validates username and email parameters format
-    • Ensures email uniqueness and username availability
-    
-    Business Logic
-    • Checks if user already exists by email address
-    • Creates new user account if email is not registered
-    • Returns existing user ID if account already exists
-    
-    Database Operations
-    • Queries user table to check for existing email
-    • Inserts new user record if email is unique
-    • Retrieves user ID for response
-    
-    🔹 Responses
-    200 Success: Returns user_id for new or existing user account
-    400 Bad Request: If registration validation fails
-    500 Internal Server Error: If user creation process encounters an error
-    """
+    """Register a new user account or return existing user."""
     try:
         # First check if user exists by email
         existing_user = await user_service.get_user_by_email(str(email))

@@ -16,27 +16,7 @@ message_service = MessageService()
     "/conversations/{conversation_id}/messages", response_model=StandardResponse
 )
 async def get_conversation_messages(conversation_id: str):
-    """Retrieves all messages from a specific conversation.
-    
-    🔹 Process Flow
-    Validate & Authorize Request
-    • Validates conversation_id parameter format
-    • Ensures conversation exists and user has read access
-    
-    Business Logic
-    • Fetches complete message history for the conversation
-    • Orders messages chronologically for proper conversation flow
-    • Includes message metadata and timestamps
-    
-    Database Operations
-    • Queries message table filtered by conversation_id
-    • Retrieves all message records with sender information
-    
-    🔹 Responses
-    200 Success: Returns complete list of conversation messages
-    404 Not Found: If conversation doesn't exist or access is denied
-    500 Internal Server Error: If message retrieval service encounters an error
-    """
+    """Get all messages for a conversation."""
     try:
         messages = await message_service.get_conversation_messages(conversation_id)
 
@@ -58,29 +38,7 @@ async def get_conversation_messages(conversation_id: str):
 
 @router.post("/conversations/{conversation_id}/messages/stream")
 async def stream_message(conversation_id: str, message_data: MessageCreate):
-    """Streams real-time AI chat responses for conversational interactions.
-    
-    🔹 Process Flow
-    Validate & Authorize Request
-    • Validates conversation_id and message content parameters
-    • Ensures conversation exists and user has write access
-    
-    Business Logic
-    • Processes user input through AI chat service
-    • Generates streaming response using language model
-    • Saves both user message and AI response to conversation
-    • Maintains conversation context and memory
-    
-    Database Operations
-    • Stores user message in conversation history
-    • Updates conversation metadata and timestamps
-    • Saves AI response upon completion
-    
-    🔹 Responses
-    200 Success: Returns streaming text/plain response with AI chat output
-    400 Bad Request: If message content is missing or invalid
-    500 Internal Server Error: If chat service or streaming encounters an error
-    """
+    """Stream a message response from a conversation using the chat service."""
 
     chat_service = ChatService(conversation_id)
     try:
