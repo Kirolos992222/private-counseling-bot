@@ -365,8 +365,8 @@ def fetch_all_agent_apis():
         if data:
             print(f"   {name}: {len(data)} items")
 
-    with open("agent_data_full.json", "w", encoding="utf-8") as f:
-        json.dump(combined_data, f, indent=2, ensure_ascii=False)
+    # with open("agent_data_full.json", "w", encoding="utf-8") as f:
+    #     json.dump(combined_data, f, indent=2, ensure_ascii=False)
     
     return combined_data
 
