@@ -451,13 +451,26 @@ def create_document(
 
     page_content = generate_markdown_content(program, child_parent_split)
 
+    # ---- extract intakes from nested year_details ----
+    intakes = set()
+    for _, entries in program.get("year_details", {}).items():
+        for entry in entries:
+            intake = entry.get("program_intake")
+            if intake:
+                if isinstance(intake, list):
+                    intakes.update(intake)
+                else:
+                    intakes.add(intake)
+    Fall = "Fall" in intakes
+    Spring = "Spring" in intakes
+
     # Create document structure as dictionary
     entry_levels = ["BAC","BAC1","BAC2","BAC3","BAC4","BAC5"]
     entry_levels_dict = {}
     for entry_level in program.get("entry_levels"):
         if entry_level in entry_levels:
             entry_levels_dict[entry_level] = True
-    
+
     document = {
         "page_content": page_content,
         "metadata": {
@@ -474,6 +487,8 @@ def create_document(
             "primos_arrivant": program.get("primos_arrivant", False),
             "school_rank": school_rank,
             "new_program_type": program.get("new_program_type", "N/A"),
+            "Fall": Fall,
+            "Spring": Spring,
         } | entry_levels_dict,
     }
     return document, page_content
@@ -481,7 +496,7 @@ def create_document(
 
 def program_md_generator(
     input_file: str = "data/programs/programs.json",
-    output_file: str = "data/chroma_documents/chroma_documents_programs.json",
+    output_file: str = "data/chroma_documents/chroma_documents_programs_kriss.json",
     child_parent_split: bool = False,
 ):
     programs = load_data(input_file)

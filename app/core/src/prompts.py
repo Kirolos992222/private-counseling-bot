@@ -40,8 +40,9 @@ def preload_all_prompts():
         "program-extraction-promopt-test",
         "system-prompt-test",
         "query-classifier-prompt-test",
-        "follow-up-questions-prompt-test"
-        ""
+        "follow-up-questions-prompt-test",
+        "intake_extraction_prompt_k1"
+        
     ]
 
     logger.info("🔥 Pre-loading prompts from LangSmith...")

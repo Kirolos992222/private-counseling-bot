@@ -175,50 +175,40 @@ async def filter_parameters_extraction_agent(
     user_input = state.get("rewritten_query", "")
     chat_history = state.get("messages", [])
 
+
     price_campus_extraction_prompt = pull_prompt_from_langsmith("price_prompt_test")
-    price_campus_extraction_combined_prompt = (
-        price_campus_extraction_prompt.format_messages(user_input=user_input)
-    )
-    price_campus_extraction_task = llm_4o_mini.with_structured_output(
-        PriceCampusExtraction
-    ).ainvoke(price_campus_extraction_combined_prompt)
+    price_campus_extraction_combined_prompt = price_campus_extraction_prompt.format_messages(user_input=user_input)
+    price_campus_extraction_task = llm_4o_mini.with_structured_output(PriceCampusExtraction).ainvoke(price_campus_extraction_combined_prompt)
 
     program_extraction_prompt = pull_prompt_from_langsmith("program-extraction-promopt-test") # TODO: test new prompt
-    program_extraction_combined_prompt = program_extraction_prompt.format_messages(
-        user_input=user_input
-    )
-    program_extraction_task = llm_4o_mini.with_structured_output(
-        ProgramExtractionOutputV2
-    ).ainvoke(program_extraction_combined_prompt)
+    program_extraction_combined_prompt = program_extraction_prompt.format_messages(user_input=user_input)
+    program_extraction_task = llm_4o_mini.with_structured_output(ProgramExtractionOutputV2).ainvoke(program_extraction_combined_prompt)
 
-    retriever_selection_prompt = pull_prompt_from_langsmith(
-        "retriever-selection-prompt"
-    )
-    retriever_selection_combined_prompt = retriever_selection_prompt.format_messages(
-        user_input=user_input, chat_history=chat_history
-    )
-    retriever_selection_task = llm_google_flash.with_structured_output(
-        RetrieverIntentOutput
-    ).ainvoke(retriever_selection_combined_prompt)
+    retriever_selection_prompt = pull_prompt_from_langsmith("retriever-selection-prompt")
+    retriever_selection_combined_prompt = retriever_selection_prompt.format_messages(user_input=user_input, chat_history=chat_history)
+    retriever_selection_task = llm_google_flash.with_structured_output(RetrieverIntentOutput).ainvoke(retriever_selection_combined_prompt)
 
     entry_level = pull_prompt_from_langsmith("entry-level-prompt")
     entry_level_prompt = entry_level.format_messages(user_input=user_input)
-    entry_level_task = llm_4o_mini.with_structured_output(
-        EntryLevelPromptOutput
-    ).ainvoke(entry_level_prompt)
+    entry_level_task = llm_4o_mini.with_structured_output(EntryLevelPromptOutput).ainvoke(entry_level_prompt)
 
-    # ✅ Use optimized DeepSeek for extraction (512 tokens instead of 4048)
+    # Intake extraction
+    intake_extraction_prompt = pull_prompt_from_langsmith("intake_extraction_prompt_k1")
+    intake_extraction_combined_prompt = intake_extraction_prompt.format_messages(user_input=user_input,chat_history=chat_history)
+    intake_extraction_task = llm_4o_mini.with_structured_output(IntakePromptOutput).ainvoke(intake_extraction_combined_prompt)
 
     (
         program_result,
         price_campus_result,
         retriever_result,
         entry_level_result,
+        intake_result,
     ) = await asyncio.gather(
         program_extraction_task,
         price_campus_extraction_task,
         retriever_selection_task,
         entry_level_task,
+        intake_extraction_task,
         return_exceptions=False,
     )
 
@@ -229,8 +219,8 @@ async def filter_parameters_extraction_agent(
         "price_campus_info": {"price_campus_info": price_campus_result},
         "retriever_intent": {"retriever_intent": retriever_result.retriever_intent},
         "entry_level": {"entry_level": entry_level_result.entry_level},
+        "intake": {"intake": intake_result.intake},
     }.items():
-
         if isinstance(result, Exception):
             logger.error(f"{name} failed: {result}")
         elif result:
@@ -253,11 +243,13 @@ async def child_parent_retriever_agent(state: State) -> dict:
             logger.error("embeddings_name environment variable not set")
             return {"content": []}
 
+
         rewritten_query = state.get("rewritten_query", "")
         program_type = state.get("program_type", [])
         excluded_ids = state.get("excluded_ids", [])
         price_campus_info = state.get("price_campus_info")
         entry_level = state.get("entry_level", [])
+        intake = state.get("intake", [])
 
         # Retrieve 45 candidates (broad recall)
         k = 14
@@ -271,7 +263,7 @@ async def child_parent_retriever_agent(state: State) -> dict:
         retriever = get_cached_child_parent_retriever()
 
         search_params = child_parent_retriever_search_params(
-            program_type, k, excluded_ids, price_campus_info, entry_level, exclude
+            program_type, k, excluded_ids, price_campus_info, entry_level, intake, exclude
         )
 
         results = retriever.multiple_invoke(

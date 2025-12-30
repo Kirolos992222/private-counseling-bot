@@ -1,5 +1,5 @@
 def create_filter_conditions(
-    program_types, exclude_ids_list, exclude, price_campus_info=None, entry_level=None
+    program_types, exclude_ids_list, exclude, price_campus_info=None, entry_level=None, intake=None
 ):
     """
     Returns filtering conditions based on 'program_types', "exclude", "exclude_ids"
@@ -31,7 +31,7 @@ def create_filter_conditions(
         else:
             conditions.append({"$or": language_conditions})
 
-    # TODO: add entry level conditions
+    # Entry level conditions
     if entry_level:
         for level in entry_level:
             entry_level_conditions.append({level: {"$eq": True}})
@@ -39,6 +39,13 @@ def create_filter_conditions(
             conditions.append(entry_level_conditions[0])
         else:
             conditions.append({"$or": entry_level_conditions})
+
+    # Intake filter
+    if intake:
+        if isinstance(intake, list):
+            conditions.append({"intake": {"$in": intake}})
+        else:
+            conditions.append({"intake": intake})
 
     if price_campus_info.school_rank:
         conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
@@ -58,7 +65,7 @@ def create_filter_conditions(
 
 
 def child_parent_retriever_search_params(
-    program_types, k, exclude_ids, price_campus_info, entry_level, exclude=True
+    program_types, k, exclude_ids, price_campus_info, entry_level, intake=None, exclude=True
 ):
     """
     returns a dict with keyword arguments for the retriever, mainly 'search_type' and 'search_kwargs'
@@ -78,16 +85,13 @@ def child_parent_retriever_search_params(
     k += 1
 
     if program_types:
-
         conditions = create_filter_conditions(
-            program_types, exclude_ids, exclude, price_campus_info, entry_level
+            program_types, exclude_ids, exclude, price_campus_info, entry_level, intake
         )
-
         search_params["search_kwargs"] = {
             "k": k,
             "filter": conditions,
         }
-
     else:
         conditions = create_filter_conditions(
             [
@@ -102,8 +106,11 @@ def child_parent_retriever_search_params(
                 "BTS",
             ],
             exclude_ids,
+            exclude,
+            price_campus_info,
+            entry_level,
+            intake
         )
-
         search_params["search_kwargs"] = {"k": k, "filter": conditions}
     print("Search params:", search_params)
     return search_params

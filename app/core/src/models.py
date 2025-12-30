@@ -20,6 +20,7 @@ class State(TypedDict):
     suggestion: str | None
     entry_level: List[str] | None
     rules_prompt: str | None
+    intake:str | None
     response_type: (
         str | None
     )  # response type field (used as a flag) for tracking response type
@@ -167,4 +168,12 @@ class EntryLevelPromptOutput(BaseModel):
 
     entry_level: List[str] = Field(
         ..., description="Entry level information extracted from the query"
+    )
+
+# Intake validation model
+class IntakePromptOutput(BaseModel):
+    """Intake prompt output"""
+
+    intake: List[Literal["Fall", "Spring"]] = Field(
+        ..., description="Intake information extracted from the query; must be 'Fall' or 'Spring'"
     )
