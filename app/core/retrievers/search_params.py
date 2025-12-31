@@ -14,6 +14,7 @@ def create_filter_conditions(
     conditions = []
     language_conditions = []
     entry_level_conditions = []
+    intake_conditions = []
     if price_campus_info.price:
         if price_campus_info.price_condition == "gt":
             conditions.append({"price": {"$gte": price_campus_info.price - 1000}})
@@ -42,10 +43,15 @@ def create_filter_conditions(
 
     # Intake filter
     if intake:
-        if isinstance(intake, list):
-            conditions.append({"intake": {"$in": intake}})
+       
+        
+        for val in intake:
+            intake_conditions.append({val: {"$eq": True}})
+        if len(intake_conditions) == 1:
+            conditions.append(intake_conditions[0])
         else:
-            conditions.append({"intake": intake})
+            conditions.append({"$or": intake_conditions})
+       
 
     if price_campus_info.school_rank:
         conditions.append({"school_rank": {"$lte": price_campus_info.school_rank}})
