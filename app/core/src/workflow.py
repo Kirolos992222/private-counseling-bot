@@ -271,10 +271,21 @@ class WorkFlow:
                             content_yielded = True
                             
                             if self.response_type == "programs":
-                                # Process program content with special handling
-                                content_to_yield, line_buffer, in_school_logo_line, inside_program_section, preamble_buffer = \
-                                    self.process_program_chunk(chunk.content, line_buffer, in_school_logo_line, 
-                                                              inside_program_section, preamble_buffer, marker)
+                                # Process program content 
+                                (
+                                    content_to_yield,
+                                    line_buffer,
+                                    in_school_logo_line,
+                                    inside_program_section,
+                                    preamble_buffer,
+                                ) = self.process_program_chunk(
+                                    chunk.content,
+                                    line_buffer,
+                                    in_school_logo_line,
+                                    inside_program_section,
+                                    preamble_buffer,
+                                    marker,
+                                )
                                 
                                 # Yield all processed content
                                 for content in content_to_yield:
